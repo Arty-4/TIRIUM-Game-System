@@ -4,8 +4,8 @@ Tools for the Tirium Milsim TTRPG: the **Character Sheet**, the **DM Dashboard**
 
 ## Install the launcher
 
-[![Download for Windows](https://img.shields.io/badge/Download%20for-Windows-2aaf83?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Arty-4/TIRIUM-Game-System/releases/latest/download/TIRIUM.exe)
-[![Download for Mac](https://img.shields.io/badge/Download%20for-Mac-2aaf83?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Arty-4/TIRIUM-Game-System/releases/latest/download/TIRIUM-Mac.zip)
+[![Download for Windows](https://img.shields.io/badge/Download%20for-Windows-2aaf83?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Arty-4/TIRIUM-Game-System/raw/main/dist/windows/TIRIUM.exe)
+[![Download for Mac](https://img.shields.io/badge/Download%20for-Mac-2aaf83?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Arty-4/TIRIUM-Game-System/raw/main/dist/mac/TIRIUM-Mac.zip)
 
 1. Click the button for your system and open the file.
 2. **Windows:** if SmartScreen warns about an unknown publisher, choose **More info → Run anyway**.
