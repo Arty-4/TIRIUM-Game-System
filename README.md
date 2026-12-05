@@ -12,6 +12,8 @@ Tools for the Tirium Milsim TTRPG: the **Character Sheet**, the **DM Dashboard**
    **Mac:** unzip, then right-click `TIRIUM.app` → **Open** the first time.
 3. In the launcher, press **Install** on the Character Sheet and/or DM Dashboard. It downloads the right version for your system, and shows what's new when an update is ready.
 
+**Updating the launcher:** click the same button again. It always downloads the newest launcher straight from this repo's `dist` folder. Replace your old copy with the new one. (The launcher shows a banner when a newer version is out. Updates for the Character Sheet and DM Dashboard happen inside the launcher.)
+
 The launcher also makes desktop shortcuts, can minimize or close itself after launching an app, and has the **Field Handbook** built in so you can read the rules without opening anything else.
 
 ## Layout
