@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.0.0"
+const launcherVersion = "1.0.2"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -300,6 +300,9 @@ func download(app string, a *appEntry, fr *fileRef) error {
 		return fmt.Errorf("The downloaded file did not match its checksum. Try again in a minute.")
 	}
 	setProg(app, func(p *prog) { p.Phase = "Installing" })
+	if app == "launcher" {
+		return selfInstall(tp, fr)
+	}
 	var dest string
 	if strings.HasSuffix(strings.ToLower(fr.Path), ".zip") {
 		dest, err = unzipApp(tp)
@@ -435,6 +438,7 @@ func jsonOut(w http.ResponseWriter, v interface{}) {
 }
 
 func main() {
+	cleanOldLauncher()
 	loadState()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
@@ -603,6 +607,9 @@ func main() {
 					p.Err = ""
 					p.Phase = "Done"
 					p.Msg = a.Name + " " + a.Version + " is installed."
+					if app == "launcher" {
+						p.Msg = "Updated. TIRIUM is restarting…"
+					}
 				}
 			})
 		}()
@@ -684,4 +691,76 @@ func main() {
 		}
 	}()
 	runUI(fmt.Sprintf("http://127.0.0.1:%d/", port), done)
+}
+
+// selfInstall swaps the running launcher for the freshly downloaded one and restarts it.
+func selfInstall(tp string, fr *fileRef) error {
+	exe, err := os.Executable()
+	if err != nil {
+		os.Remove(tp)
+		return fmt.Errorf("Could not find the running launcher.")
+	}
+	exe, _ = filepath.EvalSymlinks(exe)
+	switch runtime.GOOS {
+	case "windows":
+		old := exe + ".old"
+		os.Remove(old)
+		if err := os.Rename(exe, old); err != nil {
+			os.Remove(tp)
+			return fmt.Errorf("Could not replace the launcher file. Download it again from the README.")
+		}
+		if err := os.Rename(tp, exe); err != nil {
+			// different drive: copy instead
+			in, e1 := os.Open(tp)
+			out, e2 := os.OpenFile(exe, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0755)
+			if e1 != nil || e2 != nil {
+				_ = os.Rename(old, exe)
+				return fmt.Errorf("Could not write the new launcher.")
+			}
+			io.Copy(out, in)
+			in.Close()
+			out.Close()
+			os.Remove(tp)
+		}
+		c := exec.Command(exe)
+		c.Dir = filepath.Dir(exe)
+		_ = c.Start()
+	case "darwin":
+		bundle := exe
+		for bundle != "/" && !strings.HasSuffix(bundle, ".app") {
+			bundle = filepath.Dir(bundle)
+		}
+		if !strings.HasSuffix(bundle, ".app") {
+			os.Remove(tp)
+			return fmt.Errorf("This copy is not inside TIRIUM.app. Download the new launcher from the README.")
+		}
+		nb, err := unzipApp(tp)
+		os.Remove(tp)
+		if err != nil {
+			return err
+		}
+		old := bundle + ".old"
+		os.RemoveAll(old)
+		if err := os.Rename(bundle, old); err != nil {
+			return fmt.Errorf("Could not replace TIRIUM.app. Download the new launcher from the README.")
+		}
+		if err := exec.Command("ditto", nb, bundle).Run(); err != nil {
+			_ = os.Rename(old, bundle)
+			return fmt.Errorf("Could not install the new launcher.")
+		}
+		os.RemoveAll(nb)
+		_ = exec.Command("xattr", "-dr", "com.apple.quarantine", bundle).Run()
+		_ = exec.Command("open", "-n", bundle).Start()
+	default:
+		os.Remove(tp)
+		return fmt.Errorf("Self-update is not supported here.")
+	}
+	go func() { time.Sleep(1500 * time.Millisecond); os.Exit(0) }()
+	return nil
+}
+
+func cleanOldLauncher() {
+	if exe, err := os.Executable(); err == nil {
+		os.Remove(exe + ".old")
+	}
 }

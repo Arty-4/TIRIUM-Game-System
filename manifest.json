@@ -63,9 +63,17 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-05",
+          "items": [
+            "Update launcher button: the launcher can now replace itself from the update banner",
+            "Windows build no longer uses PowerShell for shortcuts"
+          ]
+        },
         {
           "version": "1.0.1",
           "date": "2026-12-05",
@@ -85,13 +93,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "a5178b699d318d46762b3c9b3c3ddf23b3e2a6bad7fff216928a2ccd79be07df",
-        "size": 17134592
+        "sha256": "8e9c0c9dee9debe3429ff9e10fb7b4234ae88f4053cb10d3509b113038bc67da",
+        "size": 17161216
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "97dfe845deb45f5b24ae18baca6f9ed06cc013d4bc6e4d83dd20945da0c29ed0",
-        "size": 16449612
+        "sha256": "a6351bcdaa901f01e1f08b7bb784e401b33b152618925c56afbc295c7a1413ce",
+        "size": 16454779
       }
     }
   }

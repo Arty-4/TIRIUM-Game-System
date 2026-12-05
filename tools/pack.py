@@ -9,6 +9,7 @@ Expected files in the folder:
 Run it from the repo root. Then commit + push (or upload) dist/ and manifest.json."""
 import sys, os, json, hashlib, argparse, datetime, shutil
 PART = 20 * 1024 * 1024
+NOSPLIT = 24 * 1024 * 1024  # files up to this size stay whole (GitHub web upload limit is 25 MB)
 ap = argparse.ArgumentParser(); ap.add_argument('src')
 ap.add_argument('--sheet-version', default='1.0.0'); ap.add_argument('--dm-version', default='1.0.0'); ap.add_argument('--launcher-version', default='1.0.0')
 ap.add_argument('--sheet-notes', default='Tirium character sheet.'); ap.add_argument('--dm-notes', default='GM command dashboard.'); ap.add_argument('--launcher-notes', default='TIRIUM launcher.')
@@ -34,7 +35,7 @@ def put(src, osdir, name):
     for f in os.listdir(d):
         if f == name or f.startswith(name + '.part'): os.remove(os.path.join(d, f))
     rel = 'dist/%s/%s' % (osdir, name)
-    if len(data) <= PART:
+    if len(data) <= NOSPLIT:
         open(os.path.join(d, name), 'wb').write(data); return {'path': rel, 'sha256': h, 'size': len(data)}
     parts = []
     for i in range(0, len(data), PART):
