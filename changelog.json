@@ -1,0 +1,35 @@
+{
+  "sheet": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "items": [
+        "Item icons now show on every tile in bag, pack and pouch grids",
+        "Equip button on any equipment slot can now pick items sitting in your backpack",
+        "Mask filters can be packed into the backpack and swapped back in",
+        "New Faction & Unit step in character creation (shows the units your background would know)",
+        "Gear icons, lore rework, Infection Record and Field Handbook updates"
+      ]
+    }
+  ],
+  "dm": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "items": [
+        "Player default units available as factions, enemy squad token export"
+      ]
+    }
+  ],
+  "launcher": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "items": [
+        "Installs and updates the Character Sheet and DM Dashboard for your system",
+        "Desktop shortcuts, changelog panel, built-in Field Handbook reader",
+        "Setting to minimize or close the launcher after launching an app"
+      ]
+    }
+  ]
+}

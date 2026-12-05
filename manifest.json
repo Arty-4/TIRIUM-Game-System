@@ -5,13 +5,26 @@
       "name": "Tirium Character Sheet",
       "version": "1.0.0",
       "notes": "Tirium character sheet.",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "items": [
+            "Item icons now show on every tile in bag, pack and pouch grids",
+            "Equip button on any equipment slot can now pick items sitting in your backpack",
+            "Mask filters can be packed into the backpack and swapped back in",
+            "New Faction & Unit step in character creation (shows the units your background would know)",
+            "Gear icons, lore rework, Infection Record and Field Handbook updates"
+          ]
+        }
+      ],
       "windows": {
         "path": "dist/windows/TIRIUM Character Sheet.exe",
         "parts": [
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "e44044ac93ccc5a27e772737537591a2eb9eb31c2035268e0262ffec92330436",
+        "sha256": "e1e77ababcf594ae0de35858eb3a3abe5e382746fb1a9571eecaac526c8bfdac",
         "size": 38094848
       },
       "mac": {
@@ -20,14 +33,23 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "65a7f12d48a6851da4b7939705b2a040ed2a127b6cf477e09e9998435fa1202c",
-        "size": 25522158
+        "sha256": "49302729eeaae99565290a2dc2718a506837cb52d03a02ac1c9c86e888fb078b",
+        "size": 25524268
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
       "version": "1.0.0",
       "notes": "GM command dashboard.",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "items": [
+            "Player default units available as factions, enemy squad token export"
+          ]
+        }
+      ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
         "sha256": "ccaaa2628af066918019bda015403c078c685813b5e840dbf75b94670f03bf22",
@@ -43,15 +65,26 @@
       "name": "TIRIUM Launcher",
       "version": "1.0.0",
       "notes": "TIRIUM launcher.",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "items": [
+            "Installs and updates the Character Sheet and DM Dashboard for your system",
+            "Desktop shortcuts, changelog panel, built-in Field Handbook reader",
+            "Setting to minimize or close the launcher after launching an app"
+          ]
+        }
+      ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "69484a9dcabba0616fb98b26931edfafac3e8dd08a9a115af2a86ffbb2695896",
-        "size": 8581632
+        "sha256": "61ed23b413b673fb6159110815572fefa63dede502b3de1a2aee91739a9c8f99",
+        "size": 13752320
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "dbc16e4d1c83a1967ad8679dd791b2e33a4baeaab4207a72c135721edc418e88",
-        "size": 8732795
+        "sha256": "97dfe845deb45f5b24ae18baca6f9ed06cc013d4bc6e4d83dd20945da0c29ed0",
+        "size": 16449612
       }
     }
   }

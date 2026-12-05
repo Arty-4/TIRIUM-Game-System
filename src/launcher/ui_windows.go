@@ -5,9 +5,24 @@ package main
 import (
 	"os/exec"
 	"syscall"
+	"unsafe"
 
 	"github.com/jchv/go-webview2"
 )
+
+var (
+	user32     = syscall.NewLazyDLL("user32.dll")
+	pFindWin   = user32.NewProc("FindWindowW")
+	pShowWin   = user32.NewProc("ShowWindow")
+)
+
+func minimizeUI() {
+	t, _ := syscall.UTF16PtrFromString("TIRIUM")
+	h, _, _ := pFindWin.Call(0, uintptr(unsafe.Pointer(t)))
+	if h != 0 {
+		pShowWin.Call(h, 6)
+	}
+}
 
 func hide(c *exec.Cmd) { c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true} }
 

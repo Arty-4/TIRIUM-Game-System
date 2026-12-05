@@ -25,6 +25,9 @@ import (
 //go:embed ui.html
 var uiHTML []byte
 
+//go:embed handbook.html
+var hbHTML []byte
+
 //go:embed logo.png
 var logoPNG []byte
 
@@ -42,7 +45,13 @@ type fileRef struct {
 	SHA256 string `json:"sha256"`
 	Size   int64  `json:"size"`
 }
+type clEntry struct {
+	Version string   `json:"version"`
+	Date    string   `json:"date"`
+	Items   []string `json:"items"`
+}
 type appEntry struct {
+	Changelog []clEntry `json:"changelog"`
 	Name    string   `json:"name"`
 	Version string   `json:"version"`
 	Notes   string   `json:"notes"`
@@ -61,6 +70,7 @@ type installed struct {
 type state struct {
 	Repo      string               `json:"repo"`
 	Branch    string               `json:"branch"`
+	AfterLaunch string             `json:"afterLaunch"`
 	Installed map[string]installed `json:"installed"`
 }
 
@@ -138,6 +148,9 @@ func loadState() {
 	}
 	if st.Branch == "" {
 		st.Branch = "main"
+	}
+	if st.AfterLaunch != "minimize" && st.AfterLaunch != "close" {
+		st.AfterLaunch = "stay"
 	}
 }
 func saveState() {
@@ -442,6 +455,10 @@ func main() {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Write(uiHTML)
 	})
+	mux.HandleFunc("/handbook.html", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Write(hbHTML)
+	})
 	mux.HandleFunc("/logo.png", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/png")
 		w.Write(logoPNG)
@@ -468,6 +485,9 @@ func main() {
 		repo := st.Repo
 		mu.Unlock()
 		out := map[string]interface{}{"os": osKey(), "launcherVersion": launcherVersion, "repo": repo}
+		mu.Lock()
+		out["afterLaunch"] = st.AfterLaunch
+		mu.Unlock()
 		m, err := getManifest()
 		apps := []map[string]interface{}{}
 		if err != nil {
@@ -496,6 +516,20 @@ func main() {
 				e["name"] = a.Name
 				e["latest"] = a.Version
 				e["notes"] = a.Notes
+				cl := []clEntry{}
+				for _, c := range a.Changelog {
+					if !has || newer(c.Version, ins.Version) {
+						cl = append(cl, c)
+					}
+				}
+				if len(cl) == 0 && len(a.Changelog) > 0 {
+					cl = a.Changelog[:1]
+				}
+				if len(cl) > 5 {
+					cl = cl[:5]
+				}
+				e["changelog"] = cl
+				e["changelogNew"] = !has || newer(a.Version, ins.Version)
 				fr := ref(a)
 				e["available"] = fr != nil
 				if fr != nil {
@@ -596,7 +630,26 @@ func main() {
 			jsonOut(w, map[string]string{"error": err.Error()})
 			return
 		}
+		mu.Lock()
+		al := st.AfterLaunch
+		mu.Unlock()
+		if al == "close" {
+			go func() { time.Sleep(900 * time.Millisecond); os.Exit(0) }()
+		} else if al == "minimize" {
+			go func() { time.Sleep(700 * time.Millisecond); minimizeUI() }()
+		}
 		jsonOut(w, map[string]string{"ok": "1"})
+	})
+	mux.HandleFunc("/api/afterlaunch", func(w http.ResponseWriter, r *http.Request) {
+		v := r.URL.Query().Get("v")
+		if v != "minimize" && v != "close" {
+			v = "stay"
+		}
+		mu.Lock()
+		st.AfterLaunch = v
+		saveState()
+		mu.Unlock()
+		jsonOut(w, map[string]string{"ok": v})
 	})
 	mux.HandleFunc("/api/shortcut", func(w http.ResponseWriter, r *http.Request) {
 		id := r.URL.Query().Get("app")

@@ -14,7 +14,7 @@ header{display:flex;align-items:center;gap:18px;padding:18px 30px 14px;backgroun
 header img{width:58px;height:58px;border-radius:10px}
 h1{margin:0;font:700 34px/1 'Chakra Petch',sans-serif;letter-spacing:.2em}
 .sub{font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.24em;color:var(--mute);margin-top:7px;text-transform:uppercase}
-.chip{margin-left:auto;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.16em;color:var(--white);border:1px solid var(--acc);background:var(--acc-soft);padding:5px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.chip{font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.16em;color:var(--white);border:1px solid var(--acc);background:var(--acc-soft);padding:5px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 main{flex:1;overflow:auto;padding:26px 30px;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));align-content:start}
 .card{border-top:3px solid var(--acc);box-shadow:4px 5px 0 rgba(255,255,255,.26);background-color:rgba(19,22,23,.9);background-image:linear-gradient(135deg,rgba(19,22,23,.97) 42%,rgba(19,22,23,.6) 100%),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:auto,6px 6px;display:flex;flex-direction:column}
 .banner{display:flex;align-items:center;gap:12px;background-color:#24272b;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px);color:var(--white);font:700 17px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-bottom:3px solid var(--acc)}
@@ -31,6 +31,12 @@ button{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transfo
 button:hover:not(:disabled){background:var(--acc-soft);border-color:var(--acc);color:var(--white)}button:disabled{opacity:.38;cursor:default}
 button.pri{background:var(--acc);color:#0b0e11;border-color:var(--acc)}button.pri:hover:not(:disabled){background:#35c795;color:#0b0e11}
 .bar{height:9px;background:#0b0e11;border:1px solid var(--line);display:none}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(115deg,var(--acc) 0 6px,#23926c 6px 12px);transition:width .2s}
+.cl{border:1px solid var(--line);background:rgba(11,14,17,.55);padding:8px 12px;font-size:12.5px;color:#c6c9ce}
+.cl summary{cursor:pointer;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--white);list-style:none}
+.cl summary::-webkit-details-marker{display:none}.cl summary:before{content:'+ ';color:var(--acc)}.cl[open] summary:before{content:'− '}
+.cl summary i{font-style:normal;color:var(--acc);margin-left:8px}
+.cl h4{margin:10px 0 3px;font:600 11px 'JetBrains Mono',monospace;color:var(--acc);letter-spacing:.08em}.cl ul{margin:0;padding-left:18px}.cl li{margin:2px 0}
+footer select{background:#0f1214;border:1px solid var(--line);color:var(--ink);padding:6px 8px;font:600 11.5px 'JetBrains Mono',monospace}
 .msg{font-size:12.5px;min-height:1.2em}.msg.err{color:var(--bad)}.msg.ok{color:#58d9a8}
 footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 30px;background:rgba(19,22,23,.92);border-top:1px solid var(--line);font:600 11px 'JetBrains Mono',monospace;color:var(--mute)}
 footer input{background:#0f1214;border:1px solid var(--line);color:var(--ink);padding:6px 9px;font:600 12px 'JetBrains Mono',monospace;width:230px;user-select:text;-webkit-user-select:text}
@@ -40,12 +46,13 @@ footer button{padding:6px 12px;font-size:10.5px}
 .credit{position:fixed;right:12px;bottom:46px;z-index:2;font:600 10px 'JetBrains Mono',monospace;color:rgba(255,255,255,.45);letter-spacing:.12em;text-transform:uppercase}
 </style></head><body>
 <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div><div class="veil"></div>
-<header><img src="/logo.png" alt=""><div><h1>TIRIUM</h1><div class="sub">Operations launcher // install · update · deploy</div></div><span class="chip" id="sys">--</span></header>
+<header><img src="/logo.png" alt=""><div><h1>TIRIUM</h1><div class="sub">Operations launcher // install · update · deploy</div></div><button id="hbbtn" class="pri" style="margin-left:auto">Field Handbook</button><span class="chip" id="sys" style="margin-left:0">--</span></header>
 <div class="top" id="lupd"></div>
 <div class="errb" id="err"></div>
 <main id="cards"></main>
+<div id="hb" style="display:none;position:fixed;inset:0;z-index:20;flex-direction:column;background:#0b0e11"><div style="display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(19,22,23,.97);border-bottom:3px solid var(--acc)"><button id="hbclose">← Back to launcher</button><span style="font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase">Tirium Field Handbook</span></div><iframe id="hbf" style="flex:1;border:0;width:100%;background:#2a2e33"></iframe></div>
 <div class="credit" id="credit"></div>
-<footer><span id="ver"></span><span style="flex:1"></span><span>GITHUB REPO</span><input id="repo" placeholder="yourname/tirium" spellcheck="false"><button id="saverepo">Save</button><button id="refresh">Check for updates</button></footer>
+<footer><span id="ver"></span><span style="flex:1"></span><span>AFTER LAUNCH</span><select id="aft"><option value="stay">Stay open</option><option value="minimize">Minimize launcher</option><option value="close">Close launcher</option></select><span>GITHUB REPO</span><input id="repo" placeholder="yourname/tirium" spellcheck="false"><button id="saverepo">Save</button><button id="refresh">Check for updates</button></footer>
 <script>
 const $=s=>document.querySelector(s);let busy={};
 const SIZE=n=>n?(n/1048576).toFixed(n>1e7?0:1)+' MB':'';
@@ -56,19 +63,22 @@ let n=0,cur=0;const L=[$('#bgA'),$('#bgB')];
 function show(){const i=order[n%order.length],el=L[cur];el.style.backgroundImage='url(/bg/'+String(i).padStart(2,'0')+'.jpg)';
 const img=new Image();img.onload=()=>{L[1-cur].classList.remove('on');el.classList.add('on');$('#credit').textContent=NAMES[i];cur=1-cur;n++};img.src='/bg/'+String(i).padStart(2,'0')+'.jpg'}
 show();setInterval(show,10000)})();
+function clHtml(a){const c=a.changelog||[];if(!c.length)return '';const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+  return `<details class="cl" ${a.changelogNew&&a.status==='update'?'open':''}><summary>${a.changelogNew?"What's new":'Latest changes'}<i>${esc(c[0].version)}</i></summary>${c.map(e=>`<h4>${esc(e.version)}${e.date?' · '+esc(e.date):''}</h4><ul>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`}
 function card(a,i){
   const st=a.status,label={install:'Not installed',update:'Update ready',current:'Up to date',unavailable:'Not for this system',unknown:'Unknown'}[st]||st;
   const main=st==='install'?'Install':st==='update'?'Update':'Reinstall';
   const can=st==='install'||st==='update'||st==='current';
   return `<div class="card" data-id="${a.id}"><div class="banner"><span class="num">0${i+1}</span>${a.name}<span class="pill ${st}">${label}</span></div><div class="body">
   <div class="ver">${a.installed?'INSTALLED '+(a.installedVersion||''):'NOT INSTALLED'}${a.latest?' · LATEST '+a.latest:''}${a.size?' · '+SIZE(a.size):''}</div>
-  <div class="notes">${a.notes||''}</div><div class="bar"><i></i></div><div class="msg"></div>
+  <div class="notes">${a.notes||''}</div>${clHtml(a)}<div class="bar"><i></i></div><div class="msg"></div>
   <div class="row"><button class="pri" data-act="install" ${can&&!busy[a.id]?'':'disabled'}>${main}</button>
   <button data-act="launch" ${a.installed?'':'disabled'}>Launch</button><button data-act="shortcut" ${a.installed?'':'disabled'}>Desktop shortcut</button></div></div></div>`}
 async function load(){
   const s=await j('/api/state');
   $('#sys').textContent=({windows:'WINDOWS',mac:'MAC',linux:'LINUX'})[s.os]||s.os;
   $('#ver').textContent='LAUNCHER '+s.launcherVersion+(s.updated?' · REPO UPDATED '+s.updated:'');
+  $('#aft').value=s.afterLaunch||'stay';
   if(document.activeElement!==$('#repo'))$('#repo').value=s.repo||'';
   const e=$('#err');if(s.error){e.style.display='block';e.textContent=s.error}else e.style.display='none';
   const l=$('#lupd');if(s.launcherUpdate){l.style.display='block';l.textContent='A new TIRIUM launcher ('+s.launcherUpdate+') is on GitHub. Download it from the repository\'s dist folder.'}else l.style.display='none';
@@ -87,6 +97,6 @@ document.addEventListener('click',async e=>{
 });
 $('#saverepo').onclick=async()=>{await j('/api/repo',{method:'POST',body:JSON.stringify({repo:$('#repo').value})});load()};
 $('#repo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#saverepo').click()});
-$('#refresh').onclick=load;
+$('#refresh').onclick=load;$('#hbbtn').onclick=()=>{const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
 setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');load();
 </script></body></html>

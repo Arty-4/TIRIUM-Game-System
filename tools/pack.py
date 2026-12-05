@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pack TIRIUM release files into the repo layout (splits anything over 20 MB, writes manifest.json).
 Usage: python3 tools/pack.py <folder-with-whole-files> [--sheet-version 1.0.0] [--dm-version 1.0.0] [--launcher-version 1.0.0]
+  [--sheet-log "Added X" --sheet-log "Fixed Y"]   (changelog lines shown in the launcher; also --dm-log, --launcher-log)
 Expected files in the folder:
   TIRIUM Character Sheet.exe, TIRIUM Character Sheet-Mac.zip,
   TIRIUM_DM_Dashboard.exe, Tirium DM Dashboard-Mac.zip,
@@ -11,7 +12,17 @@ PART = 20 * 1024 * 1024
 ap = argparse.ArgumentParser(); ap.add_argument('src')
 ap.add_argument('--sheet-version', default='1.0.0'); ap.add_argument('--dm-version', default='1.0.0'); ap.add_argument('--launcher-version', default='1.0.0')
 ap.add_argument('--sheet-notes', default='Tirium character sheet.'); ap.add_argument('--dm-notes', default='GM command dashboard.'); ap.add_argument('--launcher-notes', default='TIRIUM launcher.')
+for k in ('sheet','dm','launcher'): ap.add_argument('--%s-log' % k, action='append', default=[], help='one changelog line (repeat the flag for more lines)')
 a = ap.parse_args()
+# changelog.json keeps the history: {"sheet":[{"version","date","items"}], ...}, newest first
+CL = json.load(open('changelog.json')) if os.path.exists('changelog.json') else {}
+for k, ver in (('sheet', a.sheet_version), ('dm', a.dm_version), ('launcher', a.launcher_version)):
+    items = getattr(a, k + '_log')
+    if items:
+        CL[k] = [e for e in CL.get(k, []) if e['version'] != ver]
+        CL[k].insert(0, {'version': ver, 'date': datetime.date.today().isoformat(), 'items': items})
+        CL[k].sort(key=lambda e: [int(x) for x in e['version'].split('.')], reverse=True)
+json.dump(CL, open('changelog.json', 'w'), indent=2)
 APPS = {
  'sheet': ('Tirium Character Sheet', a.sheet_version, a.sheet_notes, 'TIRIUM Character Sheet.exe', 'TIRIUM Character Sheet-Mac.zip'),
  'dm': ('Tirium DM Dashboard', a.dm_version, a.dm_notes, 'TIRIUM_DM_Dashboard.exe', 'Tirium DM Dashboard-Mac.zip'),
@@ -32,7 +43,7 @@ def put(src, osdir, name):
 man = {'updated': datetime.date.today().isoformat(), 'apps': {}}
 old = json.load(open('manifest.json')) if os.path.exists('manifest.json') else {'apps': {}}
 for k, (nm, ver, notes, w, m) in APPS.items():
-    e = {'name': nm, 'version': ver, 'notes': notes}
+    e = {'name': nm, 'version': ver, 'notes': notes, 'changelog': CL.get(k, [])}
     ws, ms = os.path.join(a.src, w), os.path.join(a.src, m)
     if os.path.exists(ws): e['windows'] = put(ws, 'windows', w)
     elif k in old['apps'] and 'windows' in old['apps'][k]: e['windows'] = old['apps'][k]['windows']

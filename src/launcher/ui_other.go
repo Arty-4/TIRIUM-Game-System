@@ -32,3 +32,12 @@ func runUI(url string, done <-chan struct{}) {
 	}
 	<-done
 }
+
+func minimizeUI() {
+	if runtime.GOOS != "darwin" {
+		return
+	}
+	for _, b := range []string{"Google Chrome", "Microsoft Edge", "Brave Browser", "Chromium"} {
+		_ = exec.Command("osascript", "-e", `if application "`+b+`" is running then tell application "`+b+`" to set miniaturized of (every window whose title is "TIRIUM") to true`).Run()
+	}
+}
