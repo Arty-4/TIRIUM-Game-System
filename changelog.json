@@ -23,6 +23,13 @@
   ],
   "launcher": [
     {
+      "version": "1.0.3",
+      "date": "2026-12-05",
+      "items": [
+        "Launcher clears its own browser cache on every start (never touches the Character Sheet or DM Dashboard data)"
+      ]
+    },
+    {
       "version": "1.0.2",
       "date": "2026-12-05",
       "items": [
