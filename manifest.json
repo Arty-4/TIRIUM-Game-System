@@ -1,0 +1,58 @@
+{
+  "updated": "2026-12-05",
+  "apps": {
+    "sheet": {
+      "name": "Tirium Character Sheet",
+      "version": "1.0.0",
+      "notes": "Tirium character sheet.",
+      "windows": {
+        "path": "dist/windows/TIRIUM Character Sheet.exe",
+        "parts": [
+          "dist/windows/TIRIUM Character Sheet.exe.part1",
+          "dist/windows/TIRIUM Character Sheet.exe.part2"
+        ],
+        "sha256": "e44044ac93ccc5a27e772737537591a2eb9eb31c2035268e0262ffec92330436",
+        "size": 38094848
+      },
+      "mac": {
+        "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
+        "parts": [
+          "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
+          "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
+        ],
+        "sha256": "65a7f12d48a6851da4b7939705b2a040ed2a127b6cf477e09e9998435fa1202c",
+        "size": 25522158
+      }
+    },
+    "dm": {
+      "name": "Tirium DM Dashboard",
+      "version": "1.0.0",
+      "notes": "GM command dashboard.",
+      "windows": {
+        "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
+        "sha256": "ccaaa2628af066918019bda015403c078c685813b5e840dbf75b94670f03bf22",
+        "size": 3578368
+      },
+      "mac": {
+        "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
+        "sha256": "1cf509729208b1a5862ce5b9589b27619bdd2e20bd16e8f3d721dd1897faccb5",
+        "size": 677435
+      }
+    },
+    "launcher": {
+      "name": "TIRIUM Launcher",
+      "version": "1.0.0",
+      "notes": "TIRIUM launcher.",
+      "windows": {
+        "path": "dist/windows/TIRIUM.exe",
+        "sha256": "69484a9dcabba0616fb98b26931edfafac3e8dd08a9a115af2a86ffbb2695896",
+        "size": 8581632
+      },
+      "mac": {
+        "path": "dist/mac/TIRIUM-Mac.zip",
+        "sha256": "dbc16e4d1c83a1967ad8679dd791b2e33a4baeaab4207a72c135721edc418e88",
+        "size": 8732795
+      }
+    }
+  }
+}
