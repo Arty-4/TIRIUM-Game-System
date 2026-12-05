@@ -23,6 +23,13 @@
   ],
   "launcher": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-05",
+      "items": [
+        "Desktop shortcuts no longer use PowerShell (reduces false antivirus detections)"
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-05",
       "items": [

@@ -408,12 +408,8 @@ func makeShortcut(name, p string) error {
 	}
 	switch runtime.GOOS {
 	case "windows":
-		ps := fmt.Sprintf(`$d=[Environment]::GetFolderPath('Desktop');$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $d '%s.lnk'));$s.TargetPath='%s';$s.WorkingDirectory='%s';$s.IconLocation='%s,0';$s.Save()`,
-			strings.ReplaceAll(name, "'", "''"), strings.ReplaceAll(p, "'", "''"), strings.ReplaceAll(filepath.Dir(p), "'", "''"), strings.ReplaceAll(p, "'", "''"))
-		c := exec.Command("powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps)
-		hide(c)
-		if out, err := c.CombinedOutput(); err != nil {
-			return fmt.Errorf("Could not create the shortcut: %s", strings.TrimSpace(string(out)))
+		if err := makeLnk(name, p); err != nil {
+			return fmt.Errorf("Could not create the shortcut: %v", err)
 		}
 		return nil
 	case "darwin":

@@ -63,9 +63,16 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-05",
+          "items": [
+            "Desktop shortcuts no longer use PowerShell (reduces false antivirus detections)"
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-05",
@@ -78,8 +85,8 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "61ed23b413b673fb6159110815572fefa63dede502b3de1a2aee91739a9c8f99",
-        "size": 13752320
+        "sha256": "a5178b699d318d46762b3c9b3c3ddf23b3e2a6bad7fff216928a2ccd79be07df",
+        "size": 17134592
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
