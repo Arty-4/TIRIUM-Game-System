@@ -150,9 +150,17 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-05",
+          "items": [
+            "Themed title bar replaces the default Windows one",
+            "Downloads bypass GitHub's cache and retry automatically, fixing checksum errors right after a release"
+          ]
+        },
         {
           "version": "1.0.3",
           "date": "2026-12-05",
@@ -187,13 +195,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "2b4abfd36da13c86dfe7488a6fba28ec813f2c995d98f2f466e91f9a1c77bf69",
-        "size": 17162752
+        "sha256": "6ac3f03c2927f1a742e3558a00d426fe89ad1f12f1c8c3026ffd175c80700e86",
+        "size": 17170944
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "2d0de919b14b2ec56d25cbcd04daa5b3ad3e28acc89140a955621b17faacad7e",
-        "size": 16454684
+        "sha256": "87eebb217794c352313a773f99788a8f4636378f30bd9743987259a7fda89636",
+        "size": 16454126
       }
     }
   }

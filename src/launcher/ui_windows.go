@@ -4,8 +4,8 @@ package main
 
 import (
 	"os"
-	"path/filepath"
 	"os/exec"
+	"path/filepath"
 	"syscall"
 	"unsafe"
 
@@ -13,9 +13,9 @@ import (
 )
 
 var (
-	user32     = syscall.NewLazyDLL("user32.dll")
-	pFindWin   = user32.NewProc("FindWindowW")
-	pShowWin   = user32.NewProc("ShowWindow")
+	user32   = syscall.NewLazyDLL("user32.dll")
+	pFindWin = user32.NewProc("FindWindowW")
+	pShowWin = user32.NewProc("ShowWindow")
 )
 
 func minimizeUI() {
@@ -48,6 +48,7 @@ func runUI(url string, done <-chan struct{}) {
 	}
 	defer w.Destroy()
 	w.SetSize(1000, 740, webview2.HintNone)
+	installFrame(w)
 	w.Navigate(url)
 	go func() { <-done; w.Terminate() }()
 	w.Run()

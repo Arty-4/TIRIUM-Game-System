@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.0.3"
+const launcherVersion = "1.0.4"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -42,8 +42,8 @@ var defaultRepo = "Arty-4/TIRIUM-Game-System"
 type fileRef struct {
 	Path   string   `json:"path"`
 	Parts  []string `json:"parts"`
-	SHA256 string `json:"sha256"`
-	Size   int64  `json:"size"`
+	SHA256 string   `json:"sha256"`
+	Size   int64    `json:"size"`
 }
 type clEntry struct {
 	Version string   `json:"version"`
@@ -52,12 +52,12 @@ type clEntry struct {
 }
 type appEntry struct {
 	Changelog []clEntry `json:"changelog"`
-	Name    string   `json:"name"`
-	Version string   `json:"version"`
-	Notes   string   `json:"notes"`
-	Windows *fileRef `json:"windows"`
-	Mac     *fileRef `json:"mac"`
-	Linux   *fileRef `json:"linux"`
+	Name      string    `json:"name"`
+	Version   string    `json:"version"`
+	Notes     string    `json:"notes"`
+	Windows   *fileRef  `json:"windows"`
+	Mac       *fileRef  `json:"mac"`
+	Linux     *fileRef  `json:"linux"`
 }
 type manifest struct {
 	Updated string               `json:"updated"`
@@ -68,18 +68,18 @@ type installed struct {
 	Path    string `json:"path"`
 }
 type state struct {
-	Repo      string               `json:"repo"`
-	Branch    string               `json:"branch"`
-	AfterLaunch string             `json:"afterLaunch"`
-	Installed map[string]installed `json:"installed"`
+	Repo        string               `json:"repo"`
+	Branch      string               `json:"branch"`
+	AfterLaunch string               `json:"afterLaunch"`
+	Installed   map[string]installed `json:"installed"`
 }
 
 var (
-	mu      sync.Mutex
-	st      state
-	progs   = map[string]*prog{}
+	mu       sync.Mutex
+	st       state
+	progs    = map[string]*prog{}
 	lastPing = time.Now()
-	pinged  bool
+	pinged   bool
 )
 
 type prog struct {
@@ -247,6 +247,17 @@ func setProg(app string, f func(p *prog)) {
 }
 
 func download(app string, a *appEntry, fr *fileRef) error {
+	var err error
+	for i := 0; i < 3; i++ {
+		if err = downloadOnce(app, a, fr); err == nil || !strings.Contains(err.Error(), "checksum") {
+			return err
+		}
+		time.Sleep(3 * time.Second)
+	}
+	return err
+}
+
+func downloadOnce(app string, a *appEntry, fr *fileRef) error {
 	setProg(app, func(p *prog) { *p = prog{Phase: "Downloading", Busy: true, Total: fr.Size} })
 	_ = os.MkdirAll(appsDir(), 0755)
 	tmp, err := os.CreateTemp(appsDir(), "dl-*.part")
@@ -262,7 +273,9 @@ func download(app string, a *appEntry, fr *fileRef) error {
 		urls = []string{fr.Path}
 	}
 	for _, pth := range urls {
-		r, err := httpc.Get(fileURL(pth))
+		rq, _ := http.NewRequest("GET", fileURL(pth)+"?t="+strconv.FormatInt(time.Now().UnixNano(), 10), nil)
+		rq.Header.Set("Cache-Control", "no-cache")
+		r, err := httpc.Do(rq)
 		if err != nil {
 			tmp.Close()
 			os.Remove(tp)

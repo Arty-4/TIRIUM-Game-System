@@ -110,6 +110,14 @@
   ],
   "launcher": [
     {
+      "version": "1.0.4",
+      "date": "2026-12-05",
+      "items": [
+        "Themed title bar replaces the default Windows one",
+        "Downloads bypass GitHub's cache and retry automatically, fixing checksum errors right after a release"
+      ]
+    },
+    {
       "version": "1.0.3",
       "date": "2026-12-05",
       "items": [
