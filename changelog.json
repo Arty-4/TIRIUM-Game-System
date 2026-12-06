@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.5.3",
+      "date": "2026-12-06",
+      "items": [
+        "Weapon sling is now a single weapon slot of any size (no grid): swap its weapon with your primary or sidearm, or drag and drop weapons to and from it",
+        "Item cards: scroll to zoom and drag to look around the item icon (double-click to reset)"
+      ]
+    },
+    {
       "version": "1.5.2",
       "date": "2026-12-06",
       "items": [

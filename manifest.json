@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.5.3",
+          "date": "2026-12-06",
+          "items": [
+            "Weapon sling is now a single weapon slot of any size (no grid): swap its weapon with your primary or sidearm, or drag and drop weapons to and from it",
+            "Item cards: scroll to zoom and drag to look around the item icon (double-click to reset)"
+          ]
+        },
         {
           "version": "1.5.2",
           "date": "2026-12-06",
@@ -188,8 +196,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "a65e956ebc67c895aa8ef17a761e79024a6a76f049b72db4c9766b4f322d6407",
-        "size": 41687552
+        "sha256": "f7588983616d6aba64db7f93e3c8a404359ee4dfdcee5938cd0b43bca6f700b8",
+        "size": 41699840
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -197,8 +205,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ff821ee53d46cdd8c894cf25e2dbf977a596869eda1958a067c97bb9d681477a",
-        "size": 27017492
+        "sha256": "c826ab995c8852061cfa5998af957416b776600f162b3e68ef65cf44d69a04e0",
+        "size": 27131036
       }
     },
     "dm": {
