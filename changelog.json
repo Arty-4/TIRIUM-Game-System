@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.1",
+      "date": "2026-12-05",
+      "items": [
+        "New \"Full-Suits\" section in the clothing catalogue: Citadel, Lodestone and Slon exo suits are now grouped there instead of under Shirts & jackets"
+      ]
+    },
+    {
       "version": "1.2.0",
       "date": "2026-12-05",
       "items": [

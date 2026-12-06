@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.1",
+          "date": "2026-12-05",
+          "items": [
+            "New \"Full-Suits\" section in the clothing catalogue: Citadel, Lodestone and Slon exo suits are now grouped there instead of under Shirts & jackets"
+          ]
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-05",
@@ -47,8 +54,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "3a6329f7c936f1d1ae4ac55c773d0d4d11fd32b55f58139449f1eb8dd404939f",
-        "size": 39861248
+        "sha256": "4e5c85ae28d346cfb56b3899e94607ea02c8195e8e30f30be2161bfd401dae16",
+        "size": 39862272
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -56,8 +63,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "dfee590537d422564ac93d8eedd99f5b7e7758ad5d7553376f93d0a4dad0b172",
-        "size": 25735001
+        "sha256": "3bb4dbfcb6d90be4a1f4a5a7b7693605893ae48529c3b96f0dd6ec89c4defdae",
+        "size": 25735385
       }
     },
     "dm": {
