@@ -1,6 +1,19 @@
 {
   "sheet": [
     {
+      "version": "1.1.0",
+      "date": "2026-12-05",
+      "items": [
+        "New Equipment tab: Loadout Bench with drag and drop, R to rotate, pouches, belts and pockets",
+        "Storage is now cell based, and containers only work where you are",
+        "Item creator wizard: make your own gear, weapons, consumables, ammo and mags, with icons, export and import",
+        "Base builder: rooms, furniture, comfort, stations, templates, upgrades and base export/import",
+        "Gas masks are independent from helmets and keep their own filter",
+        "Magazines can move between pouches and containers, pouch size follows your placard, Add Item buttons in Equipment",
+        "More belts, pouch icons and full right-click menu with confirmed Discard"
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-05",
       "items": [

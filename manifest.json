@@ -3,9 +3,22 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-05",
+          "items": [
+            "New Equipment tab: Loadout Bench with drag and drop, R to rotate, pouches, belts and pockets",
+            "Storage is now cell based, and containers only work where you are",
+            "Item creator wizard: make your own gear, weapons, consumables, ammo and mags, with icons, export and import",
+            "Base builder: rooms, furniture, comfort, stations, templates, upgrades and base export/import",
+            "Gas masks are independent from helmets and keep their own filter",
+            "Magazines can move between pouches and containers, pouch size follows your placard, Add Item buttons in Equipment",
+            "More belts, pouch icons and full right-click menu with confirmed Discard"
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-05",
@@ -24,8 +37,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "e1e77ababcf594ae0de35858eb3a3abe5e382746fb1a9571eecaac526c8bfdac",
-        "size": 38094848
+        "sha256": "eab72b75153ab3b6a9ab847f24781e2d57492feb67bdddcf9aa02db47c71e6e6",
+        "size": 39827456
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -33,8 +46,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "49302729eeaae99565290a2dc2718a506837cb52d03a02ac1c9c86e888fb078b",
-        "size": 25524268
+        "sha256": "f7e22fc76cb1c561d2f234942a4a1afd2268cbedc78da68a245e7da4b76c9054",
+        "size": 25729528
       }
     },
     "dm": {
