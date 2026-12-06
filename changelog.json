@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.6",
+      "date": "2026-12-05",
+      "items": [
+        "Finding older characters now uses the app's own browser engine to read old saves, so every character in an older copy is found (not just the first)"
+      ]
+    },
+    {
       "version": "1.2.5",
       "date": "2026-12-05",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.6",
+          "date": "2026-12-05",
+          "items": [
+            "Finding older characters now uses the app's own browser engine to read old saves, so every character in an older copy is found (not just the first)"
+          ]
+        },
         {
           "version": "1.2.5",
           "date": "2026-12-05",
@@ -83,8 +90,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "5a97a3af16829cf95a8f3a911559ac943d6fc7b4844a0d58c10340fd45cb74cb",
-        "size": 39910400
+        "sha256": "10fd36018ff4144aad5346876f3fec1f70f6ce81abeb07a273f78bed16a8fa4f",
+        "size": 39934976
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -92,8 +99,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5c8ba6dfa2514b8aea6a6a1b8208776edaa1a75a6cbf2c5f31c4004efde4004e",
-        "size": 25737236
+        "sha256": "261b6b7e1551ed37e7e37c6c1f061bb78aa6bf94f0926e488b4b1bdc3b3e4cf7",
+        "size": 25737370
       }
     },
     "dm": {
