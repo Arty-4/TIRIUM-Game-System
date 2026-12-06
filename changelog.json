@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.2.0",
+      "date": "2026-12-05",
+      "items": [
+        "Base builder: every default unit base now ships with a full set of rooms, furniture, mood, lighting, security and upgrades",
+        "Expanded room descriptions drawn from each unit's facilities and weak points",
+        "Custom title bar restored on the Windows app",
+        "Characters saved on older sheets are loaded and ported automatically"
+      ]
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-05",
       "items": [

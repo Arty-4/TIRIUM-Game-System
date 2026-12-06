@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-05",
+          "items": [
+            "Base builder: every default unit base now ships with a full set of rooms, furniture, mood, lighting, security and upgrades",
+            "Expanded room descriptions drawn from each unit's facilities and weak points",
+            "Custom title bar restored on the Windows app",
+            "Characters saved on older sheets are loaded and ported automatically"
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-05",
@@ -37,8 +47,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "eab72b75153ab3b6a9ab847f24781e2d57492feb67bdddcf9aa02db47c71e6e6",
-        "size": 39827456
+        "sha256": "3a6329f7c936f1d1ae4ac55c773d0d4d11fd32b55f58139449f1eb8dd404939f",
+        "size": 39861248
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -46,8 +56,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f7e22fc76cb1c561d2f234942a4a1afd2268cbedc78da68a245e7da4b76c9054",
-        "size": 25729528
+        "sha256": "dfee590537d422564ac93d8eedd99f5b7e7758ad5d7553376f93d0a4dad0b172",
+        "size": 25735001
       }
     },
     "dm": {
