@@ -1,11 +1,20 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.3.2",
+          "date": "2026-12-06",
+          "items": [
+            "Tarkov icons now on every matching pack, armor, helmet and rig, with correct names",
+            "New icons for boots, watches, .338 Lapua, .50 AE, belt boxes and drums, and more magazines",
+            "Existing items without a Tarkov icon now use the closest matching icon"
+          ]
+        },
         {
           "version": "1.3.1",
           "date": "2026-12-05",
@@ -127,8 +136,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "2d481f290cceae055f4d018344e69abbf5d12f28c372f967618bd7da380ea5ef",
-        "size": 39967232
+        "sha256": "dd246611d814d66812c19bdafde167e6bf4b5ae731904c1de0d8905e6ce2d3bb",
+        "size": 40584704
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -136,13 +145,13 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "864e14b978b17e57f73861940a9758908d64300c2c9782a73f7be74c9e7d04db",
-        "size": 25744289
+        "sha256": "6c1574d3975ec1a0b9c53eca448999abed135421df0896b79ca28a8d81a4d202",
+        "size": 26200064
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.0",
+      "version": "1.0.0",
       "notes": "GM command dashboard.",
       "changelog": [
         {
@@ -175,7 +184,7 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.0.4",
+      "version": "1.0.0",
       "notes": "TIRIUM launcher.",
       "changelog": [
         {
