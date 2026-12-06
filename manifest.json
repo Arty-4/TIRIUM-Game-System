@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.8",
+      "version": "1.2.9",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.9",
+          "date": "2026-12-05",
+          "items": [
+            "Older characters are only searched for when you press Find Older Characters in the Library (nothing runs at startup), and repeat presses never add duplicates"
+          ]
+        },
         {
           "version": "1.2.8",
           "date": "2026-12-05",
@@ -104,8 +111,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "892f129a86e5de1647d57323a3a0ba6da87e7e0f7b3490b8f321d3249225fa5f",
-        "size": 39950848
+        "sha256": "ff17949fdff962cb2ee04a8b08d9482bbb3ea7b68c266752294602146cacfedf",
+        "size": 39951872
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -113,8 +120,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "da64a52818bc3f04329da5d39853e5ffe14c431ce65a9061ade7b2e743be732c",
-        "size": 25737893
+        "sha256": "0595ea60cd2c9df85af9528427e320304851e4d42db3920ccfcaa4456bc5bc4d",
+        "size": 25737905
       }
     },
     "dm": {
