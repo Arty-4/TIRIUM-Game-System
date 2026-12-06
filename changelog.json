@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.2.5",
+      "date": "2026-12-05",
+      "items": [
+        "Windows app: characters are now kept in one fixed folder, so renaming or re-downloading the exe never hides them",
+        "Characters saved by any older copy of the app are found automatically and added to the Library as \"(recovered)\"; Library has a Find Older Characters button"
+      ]
+    },
+    {
       "version": "1.2.4",
       "date": "2026-12-05",
       "items": [

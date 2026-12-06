@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.5",
+          "date": "2026-12-05",
+          "items": [
+            "Windows app: characters are now kept in one fixed folder, so renaming or re-downloading the exe never hides them",
+            "Characters saved by any older copy of the app are found automatically and added to the Library as \"(recovered)\"; Library has a Find Older Characters button"
+          ]
+        },
         {
           "version": "1.2.4",
           "date": "2026-12-05",
@@ -75,8 +83,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "5c7dde8979316443e7250f3e296cc7dd0455479b322bd8ecaf6cd976ddda4a34",
-        "size": 39893504
+        "sha256": "5a97a3af16829cf95a8f3a911559ac943d6fc7b4844a0d58c10340fd45cb74cb",
+        "size": 39910400
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -84,8 +92,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "79d358f8ce0c52ba3bc655ac3c5ae59f31ae5fe287d69cf670e2e7eee7dd400e",
-        "size": 25736540
+        "sha256": "5c8ba6dfa2514b8aea6a6a1b8208776edaa1a75a6cbf2c5f31c4004efde4004e",
+        "size": 25737236
       }
     },
     "dm": {
