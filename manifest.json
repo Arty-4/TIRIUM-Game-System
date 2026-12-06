@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.3.3",
+          "date": "2026-12-06",
+          "items": [
+            "Pistol-caliber magazines holding 30+ rounds now use the ribbed magazine icon"
+          ]
+        },
         {
           "version": "1.3.2",
           "date": "2026-12-06",
@@ -136,8 +143,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "dd246611d814d66812c19bdafde167e6bf4b5ae731904c1de0d8905e6ce2d3bb",
-        "size": 40584704
+        "sha256": "303da7eb6468cd510fe9cb7b24435e9910bead4f34799224ed1532bfcb6c938a",
+        "size": 40585728
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -145,8 +152,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6c1574d3975ec1a0b9c53eca448999abed135421df0896b79ca28a8d81a4d202",
-        "size": 26200064
+        "sha256": "7ef942d853c1c62d30db6c851fef2c011f969538bae3649bfe40a564b9cfedc1",
+        "size": 26200202
       }
     },
     "dm": {
