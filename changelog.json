@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.7",
+      "date": "2026-12-05",
+      "items": [
+        "Older-character search can read saves even while an old copy of the app is still open, also checks browser profiles, and shows a search report in the Library"
+      ]
+    },
+    {
       "version": "1.2.6",
       "date": "2026-12-05",
       "items": [

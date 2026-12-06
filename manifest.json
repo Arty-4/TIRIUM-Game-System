@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.7",
+          "date": "2026-12-05",
+          "items": [
+            "Older-character search can read saves even while an old copy of the app is still open, also checks browser profiles, and shows a search report in the Library"
+          ]
+        },
         {
           "version": "1.2.6",
           "date": "2026-12-05",
@@ -90,8 +97,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "10fd36018ff4144aad5346876f3fec1f70f6ce81abeb07a273f78bed16a8fa4f",
-        "size": 39934976
+        "sha256": "733d7ad6f9cf560d07cc75e472fc3435196487b0ffb82c735f42c14593b916b2",
+        "size": 39945728
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -99,8 +106,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "261b6b7e1551ed37e7e37c6c1f061bb78aa6bf94f0926e488b4b1bdc3b3e4cf7",
-        "size": 25737370
+        "sha256": "da64a52818bc3f04329da5d39853e5ffe14c431ce65a9061ade7b2e743be732c",
+        "size": 25737893
       }
     },
     "dm": {
