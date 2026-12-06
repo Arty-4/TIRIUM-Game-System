@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.5.1",
+          "date": "2026-12-06",
+          "items": [
+            "Rooms now get a matching background picture automatically (Armory, Kitchen, Medbay and more); change it any time in Edit room"
+          ]
+        },
         {
           "version": "1.5.0",
           "date": "2026-12-06",
@@ -174,8 +181,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "87676a67d9069b528c909753d74454f5c2d68424d9499291294d2ad3480865f9",
-        "size": 41683456
+        "sha256": "10a2b3f64d51275201c4a1ec87d054f4f7fb93473d2da49931bd6a6f0b267b5f",
+        "size": 41685504
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -183,8 +190,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5b8dc250599888daf85ad4368eb5131b9048e7e43c8897973e0f6afffc5aa361",
-        "size": 27016264
+        "sha256": "f29c26fabfee36a72ec26219c9f3c26e08069b194134e38af8632f8451caf3ce",
+        "size": 27016975
       }
     },
     "dm": {

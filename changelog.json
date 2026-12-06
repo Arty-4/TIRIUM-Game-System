@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.5.1",
+      "date": "2026-12-06",
+      "items": [
+        "Rooms now get a matching background picture automatically (Armory, Kitchen, Medbay and more); change it any time in Edit room"
+      ]
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12-06",
       "items": [
