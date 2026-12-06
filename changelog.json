@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.5.0",
+      "date": "2026-12-06",
+      "items": [
+        "Storage is now organized by room: open a property to see its rooms as cards, click a room to see all its storage",
+        "Each room can have its own background picture (pick one or upload your own)",
+        "Location pickers are grouped by property and room, and new items go into a room's storage instead of loose on the property",
+        "Items stored loose on a property show under Not in a room yet, with a Sort into rooms button"
+      ]
+    },
+    {
       "version": "1.4.2",
       "date": "2026-12-06",
       "items": [

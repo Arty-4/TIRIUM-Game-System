@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-06",
+          "items": [
+            "Storage is now organized by room: open a property to see its rooms as cards, click a room to see all its storage",
+            "Each room can have its own background picture (pick one or upload your own)",
+            "Location pickers are grouped by property and room, and new items go into a room's storage instead of loose on the property",
+            "Items stored loose on a property show under Not in a room yet, with a Sort into rooms button"
+          ]
+        },
         {
           "version": "1.4.2",
           "date": "2026-12-06",
@@ -164,8 +174,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "c56f75e77423ceb7afef26e75f8bbde9a6abb86b39669de77ac9030a6be3bfbf",
-        "size": 41671680
+        "sha256": "87676a67d9069b528c909753d74454f5c2d68424d9499291294d2ad3480865f9",
+        "size": 41683456
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -173,8 +183,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7500afbe9c848ffa3029ed8f55add3cba77b789b44d6ca5f338c80549287b71c",
-        "size": 27014159
+        "sha256": "5b8dc250599888daf85ad4368eb5131b9048e7e43c8897973e0f6afffc5aa361",
+        "size": 27016264
       }
     },
     "dm": {
