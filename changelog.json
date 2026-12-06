@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.8",
+      "date": "2026-12-05",
+      "items": [
+        "Older-character search now also finds the characters saved by sheet 1.0 (its fixed TiriumSheet folder), which earlier searches missed"
+      ]
+    },
+    {
       "version": "1.2.7",
       "date": "2026-12-05",
       "items": [

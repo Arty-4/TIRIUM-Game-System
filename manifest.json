@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.7",
+      "version": "1.2.8",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.8",
+          "date": "2026-12-05",
+          "items": [
+            "Older-character search now also finds the characters saved by sheet 1.0 (its fixed TiriumSheet folder), which earlier searches missed"
+          ]
+        },
         {
           "version": "1.2.7",
           "date": "2026-12-05",
@@ -97,8 +104,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "733d7ad6f9cf560d07cc75e472fc3435196487b0ffb82c735f42c14593b916b2",
-        "size": 39945728
+        "sha256": "892f129a86e5de1647d57323a3a0ba6da87e7e0f7b3490b8f321d3249225fa5f",
+        "size": 39950848
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
