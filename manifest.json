@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.3.1",
+          "date": "2026-12-05",
+          "items": [
+            "Every rocket round now shows the rocket icon"
+          ]
+        },
         {
           "version": "1.3.0",
           "date": "2026-12-05",
@@ -120,8 +127,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "4038be480368d4f27123f501198bfeeeeb4c16397592cd51c1807b79275f9864",
-        "size": 39965696
+        "sha256": "2d481f290cceae055f4d018344e69abbf5d12f28c372f967618bd7da380ea5ef",
+        "size": 39967232
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -129,8 +136,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "293590114f2805d56822cd9e37dd14260fcf077ca007de307758396336b0d2b3",
-        "size": 25744048
+        "sha256": "864e14b978b17e57f73861940a9758908d64300c2c9782a73f7be74c9e7d04db",
+        "size": 25744289
       }
     },
     "dm": {
