@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.4",
+      "date": "2026-12-05",
+      "items": [
+        "Characters saved by an older copy of the app (any exe file name) are found and added to your Library as \"(recovered)\" entries; nothing is overwritten"
+      ]
+    },
+    {
       "version": "1.2.3",
       "date": "2026-12-05",
       "items": [

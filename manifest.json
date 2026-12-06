@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.4",
+          "date": "2026-12-05",
+          "items": [
+            "Characters saved by an older copy of the app (any exe file name) are found and added to your Library as \"(recovered)\" entries; nothing is overwritten"
+          ]
+        },
         {
           "version": "1.2.3",
           "date": "2026-12-05",
@@ -68,8 +75,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "420b59e66c580b8ca39324a372877cfe7a42686e96106237aae4319f80a1476d",
-        "size": 39896064
+        "sha256": "5c7dde8979316443e7250f3e296cc7dd0455479b322bd8ecaf6cd976ddda4a34",
+        "size": 39893504
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -77,8 +84,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e7c2990be30d0edbb937bc478a702014d7b0fa83befdc4f86dd26e165e426e42",
-        "size": 25735584
+        "sha256": "79d358f8ce0c52ba3bc655ac3c5ae59f31ae5fe287d69cf670e2e7eee7dd400e",
+        "size": 25736540
       }
     },
     "dm": {
