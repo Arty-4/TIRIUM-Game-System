@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.5.2",
+      "date": "2026-12-06",
+      "items": [
+        "Equipment tab: the Open Container panel now shows small room cards; click a room to see its storage locations and grids"
+      ]
+    },
+    {
       "version": "1.5.1",
       "date": "2026-12-06",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.5.2",
+          "date": "2026-12-06",
+          "items": [
+            "Equipment tab: the Open Container panel now shows small room cards; click a room to see its storage locations and grids"
+          ]
+        },
         {
           "version": "1.5.1",
           "date": "2026-12-06",
@@ -181,8 +188,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "10a2b3f64d51275201c4a1ec87d054f4f7fb93473d2da49931bd6a6f0b267b5f",
-        "size": 41685504
+        "sha256": "a65e956ebc67c895aa8ef17a761e79024a6a76f049b72db4c9766b4f322d6407",
+        "size": 41687552
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -190,8 +197,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f29c26fabfee36a72ec26219c9f3c26e08069b194134e38af8632f8451caf3ce",
-        "size": 27016975
+        "sha256": "ff821ee53d46cdd8c894cf25e2dbf977a596869eda1958a067c97bb9d681477a",
+        "size": 27017492
       }
     },
     "dm": {
