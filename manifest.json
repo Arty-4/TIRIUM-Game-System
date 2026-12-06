@@ -126,9 +126,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-05",
+          "items": [
+            "Throw squad grenades: pick the grenade, set the distance, and get damage, blast radius and player-sheet codes",
+            "Squad medical items: tourniquets, gauze, chest seals, splints, dressings and IV items, with a Use button per item",
+            "Treat injuries and Squad first aid buttons let soldiers treat themselves in one press"
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-05",
@@ -139,13 +148,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "ccaaa2628af066918019bda015403c078c685813b5e840dbf75b94670f03bf22",
-        "size": 3578368
+        "sha256": "774eaa2cc4e9aac2e5084bd4892ecfc1257d28c56adeb6d58c403a8cbd5061c3",
+        "size": 3595264
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "1cf509729208b1a5862ce5b9589b27619bdd2e20bd16e8f3d721dd1897faccb5",
-        "size": 677435
+        "sha256": "c5fd9b295812db4b12c923ea83356f3a617a1748a65e29beafd1370110cd446e",
+        "size": 682403
       }
     },
     "launcher": {

@@ -2053,9 +2053,9 @@ function soldierTabs(sq) {
         return '<div class="tab' + (m.id === V.sel ? ' active' : '') + (st.cls === 'dead' ? ' out' : '') + '" data-act="selsol" data-id="' + m.id + '"><div class="tn">' + esc(shortName(m.name)) + '</div><div class="tr">' + esc(m.label) + ' &middot; <span class="' + st.cls + '">' + st.code + '</span>' + solBadge(m) + '</div><div class="bar"><i class="bg-' + (st.cls === 'dead' ? 'dead' : hpCls(hp)) + '" style="width:' + (hp * 100) + '%"></i></div></div>'; }).join('');
 }
 function resultPanel() {
-    const r = V.result; if (!r) return ''; let h = '<div class="panel"><h4 class="row" style="justify-content:space-between"><span>' + ({ fire: 'Attack result', ufire: 'Attack result', dmg: 'Damage result', uhit: 'Hit result' }[r.kind] || 'Result') + '</span><button class="linkbtn" data-act="dismiss">dismiss</button></h4><div class="pb">';
-    if (r.kind === 'fire' || r.kind === 'ufire') {
-        const x = r.res, any = /HIT|TARGET|hit for|On target|\d+ of \d+ hit|Claws|Hits for/i.test(x.text);
+    const r = V.result; if (!r) return ''; let h = '<div class="panel"><h4 class="row" style="justify-content:space-between"><span>' + ({ fire: 'Attack result', ufire: 'Attack result', nade: 'Grenade result', aid: 'Medical result', dmg: 'Damage result', uhit: 'Hit result' }[r.kind] || 'Result') + '</span><button class="linkbtn" data-act="dismiss">dismiss</button></h4><div class="pb">';
+    if (r.kind === 'fire' || r.kind === 'ufire' || r.kind === 'nade') {
+        const x = r.res, any = x.hot || /HIT|TARGET|hit for|On target|\d+ of \d+ hit|Claws|Hits for/i.test(x.text);
         h += '<div class="res"><span class="t ' + (any ? 'h' : 'm') + '">' + esc((r.who ? r.who + ': ' : '') + x.text) + '</span>';
         if (x.rows) x.rows.forEach(q => { h += '<span class="' + (q.hit ? 'h' : 'm') + '">' + esc(q.line + (q.hit ? '   HIT ' + (q.loc || '') + (q.dmg ? ' ' + q.dmg : '') : '   miss') + (q.note ? ' (' + q.note + ')' : '')) + '</span>\n'; });
         if (x.lines) x.lines.forEach(l => { h += '<span class="m">' + esc(l) + '</span>\n'; });
@@ -2067,7 +2067,7 @@ function resultPanel() {
 function squadView(sq) {
     const sm = squadSummary(sq), m = sq.members.find(x => x.id === V.sel);
     let h = '<div class="banner row" style="margin-bottom:10px"><button class="btn" data-act="menu">&larr; Close squad</button><span style="font-size:20px">' + sq.flag + '</span><input data-f="sqname" type="text" value="' + esc(sq.name) + '" style="max-width:290px;font:700 13px \'Chakra Petch\';letter-spacing:.08em;text-transform:uppercase"><span class="chip ' + sm.cls + '">' + esc(sm.text) + '</span><span class="muted small mono">' + esc(sq.typeName) + ' / ' + esc(SKILLS[sq.skill].name) + '</span><span style="flex:1"></span><button class="btn sm" data-act="tokdlg" data-id="' + sq.id + '">Token</button><button class="btn sm" data-act="addmember">+ Member</button><button class="btn sm danger" data-act="delsq">Delete squad</button></div>';
-    h += '<div class="cmd"><div class="tabs">' + soldierTabs(sq) + '</div><div class="acts"><button class="btn fire" data-act="firedlg"' + (m ? '' : ' disabled') + '>Fire</button><button class="linkbtn" data-act="quick"' + (m ? '' : ' disabled') + '>Quick Attack</button></div><div class="acts2"><button class="btn" data-act="volley" title="Every soldier still up fires a burst">Squad volley</button><button class="btn" data-act="tickall" title="Medical tick for the whole squad">Tick all</button></div></div>';
+    h += '<div class="cmd"><div class="tabs">' + soldierTabs(sq) + '</div><div class="acts"><button class="btn fire" data-act="firedlg"' + (m ? '' : ' disabled') + '>Fire</button><button class="linkbtn" data-act="quick"' + (m ? '' : ' disabled') + '>Quick Attack</button></div><div class="acts2"><button class="btn" data-act="volley" title="Every soldier still up fires a burst">Squad volley</button><button class="btn" data-act="tickall" title="Medical tick for the whole squad">Tick all</button><button class="btn" data-act="nadedlg" title="Throw a grenade"' + (m && !m.infected ? '' : ' disabled') + '>Throw grenade</button><button class="btn" data-act="squadaid" title="Every soldier still up uses medical items on their own injuries">Squad first aid</button></div></div>';
     h += resultPanel();
     h += m ? solDetail(sq, m) : '<div class="panel plain muted">Select a soldier above.</div>';
     return h;
@@ -2094,10 +2094,180 @@ function solDetail(sq, m) {
     h += '<div class="panel"><h4>Player report</h4><div class="pb"><p class="muted small" style="margin:0 0 6px">Paste what a player\'s Target roll shows, one hit per line: <code>Thorax 12</code>, <code>head 20 ap 4</code>. MISS and STOPPED BY COVER lines are skipped.</p><textarea data-f="rep" placeholder="Thorax 12&#10;Head 20 ap 4">' + esc(fv('rep', '')) + '</textarea><div class="row end" style="margin-top:6px"><button class="btn pri sm" data-act="report">Apply to ' + esc(shortName(m.name)) + '</button></div></div></div>';
     if (!m.infected) {
         h += '<div class="panel"><h4 class="row" style="justify-content:space-between"><span>Loadout</span><span><button class="btn sm" data-act="lootdlg">Loot code</button> <button class="btn sm" data-act="editloadout">Edit loadout</button></span></h4><div class="pb"><table>' + [['pri', m.pri, 'Primary'], ['sec', m.sec, 'Secondary'], ['sling', m.sling, 'Slung']].map(([k, g, l]) => g ? '<tr><td class="mono muted">' + l + '</td><td><b>' + esc(g.name) + '</b> <span class="muted small">' + esc(g.ammo) + '</span></td><td class="mono">' + g.loaded + '/' + g.magMax + ' <span class="muted">+' + g.spare + ' spare</span></td><td><button class="btn sm" data-act="reload" data-slot="' + k + '">Reload</button></td></tr>' : '').join('') +
-            '<tr><td class="mono muted">Melee</td><td colspan="2">' + esc(m.melee ? (rowOf(CAT.MELEE_ROWS, m.melee) || [0, 0, m.melee])[2] + ' (' + (rowOf(CAT.MELEE_ROWS, m.melee) || [0, 0, 0, '?'])[3] + ')' : 'Fists (1d3)') + '</td><td><button class="btn sm" data-act="meleedlg">Roll</button></td></tr><tr><td class="mono muted">Grenades</td><td colspan="3">' + (m.nades.length ? m.nades.map(n => esc(n.name) + ' x' + n.n).join(', ') : 'None') + '</td></tr></table><div class="small muted" style="margin-top:8px">Carrier: ' + esc(m.gear.carrier) + ' / Plate: ' + esc(m.gear.plate || '-') + ' / Helmet: ' + esc(m.gear.helmet || '-') + ' / Plate durability ' + Math.round(S0.z2_armorDurability) + '%' + (m.med ? ' / Carries a medical kit' : '') + '</div></div></div>';
+            '<tr><td class="mono muted">Melee</td><td colspan="2">' + esc(m.melee ? (rowOf(CAT.MELEE_ROWS, m.melee) || [0, 0, m.melee])[2] + ' (' + (rowOf(CAT.MELEE_ROWS, m.melee) || [0, 0, 0, '?'])[3] + ')' : 'Fists (1d3)') + '</td><td><button class="btn sm" data-act="meleedlg">Roll</button></td></tr><tr><td class="mono muted">Grenades</td><td colspan="3">' + (nadeStacks(m).length ? nadeStacks(m).map(n => esc(n.name) + ' x' + n.n + ' <button class="btn sm" data-act="nadedlg" data-n="' + esc(n.name) + '">Throw</button>').join(' &nbsp; ') : 'None') + '</td></tr></table><div class="small muted" style="margin-top:8px">Carrier: ' + esc(m.gear.carrier) + ' / Plate: ' + esc(m.gear.plate || '-') + ' / Helmet: ' + esc(m.gear.helmet || '-') + ' / Plate durability ' + Math.round(S0.z2_armorDurability) + '%' + (m.med ? ' / Carries a medical kit' : '') + '</div></div></div>';
+        h += medPanel(m);
     } else if (m.burst) h += '<div class="panel plain small muted">When it dies it bursts and throws out Beta dust. Everyone close risks Tirium exposure.</div>';
     h += '<div class="row end"><button class="btn sm danger" data-act="delsol" data-id="' + m.id + '">Remove from squad</button></div></div></div>';
     return h;
+}
+/* ---------- squad grenades ---------- */
+const NADE_TYPE = { frag: 'sh', conc: 'e', nonlethal: 'c', wp: 'f', thermite: 'f', fire: 'f', gas: 'g', at: 'e' };
+const nadeDef = name => CAT.THROW_DEFS.find(x => x.name === name) || null;
+const nadeStacks = m => (m.nades || []).filter(n => n && n.name && n.n > 0);
+function throwRange(m) { return Math.max(0, 2 * Math.max(0, (Number(m.move) || 0) + solStance(m).mv - (Number(m.st.z1_movePenalty) || 0))); }
+function throwNade(m, name, dist, room) {
+    const g = (m.nades || []).find(x => x.name === name && x.n > 0), res = { rows: [], enter: [], lines: [], text: '', hot: true };
+    if (!g) { res.text = 'No ' + name + ' left.'; res.hot = false; return res; }
+    const d = nadeDef(name); g.n--;
+    const rng = throwRange(m), land = Math.max(1, Math.min(dist, rng || 1)), short = dist > rng;
+    res.lines.push('Thrown ' + dist + ' space' + (dist === 1 ? '' : 's') + '. ' + (short ? 'Throw range is only ' + rng + ' (twice Move), so it falls short and lands ' + land + ' away.' : 'Within throw range (' + rng + ' spaces, twice Move).'));
+    if (!d) { res.text = name + ' lands ' + land + ' spaces away.'; return res; }
+    const type = NADE_TYPE[d.type] || '', apTxt = d.ap ? ' ap ' + d.ap : '';
+    let total = 0;
+    if (d.dmg && d.dmg !== '0') {
+        const dr = rollDiceExpr(d.dmg); total = dr.total; let extra = '';
+        if (d.type === 'conc' && room) { const ex = rollDiceExpr('1d6'); total += ex.total; extra = ' + closed room 1d6(' + ex.total + ')'; }
+        const half = Math.max(1, Math.floor(total / 2));
+        res.lines.push('Damage ' + total + ' (' + dr.text + extra + ').');
+        res.lines.push('Full damage ' + total + ' within ' + d.full + ' space' + (d.full === 1 ? '' : 's') + ' of where it lands' + (d.out > d.full ? '; half (' + half + ') out to ' + d.out + ' spaces.' : '.'));
+        res.lines.push('Solid cover halves or stops it.' + (d.ap ? ' Armor pierce ' + d.ap + '.' : ''));
+        res.enter.push(total + type + apTxt); if (d.out > d.full) res.enter.push(half + type + apTxt);
+    } else res.lines.push('Radius ' + d.full + ' space' + (d.full === 1 ? '' : 's') + (d.out > d.full ? ', outer ' + d.out + '.' : '.'));
+    if (d.fx) res.lines.push(d.fx);
+    const dm = /(\d+d\d+(?:\s*\+\s*\d+)?)\s*turns/i.exec(d.fx || ''); if (dm) { const lr = rollDiceExpr(dm[1]); res.lines.push('Rolled duration: ' + lr.total + ' turn' + (lr.total === 1 ? '' : 's') + '.'); }
+    res.text = name + ' lands ' + land + ' space' + (land === 1 ? '' : 's') + ' away' + (total ? ': ' + total + ' damage.' : '.');
+    return res;
+}
+function nadeDialog() {
+    const sq = curSq(), m = sq && sq.members.find(x => x.id === V.sel); if (!m) return;
+    const stacks = nadeStacks(m);
+    let h = '<h2>Throw grenade &mdash; ' + esc(m.name) + '</h2>';
+    if (m.infected || !stacks.length) {
+        h += '<p class="muted">' + (m.infected ? 'The infected do not throw grenades.' : esc(shortName(m.name)) + ' has no grenades left. Use Edit loadout to give some.') + '</p>';
+        const r0 = V.result; if (r0 && r0.kind === 'nade') h += resultPanel().replace('<div class="panel">', '<div class="panel" style="margin-top:12px">');
+        h += '<div class="row end" style="margin-top:12px"><button class="btn" data-act="closemodal">Close</button></div>'; modal(h); return;
+    }
+    let cur = fv('nsel', stacks[0].name); if (!stacks.some(s => s.name === cur)) cur = stacks[0].name; V.f.nsel = cur;
+    const d = nadeDef(cur), rng = throwRange(m);
+    h += '<div class="row" style="margin-bottom:10px"><span class="chip ' + solStatus(m).cls + '">' + solStatus(m).code + '</span><span class="muted small mono">Throw range ' + rng + ' spaces (twice Move)</span></div>';
+    h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label class="f">Grenade' + sel('nsel', stacks.map(s => [s.name, s.name + ' x' + s.n]), cur, 'data-redo="nade"') + '</label><label class="f">Distance to where it lands (spaces)' + inp('ndist', 6, 'number', 'min="1" max="60"') + '</label>' +
+        (d && d.type === 'conc' ? '<label class="f">Inside a closed room<input data-f="nroom" type="checkbox" ' + (fv('nroom', false) ? 'checked' : '') + '></label>' : '') + '</div>';
+    if (d) h += '<div class="panel plain small" style="margin-top:10px"><b>' + esc(d.name) + '</b> &middot; ' + (d.dmg === '0' ? 'no damage' : d.dmg + ' damage') + (d.ap ? ' &middot; armor pierce ' + d.ap : '') + ' &middot; full within ' + d.full + ', out to ' + d.out + '<div class="muted" style="margin-top:4px">' + esc(d.fx) + '</div></div>';
+    h += '<div class="row end" style="margin-top:12px"><button class="btn fire" data-act="donade">Throw</button></div>';
+    const r = V.result; if (r && r.kind === 'nade') h += resultPanel().replace('<div class="panel">', '<div class="panel" style="margin-top:12px">');
+    h += '<div class="row end" style="margin-top:12px"><button class="btn" data-act="closemodal">Close</button></div>'; modal(h);
+}
+
+/* ---------- squad medical items (self aid) ---------- */
+const MEDS = [
+    { k: 'tq', n: 'CAT Tourniquet', t: 'Stops a bleed on an arm or a leg.' },
+    { k: 'gauze', n: 'Hemostatic Gauze', t: 'Packs a bleeding wound anywhere on the body.' },
+    { k: 'seal', n: 'Vented Chest Seal', t: 'Seals an open chest wound.' },
+    { k: 'splint', n: 'SAM Splint', t: 'Sets and splints a broken bone.' },
+    { k: 'burn', n: 'Burn Dressing', t: 'Cools and dresses a burn.' },
+    { k: 'dress', n: 'Trauma Dressing', t: 'Dresses ordinary wounds and bruises.' },
+    { k: 'suture', n: 'Suture Kit', t: 'Closes a wound that is already stabilized.' },
+    { k: 'npa', n: 'NPA Airway', t: 'Eases an airway problem by 1 stage.' },
+    { k: 'needle', n: 'Needle Decompression Kit', t: 'Eases a breathing problem by 1 stage.' },
+    { k: 'txa', n: 'TXA and Saline IV', t: 'Eases blood loss by 1 stage.' },
+    { k: 'blanket', n: 'Blizzard Blanket', t: 'Eases hypothermia by 1 stage.' }
+];
+const MED_BY = {}; MEDS.forEach(x => { MED_BY[x.k] = x; });
+const MED_ORDER = ['tq', 'gauze', 'seal', 'splint', 'burn', 'dress', 'suture', 'npa', 'needle', 'txa', 'blanket'];
+const MED_SYS = { npa: 'airway', needle: 'breathing', txa: 'circulation', blanket: 'temperature' };
+function medKit(m) {
+    if (m.med || /medic/i.test(m.label || '')) return { tq: 3, gauze: 3, seal: 2, splint: 2, burn: 2, dress: 4, suture: 3, npa: 1, needle: 1, txa: 2, blanket: 1 };
+    return { tq: 1, gauze: 1, dress: 1 };
+}
+function medsOf(m) { if (!m.meds) m.meds = medKit(m); return m.meds; }
+const aidLines = L => (L.inj || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+function aidKind(inj) {
+    const low = inj.toLowerCase();
+    if (['crippled', 'lasting trauma', 'reconstructed', 'disabled', 'unresponsive'].includes(low)) return 'skip';
+    if (low.includes('sucking') || low.includes('pneumothorax') || low.includes('hemothorax') || low.includes('lung') || low.includes('open chest')) return 'chest';
+    if (isBleeding(inj)) return 'bleed';
+    if (low.includes('fracture') || low.includes('bone') || low.includes('rib') || low.includes('skull') || low.includes('crushed') || low.includes('shattered')) return 'frac';
+    if (low.includes('frost') || low.includes('chill') || low.includes('shivering') || low.includes('frozen') || low.includes('numb ears') || low.includes('numb extremity')) return 'cold';
+    if (low === 'burn scarring') return 'skip';
+    if (isFireInjury(inj) || low.includes('chemical') || low.includes('radiation')) return 'burn';
+    if (['flesh wound', 'deep scratch', 'minor laceration', 'minor sprain', 'severe bruising'].includes(low)) return 'minor';
+    return 'generic';
+}
+/* the next thing this item can do for this soldier, or null */
+function aidPick(sol, key) {
+    if (sol.infected) return null;
+    return withSt(sol.st, () => {
+        if (MED_SYS[key]) { const s = getMedicalStatus(MED_SYS[key]); return s && s !== HEALTHY_MEDICAL_STATUS ? { sys: MED_SYS[key], from: s } : null; }
+        const out = [];
+        for (let r = 5; r <= 11; r++) {
+            const L = sol.st.limbs[r], lines = aidLines(L);
+            if (!lines.length) { if (key === 'dress' && L.cur < L.max && L.cur > 0) out.push({ row: r, kind: 'restore', ratio: L.cur / L.max }); continue; }
+            lines.forEach(inj => {
+                const k = aidKind(inj), stab = !!(L.stages && L.stages[inj]), c = { row: r, inj, kind: k, stab, ratio: L.cur / L.max };
+                if (key === 'tq' && k === 'bleed' && !stab && r >= 8) c.act = 'tourniquet';
+                else if (key === 'gauze' && k === 'bleed' && !stab) c.act = 'stabilize';
+                else if (key === 'seal' && k === 'chest' && !stab) c.act = 'stabilize';
+                else if (key === 'splint' && k === 'frac') c.act = 'downgrade';
+                else if (key === 'burn' && k === 'burn') c.act = 'scar';
+                else if (key === 'dress' && k === 'minor') c.act = 'cure';
+                else if (key === 'dress' && k === 'generic' && !stab) c.act = 'stabilize';
+                else if (key === 'suture' && stab && (k === 'bleed' || k === 'chest' || k === 'generic' || k === 'cold')) c.act = 'downgrade';
+                else if (key === 'suture' && k === 'minor') c.act = 'cure';
+                if (c.act) out.push(c);
+            });
+        }
+        out.sort((a, b) => a.ratio - b.ratio || a.row - b.row);
+        return out[0] || null;
+    });
+}
+function aidDo(sol, key, c) {
+    const meds = medsOf(sol), it = MED_BY[key], medic = sol.med || /medic/i.test(sol.label || '') ? 1 : 0;
+    meds[key] = Math.max(0, (meds[key] || 0) - 1);
+    return withSt(sol.st, () => {
+        requiresPenaltyUpdate = true; let line;
+        if (c.sys) {
+            let cur = c.from; cur = c.sys === 'airway' ? stepDownAirway(cur) : c.sys === 'breathing' ? stepDownBreathing(cur) : c.sys === 'circulation' ? stepDownCirculation(cur) : stepDownHypothermia(cur);
+            setMedicalStatus(c.sys, cur); line = it.n + ': ' + c.sys + ' ' + c.from + ' -> ' + cur + '.';
+        } else if (c.kind === 'restore') {
+            const L = sol.st.limbs[c.row]; L.cur = L.max; line = it.n + ': dressed bruising on the ' + limbNames[c.row] + ', back to full HP.';
+        } else {
+            const L = sol.st.limbs[c.row], nm = limbNames[c.row]; if (!L.stages) L.stages = {};
+            if (c.act === 'tourniquet') {
+                if (Math.random() < (medic ? 0.02 : 0.15)) { const loss = Math.min(L.cur, 4); L.cur = Math.max(0, L.cur - loss); line = it.n + ' slipped on the ' + nm + ' (-' + loss + ' HP). ' + c.inj + ' keeps bleeding.'; }
+                else { L.stages[c.inj] = 'Stabilized (Tourniquet)'; line = it.n + ' on the ' + nm + ': ' + c.inj + ' stabilized.'; }
+            } else if (c.act === 'stabilize') {
+                const boost = Math.round(L.max * 0.10); L.stages[c.inj] = 'Stabilized'; L.cur = Math.min(L.max, L.cur + boost);
+                line = it.n + ' on the ' + nm + ': ' + c.inj + ' stabilized (+' + boost + ' HP).';
+            } else if (c.act === 'downgrade' || c.act === 'scar') {
+                const rep = c.act === 'scar' ? 'Burn Scarring' : 'Flesh Wound'; delete L.stages[c.inj];
+                const lines = aidLines(L); let done = false, nl = [];
+                lines.forEach(x => { if (!done && x === c.inj) { if (!lines.includes(rep)) nl.push(rep); done = true; } else nl.push(x); });
+                L.inj = nl.join('\n'); const heal = Math.round(L.max * (0.20 + medic * 0.05)); L.cur = Math.min(L.max, L.cur + heal);
+                reconcileCasualtyStatesAfterHealing(c.row, c.inj); line = it.n + ' on the ' + nm + ': ' + c.inj + ' now ' + rep + ' (+' + heal + ' HP).';
+            } else if (c.act === 'cure') {
+                delete L.stages[c.inj]; L.inj = aidLines(L).filter(x => x !== c.inj).join('\n');
+                if (!L.inj) { L.cur = L.max; line = it.n + ' on the ' + nm + ': ' + c.inj + ' closed, ' + nm + ' back to full HP.'; }
+                else { const heal = Math.round(L.max * 0.25); L.cur = Math.min(L.max, L.cur + heal); line = it.n + ' on the ' + nm + ': ' + c.inj + ' closed (+' + heal + ' HP).'; }
+                reconcileCasualtyStatesAfterHealing(c.row, c.inj);
+            }
+        }
+        sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD();
+        return line;
+    });
+}
+function aidUse(sol, key) {
+    const it = MED_BY[key];
+    if ((medsOf(sol)[key] || 0) <= 0) return { ok: false, line: 'Out of ' + it.n + '.' };
+    const c = aidPick(sol, key); if (!c) return { ok: false, line: 'Nothing to treat with ' + it.n + '.' };
+    return { ok: true, line: aidDo(sol, key, c) };
+}
+function aidAuto(sol) {
+    const lines = []; if (sol.infected) return lines;
+    for (let guard = 0; guard < 40; guard++) {
+        let did = false;
+        for (const key of MED_ORDER) { if ((medsOf(sol)[key] || 0) > 0 && aidPick(sol, key)) { const r = aidUse(sol, key); if (r.line) lines.push(r.line); did = true; break; } }
+        if (!did) break;
+    }
+    return lines;
+}
+function aidNeeds(sol) { return !sol.infected && (MED_ORDER.some(k => aidPick(sol, k)) || false); }
+function medPanel(m) {
+    const meds = medsOf(m), up = !isOut(m);
+    let h = '<div class="panel"><h4 class="row" style="justify-content:space-between"><span>Medical items</span><span><button class="btn sm pri" data-act="aidauto"' + (up ? '' : ' disabled') + ' title="Uses the right items on every injury this soldier can treat">Treat injuries</button> <button class="btn sm" data-act="aidrestock" title="Refill the medical items to this soldier\'s standard kit">Restock</button></span></h4><div class="pb" style="padding:0"><table>';
+    let any = false;
+    MEDS.forEach(x => { const n = meds[x.k] || 0; if (!n) return; any = true; const can = up && n > 0 && !!aidPick(m, x.k); h += '<tr><td><b>' + esc(x.n) + '</b><div class="small muted">' + esc(x.t) + '</div></td><td class="mono" style="width:44px">x' + n + '</td><td style="width:70px"><button class="btn sm" data-act="aiduse" data-k="' + x.k + '"' + (can ? '' : ' disabled') + '>Use</button></td></tr>'; });
+    if (!any) h += '<tr><td class="muted">No medical items left. Press Restock to refill.</td></tr>';
+    return h + '</table></div></div>';
 }
 /* ---------- Loadout editor (soldiers) ---------- */
 function loSync(slot) {
@@ -2479,7 +2649,13 @@ const ACT = {
     delsol(el) { const sq = curSq(); sq.members = sq.members.filter(x => x.id !== el.dataset.id); V.sel = sq.members[0] && sq.members[0].id; save(); render(); },
     delsq() { if (!confirm('Delete this ' + (curSq().kind === 'unit' ? 'unit' : 'squad') + '?')) return; S.squads = S.squads.filter(s => s.id !== S.cur); S.cur = null; V.view = 'menu'; save(); render(); },
     addmember() { const sq = curSq(), fac = facById(sq.faction); if (!fac) return; const types = fac.infected ? INFECTED_TYPES : SQUAD_TYPES, ty = types[sq.type] || Object.values(types)[0]; const m = genSoldier(fac, ty.order[sq.members.length] || (fac.infected ? 'shambler' : 'rifleman'), sq.skill); sq.members.push(m); V.sel = m.id; save(); render(); },
-    firedlg() { fireDialog(); }, dofire(el) { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m) return; const o = fireOpts(); if (el && el.dataset.slot === 'claw') o.slot = 'claw'; const res = solFire(m, o); V.result = { kind: 'fire', who: m.name, res }; logLine(sq.name + ' / ' + m.name + ' fires: ' + res.text + (res.enter.length ? ' [' + res.enter.join(', ') + ']' : ''), 'fire'); save(); render(); fireDialog(); },
+    firedlg() { fireDialog(); }, dofire(el) { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m) return; if (fv('fslot', 'pri') === 'nade' && !(el && el.dataset.slot === 'claw')) { V.result = null; nadeDialog(); return; } const o = fireOpts(); if (el && el.dataset.slot === 'claw') o.slot = 'claw'; const res = solFire(m, o); V.result = { kind: 'fire', who: m.name, res }; logLine(sq.name + ' / ' + m.name + ' fires: ' + res.text + (res.enter.length ? ' [' + res.enter.join(', ') + ']' : ''), 'fire'); save(); render(); fireDialog(); },
+    nadedlg(el) { if (el && el.dataset && el.dataset.n) V.f.nsel = el.dataset.n; V.result = null; nadeDialog(); },
+    donade() { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m) return; const res = throwNade(m, fv('nsel', ''), clamp(parseInt(fv('ndist', 6)) || 1, 1, 60), !!fv('nroom', false)); V.result = { kind: 'nade', who: m.name, res }; logLine(sq.name + ' / ' + m.name + ' throws: ' + res.text + (res.enter.length ? ' [' + res.enter.join(', ') + ']' : ''), 'fire'); save(); render(); nadeDialog(); },
+    aiduse(el) { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m) return; const r = aidUse(m, el.dataset.k); V.result = { kind: 'aid', lines: [m.name + ': ' + r.line, 'Status: ' + solStatus(m).code] }; if (r.ok) logLine(sq.name + ' / ' + m.name + ' uses ' + MED_BY[el.dataset.k].n + ': ' + r.line, 'dmg'); save(); render(); },
+    aidauto() { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m) return; const ls = aidAuto(m); V.result = { kind: 'aid', lines: (ls.length ? ls : ['Nothing more ' + shortName(m.name) + ' can treat with the items left.']).concat(['Status: ' + solStatus(m).code]) }; if (ls.length) logLine(sq.name + ' / ' + m.name + ' first aid: ' + ls.join(' '), 'dmg'); save(); render(); },
+    aidrestock() { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m || m.infected) return; m.meds = medKit(m); save(); render(); toast('Medical items restocked for ' + shortName(m.name) + '.'); },
+    squadaid() { const sq = curSq(); const out = []; let n = 0; sq.members.forEach(m => { if (m.infected || isOut(m)) return; const ls = aidAuto(m); if (ls.length) { n++; out.push(m.name + ':'); ls.forEach(l => out.push('  ' + l)); } }); V.result = { kind: 'aid', lines: out.length ? out : ['Nobody has anything they can treat.'] }; if (n) logLine(sq.name + ': squad first aid (' + n + ' treated themselves).', 'dmg'); save(); render(); toast(n ? 'Squad first aid: ' + n + ' soldier' + (n === 1 ? '' : 's') + ' treated.' : 'Nobody had anything to treat.'); },
     quick() { quickAttack(); },
     dismiss() { V.result = null; render(); },
     copy(el) { try { navigator.clipboard.writeText(el.dataset.t); toast('Copied: ' + el.dataset.t); } catch (e) { toast(el.dataset.t); } },
@@ -2513,7 +2689,7 @@ function fieldEvent(e) {
     if (k === 'sqname') { if (e.type === 'change') { curSq().name = el.value; save(); setTimeout(render, 0); } return; }
     V.f[k] = el.type === 'checkbox' ? el.checked : el.multiple ? Array.from(el.selectedOptions).map(o => o.value) : el.value;
     if (k === 'filter') { V.filter = el.value; if (e.type === 'input') { render(); const n = $('[data-f=filter]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } } return; }
-    if (el.dataset.redo && e.type === 'change') setTimeout(() => { if (el.dataset.redo === 'gen') genDialog(); else if (el.dataset.redo === 'unit') unitDialog(); else if (el.dataset.redo === 'fire') fireDialog(); else if (el.dataset.redo === 'loadout') loadoutDialog(); else if (el.dataset.redo === 'loot') lootDialog(); else if (el.dataset.redo === 'ufire') unitFireDialog(); else if (el.dataset.redo === 'tok') tokDialog(); }, 0);
+    if (el.dataset.redo && e.type === 'change') setTimeout(() => { if (el.dataset.redo === 'gen') genDialog(); else if (el.dataset.redo === 'unit') unitDialog(); else if (el.dataset.redo === 'fire') fireDialog(); else if (el.dataset.redo === 'nade') nadeDialog(); else if (el.dataset.redo === 'loadout') loadoutDialog(); else if (el.dataset.redo === 'loot') lootDialog(); else if (el.dataset.redo === 'ufire') unitFireDialog(); else if (el.dataset.redo === 'tok') tokDialog(); }, 0);
     if (el.dataset.redo === 'unit' && e.type === 'input' && k === 'u_q') { unitDialog(); const n = $('[data-f=u_q]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
 }
 document.addEventListener('change', fieldEvent); document.addEventListener('input', fieldEvent);

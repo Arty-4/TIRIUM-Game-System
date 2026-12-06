@@ -101,6 +101,15 @@
   ],
   "dm": [
     {
+      "version": "1.1.0",
+      "date": "2026-12-05",
+      "items": [
+        "Throw squad grenades: pick the grenade, set the distance, and get damage, blast radius and player-sheet codes",
+        "Squad medical items: tourniquets, gauze, chest seals, splints, dressings and IV items, with a Use button per item",
+        "Treat injuries and Squad first aid buttons let soldiers treat themselves in one press"
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-05",
       "items": [
