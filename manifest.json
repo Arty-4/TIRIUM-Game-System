@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.4.2",
+          "date": "2026-12-06",
+          "items": [
+            "Tarkov item icons replaced with clean transparent images"
+          ]
+        },
         {
           "version": "1.4.1",
           "date": "2026-12-06",
@@ -157,8 +164,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "ebdc9b325e13e070d34e11f874b27c52d4ab85dc6f49406d9ef07fb2a11bd0ed",
-        "size": 41573888
+        "sha256": "c56f75e77423ceb7afef26e75f8bbde9a6abb86b39669de77ac9030a6be3bfbf",
+        "size": 41671680
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -166,8 +173,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "06021d9bc5e28dcbdbaf8702e2a097b8aa112a489f8106317ed64e983a79d2bd",
-        "size": 26940310
+        "sha256": "7500afbe9c848ffa3029ed8f55add3cba77b789b44d6ca5f338c80549287b71c",
+        "size": 27014159
       }
     },
     "dm": {
