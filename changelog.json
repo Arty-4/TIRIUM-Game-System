@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.3",
+      "date": "2026-12-05",
+      "items": [
+        "IFAK and AFAK items use the IFAK/AFAK icons again, and any item with its own icon keeps it instead of the generic pouch art"
+      ]
+    },
+    {
       "version": "1.2.2",
       "date": "2026-12-05",
       "items": [

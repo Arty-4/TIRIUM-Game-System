@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.3",
+          "date": "2026-12-05",
+          "items": [
+            "IFAK and AFAK items use the IFAK/AFAK icons again, and any item with its own icon keeps it instead of the generic pouch art"
+          ]
+        },
         {
           "version": "1.2.2",
           "date": "2026-12-05",
@@ -61,7 +68,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "709f2c04efd093179837ccc23df2be8eeefded0c59465ab989b90a98253c0550",
+        "sha256": "420b59e66c580b8ca39324a372877cfe7a42686e96106237aae4319f80a1476d",
         "size": 39896064
       },
       "mac": {
@@ -70,8 +77,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3bb4dbfcb6d90be4a1f4a5a7b7693605893ae48529c3b96f0dd6ec89c4defdae",
-        "size": 25735385
+        "sha256": "e7c2990be30d0edbb937bc478a702014d7b0fa83befdc4f86dd26e165e426e42",
+        "size": 25735584
       }
     },
     "dm": {
