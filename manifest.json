@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.2.2",
+          "date": "2026-12-05",
+          "items": [
+            "Windows app now finds characters saved under an older exe file name and imports them automatically (old data is backed up first)"
+          ]
+        },
         {
           "version": "1.2.1",
           "date": "2026-12-05",
@@ -54,8 +61,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "4e5c85ae28d346cfb56b3899e94607ea02c8195e8e30f30be2161bfd401dae16",
-        "size": 39862272
+        "sha256": "709f2c04efd093179837ccc23df2be8eeefded0c59465ab989b90a98253c0550",
+        "size": 39896064
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",

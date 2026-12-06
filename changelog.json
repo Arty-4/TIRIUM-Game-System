@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.2.2",
+      "date": "2026-12-05",
+      "items": [
+        "Windows app now finds characters saved under an older exe file name and imports them automatically (old data is backed up first)"
+      ]
+    },
+    {
       "version": "1.2.1",
       "date": "2026-12-05",
       "items": [
