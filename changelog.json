@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.8",
+      "date": "2026-12-06",
+      "items": [
+        "Every exoframe now has a built-in placard: R-Series 3, R-11 4, R-31 5, Bastion 6, Ironhide 4 rifle mags in your first Mag Pouches slot."
+      ]
+    },
+    {
       "version": "1.6.7",
       "date": "2026-12-06",
       "items": [

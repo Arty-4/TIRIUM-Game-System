@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.7",
+      "version": "1.6.8",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.8",
+          "date": "2026-12-06",
+          "items": [
+            "Every exoframe now has a built-in placard: R-Series 3, R-11 4, R-31 5, Bastion 6, Ironhide 4 rifle mags in your first Mag Pouches slot."
+          ]
+        },
         {
           "version": "1.6.7",
           "date": "2026-12-06",
@@ -263,8 +270,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "6f4e8e78050852e50719b581909b36f46e68b222b3a517cc6e6ee562d0442e58",
-        "size": 41762816
+        "sha256": "534a2a907042e4c1a13a17ce8802c865914f70c44321d16a77db3bfd6ced532f",
+        "size": 41763328
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -272,8 +279,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f97e91770d0302b0417c60cfc9f6fb1b47ce056e70f11dc7cc587fcd83f8bd6d",
-        "size": 27162859
+        "sha256": "199d5ba79e507dec279617f2cf6db5ac3afffa5ce27f27bfc807e47df030b6d0",
+        "size": 27162939
       }
     },
     "dm": {
