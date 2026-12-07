@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.28",
+      "date": "2026-12-07",
+      "items": [
+        "Mac: clicking the sheet's Dock icon to bring it back no longer leaves a blank Google tab. The blank window is closed and the sheet comes to the front."
+      ]
+    },
+    {
       "version": "1.6.27",
       "date": "2026-12-07",
       "items": [

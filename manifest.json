@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.27",
+      "version": "1.6.28",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.28",
+          "date": "2026-12-07",
+          "items": [
+            "Mac: clicking the sheet's Dock icon to bring it back no longer leaves a blank Google tab. The blank window is closed and the sheet comes to the front."
+          ]
+        },
         {
           "version": "1.6.27",
           "date": "2026-12-07",
@@ -413,8 +420,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "840cf8fb5b8926ca2ccece3984d7b46c31aec5181205ac403e9a7cbe68203a9e",
-        "size": 27225037
+        "sha256": "95d73fa4dfb8066202f76291b9bef344b7ffdcf00ca83cb1dea7407ca9cfea11",
+        "size": 27225736
       }
     },
     "dm": {
