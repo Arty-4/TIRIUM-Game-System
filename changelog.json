@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.4",
+      "date": "2026-12-06",
+      "items": [
+        "Fixed the terminal theme randomly switching back to green during character creation (your chosen theme now stays)"
+      ]
+    },
+    {
       "version": "1.6.3",
       "date": "2026-12-06",
       "items": [

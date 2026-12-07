@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.3",
+      "version": "1.6.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.4",
+          "date": "2026-12-06",
+          "items": [
+            "Fixed the terminal theme randomly switching back to green during character creation (your chosen theme now stays)"
+          ]
+        },
         {
           "version": "1.6.3",
           "date": "2026-12-06",
@@ -228,7 +235,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "bf493d9a06d5a190f9004c64be48849d60b9b8142cf0895d33f04676d96e1dc9",
+        "sha256": "7f5b5fd55b7370ca32ea5eefe9514e24beed48ddffc26befce09715399feadde",
         "size": 41752576
       },
       "mac": {
@@ -237,8 +244,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c19cc3a8086db71808b869fe1963ce14ea85b5ee71cb98b3d54d6fd96aad56fb",
-        "size": 27160995
+        "sha256": "aeac925464abaca3904154b609467085f86f1bbeabe7f4301e71699b14b043e1",
+        "size": 27161047
       }
     },
     "dm": {
