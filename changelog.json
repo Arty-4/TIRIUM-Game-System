@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.41",
+      "date": "2026-12-07",
+      "items": [
+        "You can now edit your vest or rig grid in Equipment: Edit layout lets you move grids left, right, up and down, resize them, add new grids, remove them, or reset to the default"
+      ]
+    },
+    {
       "version": "1.6.40",
       "date": "2026-12-07",
       "items": [

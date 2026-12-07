@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.40",
+      "version": "1.6.41",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.41",
+          "date": "2026-12-07",
+          "items": [
+            "You can now edit your vest or rig grid in Equipment: Edit layout lets you move grids left, right, up and down, resize them, add new grids, remove them, or reset to the default"
+          ]
+        },
         {
           "version": "1.6.40",
           "date": "2026-12-07",
@@ -502,8 +509,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "002e13da71bbeb6b5145b57517fbe7cf979e58aa3de5b3c9101009a667d6dc43",
-        "size": 41914368
+        "sha256": "f7a3143a0b16c6bc3ef3f96d3c31add4df3adf58b834d36401eeb5233bd67592",
+        "size": 41919488
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -511,8 +518,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3a9324b8fed23674eeeee29733c8ecd91dea2f9d17df46ebb0838f785a3a4fe2",
-        "size": 27141985
+        "sha256": "2bcc577efbaeabeea05618eb98c8e018d9de7c4a2be30353bbf827c13cd021e2",
+        "size": 27143047
       }
     },
     "dm": {
