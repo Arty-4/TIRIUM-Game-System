@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.45",
+      "version": "1.6.46",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.46",
+          "date": "2026-12-07",
+          "items": [
+            "Carrying a GPS device now adds a live GPS fix to the paper map (exact position, bearing and distance to your waypoint). A dedicated GPS or GPS watch gives +2d6 on navigation rolls; a phone gives +10, so it almost always works."
+          ]
+        },
         {
           "version": "1.6.45",
           "date": "2026-12-07",
@@ -538,8 +545,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "5f3e672e030d0d4cb5d5ac7c44e1984b15ef66f86ea982e0a8ea9ec8df960bd8",
-        "size": 42051584
+        "sha256": "6f27750c060a89b45bb8819fa73d57a020996ea6c7b0385ae1d308d05a74277b",
+        "size": 42052608
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -547,8 +554,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3d006ab1b83640d399733103c950993df38e0574ce939efa99680f8418dd0322",
-        "size": 27190820
+        "sha256": "58c2b4ef54f584cfa88b76ce5a97524e8f80febde552e52c48ff50b437b36c73",
+        "size": 27191101
       }
     },
     "dm": {

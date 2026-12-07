@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.46",
+      "date": "2026-12-07",
+      "items": [
+        "Carrying a GPS device now adds a live GPS fix to the paper map (exact position, bearing and distance to your waypoint). A dedicated GPS or GPS watch gives +2d6 on navigation rolls; a phone gives +10, so it almost always works."
+      ]
+    },
+    {
       "version": "1.6.45",
       "date": "2026-12-07",
       "items": [
