@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.20",
+      "version": "1.6.21",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.21",
+          "date": "2026-12-06",
+          "items": [
+            "Every exosuit now adds crushing damage to melee and unarmed attacks, and stronger suits add more (Lodestone 1d3 up to Bastion 1d10)."
+          ]
+        },
         {
           "version": "1.6.20",
           "date": "2026-12-06",
@@ -355,8 +362,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "8353db3651f2a3cc655844f4e27d44f1f292e3279c3749cf0d5493857819e23b",
-        "size": 41814528
+        "sha256": "22c3c1bd7db0a8afaef4d7616ef6eeda565fd08338c83ef6a95a4b2e04b0b3ea",
+        "size": 41815040
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -364,8 +371,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "035fd649b60318ad6f7ae150f7b3bee30088f795efdf42bc54edacb476faf017",
-        "size": 27190925
+        "sha256": "32905efc498ebdcb0a20e511a5be5370e026172889590a821383f5aedcf6705d",
+        "size": 27191253
       }
     },
     "dm": {

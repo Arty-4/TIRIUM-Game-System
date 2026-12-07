@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.21",
+      "date": "2026-12-06",
+      "items": [
+        "Every exosuit now adds crushing damage to melee and unarmed attacks, and stronger suits add more (Lodestone 1d3 up to Bastion 1d10)."
+      ]
+    },
+    {
       "version": "1.6.20",
       "date": "2026-12-06",
       "items": [
