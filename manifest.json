@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.25",
+      "version": "1.6.26",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.26",
+          "date": "2026-12-07",
+          "items": [
+            "All ear protection now has an icon: in-ear comms use the earbud, military headsets use the ComTac, and simple and passive ear protection use the Walker's Razor."
+          ]
+        },
         {
           "version": "1.6.25",
           "date": "2026-12-07",
@@ -390,8 +397,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "f947999ac9df0fe6a6045f17cbc9acf958de6012c90fc96e3571b09effff2895",
-        "size": 41858560
+        "sha256": "8e2bb4edf0cc7e72904d24950f7ef67caee4d4e1e7b67fdf153932b4ebd177f5",
+        "size": 41859584
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -399,8 +406,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "34eb6a7589463e6dcb480b5bc31f12aff439b6499d7f7f05057db74fec8730e7",
-        "size": 27222587
+        "sha256": "0ecc38be34d483f994ea16f8a697bbd225157dea15bf503c8f3bc7b4603aaff1",
+        "size": 27222628
       }
     },
     "dm": {
