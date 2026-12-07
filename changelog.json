@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.60",
+      "date": "2026-12-07",
+      "items": [
+        "Evasion now shows in the top status bar (posture, cover and skill bonuses included; hover for the breakdown)"
+      ]
+    },
+    {
       "version": "1.6.59",
       "date": "2026-12-07",
       "items": [

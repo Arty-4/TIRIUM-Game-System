@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.59",
+      "version": "1.6.60",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.60",
+          "date": "2026-12-07",
+          "items": [
+            "Evasion now shows in the top status bar (posture, cover and skill bonuses included; hover for the breakdown)"
+          ]
+        },
         {
           "version": "1.6.59",
           "date": "2026-12-07",
@@ -647,7 +654,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "8291b8fccfb7a92e99b6a660f6c7dbf45bd200f71cfbb3a56fc1072832776553",
+        "sha256": "99897c78d5b9bd1b5c20240e0bb3acb6749f8041054f815ef3a622cac4cc361e",
         "size": 42164736
       },
       "mac": {
@@ -656,8 +663,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "8906c9aeb8550a0b63194416b33bd1f93dd221b5cdb6257a40cf11a878a941b9",
-        "size": 27351337
+        "sha256": "f5c6e88a99f4b25cbef42410bf779b04194522b26ea448df76da844217e7b829",
+        "size": 27350782
       }
     },
     "dm": {
