@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.52",
+      "date": "2026-12-07",
+      "items": [
+        "Paper Map folder: print a Mission Map to paper from any digital device and it's filed in your Paper Map's \ud83d\udcc1 Folder as a printed map (static marks, no position)",
+        "Mission Map editor: \ud83d\udccd My position shows where you are relative to the plan; imported markers show on digital maps live",
+        "Maps now use only Topo and Satellite layers (street map removed)"
+      ]
+    },
+    {
       "version": "1.6.51",
       "date": "2026-12-07",
       "items": [
@@ -573,6 +582,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map uses only Topo and Satellite layers"
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-07",

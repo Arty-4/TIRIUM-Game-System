@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.51",
+      "version": "1.6.52",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.52",
+          "date": "2026-12-07",
+          "items": [
+            "Paper Map folder: print a Mission Map to paper from any digital device and it's filed in your Paper Map's \ud83d\udcc1 Folder as a printed map (static marks, no position)",
+            "Mission Map editor: \ud83d\udccd My position shows where you are relative to the plan; imported markers show on digital maps live",
+            "Maps now use only Topo and Satellite layers (street map removed)"
+          ]
+        },
         {
           "version": "1.6.51",
           "date": "2026-12-07",
@@ -585,8 +594,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "8981c3da6034933ef2a5f8c62b391be7910727bbef7ae5af221e1018c668aee6",
-        "size": 42137088
+        "sha256": "f4959ad625238bab0e0b988af4fded0accc97a8bec78cc9d12383911a1d5af20",
+        "size": 42140672
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -594,15 +603,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "14acdb88b5d58d9302b5fb85671d5ca97282d84cc3dc353e5da6cdb3bfc554be",
-        "size": 27345414
+        "sha256": "489131f56606e76c82d446752703bc627ae0ca49a4deba3a331c1912133e895e",
+        "size": 27346190
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-07",
+          "items": [
+            "Mission Map uses only Topo and Satellite layers"
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-07",
@@ -621,13 +637,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "3b9cda835b9790565f3da910338c066f58ebbb87b7c4ce9bf6cfe84c9d0a8881",
-        "size": 5050880
+        "sha256": "d48e35c08eaf2eec3195441e25b9518ca99e04f9355cb670e39fa1516fa3ec90",
+        "size": 5051392
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "13b4e7db103eabc92df2e3cd9d1f54cd27d74abea7199b2a51d1813bbb878baa",
-        "size": 696609
+        "sha256": "e8dba8ce1bb6a461a6367f077fbd5535403cadeb88675e42a8c8eb7674a28d6a",
+        "size": 696807
       }
     },
     "launcher": {

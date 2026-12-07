@@ -2117,7 +2117,7 @@ const TM = (function () {
         } catch (e) { return null; }
     }
     /* ---------- editor ---------- */
-    const TILES = [['Topo', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri'], ['Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri'], ['Street', 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', '© OpenStreetMap, © CARTO']];
+    const TILES = [['Topo', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri'], ['Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri']];
     const COLS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ffffff', '#111111'];
     function loadLeaflet(cb) {
         if (window.L && window.L.map) return cb();
@@ -2181,7 +2181,7 @@ const TM = (function () {
         }
         function foot() {
             const n = D.items.length, imp = D.items.filter(x => x.s).length;
-            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="lay">🗺 ${TILES[tIdx][0]}</button><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button><button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
+            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="lay">🗺 ${TILES[tIdx][0]}</button><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button>${o.onPrint ? '<button class="tme-b" data-a="prt" title="Save this map area as a printed paper map in your Paper Map folder">🖨 Print to paper map</button>' : ''}${o.me ? '<button class="tme-b" data-a="loc">📍 My position</button>' : ''}<button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
         }
         function draw() {
             if (!grp) return;
@@ -2251,7 +2251,9 @@ const TM = (function () {
             else if (tool === 'ln' || tool === 'ar') { draft = draft || []; draft.push(p); if (drLayer) map.removeLayer(drLayer); drLayer = (tool === 'ar' && draft.length > 2 ? L.polygon : L.polyline)(draft, { color: P.c, weight: 3, dashArray: '6 6', interactive: false }).addTo(map); pal(); }
             else if (tool === 'sel') { sel = null; pal(); }
         }
-        function layer(i) { tIdx = i; if (tl) map.removeLayer(tl); const T = TILES[i]; let fb = 0; tl = L.tileLayer(T[1], { maxZoom: 19, subdomains: 'abcd', attribution: '' }); tl.on('tileerror', () => { if (!fb) { fb = 1; if (i !== 2) { layer(2); } } }); tl.addTo(map); tl.bringToBack && tl.bringToBack(); }
+        let meDot = null;
+        function locate(go) { const p = o.me && o.me(); if (!p || !map) { if (go) { const ov = dlg('<b>No position</b><div class="tme-hint" style="margin:0">This device has no GPS fix. Use a GPS-capable device or set your location.</div><button class="tme-b" data-x>OK</button>'); } return; } if (meDot) map.removeLayer(meDot); meDot = L.circleMarker([p.lat, p.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1, interactive: false }).addTo(map); if (go) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 14)); }
+        function layer(i) { tIdx = i; if (tl) map.removeLayer(tl); const T = TILES[i]; tl = L.tileLayer(T[1], { maxZoom: 19, attribution: '' });  tl.addTo(map); tl.bringToBack && tl.bringToBack(); }
         function mount() {
             if (dead) return; const c = D.center || o.center || { lat: 40.758, lon: -73.9855, z: 12 };
             map = L.map(R('map'), { zoomControl: true, doubleClickZoom: true, attributionControl: false }).setView([c.lat, c.lon], c.z || 12);
@@ -2259,7 +2261,7 @@ const TM = (function () {
             const sr = document.createElement('div'); sr.className = 'tme-sr'; sr.innerHTML = '<input type="text" placeholder="Search place…"><button class="tme-b">Go</button>'; R('map').appendChild(sr); L.DomEvent.disableClickPropagation(sr);
             const go = () => { const v = sr.firstChild.value.trim(); if (!v) return; fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (j && j[0]) map.setView([+j[0].lat, +j[0].lon], 14); else sr.firstChild.value = 'Not found'; }).catch(() => { sr.firstChild.value = 'Search unavailable'; }); };
             sr.lastChild.onclick = go; sr.firstChild.addEventListener('keydown', e => { if (e.key === 'Enter') go(); e.stopPropagation(); });
-            setTool('sel'); foot(); draw(); setTimeout(() => map.invalidateSize(), 60);
+            setTool('sel'); foot(); draw(); locate(false); setTimeout(() => map.invalidateSize(), 60);
         }
         root.addEventListener('click', e => {
             const b = e.target.closest('button, [data-tool]'); if (!b || !root.contains(b)) return;
@@ -2272,7 +2274,7 @@ const TM = (function () {
             else if (a === 'del') { if (tg) { snap(); D.items = D.items.filter(x => x !== tg); sel = null; changed(); pal(); } }
             else if (a === 'fin') fin1(); else if (a === 'cnc') cancel();
             else if (a === 'lay') { layer((tIdx + 1) % TILES.length); foot(); }
-            else if (a === 'exp') exportDlg(); else if (a === 'imp') importDlg(); else if (a === 'clr') clearDlg();
+            else if (a === 'prt') { api.getDoc(); o.onPrint(api.getDoc(), map ? map.getBounds() : null); } else if (a === 'loc') locate(true); else if (a === 'exp') exportDlg(); else if (a === 'imp') importDlg(); else if (a === 'clr') clearDlg();
         });
         root.addEventListener('input', e => {
             const t = e.target, tg = (tool === 'sel' && sel) ? D.items.find(x => x.id === sel) : null;
