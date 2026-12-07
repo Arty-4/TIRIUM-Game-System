@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-06",
+      "items": [
+        "New Android body option in character creation (and the Operator File): benefits and drawbacks, extra skill with proficient weapons and a penalty with others, no Arts",
+        "Power-armor suits: R-Series Experimental, R-11 Assault, R-31 Heavy, Bastion Heavy Siege Frame and the unique Ironhide. Each locks the right slots, has its own durability and built-in helmet armor, and takes mounts",
+        "New suit mounts: armor plating, cargo mount, deployable arm shield, shoulder weapon gimbal (swaps with your primary)",
+        "GPNVG-18 now uses the quad-tube NVG icon; new icons for R-Series Experimental and Ironhide",
+        "Home page: a weapon sling now shows the slung weapon's icon and name"
+      ]
+    },
+    {
       "version": "1.5.3",
       "date": "2026-12-06",
       "items": [

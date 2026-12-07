@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.5.3",
+      "version": "1.6.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.0",
+          "date": "2026-12-06",
+          "items": [
+            "New Android body option in character creation (and the Operator File): benefits and drawbacks, extra skill with proficient weapons and a penalty with others, no Arts",
+            "Power-armor suits: R-Series Experimental, R-11 Assault, R-31 Heavy, Bastion Heavy Siege Frame and the unique Ironhide. Each locks the right slots, has its own durability and built-in helmet armor, and takes mounts",
+            "New suit mounts: armor plating, cargo mount, deployable arm shield, shoulder weapon gimbal (swaps with your primary)",
+            "GPNVG-18 now uses the quad-tube NVG icon; new icons for R-Series Experimental and Ironhide",
+            "Home page: a weapon sling now shows the slung weapon's icon and name"
+          ]
+        },
         {
           "version": "1.5.3",
           "date": "2026-12-06",
@@ -196,8 +207,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "f7588983616d6aba64db7f93e3c8a404359ee4dfdcee5938cd0b43bca6f700b8",
-        "size": 41699840
+        "sha256": "a10862c8c221d77f5e5cfd46b380fd594d9918f1b4b0bcd9acace235173753cb",
+        "size": 41750528
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -205,8 +216,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c826ab995c8852061cfa5998af957416b776600f162b3e68ef65cf44d69a04e0",
-        "size": 27131036
+        "sha256": "5cae128eecdc9c3a67111908e74af6cbeebcca46f7c6d3eb57ca2ef12d4afb3d",
+        "size": 27160086
       }
     },
     "dm": {
