@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.49",
+      "date": "2026-12-07",
+      "items": [
+        "Handheld GPS now opens inside a Garmin-style device body: status bar with bearing, time and coordinates, map in the screen, waypoint readout over the map."
+      ]
+    },
+    {
       "version": "1.6.48",
       "date": "2026-12-07",
       "items": [

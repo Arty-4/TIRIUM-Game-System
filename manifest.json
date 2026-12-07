@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.48",
+      "version": "1.6.49",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.49",
+          "date": "2026-12-07",
+          "items": [
+            "Handheld GPS now opens inside a Garmin-style device body: status bar with bearing, time and coordinates, map in the screen, waypoint readout over the map."
+          ]
+        },
         {
           "version": "1.6.48",
           "date": "2026-12-07",
@@ -559,8 +566,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a255ea65b24ea570aa71df1da10743e73aba87f578c28c3446fd0bc0f7353531",
-        "size": 42053120
+        "sha256": "ba7fc6a0a1db80ddbca472ce58800eece6518ed661efe24f9dffb23a6217eb7e",
+        "size": 42067968
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -568,8 +575,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7d07a080e283b4a0e2ea076f105d408cf670cc67497252fe13ff7be92a99d3df",
-        "size": 27191170
+        "sha256": "f79f5f89474d7435ce71b84b796d09cc22602d1210affbd2cd18ef8e6beaf078",
+        "size": 27202981
       }
     },
     "dm": {
