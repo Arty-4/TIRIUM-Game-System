@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.35",
+      "version": "1.6.36",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.36",
+          "date": "2026-12-07",
+          "items": [
+            "Added the S&S Precision PlateFrame (built-in triple mag pouch, side pouch and radio pouch grid, with its icon). Home page Sync Time, Pass Time and Traverse buttons now sit in one horizontal row under the watch and weather"
+          ]
+        },
         {
           "version": "1.6.35",
           "date": "2026-12-07",
@@ -467,8 +474,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "5b58887d407db84293eaba7ca2f7d301e0108f3b0ba9a8043e3f014d7cdb3c73",
-        "size": 41884672
+        "sha256": "4661bae289e6e498d54fb4c8446ebcc562b807a40a828b4146c4e47c87cfa062",
+        "size": 41898496
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -476,8 +483,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "072a97195539455cc758187e7d894b150ee0e873172c65f815897790e112c94a",
-        "size": 27115766
+        "sha256": "4e6feae77450254ca8f86741feb9906b9c970c6e6f0477b8078c01ec22e79ed7",
+        "size": 27126812
       }
     },
     "dm": {

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.36",
+      "date": "2026-12-07",
+      "items": [
+        "Added the S&S Precision PlateFrame (built-in triple mag pouch, side pouch and radio pouch grid, with its icon). Home page Sync Time, Pass Time and Traverse buttons now sit in one horizontal row under the watch and weather"
+      ]
+    },
+    {
       "version": "1.6.35",
       "date": "2026-12-07",
       "items": [
