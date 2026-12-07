@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.16",
+      "date": "2026-12-06",
+      "items": [
+        "Add Item now has a Qty box for preset items. Each copy is its own item, and a price is charged per item."
+      ]
+    },
+    {
       "version": "1.6.15",
       "date": "2026-12-06",
       "items": [

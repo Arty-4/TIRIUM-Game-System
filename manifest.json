@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.15",
+      "version": "1.6.16",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.16",
+          "date": "2026-12-06",
+          "items": [
+            "Add Item now has a Qty box for preset items. Each copy is its own item, and a price is charged per item."
+          ]
+        },
         {
           "version": "1.6.15",
           "date": "2026-12-06",
@@ -319,8 +326,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "56c249ece80af4162fe560fd3d8d55e7eb3535c848d5b41f2fab3ad1628062f5",
-        "size": 41782272
+        "sha256": "2f272260ff786de1376a1251debd6501e05662f4168013b7d1c6eabc701c0ed4",
+        "size": 41783296
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -328,8 +335,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2941cda2911b6f0e53e62a2ef528e48df61725806def651745dbfcb465f01705",
-        "size": 27169429
+        "sha256": "350e7ae9ed33051130efa78fa02198b8d1a82f43f5ac531dc654949158293366",
+        "size": 27168860
       }
     },
     "dm": {
