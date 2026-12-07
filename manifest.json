@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.23",
+      "version": "1.6.24",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.24",
+          "date": "2026-12-07",
+          "items": [
+            "Exosuits now cover every limb: arms and legs get half of your body armor (like the stomach) while the suit works. Armor by location is shown on the suit panel and the armor tooltip."
+          ]
+        },
         {
           "version": "1.6.23",
           "date": "2026-12-07",
@@ -376,8 +383,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "1803e5e3f5449a391930a06c69d9d9ef616c308b6bbbb8ce5369692c3a7e4158",
-        "size": 41815552
+        "sha256": "5e95d0aec942b228521fd28e0cebdfa902cd83bdfa21b83de43e01fa1d21ecaa",
+        "size": 41816064
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -385,8 +392,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "45ceb3875e431d72293b0268bdffac791c95bdfb03d7bad492df2b61e48fbdc1",
-        "size": 27191314
+        "sha256": "46d8a141321f12f8c18baf6de1b6153c69ff132afd043888d4e92f49ac29ecd7",
+        "size": 27191779
       }
     },
     "dm": {

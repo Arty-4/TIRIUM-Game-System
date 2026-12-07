@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.24",
+      "date": "2026-12-07",
+      "items": [
+        "Exosuits now cover every limb: arms and legs get half of your body armor (like the stomach) while the suit works. Armor by location is shown on the suit panel and the armor tooltip."
+      ]
+    },
+    {
       "version": "1.6.23",
       "date": "2026-12-07",
       "items": [
