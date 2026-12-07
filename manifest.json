@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.41",
+      "version": "1.6.42",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.42",
+          "date": "2026-12-07",
+          "items": [
+            "Handbook now lists every default unit up to 2026 in Part I (Default Units chapters), and the future events, 2030 changes and DM notes for each unit in Part II (Units: What Comes Next)"
+          ]
+        },
         {
           "version": "1.6.41",
           "date": "2026-12-07",
@@ -507,10 +514,11 @@
         "path": "dist/windows/TIRIUM Character Sheet.exe",
         "parts": [
           "dist/windows/TIRIUM Character Sheet.exe.part1",
-          "dist/windows/TIRIUM Character Sheet.exe.part2"
+          "dist/windows/TIRIUM Character Sheet.exe.part2",
+          "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f7a3143a0b16c6bc3ef3f96d3c31add4df3adf58b834d36401eeb5233bd67592",
-        "size": 41919488
+        "sha256": "1b1232c593e8c55fecad83338f0caea867af735ca60467ad2a21931d18230442",
+        "size": 41994240
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -518,8 +526,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2bcc577efbaeabeea05618eb98c8e018d9de7c4a2be30353bbf827c13cd021e2",
-        "size": 27143047
+        "sha256": "8b84c5e2d4423ef81ba5bae57636520de81462f0e58c6cc639ae79c697d25ec8",
+        "size": 27166218
       }
     },
     "dm": {
