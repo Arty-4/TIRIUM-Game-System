@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.55",
+      "version": "1.6.56",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.56",
+          "date": "2026-12-07",
+          "items": [
+            "Home page: weapon slings now look and work exactly like they do on the Equipment page (name, 1/1 count, weapon picture, Primary and Sidearm swap buttons)"
+          ]
+        },
         {
           "version": "1.6.55",
           "date": "2026-12-07",
@@ -618,7 +625,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a031a30f5fedc82f9470a479ff53391bbe581b10d6fb0a954a53f98001a89154",
+        "sha256": "f3c0f73281f6fa920641b866585297a1aa07256e4f6478ec7efde96e3ebcd9e1",
         "size": 42162688
       },
       "mac": {
@@ -627,8 +634,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ba78d31f2e72f0b898b141f4f8dd3cb2ed4d24e20ed76e1849b3aa04579484da",
-        "size": 27350776
+        "sha256": "153457efd2982ee934abd6fd599f5cb4f5f5477fa642c809940005c97d3f3233",
+        "size": 27350819
       }
     },
     "dm": {

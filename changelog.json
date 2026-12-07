@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.56",
+      "date": "2026-12-07",
+      "items": [
+        "Home page: weapon slings now look and work exactly like they do on the Equipment page (name, 1/1 count, weapon picture, Primary and Sidearm swap buttons)"
+      ]
+    },
+    {
       "version": "1.6.55",
       "date": "2026-12-07",
       "items": [
