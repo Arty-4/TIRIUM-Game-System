@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.6.53",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed the Characters window (and other popups) opening behind the sheet or leaving the Horizon background black",
+        "Every popup now opens above whatever is already open",
+        "Mission Map now starts by drawing an Area of Operations (AO); markers, exports and printed paper maps are limited to it",
+        "Printed paper maps show only the AO: no map outside it and no panning away"
+      ]
+    },
+    {
       "version": "1.6.52",
       "date": "2026-12-07",
       "items": [
@@ -582,6 +592,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.1.2",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map now starts by drawing an Area of Operations (AO); exports cover only that area"
+      ]
+    },
     {
       "version": "1.1.1",
       "date": "2026-12-07",

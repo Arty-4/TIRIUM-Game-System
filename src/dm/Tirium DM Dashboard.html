@@ -2106,14 +2106,31 @@ const TM = (function () {
         return null;
     }
     const clean0 = clean; clean = function (it) { const r = clean0(it); if (r && it.s) r.s = 1; return r; };
-    function encode(doc) { const j = JSON.stringify({ app: 'TIRMAP', v: 1, title: doc.title || '', notes: doc.notes || '', center: doc.center || null, items: doc.items || [] }); return 'TIRMAP1:' + btoa(unescape(encodeURIComponent(j))); }
+    function cleanAo(a) {
+        if (!a) return null; let n = Number(a.n), s = Number(a.s), e = Number(a.e), w = Number(a.w);
+        if (![n, s, e, w].every(isFinite)) return null; if (n < s) [n, s] = [s, n]; if (e < w) [e, w] = [w, e];
+        n = Math.min(84, n); s = Math.max(-84, s); e = Math.min(180, e); w = Math.max(-180, w);
+        if (n - s < 0.0005 || e - w < 0.0005 || n - s > 6 || e - w > 6) return null;
+        return { n: +n.toFixed(5), s: +s.toFixed(5), e: +e.toFixed(5), w: +w.toFixed(5) };
+    }
+    const inAo = (ao, la, lo) => !ao || (la <= ao.n && la >= ao.s && lo <= ao.e && lo >= ao.w);
+    function itemIn(ao, it) { if (!ao) return true; if (it.pts) return it.pts.some(p => inAo(ao, p[0], p[1])); return inAo(ao, it.lat, it.lon); }
+    function aoBounds(ao, pad) { const dy = (ao.n - ao.s) * (pad || 0), dx = (ao.e - ao.w) * (pad || 0); return L.latLngBounds([ao.s - dy, ao.w - dx], [ao.n + dy, ao.e + dx]); }
+    /* draw the AO outline with the world outside dimmed */
+    function aoLayer(group, ao, label) {
+        group.clearLayers(); if (!ao) return;
+        group.addLayer(L.polygon([[[-85, -180], [-85, 180], [85, 180], [85, -180]], [[ao.s, ao.w], [ao.s, ao.e], [ao.n, ao.e], [ao.n, ao.w]]], { stroke: false, fillColor: '#0b1218', fillOpacity: .5, interactive: false }));
+        group.addLayer(L.rectangle([[ao.s, ao.w], [ao.n, ao.e]], { color: '#f59e0b', weight: 3, fill: false, dashArray: '10 6', interactive: false }));
+        group.addLayer(L.marker([ao.n, ao.w], { icon: L.divIcon({ className: 'tm-ic', html: '<div class="tm-tx" style="color:#fbbf24;transform:translate(4px,4px);white-space:nowrap">AO' + (label ? ' · ' + esc(label) : '') + '</div>', iconSize: [10, 10], iconAnchor: [0, 0] }), interactive: false, keyboard: false }));
+    }
+    function encode(doc) { const j = JSON.stringify({ app: 'TIRMAP', v: 1, title: doc.title || '', notes: doc.notes || '', center: doc.center || null, ao: cleanAo(doc.ao), items: doc.items || [] }); return 'TIRMAP1:' + btoa(unescape(encodeURIComponent(j))); }
     function decode(txt) {
         try {
             let s = String(txt || '').trim(); const i = s.indexOf('TIRMAP1:'); let j;
             if (i >= 0) j = JSON.parse(decodeURIComponent(escape(atob(s.slice(i + 8).replace(/\s+/g, ''))))); else j = JSON.parse(s);
             if (!j || j.app !== 'TIRMAP' || !Array.isArray(j.items)) return null;
             const c = j.center && isFinite(Number(j.center.lat)) && isFinite(Number(j.center.lon)) ? { lat: Number(j.center.lat), lon: Number(j.center.lon), z: Math.max(2, Math.min(19, Number(j.center.z) || 13)) } : null;
-            return { title: String(j.title || '').slice(0, 80), notes: String(j.notes || '').slice(0, 2000), center: c, items: j.items.map(clean).filter(Boolean).slice(0, 600) };
+            const ao = cleanAo(j.ao); return { title: String(j.title || '').slice(0, 80), notes: String(j.notes || '').slice(0, 2000), center: c, ao, items: j.items.map(clean).filter(Boolean).filter(x => itemIn(ao, x)).slice(0, 600) };
         } catch (e) { return null; }
     }
     /* ---------- editor ---------- */
@@ -2145,16 +2162,16 @@ const TM = (function () {
     }
     function editor(host, o) {
         o = o || {}; css(); edCss();
-        const D = { title: '', notes: '', center: null, items: [] }, P = { aff: 'H', t: 'inf', sz: '', st: '', lb: '', c: '#ef4444', d: 0, w: 4, ar: 1 };
-        let tool = 'sel', sel = null, undo = [], draft = null, drLayer = null, tmp = null, map, grp, tl, tIdx = 0, dead = false, fin = null;
+        const D = { title: '', notes: '', center: null, ao: null, items: [] }, P = { aff: 'H', t: 'inf', sz: '', st: '', lb: '', c: '#ef4444', d: 0, w: 4, ar: 1 };
+        let aoGrp = null, tool = 'sel', sel = null, undo = [], draft = null, drLayer = null, tmp = null, map, grp, tl, tIdx = 0, dead = false, fin = null;
         const q = s => host.querySelector(s);
         host.innerHTML = '<div class="tme"><div class="tme-bar" data-r="bar"></div><div class="tme-pal" data-r="pal"></div><div class="tme-map" data-r="map"></div><div class="tme-foot" data-r="foot"></div></div>';
         const root = host.firstChild, R = n => root.querySelector('[data-r=' + n + ']');
-        const TOOLS = [['sel', '☝ Select'], ['mk', '◆ Marker'], ['mv', '➤ Move arrow'], ['ln', '〰 Route'], ['fh', '✎ Draw'], ['ar', '⬠ Area'], ['ci', '◯ Circle'], ['tx', 'T Text'], ['er', '✖ Erase']];
+        const TOOLS = [['ao', '▭ AO'], ['sel', '☝ Select'], ['mk', '◆ Marker'], ['mv', '➤ Move arrow'], ['ln', '〰 Route'], ['fh', '✎ Draw'], ['ar', '⬠ Area'], ['ci', '◯ Circle'], ['tx', 'T Text'], ['er', '✖ Erase']];
         const snap = () => { undo.push(JSON.stringify(D.items)); if (undo.length > 60) undo.shift(); };
         const changed = () => { draw(); foot(); if (o.onChange) { try { o.onChange(D); } catch (e) { } } };
         function setCenter() { if (map) { const c = map.getCenter(); D.center = { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom() }; } }
-        function bar() { R('bar').innerHTML = TOOLS.map(t => `<button class="tme-b${tool === t[0] ? ' on' : ''}" data-tool="${t[0]}">${t[1]}</button>`).join('') + '<button class="tme-b" data-a="undo">↶ Undo</button>'; }
+        function bar() { R('bar').innerHTML = TOOLS.map(t => `<button class="tme-b${tool === t[0] ? ' on' : ''}" data-tool="${t[0]}"${(!D.ao && t[0] !== 'ao') ? ' disabled style="opacity:.4;cursor:not-allowed"' : ''}>${t[1]}</button>`).join('') + '<button class="tme-b" data-a="undo">↶ Undo</button>'; }
         const sw = cur => COLS.map(c => `<button class="tme-sw${(cur || P.c) === c ? ' on' : ''}" data-col="${c}" style="background:${c}"></button>`).join('');
         function unitOpts(aff, cur) { const src = aff === 'P' ? POINTS : UNITS; return Object.keys(src).map(k => `<option value="${k}"${cur === k ? ' selected' : ''}>${esc(src[k])}</option>`).join(''); }
         function mkFields(src, tgt) {
@@ -2164,7 +2181,8 @@ const TM = (function () {
         }
         function pal() {
             const el = R('pal'); let h = '', it = tool === 'sel' && sel ? D.items.find(x => x.id === sel) : null;
-            if (tool === 'mk') h = mkFields(P);
+            if (tool === 'ao') h = D.ao ? `<span class="tme-hint" style="margin:0">Area of Operations is set. Everything you place, export and print is limited to it.</span><button class="tme-b dn" data-a="aoreset">Redraw AO…</button>` : '<span style="color:#fbbf24"><b>Step 1:</b> drag a box over your Area of Operations. Maps you export or print cover only this area.</span>';
+            else if (tool === 'mk') h = mkFields(P);
             else if (tool === 'mv') h = `<span class="tme-lab">Colour</span>${sw()}<span class="tme-lab">Width</span><select data-p="w">${[[4,'Thin'],[7,'Normal'],[11,'Bold']].map(x=>`<option value="${x[0]}"${P.w===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><label><input type="checkbox" data-p="d"${P.d ? ' checked' : ''}> Dashed</label><input type="text" data-p="lb" placeholder="Label" maxlength="40" value="${esc(P.lb)}" style="width:120px"><span class="tme-hint">Drag on the map from start to end.</span>`;
             else if (tool === 'ln') h = `<span class="tme-lab">Colour</span>${sw()}<label><input type="checkbox" data-p="d"${P.d ? ' checked' : ''}> Dashed</label><label><input type="checkbox" data-p="ar"${P.ar ? ' checked' : ''}> Arrowhead</label><input type="text" data-p="lb" placeholder="Label" maxlength="40" value="${esc(P.lb)}" style="width:120px"><span class="tme-hint">Click points; double-click or Finish to end.</span>`;
             else if (tool === 'fh') h = `<span class="tme-lab">Colour</span>${sw()}<span class="tme-lab">Pen</span><select data-p="w">${[[2,'Fine'],[4,'Medium'],[8,'Thick']].map(x=>`<option value="${x[0]}"${P.w===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><span class="tme-hint">Hold and drag to draw.</span>`;
@@ -2216,22 +2234,26 @@ const TM = (function () {
         }
         function cancel() { draft = null; if (drLayer) { map.removeLayer(drLayer); drLayer = null; } pal(); }
         function dragTool(ev) {
-            if (!['mv', 'fh', 'ci'].includes(tool) || ev.target.closest('.leaflet-control,.tme-sr') || (ev.button && ev.button !== 0)) return;
+            if (!['mv', 'fh', 'ci'].includes(tool) && !(tool === 'ao' && !D.ao) || ev.target.closest('.leaflet-control,.tme-sr') || (ev.button && ev.button !== 0)) return;
             const c = map.getContainer(), a = map.mouseEventToLatLng(ev), pts = [[a.lat, a.lng]]; ev.preventDefault();
             try { c.setPointerCapture(ev.pointerId); } catch (e) { }
-            const col = P.c;
+            const col = tool === 'ao' ? '#f59e0b' : P.c;
+            if (tool !== 'ao' && !inAo(D.ao, a.lat, a.lng)) { if (map) map.dragging.disable(); return; }
             const mv = e => {
                 const b = map.mouseEventToLatLng(e);
                 if (tool === 'fh') { const l = pts[pts.length - 1]; if (map.latLngToContainerPoint(b).distanceTo(map.latLngToContainerPoint(L.latLng(l))) > 2.5) pts.push([b.lat, b.lng]); }
                 else pts[1] = [b.lat, b.lng];
                 if (tmp) map.removeLayer(tmp);
+                if (tool === 'ao') { tmp = L.rectangle([[a.lat, a.lng], [b.lat, b.lng]], { color: col, weight: 3, fillOpacity: .1, interactive: false }); tmp.addTo(map); return; }
                 if (pts.length > 1) tmp = tool === 'ci' ? L.circle(a, { radius: a.distanceTo(b), color: col, weight: 3, fillOpacity: .15, interactive: false }) : L.polyline(pts, { color: col, weight: tool === 'mv' ? P.w : P.w, interactive: false });
                 if (tmp) tmp.addTo(map);
             };
             const up = e => {
                 c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); if (tmp) { map.removeLayer(tmp); tmp = null; }
                 try { c.releasePointerCapture(e.pointerId); } catch (x) { }
-                const b = map.mouseEventToLatLng(e);
+                let b = map.mouseEventToLatLng(e);
+                if (tool === 'ao') { const ao = cleanAo({ n: Math.max(a.lat, b.lat), s: Math.min(a.lat, b.lat), e: Math.max(a.lng, b.lng), w: Math.min(a.lng, b.lng) }); if (!ao) { pal(); const h = R('pal'); h.insertAdjacentHTML('beforeend', '<span style="color:#fca5a5;margin-left:8px">That box is too small or too large (max about 6° across). Try again.</span>'); return; } snap(); D.ao = ao; D.items = D.items.filter(x => itemIn(ao, x)); applyAo(true); bar(); changed(); setTool('sel'); return; }
+                if (D.ao) { b = L.latLng(Math.max(D.ao.s, Math.min(D.ao.n, b.lat)), Math.max(D.ao.w, Math.min(D.ao.e, b.lng))); pts.forEach(q => { q[0] = Math.max(D.ao.s, Math.min(D.ao.n, q[0])); q[1] = Math.max(D.ao.w, Math.min(D.ao.e, q[1])); }); }
                 if (tool === 'fh' && pts.length > 1) { snap(); D.items.push(clean({ k: 'fh', pts: pts.map(p => [+p[0].toFixed(6), +p[1].toFixed(6)]), c: col, w: P.w })); changed(); }
                 else if (tool === 'mv' && pts.length > 1 && map.latLngToContainerPoint(b).distanceTo(map.latLngToContainerPoint(a)) > 12) { snap(); D.items.push(clean({ k: 'mv', pts: [[a.lat, a.lng], [b.lat, b.lng]], c: col, w: P.w, d: P.d, lb: P.lb })); changed(); }
                 else if (tool === 'ci' && a.distanceTo(b) > 3) { snap(); D.items.push(clean({ k: 'ar', sh: 'c', lat: a.lat, lon: a.lng, r: a.distanceTo(b), c: col, d: P.d, lb: P.lb })); changed(); }
@@ -2239,17 +2261,24 @@ const TM = (function () {
             c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
         }
         function setTool(t) {
+            if (!D.ao) t = 'ao';
             cancel(); tool = t; if (t !== 'sel') sel = null; if (t === 'mv') P.w = 7; else if (t === 'fh') P.w = 4;
-            const dr = ['mv', 'fh', 'ci'].includes(t); R('map').classList.toggle('draw', dr || ['ln', 'ar', 'mk', 'tx'].includes(t));
+            const dr = ['mv', 'fh', 'ci'].includes(t) || (t === 'ao' && !D.ao); R('map').classList.toggle('draw', dr || ['ln', 'ar', 'mk', 'tx'].includes(t));
             if (map) { if (dr) map.dragging.disable(); else map.dragging.enable(); if (t === 'ln' || t === 'ar') map.doubleClickZoom.disable(); else map.doubleClickZoom.enable(); }
             bar(); pal(); draw();
         }
         function onClick(e) {
             const ll = e.latlng, p = [+ll.lat.toFixed(6), +ll.lng.toFixed(6)];
+            if (tool !== 'sel' && tool !== 'er' && !inAo(D.ao, p[0], p[1])) { const h = R('pal'); if (!h.querySelector('[data-oob]')) h.insertAdjacentHTML('beforeend', '<span data-oob style="color:#fca5a5;margin-left:8px">Outside the AO.</span>'); setTimeout(() => { const o = h.querySelector('[data-oob]'); if (o) o.remove(); }, 1500); return; }
             if (tool === 'mk') { snap(); const it = clean({ k: 'mk', aff: P.aff, t: P.t, sz: P.sz, st: P.st, lb: P.lb, lat: p[0], lon: p[1] }); D.items.push(it); changed(); }
             else if (tool === 'tx') { if (!P.lb.trim()) { pal(); return; } snap(); D.items.push(clean({ k: 'tx', lat: p[0], lon: p[1], tx: P.lb, c: P.c === '#111111' ? '#ffffff' : P.c })); changed(); }
             else if (tool === 'ln' || tool === 'ar') { draft = draft || []; draft.push(p); if (drLayer) map.removeLayer(drLayer); drLayer = (tool === 'ar' && draft.length > 2 ? L.polygon : L.polyline)(draft, { color: P.c, weight: 3, dashArray: '6 6', interactive: false }).addTo(map); pal(); }
             else if (tool === 'sel') { sel = null; pal(); }
+        }
+        function applyAo(fit) {
+            if (!map) return; if (!aoGrp) aoGrp = L.layerGroup().addTo(map); aoLayer(aoGrp, D.ao, D.title);
+            if (D.ao) { const bb = aoBounds(D.ao, 0.08); map.setMaxBounds(bb); map.setMinZoom(Math.max(2, map.getBoundsZoom(bb) - 1)); if (fit) map.fitBounds(aoBounds(D.ao, 0.02)); }
+            else { map.setMaxBounds(null); map.setMinZoom(0); }
         }
         let meDot = null;
         function locate(go) { const p = o.me && o.me(); if (!p || !map) { if (go) { const ov = dlg('<b>No position</b><div class="tme-hint" style="margin:0">This device has no GPS fix. Use a GPS-capable device or set your location.</div><button class="tme-b" data-x>OK</button>'); } return; } if (meDot) map.removeLayer(meDot); meDot = L.circleMarker([p.lat, p.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1, interactive: false }).addTo(map); if (go) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 14)); }
@@ -2261,7 +2290,7 @@ const TM = (function () {
             const sr = document.createElement('div'); sr.className = 'tme-sr'; sr.innerHTML = '<input type="text" placeholder="Search place…"><button class="tme-b">Go</button>'; R('map').appendChild(sr); L.DomEvent.disableClickPropagation(sr);
             const go = () => { const v = sr.firstChild.value.trim(); if (!v) return; fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (j && j[0]) map.setView([+j[0].lat, +j[0].lon], 14); else sr.firstChild.value = 'Not found'; }).catch(() => { sr.firstChild.value = 'Search unavailable'; }); };
             sr.lastChild.onclick = go; sr.firstChild.addEventListener('keydown', e => { if (e.key === 'Enter') go(); e.stopPropagation(); });
-            setTool('sel'); foot(); draw(); locate(false); setTimeout(() => map.invalidateSize(), 60);
+            applyAo(!!D.ao && !D.center); setTool('sel'); foot(); draw(); locate(false); setTimeout(() => map.invalidateSize(), 60);
         }
         root.addEventListener('click', e => {
             const b = e.target.closest('button, [data-tool]'); if (!b || !root.contains(b)) return;
@@ -2272,7 +2301,7 @@ const TM = (function () {
             const a = b.dataset.a; if (!a) return;
             if (a === 'undo') { if (undo.length) { D.items = JSON.parse(undo.pop()); sel = null; changed(); pal(); } }
             else if (a === 'del') { if (tg) { snap(); D.items = D.items.filter(x => x !== tg); sel = null; changed(); pal(); } }
-            else if (a === 'fin') fin1(); else if (a === 'cnc') cancel();
+            else if (a === 'aoreset') { snap(); D.ao = null; applyAo(); bar(); setTool('ao'); changed(); } else if (a === 'fin') fin1(); else if (a === 'cnc') cancel();
             else if (a === 'lay') { layer((tIdx + 1) % TILES.length); foot(); }
             else if (a === 'prt') { api.getDoc(); o.onPrint(api.getDoc(), map ? map.getBounds() : null); } else if (a === 'loc') locate(true); else if (a === 'exp') exportDlg(); else if (a === 'imp') importDlg(); else if (a === 'clr') clearDlg();
         });
@@ -2287,9 +2316,9 @@ const TM = (function () {
         const kd = e => { if (dead || !root.isConnected) return; if (e.target.matches('input,textarea,select')) return; if (e.key === 'Escape') { cancel(); } else if (e.key === 'Enter' && draft) fin1(); else if ((e.key === 'Delete' || e.key === 'Backspace') && sel && tool === 'sel') { const tg = D.items.find(x => x.id === sel); if (tg) { snap(); D.items = D.items.filter(x => x !== tg); sel = null; changed(); pal(); } } else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); root.querySelector('[data-a=undo]').click(); } };
         document.addEventListener('keydown', kd);
         const api = {
-            getDoc() { setCenter(); return { title: D.title, notes: D.notes, center: D.center, items: D.items.slice() }; },
-            setDoc(d) { d = d || {}; D.title = d.title || ''; D.notes = d.notes || ''; D.center = d.center || null; D.items = (d.items || []).map(clean).filter(Boolean); undo = []; sel = null; if (map && D.center) map.setView([D.center.lat, D.center.lon], D.center.z || 12); foot(); draw(); pal(); },
-            merge(d, replace) { snap(); if (replace) { D.items = []; D.title = d.title || D.title; } const ids = new Set(D.items.map(x => x.id)); d.items.forEach(it => { const n = Object.assign({}, it, { s: 1 }); if (ids.has(n.id)) n.id = uid(); D.items.push(n); }); if (d.notes && !D.notes) D.notes = d.notes; if (d.center && map) map.setView([d.center.lat, d.center.lon], d.center.z || 12); changed(); pal(); },
+            getDoc() { setCenter(); return { title: D.title, notes: D.notes, center: D.center, ao: D.ao, items: D.items.slice() }; },
+            setDoc(d) { d = d || {}; D.ao = cleanAo(d.ao); D.title = d.title || ''; D.notes = d.notes || ''; D.center = d.center || null; D.items = (d.items || []).map(clean).filter(Boolean); undo = []; sel = null; if (map) { applyAo(true); if (!D.ao && D.center) map.setView([D.center.lat, D.center.lon], D.center.z || 12); } bar(); setTool(tool); foot(); draw(); pal(); },
+            merge(d, replace) { snap(); if (replace) { D.items = []; D.title = d.title || D.title; D.ao = null; } if (d.ao) { const a = D.ao; D.ao = a ? cleanAo({ n: Math.max(a.n, d.ao.n), s: Math.min(a.s, d.ao.s), e: Math.max(a.e, d.ao.e), w: Math.min(a.w, d.ao.w) }) || d.ao : d.ao; applyAo(false); bar(); } const ids = new Set(D.items.map(x => x.id)); d.items.forEach(it => { const n = Object.assign({}, it, { s: 1 }); if (ids.has(n.id)) n.id = uid(); D.items.push(n); }); if (d.notes && !D.notes) D.notes = d.notes; if (map) { if (D.ao) map.fitBounds(aoBounds(D.ao, 0.02)); else if (d.center) map.setView([d.center.lat, d.center.lon], d.center.z || 12); } setTool(tool); changed(); pal(); },
             clear(w) { snap(); D.items = D.items.filter(x => w === 'all' ? false : w === 'imp' ? !x.s : !!x.s); sel = null; changed(); pal(); },
             invalidate() { if (map) map.invalidateSize(); }, get map() { return map; }, destroy() { dead = true; document.removeEventListener('keydown', kd); try { if (map) map.remove(); } catch (e) { } host.innerHTML = ''; }
         };
@@ -2297,7 +2326,7 @@ const TM = (function () {
         loadLeaflet(err => { if (err) { R('map').innerHTML = '<div style="padding:20px">The map library could not be loaded (internet needed).</div>'; return; } mount(); });
         return api;
     }
-    return { AFF, UNITS, POINTS, SIZES, uid, esc, svg, mkIcon, render, clean: it => clean(it), encode, decode, nameOf, tag, css, editor, loadLeaflet, bearing };
+    return { AFF, UNITS, POINTS, SIZES, uid, esc, svg, mkIcon, render, clean: it => clean(it), cleanAo, inAo, itemIn, aoBounds, aoLayer, encode, decode, nameOf, tag, css, editor, loadLeaflet, bearing };
 })();
 
 /* ===================== UI ===================== */
@@ -2328,8 +2357,8 @@ function render() {
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
 }
 function mountMission() {
-    if (!S.mission) S.mission = { title: '', notes: '', center: null, items: [] };
-    V.ed = TM.editor($('#tm-host'), { doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, items: d.items }; save(); } });
+    if (!S.mission) S.mission = { title: '', notes: '', center: null, ao: null, items: [] };
+    V.ed = TM.editor($('#tm-host'), { doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, ao: d.ao, items: d.items }; save(); } });
 }
 function menuView() {
     const q = (V.filter || '').toLowerCase(), list = S.squads.filter(s => !q || (s.name + ' ' + (s.typeName || '') + ' ' + (s.faction || '')).toLowerCase().includes(q));

@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.52",
+      "version": "1.6.53",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.53",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed the Characters window (and other popups) opening behind the sheet or leaving the Horizon background black",
+            "Every popup now opens above whatever is already open",
+            "Mission Map now starts by drawing an Area of Operations (AO); markers, exports and printed paper maps are limited to it",
+            "Printed paper maps show only the AO: no map outside it and no panning away"
+          ]
+        },
         {
           "version": "1.6.52",
           "date": "2026-12-07",
@@ -594,8 +604,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f4959ad625238bab0e0b988af4fded0accc97a8bec78cc9d12383911a1d5af20",
-        "size": 42140672
+        "sha256": "7752ac3bf66c1f08cc355484d95b851c33bec593c5f1a1c0bc311dd8ae132755",
+        "size": 42147840
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -603,15 +613,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "489131f56606e76c82d446752703bc627ae0ca49a4deba3a331c1912133e895e",
-        "size": 27346190
+        "sha256": "429efe96726baf8045b60402855fb8a97f1cdac6ec76e8aebe23fef2b144d469",
+        "size": 27349644
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-07",
+          "items": [
+            "Mission Map now starts by drawing an Area of Operations (AO); exports cover only that area"
+          ]
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-07",
@@ -637,13 +654,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "d48e35c08eaf2eec3195441e25b9518ca99e04f9355cb670e39fa1516fa3ec90",
-        "size": 5051392
+        "sha256": "420a5c1cb04e51f4e6246be2703d08ad4476f9915dac3dcdeaa68500549af109",
+        "size": 5056512
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "e8dba8ce1bb6a461a6367f077fbd5535403cadeb88675e42a8c8eb7674a28d6a",
-        "size": 696807
+        "sha256": "c0ebb0742d5e910ef92491b690c991aa8ec3d052f5e8ae3a7b9af8b809bcc8e9",
+        "size": 698222
       }
     },
     "launcher": {
