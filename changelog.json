@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.11",
+      "date": "2026-12-06",
+      "items": [
+        "HUD overlay for suits, helmets and visors with a HUD. Sits behind the sheet and in front of night vision. Thin edge bars in a small window, side panels with vitals, readings, locations and alerts in a wide one. Settings are under Display."
+      ]
+    },
+    {
       "version": "1.6.10",
       "date": "2026-12-06",
       "items": [

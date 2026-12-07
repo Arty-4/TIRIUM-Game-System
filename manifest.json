@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.10",
+      "version": "1.6.11",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.11",
+          "date": "2026-12-06",
+          "items": [
+            "HUD overlay for suits, helmets and visors with a HUD. Sits behind the sheet and in front of night vision. Thin edge bars in a small window, side panels with vitals, readings, locations and alerts in a wide one. Settings are under Display."
+          ]
+        },
         {
           "version": "1.6.10",
           "date": "2026-12-06",
@@ -284,8 +291,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "534a2a907042e4c1a13a17ce8802c865914f70c44321d16a77db3bfd6ced532f",
-        "size": 41763328
+        "sha256": "d976c7623d7e30063e1d1cfcc3cd99487ed81317fe9cc1f66628ac516c248148",
+        "size": 41779200
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -293,8 +300,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "daeaa98e727b51cf59759b672be69adb5d8a6ff0c44857886ae54cecef2a96c4",
-        "size": 27162939
+        "sha256": "a0e1eeb48b5cca1d9596ec33bf8798417fe20f19d102fc95e6d200104e495bb3",
+        "size": 27168579
       }
     },
     "dm": {
