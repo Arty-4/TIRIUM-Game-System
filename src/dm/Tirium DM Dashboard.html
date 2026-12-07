@@ -33,6 +33,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .linkbtn{background:none;border:0;color:var(--text-muted);font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:2px 0;text-decoration:underline dotted}
 .linkbtn:hover{color:var(--accent-amber)}
 main{padding:14px;max-width:1600px;margin:0 auto}
+main.wide{max-width:none;padding:8px 10px}#tm-host{height:calc(100vh - 78px);min-height:420px}
 /* banners and cards */
 .banner{background:linear-gradient(90deg,#262f38,#1e252c);border:1px solid var(--border-bright);font:700 .85rem 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.45rem .75rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .panel{background:var(--cell-bg);border:1px solid var(--border-color);box-shadow:0 4px 12px rgba(0,0,0,.35);margin-bottom:12px}
@@ -1977,6 +1978,326 @@ function nextRound() {
     logLine('Round ' + S.round + ' begins. ' + (notes.length ? notes.join(' | ') : 'No changes from the medical tick.')); save(); return notes;
 }
 
+/* ===== TACMAP: NATO-style map markers shared by the DM Dashboard and the character sheet ===== */
+const TM = (function () {
+    const AFF = { F: ['Friendly', '#80e0ff'], H: ['Hostile', '#ff8080'], N: ['Neutral / GREENFOR', '#aaffaa'], U: ['Unknown', '#ffff80'], C: ['Civilian', '#e0b0ff'] };
+    const UNITS = { inf: 'Infantry', mech: 'Mech infantry', armor: 'Armor', recon: 'Recon', arty: 'Artillery', mortar: 'Mortar', at: 'Anti-tank', ad: 'Air defense', eng: 'Engineer', med: 'Medical', hq: 'Headquarters', sniper: 'Sniper', sof: 'Special forces', uav: 'Drone / UAV', helo: 'Helicopter', air: 'Aircraft', veh: 'Vehicle', boat: 'Boat', sup: 'Supply', civ: 'Civilians', inf2: 'Infected', pos: 'Position' };
+    const POINTS = { obj: 'Objective', rally: 'Rally point', lz: 'Landing zone', exfil: 'Extraction', op: 'Observation post', cp: 'Checkpoint', ied: 'IED / mines', haz: 'Hazard', poi: 'Point of interest', start: 'Start / insertion' };
+    const SIZES = { '': 'None', team: 'Team', squad: 'Squad', section: 'Section', plt: 'Platoon', coy: 'Company', bn: 'Battalion' };
+    const uid = () => 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    function frame(aff, plan) {
+        const fill = (AFF[aff] || AFF.U)[1], st = `fill="${fill}" stroke="#111" stroke-width="3"${plan ? ' stroke-dasharray="7 5"' : ''}`;
+        if (aff === 'F') return `<rect x="15" y="28" width="70" height="44" ${st}/>`;
+        if (aff === 'H') return `<polygon points="50,8 92,50 50,92 8,50" ${st}/>`;
+        if (aff === 'N') return `<rect x="20" y="20" width="60" height="60" ${st}/>`;
+        if (aff === 'C') return `<rect x="20" y="20" width="60" height="60" rx="14" ${st}/>`;
+        return `<path d="M30 40 A20 20 0 0 1 70 40 A20 20 0 0 1 70 60 A20 20 0 0 1 30 60 A20 20 0 0 1 30 40Z" ${st}/>`;
+    }
+    function glyph(t) {
+        const S = 'stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"', T = (s, fs) => `<text x="50" y="${50 + (fs || 13) * .36}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${fs || 13}" fill="#111">${s}</text>`;
+        switch (t) {
+            case 'inf': return `<path d="M30 40L70 60M30 60L70 40" ${S}/>`;
+            case 'mech': return `<ellipse cx="50" cy="50" rx="17" ry="9" ${S}/><path d="M36 44L64 56M36 56L64 44" ${S}/>`;
+            case 'armor': return `<ellipse cx="50" cy="50" rx="17" ry="9" ${S}/>`;
+            case 'recon': return `<path d="M30 62L70 38" ${S}/>`;
+            case 'arty': return `<circle cx="50" cy="50" r="6" fill="#111"/>`;
+            case 'mortar': return `<circle cx="50" cy="54" r="5" fill="#111"/><path d="M50 49V36" ${S}/>`;
+            case 'at': return `<path d="M36 60L50 38L64 60" ${S}/>`;
+            case 'ad': return `<path d="M34 58A16 16 0 0 1 66 58" ${S}/>`;
+            case 'eng': return `<path d="M36 42V56H64V42" ${S}/>`;
+            case 'med': return `<path d="M40 50H60M50 40V60" stroke="#111" stroke-width="6" fill="none"/>`;
+            case 'hq': return `<path d="M34 50H66" ${S}/>`;
+            case 'sniper': return T('SN', 14);
+            case 'sof': return T('SOF', 12);
+            case 'uav': return T('UAV', 12);
+            case 'helo': return T('RW', 14);
+            case 'air': return T('FW', 14);
+            case 'veh': return `<circle cx="50" cy="50" r="9" ${S}/>`;
+            case 'boat': return T('BT', 14);
+            case 'sup': return T('S', 16);
+            case 'civ': return T('CIV', 12);
+            case 'inf2': return T('☣', 20);
+            default: return `<circle cx="50" cy="50" r="4" fill="#111"/>`;
+        }
+    }
+    function pointSvg(t, plan) {
+        const ring = (c, inner) => `<circle cx="50" cy="50" r="30" fill="${c}" stroke="#111" stroke-width="3"${plan ? ' stroke-dasharray="7 5"' : ''}/>${inner}`;
+        const T = (s, fs, col) => `<text x="50" y="${50 + fs * .36}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="${fs}" fill="${col || '#111'}">${s}</text>`;
+        switch (t) {
+            case 'obj': return `<polygon points="50,12 60,38 88,38 66,56 74,84 50,68 26,84 34,56 12,38 40,38" fill="#fbbf24" stroke="#111" stroke-width="3" stroke-linejoin="round"${plan ? ' stroke-dasharray="7 5"' : ''}/>`;
+            case 'rally': return ring('#86efac', T('RP', 22));
+            case 'lz': return ring('#fde68a', T('LZ', 22));
+            case 'exfil': return ring('#fdba74', T('EX', 22));
+            case 'start': return ring('#93c5fd', T('IN', 22));
+            case 'op': return `<polygon points="50,12 90,84 10,84" fill="#bae6fd" stroke="#111" stroke-width="3" stroke-linejoin="round"/>` + T('OP', 20).replace('y="' + (50 + 20 * .36) + '"', 'y="72"');
+            case 'cp': return `<polygon points="50,8 92,50 50,92 8,50" fill="#e5e7eb" stroke="#111" stroke-width="3"/>` + T('CP', 20);
+            case 'ied': return `<polygon points="50,8 92,50 50,92 8,50" fill="#ef4444" stroke="#111" stroke-width="3"/>` + T('IED', 18, '#fff');
+            case 'haz': return `<polygon points="50,10 92,86 8,86" fill="#facc15" stroke="#111" stroke-width="3" stroke-linejoin="round"/>` + T('!', 34).replace('y="' + (50 + 34 * .36) + '"', 'y="76"');
+            default: return `<path d="M50 90C30 62 22 50 22 36A28 28 0 0 1 78 36C78 50 70 62 50 90Z" fill="#f472b6" stroke="#111" stroke-width="3"/><circle cx="50" cy="36" r="9" fill="#fff" stroke="#111" stroke-width="2"/>`;
+        }
+    }
+    function svg(it, px) {
+        px = px || 44; const plan = it.st === 'plan', dead = it.st === 'dead';
+        let body;
+        if (it.aff === 'P') body = pointSvg(it.t, plan);
+        else {
+            body = frame(it.aff, plan) + glyph(it.t);
+            if (it.t === 'hq') body += it.aff === 'H' ? '<path d="M30 70V96" stroke="#111" stroke-width="3"/>' : `<path d="M${it.aff === 'F' ? 15 : 20} ${it.aff === 'F' ? 72 : 80}V98" stroke="#111" stroke-width="3"/>`;
+        }
+        const ech = { team: '<circle cx="50" cy="8" r="4" fill="none" stroke="#111" stroke-width="2.5"/>', squad: '<circle cx="50" cy="8" r="3.5" fill="#111"/>', section: '<circle cx="42" cy="8" r="3.5" fill="#111"/><circle cx="58" cy="8" r="3.5" fill="#111"/>', plt: '<circle cx="36" cy="8" r="3.5" fill="#111"/><circle cx="50" cy="8" r="3.5" fill="#111"/><circle cx="64" cy="8" r="3.5" fill="#111"/>', coy: '<path d="M50 2V14" stroke="#111" stroke-width="3"/>', bn: '<path d="M44 2V14M56 2V14" stroke="#111" stroke-width="3"/>' }[it.sz || ''] || '';
+        const x = dead ? '<path d="M14 14L86 86M86 14L14 86" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>' : '';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${px}" height="${px}" style="overflow:visible">${body}${ech}${x}</svg>`;
+    }
+    function nameOf(it) { return (it.aff === 'P' ? POINTS[it.t] : UNITS[it.t]) || 'Marker'; }
+    function tag(it) { return (it.aff === 'P' ? '' : (AFF[it.aff] || AFF.U)[0] + ' ') + nameOf(it); }
+    function mkIcon(it, px) {
+        px = px || 44;
+        const lb = it.lb ? `<span class="tm-lb">${esc(it.lb)}</span>` : '';
+        return L.divIcon({ className: 'tm-ic', html: `<div class="tm-mk" style="width:${px}px;height:${px}px">${svg(it, px)}${lb}</div>`, iconSize: [px, px], iconAnchor: [px / 2, px / 2] });
+    }
+    function arrowIcon(c, ang) { return L.divIcon({ className: 'tm-ic', html: `<div style="width:22px;height:22px;transform:rotate(${ang}deg)"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M3 4L19 11L3 18L7 11Z" fill="${c}" stroke="#111" stroke-width="1.2"/></svg></div>`, iconSize: [22, 22], iconAnchor: [11, 11] }); }
+    function bearing(a, b) { const r = Math.PI / 180, y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r), x = Math.cos(a[0] * r) * Math.sin(b[0] * r) - Math.sin(a[0] * r) * Math.cos(b[0] * r) * Math.cos((b[1] - a[1]) * r); return (Math.atan2(y, x) / r + 360) % 360; }
+    function css() {
+        if (document.getElementById('tm-css')) return;
+        const s = document.createElement('style'); s.id = 'tm-css';
+        s.textContent = '.tm-ic{background:none;border:0}.tm-mk{position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.tm-lb{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px;white-space:nowrap;font:700 12px Arial,sans-serif;color:#fff;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;pointer-events:none}.tm-tx{font:700 14px Arial,sans-serif;white-space:nowrap;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000}.tm-lock{opacity:.97}';
+        document.head.appendChild(s);
+    }
+    /* draw items into a Leaflet layer group; opts.click(item, layer, latlng) is called when something is clicked */
+    function render(group, items, opts) {
+        opts = opts || {}; css(); group.clearLayers(); const IA = opts.noint ? { interactive: false } : {};
+        (items || []).forEach(it => {
+            let lay = null;
+            if (it.k === 'mk') {
+                lay = L.marker([it.lat, it.lon], { icon: mkIcon(it, it.px || 44), draggable: !!opts.drag, keyboard: false, interactive: !opts.noint, zIndexOffset: it.aff === 'P' ? 200 : 100 }); group.addLayer(lay);
+                if (opts.drag) lay.on('dragend', () => { const p = lay.getLatLng(); it.lat = +p.lat.toFixed(6); it.lon = +p.lng.toFixed(6); if (opts.moved) opts.moved(it); });
+            } else if (it.k === 'tx') {
+                lay = L.marker([it.lat, it.lon], { icon: L.divIcon({ className: 'tm-ic', html: `<div class="tm-tx" style="color:${esc(it.c || '#fde047')}">${esc(it.tx)}</div>`, iconSize: [10, 10], iconAnchor: [0, 8] }), draggable: !!opts.drag, keyboard: false, interactive: !opts.noint }); group.addLayer(lay);
+                if (opts.drag) lay.on('dragend', () => { const p = lay.getLatLng(); it.lat = +p.lat.toFixed(6); it.lon = +p.lng.toFixed(6); if (opts.moved) opts.moved(it); });
+            } else if (it.k === 'ln' && it.pts && it.pts.length > 1) {
+                lay = L.polyline(it.pts, Object.assign({ color: it.c || '#ef4444', weight: 4, dashArray: it.d ? '10 8' : null, opacity: .95 }, IA)); group.addLayer(lay);
+                if (it.ar) { const a = it.pts[it.pts.length - 2], b = it.pts[it.pts.length - 1]; const ar = L.marker(b, { icon: arrowIcon(it.c || '#ef4444', bearing(a, b) - 90), interactive: false, keyboard: false }); group.addLayer(ar); }
+                if (it.lb) { const m = it.pts[Math.floor(it.pts.length / 2)]; group.addLayer(L.marker(m, { icon: L.divIcon({ className: 'tm-ic', html: `<div class="tm-tx" style="color:#fff">${esc(it.lb)}</div>`, iconSize: [10, 10], iconAnchor: [-4, 18] }), interactive: false, keyboard: false })); }
+            } else if (it.k === 'fh' && it.pts && it.pts.length > 1) {
+                lay = L.polyline(it.pts, Object.assign({ color: it.c || '#ef4444', weight: it.w || 3, opacity: .95, lineCap: 'round', lineJoin: 'round', smoothFactor: 1 }, IA)); group.addLayer(lay);
+            } else if (it.k === 'mv' && it.pts && it.pts.length > 1) {
+                const a = it.pts[0], b = it.pts[1], w = it.w || 7, c = it.c || '#ef4444', ang = bearing(a, b);
+                lay = L.polyline([a, b], Object.assign({ color: c, weight: w, opacity: .92, lineCap: 'butt', dashArray: it.d ? '14 10' : null }, IA)); group.addLayer(lay);
+                const hd = L.marker(b, { icon: L.divIcon({ className: 'tm-ic', html: `<div style="width:${w * 3.2}px;height:${w * 3.2}px;transform:rotate(${ang - 90}deg)"><svg viewBox="0 0 22 22" width="100%" height="100%" style="overflow:visible"><path d="M1 2L21 11L1 20L5 11Z" fill="${c}" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>`, iconSize: [w * 3.2, w * 3.2], iconAnchor: [w * 1.6, w * 1.6] }), interactive: false, keyboard: false }); group.addLayer(hd);
+                if (it.lb) group.addLayer(L.marker([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], { icon: L.divIcon({ className: 'tm-ic', html: `<div class="tm-tx" style="color:#fff;transform:translate(-50%,-130%)">${esc(it.lb)}</div>`, iconSize: [10, 10], iconAnchor: [0, 0] }), interactive: false, keyboard: false }));
+            } else if (it.k === 'ar') {
+                const o = { color: it.c || '#f59e0b', weight: 3, fillColor: it.c || '#f59e0b', fillOpacity: .2, dashArray: it.d ? '10 8' : null };
+                if (it.sh === 'c' && it.lat != null) lay = L.circle([it.lat, it.lon], Object.assign({ radius: it.r || 100 }, o, IA)); else if (it.pts && it.pts.length > 2) lay = L.polygon(it.pts, Object.assign({}, o, IA));
+                if (lay) { group.addLayer(lay); if (it.lb) { const c = lay.getBounds().getCenter(); group.addLayer(L.marker(c, { icon: L.divIcon({ className: 'tm-ic', html: `<div class="tm-tx" style="color:#fff;transform:translate(-50%,-50%)">${esc(it.lb)}</div>`, iconSize: [10, 10], iconAnchor: [0, 0] }), interactive: false, keyboard: false })); } }
+            }
+            if (lay && opts.click) lay.on('click', ev => { if (ev.originalEvent) L.DomEvent.stopPropagation(ev); opts.click(it, lay, ev.latlng); });
+        });
+    }
+    function clean(it) {
+        if (!it || typeof it !== 'object') return null; const n = x => Number(x), ok = (a, b) => isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180, str = (s, m) => String(s == null ? '' : s).slice(0, m || 80), col = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '';
+        const id = str(it.id, 24) || uid();
+        if (it.k === 'mk') { if (!ok(n(it.lat), n(it.lon))) return null; return { id, k: 'mk', aff: (AFF[it.aff] || it.aff === 'P') ? it.aff : 'U', t: str(it.t, 10) || 'pos', sz: SIZES[it.sz] != null ? it.sz : '', lat: n(it.lat), lon: n(it.lon), lb: str(it.lb, 40), nt: str(it.nt, 400), st: ['plan', 'dead'].indexOf(it.st) >= 0 ? it.st : '', px: Math.max(28, Math.min(80, n(it.px) || 44)) }; }
+        if (it.k === 'tx') { if (!ok(n(it.lat), n(it.lon))) return null; return { id, k: 'tx', lat: n(it.lat), lon: n(it.lon), tx: str(it.tx, 120), c: col(it.c) }; }
+        if (it.k === 'ln') { const p = (it.pts || []).slice(0, 200).map(q => [n(q[0]), n(q[1])]).filter(q => ok(q[0], q[1])); if (p.length < 2) return null; return { id, k: 'ln', pts: p, c: col(it.c) || '#ef4444', d: it.d ? 1 : 0, ar: it.ar ? 1 : 0, lb: str(it.lb, 40) }; }
+        if (it.k === 'ar') { if (it.sh === 'c') { if (!ok(n(it.lat), n(it.lon))) return null; return { id, k: 'ar', sh: 'c', lat: n(it.lat), lon: n(it.lon), r: Math.max(5, Math.min(200000, n(it.r) || 100)), c: col(it.c) || '#f59e0b', d: it.d ? 1 : 0, lb: str(it.lb, 40) }; } const p = (it.pts || []).slice(0, 200).map(q => [n(q[0]), n(q[1])]).filter(q => ok(q[0], q[1])); if (p.length < 3) return null; return { id, k: 'ar', sh: 'p', pts: p, c: col(it.c) || '#f59e0b', d: it.d ? 1 : 0, lb: str(it.lb, 40) }; }
+        if (it.k === 'fh') { const p = (it.pts || []).slice(0, 600).map(q => [n(q[0]), n(q[1])]).filter(q => ok(q[0], q[1])); if (p.length < 2) return null; return { id, k: 'fh', pts: p, c: col(it.c) || '#ef4444', w: Math.max(1, Math.min(14, n(it.w) || 3)) }; }
+        if (it.k === 'mv') { const p = (it.pts || []).slice(0, 2).map(q => [n(q[0]), n(q[1])]).filter(q => ok(q[0], q[1])); if (p.length < 2) return null; return { id, k: 'mv', pts: p, c: col(it.c) || '#ef4444', w: Math.max(3, Math.min(16, n(it.w) || 7)), d: it.d ? 1 : 0, lb: str(it.lb, 40) }; }
+        return null;
+    }
+    const clean0 = clean; clean = function (it) { const r = clean0(it); if (r && it.s) r.s = 1; return r; };
+    function encode(doc) { const j = JSON.stringify({ app: 'TIRMAP', v: 1, title: doc.title || '', notes: doc.notes || '', center: doc.center || null, items: doc.items || [] }); return 'TIRMAP1:' + btoa(unescape(encodeURIComponent(j))); }
+    function decode(txt) {
+        try {
+            let s = String(txt || '').trim(); const i = s.indexOf('TIRMAP1:'); let j;
+            if (i >= 0) j = JSON.parse(decodeURIComponent(escape(atob(s.slice(i + 8).replace(/\s+/g, ''))))); else j = JSON.parse(s);
+            if (!j || j.app !== 'TIRMAP' || !Array.isArray(j.items)) return null;
+            const c = j.center && isFinite(Number(j.center.lat)) && isFinite(Number(j.center.lon)) ? { lat: Number(j.center.lat), lon: Number(j.center.lon), z: Math.max(2, Math.min(19, Number(j.center.z) || 13)) } : null;
+            return { title: String(j.title || '').slice(0, 80), notes: String(j.notes || '').slice(0, 2000), center: c, items: j.items.map(clean).filter(Boolean).slice(0, 600) };
+        } catch (e) { return null; }
+    }
+    /* ---------- editor ---------- */
+    const TILES = [['Topo', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri'], ['Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Tiles © Esri'], ['Street', 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', '© OpenStreetMap, © CARTO']];
+    const COLS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ffffff', '#111111'];
+    function loadLeaflet(cb) {
+        if (window.L && window.L.map) return cb();
+        if (!document.getElementById('tm-lf-css')) { const l = document.createElement('link'); l.id = 'tm-lf-css'; l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; document.head.appendChild(l); }
+        let s = document.getElementById('tm-lf-js');
+        if (!s) { s = document.createElement('script'); s.id = 'tm-lf-js'; s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'; document.head.appendChild(s); }
+        const w = () => { if (window.L && window.L.map) cb(); else setTimeout(w, 80); }; s.addEventListener('error', () => cb(new Error('Leaflet failed to load'))); w();
+    }
+    function edCss() {
+        if (document.getElementById('tme-css')) return;
+        const s = document.createElement('style'); s.id = 'tme-css';
+        s.textContent = `.tme{position:relative;display:flex;flex-direction:column;height:100%;min-height:360px;background:#10151a;color:#dbe4ec;font:13px/1.35 system-ui,Segoe UI,Arial,sans-serif;border-radius:6px;overflow:hidden}
+.tme *{box-sizing:border-box}.tme button,.tme select,.tme input,.tme textarea{font:inherit;color:inherit}
+.tme-bar,.tme-pal,.tme-foot{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 6px;background:#161d24;border-bottom:1px solid #243039}
+.tme-foot{border-bottom:0;border-top:1px solid #243039}.tme-pal{background:#121920;min-height:38px}
+.tme-b{background:#1f2933;border:1px solid #33424f;border-radius:4px;padding:4px 8px;cursor:pointer;white-space:nowrap}.tme-b:hover{background:#2a3744}.tme-b.on{background:var(--tme-ac,#0e7490);border-color:var(--tme-ac,#22d3ee);color:#fff}.tme-b.dn{border-color:#7f1d1d;color:#fca5a5}
+.tme-map{flex:1;min-height:200px;position:relative;background:#cfd8d0}.tme-map.draw{touch-action:none;cursor:crosshair}.tme-map.draw .leaflet-container{cursor:crosshair}
+.tme input[type=text],.tme select,.tme textarea{background:#0c1116;border:1px solid #33424f;border-radius:4px;padding:3px 6px}
+.tme-sw{width:20px;height:20px;border-radius:50%;border:2px solid #0008;cursor:pointer;padding:0}.tme-sw.on{outline:2px solid #fff}
+.tme-lab{font-size:11px;color:#8fa3b3;margin:0 2px 0 6px}.tme-aff{width:30px;height:30px;padding:0;background:#1f2933;border:1px solid #33424f;border-radius:4px;cursor:pointer}.tme-aff.on{outline:2px solid #fff}
+.tme-ov{position:absolute;inset:0;background:#000a;z-index:2000;display:flex;align-items:center;justify-content:center;padding:12px}.tme-dlg{background:#161d24;border:1px solid #33424f;border-radius:8px;padding:12px;max-width:560px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.tme-dlg textarea{width:100%;height:140px;font:11px ui-monospace,Consolas,monospace;resize:vertical}.tme-sr{position:absolute;top:8px;right:8px;z-index:1000;display:flex;gap:3px}.tme-sr input{width:170px}
+.tme-hint{color:#8fa3b3;font-size:12px;margin-left:6px}.tme-cnt{margin-left:auto;color:#8fa3b3;font-size:12px}`;
+        document.head.appendChild(s);
+    }
+    function editor(host, o) {
+        o = o || {}; css(); edCss();
+        const D = { title: '', notes: '', center: null, items: [] }, P = { aff: 'H', t: 'inf', sz: '', st: '', lb: '', c: '#ef4444', d: 0, w: 4, ar: 1 };
+        let tool = 'sel', sel = null, undo = [], draft = null, drLayer = null, tmp = null, map, grp, tl, tIdx = 0, dead = false, fin = null;
+        const q = s => host.querySelector(s);
+        host.innerHTML = '<div class="tme"><div class="tme-bar" data-r="bar"></div><div class="tme-pal" data-r="pal"></div><div class="tme-map" data-r="map"></div><div class="tme-foot" data-r="foot"></div></div>';
+        const root = host.firstChild, R = n => root.querySelector('[data-r=' + n + ']');
+        const TOOLS = [['sel', '☝ Select'], ['mk', '◆ Marker'], ['mv', '➤ Move arrow'], ['ln', '〰 Route'], ['fh', '✎ Draw'], ['ar', '⬠ Area'], ['ci', '◯ Circle'], ['tx', 'T Text'], ['er', '✖ Erase']];
+        const snap = () => { undo.push(JSON.stringify(D.items)); if (undo.length > 60) undo.shift(); };
+        const changed = () => { draw(); foot(); if (o.onChange) { try { o.onChange(D); } catch (e) { } } };
+        function setCenter() { if (map) { const c = map.getCenter(); D.center = { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom() }; } }
+        function bar() { R('bar').innerHTML = TOOLS.map(t => `<button class="tme-b${tool === t[0] ? ' on' : ''}" data-tool="${t[0]}">${t[1]}</button>`).join('') + '<button class="tme-b" data-a="undo">↶ Undo</button>'; }
+        const sw = cur => COLS.map(c => `<button class="tme-sw${(cur || P.c) === c ? ' on' : ''}" data-col="${c}" style="background:${c}"></button>`).join('');
+        function unitOpts(aff, cur) { const src = aff === 'P' ? POINTS : UNITS; return Object.keys(src).map(k => `<option value="${k}"${cur === k ? ' selected' : ''}>${esc(src[k])}</option>`).join(''); }
+        function mkFields(src, tgt) {
+            return Object.keys(AFF).concat(['P']).map(a => `<button class="tme-aff${src.aff === a ? ' on' : ''}" data-aff="${a}" title="${a === 'P' ? 'Point / objective' : AFF[a][0]}">${svg({ aff: a, t: a === 'P' ? 'obj' : 'inf' }, 24)}</button>`).join('') +
+                `<select data-ef="t">${unitOpts(src.aff, src.t)}</select>` + (src.aff === 'P' ? '' : `<select data-ef="sz">${Object.keys(SIZES).map(k => `<option value="${k}"${src.sz === k ? ' selected' : ''}>${k ? SIZES[k] : 'Echelon'}</option>`).join('')}</select>`) +
+                `<select data-ef="st"><option value="">Present</option><option value="plan"${src.st === 'plan' ? ' selected' : ''}>Planned</option><option value="dead"${src.st === 'dead' ? ' selected' : ''}>Destroyed</option></select><input type="text" data-ef="lb" placeholder="Label" maxlength="40" value="${esc(src.lb)}" style="width:130px">`;
+        }
+        function pal() {
+            const el = R('pal'); let h = '', it = tool === 'sel' && sel ? D.items.find(x => x.id === sel) : null;
+            if (tool === 'mk') h = mkFields(P);
+            else if (tool === 'mv') h = `<span class="tme-lab">Colour</span>${sw()}<span class="tme-lab">Width</span><select data-p="w">${[[4,'Thin'],[7,'Normal'],[11,'Bold']].map(x=>`<option value="${x[0]}"${P.w===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><label><input type="checkbox" data-p="d"${P.d ? ' checked' : ''}> Dashed</label><input type="text" data-p="lb" placeholder="Label" maxlength="40" value="${esc(P.lb)}" style="width:120px"><span class="tme-hint">Drag on the map from start to end.</span>`;
+            else if (tool === 'ln') h = `<span class="tme-lab">Colour</span>${sw()}<label><input type="checkbox" data-p="d"${P.d ? ' checked' : ''}> Dashed</label><label><input type="checkbox" data-p="ar"${P.ar ? ' checked' : ''}> Arrowhead</label><input type="text" data-p="lb" placeholder="Label" maxlength="40" value="${esc(P.lb)}" style="width:120px"><span class="tme-hint">Click points; double-click or Finish to end.</span>`;
+            else if (tool === 'fh') h = `<span class="tme-lab">Colour</span>${sw()}<span class="tme-lab">Pen</span><select data-p="w">${[[2,'Fine'],[4,'Medium'],[8,'Thick']].map(x=>`<option value="${x[0]}"${P.w===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><span class="tme-hint">Hold and drag to draw.</span>`;
+            else if (tool === 'ar') h = `<span class="tme-lab">Colour</span>${sw()}<label><input type="checkbox" data-p="d"${P.d ? ' checked' : ''}> Dashed</label><input type="text" data-p="lb" placeholder="Label" maxlength="40" value="${esc(P.lb)}" style="width:120px"><span class="tme-hint">Click corners; double-click or Finish to close.</span>`;
+            else if (tool === 'ci') h = `<span class="tme-lab">Colour</span>${sw()}<label><input type="checkbox" data-p="d"${P.d ? ' checked' : ''}> Dashed</label><input type="text" data-p="lb" placeholder="Label" maxlength="40" value="${esc(P.lb)}" style="width:120px"><span class="tme-hint">Drag out from the centre.</span>`;
+            else if (tool === 'tx') h = `<span class="tme-lab">Colour</span>${sw()}<input type="text" data-p="lb" placeholder="Text to place" maxlength="120" value="${esc(P.lb)}" style="width:200px"><span class="tme-hint">Type, then click the map.</span>`;
+            else if (tool === 'er') h = '<span class="tme-hint">Click a marker or line to remove it.</span>';
+            else if (it) {
+                h = `<span class="tme-lab">Selected: ${esc(it.k === 'mk' ? tag(it) : ({ tx: 'Text', ln: 'Route', fh: 'Drawing', mv: 'Move arrow', ar: 'Area' })[it.k] || it.k)}</span>`;
+                if (it.k === 'mk') h += mkFields(it); else { if (it.c) h += sw(it.c); if (it.lb != null || it.k === 'tx') h += `<input type="text" data-ef="${it.k === 'tx' ? 'tx' : 'lb'}" maxlength="120" value="${esc(it.k === 'tx' ? it.tx : it.lb)}" style="width:150px" placeholder="Label">`; }
+                h += '<button class="tme-b dn" data-a="del">Delete</button>';
+            } else h = '<span class="tme-hint">Pick a tool, or click a marker to edit it. Drag markers to move them.</span>';
+            el.innerHTML = h + ((draft && (tool === 'ln' || tool === 'ar')) ? '<button class="tme-b on" data-a="fin">Finish</button><button class="tme-b" data-a="cnc">Cancel</button>' : '');
+        }
+        function foot() {
+            const n = D.items.length, imp = D.items.filter(x => x.s).length;
+            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="lay">🗺 ${TILES[tIdx][0]}</button><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button><button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
+        }
+        function draw() {
+            if (!grp) return;
+            TM.render(grp, D.items, { drag: tool === 'sel', noint: !(tool === 'sel' || tool === 'er'), moved: () => { changed(); }, click: (it) => { if (tool === 'er') { snap(); D.items = D.items.filter(x => x !== it); sel = null; changed(); pal(); } else if (tool === 'sel') { sel = it.id; pal(); } } });
+        }
+        function dlg(html) { const ov = document.createElement('div'); ov.className = 'tme-ov'; ov.innerHTML = '<div class="tme-dlg">' + html + '</div>'; root.appendChild(ov); ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-x]')) ov.remove(); }); return ov; }
+        function clip(txt, done) { try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (e) { done(false); } }
+        function save(name, txt) { if (o.saveFile) return o.saveFile(name, txt); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 500); }
+        function exportDlg() {
+            setCenter(); const code = encode(D), ov = dlg(`<b>Export mission map</b><div class="tme-hint" style="margin:0">Send this code to other players (chat, message, anywhere). They paste it in Import.</div><textarea readonly>${esc(code)}</textarea><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tme-b on" data-c>Copy code</button><button class="tme-b" data-ef>Save as file</button><button class="tme-b" data-x>Close</button></div><div class="tme-hint" data-m style="margin:0"></div>`);
+            const ta = ov.querySelector('textarea'), m = ov.querySelector('[data-m]'); ta.addEventListener('focus', () => ta.select());
+            ov.querySelector('[data-c]').onclick = () => clip(code, ok => { m.textContent = ok ? 'Copied.' : 'Select the code above and copy it.'; if (!ok) { ta.focus(); ta.select(); } });
+            ov.querySelector('[data-ef]').onclick = () => { save((D.title || 'mission-map').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.tirmap', code); m.textContent = 'File saved.'; };
+        }
+        function importDlg() {
+            const ov = dlg(`<b>Import map data</b><div class="tme-hint" style="margin:0">Paste a map code, or open a .tirmap file.</div><textarea placeholder="TIRMAP1:..."></textarea><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="tme-b on" data-m1>Add to my map</button><button class="tme-b" data-m2>Replace my map</button><label class="tme-b">Open file…<input type="file" accept=".tirmap,.txt,.json" hidden></label><button class="tme-b" data-x>Cancel</button></div><div class="tme-hint" data-m style="margin:0"></div>`);
+            const ta = ov.querySelector('textarea'), m = ov.querySelector('[data-m]');
+            const go = rep => { const d = decode(ta.value); if (!d) { m.textContent = 'That is not valid map data.'; return; } api.merge(d, rep); ov.remove(); };
+            ov.querySelector('[data-m1]').onclick = () => go(false); ov.querySelector('[data-m2]').onclick = () => go(true);
+            ov.querySelector('input[type=file]').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { ta.value = String(r.result); m.textContent = 'File loaded — choose Add or Replace.'; }; r.readAsText(f); };
+        }
+        function clearDlg() {
+            const n = D.items.length, imp = D.items.filter(x => x.s).length, mine = n - imp;
+            const ov = dlg(`<b>Clear markers</b><button class="tme-b dn" data-w="all">Clear everything (${n})</button><button class="tme-b dn" data-w="mine">Clear only what I placed (${mine})</button><button class="tme-b dn" data-w="imp">Clear only imported markers (${imp})</button><button class="tme-b" data-x>Cancel</button>`);
+            ov.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'Click again to confirm'; return; } api.clear(b.dataset.w); ov.remove(); });
+        }
+        function fin1() {
+            if (!draft || !draft.length) return;
+            if (tool === 'ln' && draft.length >= 2) { snap(); D.items.push(clean({ k: 'ln', pts: draft, c: P.c, d: P.d, ar: P.ar, lb: P.lb })); }
+            else if (tool === 'ar' && draft.length >= 3) { snap(); D.items.push(clean({ k: 'ar', sh: 'p', pts: draft, c: P.c, d: P.d, lb: P.lb })); }
+            cancel(); changed();
+        }
+        function cancel() { draft = null; if (drLayer) { map.removeLayer(drLayer); drLayer = null; } pal(); }
+        function dragTool(ev) {
+            if (!['mv', 'fh', 'ci'].includes(tool) || ev.target.closest('.leaflet-control,.tme-sr') || (ev.button && ev.button !== 0)) return;
+            const c = map.getContainer(), a = map.mouseEventToLatLng(ev), pts = [[a.lat, a.lng]]; ev.preventDefault();
+            try { c.setPointerCapture(ev.pointerId); } catch (e) { }
+            const col = P.c;
+            const mv = e => {
+                const b = map.mouseEventToLatLng(e);
+                if (tool === 'fh') { const l = pts[pts.length - 1]; if (map.latLngToContainerPoint(b).distanceTo(map.latLngToContainerPoint(L.latLng(l))) > 2.5) pts.push([b.lat, b.lng]); }
+                else pts[1] = [b.lat, b.lng];
+                if (tmp) map.removeLayer(tmp);
+                if (pts.length > 1) tmp = tool === 'ci' ? L.circle(a, { radius: a.distanceTo(b), color: col, weight: 3, fillOpacity: .15, interactive: false }) : L.polyline(pts, { color: col, weight: tool === 'mv' ? P.w : P.w, interactive: false });
+                if (tmp) tmp.addTo(map);
+            };
+            const up = e => {
+                c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); if (tmp) { map.removeLayer(tmp); tmp = null; }
+                try { c.releasePointerCapture(e.pointerId); } catch (x) { }
+                const b = map.mouseEventToLatLng(e);
+                if (tool === 'fh' && pts.length > 1) { snap(); D.items.push(clean({ k: 'fh', pts: pts.map(p => [+p[0].toFixed(6), +p[1].toFixed(6)]), c: col, w: P.w })); changed(); }
+                else if (tool === 'mv' && pts.length > 1 && map.latLngToContainerPoint(b).distanceTo(map.latLngToContainerPoint(a)) > 12) { snap(); D.items.push(clean({ k: 'mv', pts: [[a.lat, a.lng], [b.lat, b.lng]], c: col, w: P.w, d: P.d, lb: P.lb })); changed(); }
+                else if (tool === 'ci' && a.distanceTo(b) > 3) { snap(); D.items.push(clean({ k: 'ar', sh: 'c', lat: a.lat, lon: a.lng, r: a.distanceTo(b), c: col, d: P.d, lb: P.lb })); changed(); }
+            };
+            c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+        }
+        function setTool(t) {
+            cancel(); tool = t; if (t !== 'sel') sel = null; if (t === 'mv') P.w = 7; else if (t === 'fh') P.w = 4;
+            const dr = ['mv', 'fh', 'ci'].includes(t); R('map').classList.toggle('draw', dr || ['ln', 'ar', 'mk', 'tx'].includes(t));
+            if (map) { if (dr) map.dragging.disable(); else map.dragging.enable(); if (t === 'ln' || t === 'ar') map.doubleClickZoom.disable(); else map.doubleClickZoom.enable(); }
+            bar(); pal(); draw();
+        }
+        function onClick(e) {
+            const ll = e.latlng, p = [+ll.lat.toFixed(6), +ll.lng.toFixed(6)];
+            if (tool === 'mk') { snap(); const it = clean({ k: 'mk', aff: P.aff, t: P.t, sz: P.sz, st: P.st, lb: P.lb, lat: p[0], lon: p[1] }); D.items.push(it); changed(); }
+            else if (tool === 'tx') { if (!P.lb.trim()) { pal(); return; } snap(); D.items.push(clean({ k: 'tx', lat: p[0], lon: p[1], tx: P.lb, c: P.c === '#111111' ? '#ffffff' : P.c })); changed(); }
+            else if (tool === 'ln' || tool === 'ar') { draft = draft || []; draft.push(p); if (drLayer) map.removeLayer(drLayer); drLayer = (tool === 'ar' && draft.length > 2 ? L.polygon : L.polyline)(draft, { color: P.c, weight: 3, dashArray: '6 6', interactive: false }).addTo(map); pal(); }
+            else if (tool === 'sel') { sel = null; pal(); }
+        }
+        function layer(i) { tIdx = i; if (tl) map.removeLayer(tl); const T = TILES[i]; let fb = 0; tl = L.tileLayer(T[1], { maxZoom: 19, subdomains: 'abcd', attribution: '' }); tl.on('tileerror', () => { if (!fb) { fb = 1; if (i !== 2) { layer(2); } } }); tl.addTo(map); tl.bringToBack && tl.bringToBack(); }
+        function mount() {
+            if (dead) return; const c = D.center || o.center || { lat: 40.758, lon: -73.9855, z: 12 };
+            map = L.map(R('map'), { zoomControl: true, doubleClickZoom: true, attributionControl: false }).setView([c.lat, c.lon], c.z || 12);
+            grp = L.layerGroup().addTo(map); layer(0); map.on('click', onClick); map.on('moveend', () => setCenter()); map.getContainer().addEventListener('pointerdown', dragTool);
+            const sr = document.createElement('div'); sr.className = 'tme-sr'; sr.innerHTML = '<input type="text" placeholder="Search place…"><button class="tme-b">Go</button>'; R('map').appendChild(sr); L.DomEvent.disableClickPropagation(sr);
+            const go = () => { const v = sr.firstChild.value.trim(); if (!v) return; fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (j && j[0]) map.setView([+j[0].lat, +j[0].lon], 14); else sr.firstChild.value = 'Not found'; }).catch(() => { sr.firstChild.value = 'Search unavailable'; }); };
+            sr.lastChild.onclick = go; sr.firstChild.addEventListener('keydown', e => { if (e.key === 'Enter') go(); e.stopPropagation(); });
+            setTool('sel'); foot(); draw(); setTimeout(() => map.invalidateSize(), 60);
+        }
+        root.addEventListener('click', e => {
+            const b = e.target.closest('button, [data-tool]'); if (!b || !root.contains(b)) return;
+            if (b.dataset.tool) return setTool(b.dataset.tool);
+            const tg = (tool === 'sel' && sel) ? D.items.find(x => x.id === sel) : null;
+            if (b.dataset.col) { if (tg) { snap(); tg.c = b.dataset.col; changed(); } else P.c = b.dataset.col; return pal(); }
+            if (b.dataset.aff) { const s = tg || P; s.aff = b.dataset.aff; if (s.aff === 'P' && !POINTS[s.t]) s.t = 'obj'; else if (s.aff !== 'P' && !UNITS[s.t]) s.t = 'inf'; if (tg) { snap(); changed(); } return pal(); }
+            const a = b.dataset.a; if (!a) return;
+            if (a === 'undo') { if (undo.length) { D.items = JSON.parse(undo.pop()); sel = null; changed(); pal(); } }
+            else if (a === 'del') { if (tg) { snap(); D.items = D.items.filter(x => x !== tg); sel = null; changed(); pal(); } }
+            else if (a === 'fin') fin1(); else if (a === 'cnc') cancel();
+            else if (a === 'lay') { layer((tIdx + 1) % TILES.length); foot(); }
+            else if (a === 'exp') exportDlg(); else if (a === 'imp') importDlg(); else if (a === 'clr') clearDlg();
+        });
+        root.addEventListener('input', e => {
+            const t = e.target, tg = (tool === 'sel' && sel) ? D.items.find(x => x.id === sel) : null;
+            if (t.dataset.r === 'title') { D.title = t.value; if (o.onChange) o.onChange(D); return; }
+            if (t.dataset.ef) { const s = tg || P, k = t.dataset.ef; if (tg) snap(); s[k] = t.value; if (k === 'lb' && !tg) return; if (tg) { changed(); if (k !== 'lb' && k !== 'tx') pal(); } return; }
+            if (t.dataset.p) { const k = t.dataset.p; P[k] = t.type === 'checkbox' ? (t.checked ? 1 : 0) : (k === 'w' ? +t.value : t.value); }
+        });
+        root.addEventListener('change', e => { const t = e.target; if (t.dataset.ef === 'st' || t.dataset.ef === 'sz' || t.dataset.ef === 't') { const tg = (tool === 'sel' && sel) ? D.items.find(x => x.id === sel) : null; if (tg) { tg[t.dataset.ef] = t.value; changed(); pal(); } else P[t.dataset.ef] = t.value; } });
+        root.addEventListener('dblclick', e => { if (e.target.closest('.leaflet-container') && (tool === 'ln' || tool === 'ar')) { e.preventDefault(); if (draft && draft.length) { draft.pop(); fin1(); } } });
+        const kd = e => { if (dead || !root.isConnected) return; if (e.target.matches('input,textarea,select')) return; if (e.key === 'Escape') { cancel(); } else if (e.key === 'Enter' && draft) fin1(); else if ((e.key === 'Delete' || e.key === 'Backspace') && sel && tool === 'sel') { const tg = D.items.find(x => x.id === sel); if (tg) { snap(); D.items = D.items.filter(x => x !== tg); sel = null; changed(); pal(); } } else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); root.querySelector('[data-a=undo]').click(); } };
+        document.addEventListener('keydown', kd);
+        const api = {
+            getDoc() { setCenter(); return { title: D.title, notes: D.notes, center: D.center, items: D.items.slice() }; },
+            setDoc(d) { d = d || {}; D.title = d.title || ''; D.notes = d.notes || ''; D.center = d.center || null; D.items = (d.items || []).map(clean).filter(Boolean); undo = []; sel = null; if (map && D.center) map.setView([D.center.lat, D.center.lon], D.center.z || 12); foot(); draw(); pal(); },
+            merge(d, replace) { snap(); if (replace) { D.items = []; D.title = d.title || D.title; } const ids = new Set(D.items.map(x => x.id)); d.items.forEach(it => { const n = Object.assign({}, it, { s: 1 }); if (ids.has(n.id)) n.id = uid(); D.items.push(n); }); if (d.notes && !D.notes) D.notes = d.notes; if (d.center && map) map.setView([d.center.lat, d.center.lon], d.center.z || 12); changed(); pal(); },
+            clear(w) { snap(); D.items = D.items.filter(x => w === 'all' ? false : w === 'imp' ? !x.s : !!x.s); sel = null; changed(); pal(); },
+            invalidate() { if (map) map.invalidateSize(); }, get map() { return map; }, destroy() { dead = true; document.removeEventListener('keydown', kd); try { if (map) map.remove(); } catch (e) { } host.innerHTML = ''; }
+        };
+        if (o.doc) api.setDoc(o.doc); bar(); pal(); foot();
+        loadLeaflet(err => { if (err) { R('map').innerHTML = '<div style="padding:20px">The map library could not be loaded (internet needed).</div>'; return; } mount(); });
+        return api;
+    }
+    return { AFF, UNITS, POINTS, SIZES, uid, esc, svg, mkIcon, render, clean: it => clean(it), encode, decode, nameOf, tag, css, editor, loadLeaflet, bearing };
+})();
+
 /* ===================== UI ===================== */
 const V = { view: 'menu', sel: null, f: {}, result: null, modal: null, filter: '', tab: 'veh' };
 const $ = s => document.querySelector(s);
@@ -1994,12 +2315,19 @@ function render() {
     $('#top').innerHTML = '<span class="brand">TIRIUM DM</span>' +
         '<button class="btn' + (V.view === 'menu' ? ' pri' : '') + '" data-act="menu">Squads (' + S.squads.length + ')</button>' +
         '<button class="btn pri" data-act="gen">+ Generate Squad</button><button class="btn" data-act="unitdlg">+ Vehicle / Emplacement</button>' +
+        '<button class="btn' + (V.view === 'map' ? ' pri' : '') + '" data-act="map" title="Place NATO markers and drawings, export a mission map for players">Mission Map</button>' +
         '<button class="btn" data-act="facdlg">Factions</button><span class="grow"></span>' +
         '<button class="btn" data-act="nextround" title="Medical ticks for everyone and fires burn">Round ' + S.round + ' &#9654; Next</button>' +
         '<button class="btn" data-act="tokdlg" title="Export squad tokens as PNG">Tokens</button><button class="btn" data-act="log">Log</button><button class="btn" data-act="export">Export</button><button class="btn" data-act="import">Import</button>';
-    $('#app').innerHTML = V.view === 'squad' && curSq() ? (curSq().kind === 'unit' ? unitView(curSq()) : squadView(curSq())) : menuView();
+    if (V.ed) { try { V.ed.destroy(); } catch (e) { } V.ed = null; }
+    $('main#app, #app').classList.toggle('wide', V.view === 'map');
+    if (V.view === 'map') { $('#app').innerHTML = '<div id="tm-host"></div>'; mountMission(); } else $('#app').innerHTML = V.view === 'squad' && curSq() ? (curSq().kind === 'unit' ? unitView(curSq()) : squadView(curSq())) : menuView();
     if (V.modal) { $('#modal').classList.remove('hidden'); } else { $('#modal').classList.add('hidden'); }
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
+}
+function mountMission() {
+    if (!S.mission) S.mission = { title: '', notes: '', center: null, items: [] };
+    V.ed = TM.editor($('#tm-host'), { doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, items: d.items }; save(); } });
 }
 function menuView() {
     const q = (V.filter || '').toLowerCase(), list = S.squads.filter(s => !q || (s.name + ' ' + (s.typeName || '') + ' ' + (s.faction || '')).toLowerCase().includes(q));
@@ -2605,6 +2933,7 @@ function parseHits(text) { return REPORT.parse(text); }
 const ROWNUM = { 'Head': 5, 'Thorax': 6, 'Stomach': 7, 'L. Arm': 8, 'R. Arm': 9, 'L. Leg': 10, 'R. Leg': 11 };
 const ACT = {
     menu() { V.view = 'menu'; S.cur = null; render(); },
+    map() { V.view = 'map'; S.cur = null; render(); },
     tokdlg(el) { tokOpen(el.dataset.id); }, tokgo() { tokGo(); }, tokbase(el) { tokBase(el.dataset.side); }, tokreset(el) { delete (S.tokBase || {})[el.dataset.side]; save(); tokDialog(); },
     gen() { genDialog(); }, dogen() { doGen(); }, closemodal() { closeModal(); },
     open(el) { S.cur = el.dataset.id; V.view = 'squad'; const sq = curSq(); V.sel = sq.members ? (sq.members.find(m => !isOut(m)) || sq.members[0] || {}).id : null; V.result = null; render(); },

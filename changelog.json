@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.6.51",
+      "date": "2026-12-07",
+      "items": [
+        "New Mission Map app on phones, tablets, laptops and desktops: place NATO-style markers, draw freehand, add Arma-style movement arrows, routes, areas and text",
+        "Export your mission map as a code or file to share with other players, and import map data from your GM or squad (\ud83d\udccc Markers button on every map)",
+        "Clear imported markers, your own, or everything",
+        "Fixed the Move-to dialog appearing behind the map window"
+      ]
+    },
+    {
       "version": "1.6.50",
       "date": "2026-12-07",
       "items": [
@@ -565,11 +575,10 @@
   "dm": [
     {
       "version": "1.1.0",
-      "date": "2026-12-05",
+      "date": "2026-12-07",
       "items": [
-        "Throw squad grenades: pick the grenade, set the distance, and get damage, blast radius and player-sheet codes",
-        "Squad medical items: tourniquets, gauze, chest seals, splints, dressings and IV items, with a Use button per item",
-        "Treat injuries and Squad first aid buttons let soldiers treat themselves in one press"
+        "New Mission Map view: place NATO-style markers (friendly, hostile, GREENFOR, civilian, unknown, infected), objectives, movement arrows, routes, areas, circles, freehand and text on a topo map",
+        "Export the mission map as a code or .tirmap file for players to import"
       ]
     },
     {

@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.50",
+      "version": "1.6.51",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.51",
+          "date": "2026-12-07",
+          "items": [
+            "New Mission Map app on phones, tablets, laptops and desktops: place NATO-style markers, draw freehand, add Arma-style movement arrows, routes, areas and text",
+            "Export your mission map as a code or file to share with other players, and import map data from your GM or squad (\ud83d\udccc Markers button on every map)",
+            "Clear imported markers, your own, or everything",
+            "Fixed the Move-to dialog appearing behind the map window"
+          ]
+        },
         {
           "version": "1.6.50",
           "date": "2026-12-07",
@@ -575,8 +585,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "4ff9cc980a8c6e0bdca55d24b9669e3a25da6c05663defa6b8128f25732b4629",
-        "size": 42091520
+        "sha256": "8981c3da6034933ef2a5f8c62b391be7910727bbef7ae5af221e1018c668aee6",
+        "size": 42137088
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -584,22 +594,21 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "157651a1561f0df1a9f993b692a44f5394470b0eaed9853476aa3bb77bbf455c",
-        "size": 27332146
+        "sha256": "14acdb88b5d58d9302b5fb85671d5ca97282d84cc3dc353e5da6cdb3bfc554be",
+        "size": 27345414
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "notes": "GM command dashboard.",
       "changelog": [
         {
           "version": "1.1.0",
-          "date": "2026-12-05",
+          "date": "2026-12-07",
           "items": [
-            "Throw squad grenades: pick the grenade, set the distance, and get damage, blast radius and player-sheet codes",
-            "Squad medical items: tourniquets, gauze, chest seals, splints, dressings and IV items, with a Use button per item",
-            "Treat injuries and Squad first aid buttons let soldiers treat themselves in one press"
+            "New Mission Map view: place NATO-style markers (friendly, hostile, GREENFOR, civilian, unknown, infected), objectives, movement arrows, routes, areas, circles, freehand and text on a topo map",
+            "Export the mission map as a code or .tirmap file for players to import"
           ]
         },
         {
@@ -612,13 +621,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "774eaa2cc4e9aac2e5084bd4892ecfc1257d28c56adeb6d58c403a8cbd5061c3",
-        "size": 3595264
+        "sha256": "3b9cda835b9790565f3da910338c066f58ebbb87b7c4ce9bf6cfe84c9d0a8881",
+        "size": 5050880
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "c5fd9b295812db4b12c923ea83356f3a617a1748a65e29beafd1370110cd446e",
-        "size": 682403
+        "sha256": "13b4e7db103eabc92df2e3cd9d1f54cd27d74abea7199b2a51d1813bbb878baa",
+        "size": 696609
       }
     },
     "launcher": {
