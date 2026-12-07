@@ -1,6 +1,18 @@
 {
   "sheet": [
     {
+      "version": "1.6.5",
+      "date": "2026-12-06",
+      "items": [
+        "Removed the weather-report / watch style setting from Display. The watch area now shows whatever you actually wear",
+        "New HUD screen in the watch area when you wear a HUD suit (R-11, R-31, Bastion, Ironhide), a HUD helmet (Caiman Apex/Zenith, Scuba, MARS Exo) or the new Visor HUD Module. It gives time, temperature and position",
+        "Terminal color theme is now a sheet-wide setting: switching characters or making a new one keeps it",
+        "New Unarmed attack button in the Loadout bar: d20 + STR + Hand-to-Hand + melee bonuses, 1d4 blunt damage",
+        "Exoframes add 1d4 damage to every melee attack, unarmed included",
+        "Removed an Arknights mention from the Bastion description"
+      ]
+    },
+    {
       "version": "1.6.4",
       "date": "2026-12-06",
       "items": [

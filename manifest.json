@@ -3,9 +3,21 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.4",
+      "version": "1.6.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.5",
+          "date": "2026-12-06",
+          "items": [
+            "Removed the weather-report / watch style setting from Display. The watch area now shows whatever you actually wear",
+            "New HUD screen in the watch area when you wear a HUD suit (R-11, R-31, Bastion, Ironhide), a HUD helmet (Caiman Apex/Zenith, Scuba, MARS Exo) or the new Visor HUD Module. It gives time, temperature and position",
+            "Terminal color theme is now a sheet-wide setting: switching characters or making a new one keeps it",
+            "New Unarmed attack button in the Loadout bar: d20 + STR + Hand-to-Hand + melee bonuses, 1d4 blunt damage",
+            "Exoframes add 1d4 damage to every melee attack, unarmed included",
+            "Removed an Arknights mention from the Bastion description"
+          ]
+        },
         {
           "version": "1.6.4",
           "date": "2026-12-06",
@@ -235,8 +247,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "7f5b5fd55b7370ca32ea5eefe9514e24beed48ddffc26befce09715399feadde",
-        "size": 41752576
+        "sha256": "4a68fc1a3dd10e014f74dbe84d5ca170bdab6671e2a47df8041873c7854e1325",
+        "size": 41757696
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -244,8 +256,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "aeac925464abaca3904154b609467085f86f1bbeabe7f4301e71699b14b043e1",
-        "size": 27161047
+        "sha256": "a5d6b538c1d15b6784496a900068d89a1987b69789587499d3fb1e13e98dff54",
+        "size": 27163130
       }
     },
     "dm": {
