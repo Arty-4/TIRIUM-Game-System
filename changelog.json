@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.43",
+      "date": "2026-12-07",
+      "items": [
+        "Pouch card rebuilt: big grid, one action row, folded settings, editable grid size and cut-out cells; vest grids open it too. Backpack + Item offers loot code or catalogue. Pouches are storage only: item-duplicate pouches removed, presets are generic pouches with the gear inside."
+      ]
+    },
+    {
       "version": "1.6.42",
       "date": "2026-12-07",
       "items": [

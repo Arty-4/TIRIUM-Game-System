@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.42",
+      "version": "1.6.43",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.43",
+          "date": "2026-12-07",
+          "items": [
+            "Pouch card rebuilt: big grid, one action row, folded settings, editable grid size and cut-out cells; vest grids open it too. Backpack + Item offers loot code or catalogue. Pouches are storage only: item-duplicate pouches removed, presets are generic pouches with the gear inside."
+          ]
+        },
         {
           "version": "1.6.42",
           "date": "2026-12-07",
@@ -517,8 +524,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "1b1232c593e8c55fecad83338f0caea867af735ca60467ad2a21931d18230442",
-        "size": 41994240
+        "sha256": "8e7529650507bdc4ced6320269e588837586d6989f22f26db7ae31139628d472",
+        "size": 42001408
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -526,8 +533,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "8b84c5e2d4423ef81ba5bae57636520de81462f0e58c6cc639ae79c697d25ec8",
-        "size": 27166218
+        "sha256": "3e63e2346aadcaf7860a754ac59a21a305650c7681bd0248feb7f3aad2e95342",
+        "size": 27167417
       }
     },
     "dm": {
