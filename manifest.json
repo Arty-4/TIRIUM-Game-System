@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.6",
+          "date": "2026-12-06",
+          "items": [
+            "Double-click, or right-click and Open pouch, on a pouch in a storage grid opens its own grid so you can click items out into storage",
+            "Melee attack tabs (including Unarmed) no longer ask for target evasion: Attack shows what you rolled, Damage shows the damage",
+            "Item card icons now stay inside their box, and storage-picker tiles no longer let icons spill out"
+          ]
+        },
         {
           "version": "1.6.5",
           "date": "2026-12-06",
@@ -247,8 +256,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "4a68fc1a3dd10e014f74dbe84d5ca170bdab6671e2a47df8041873c7854e1325",
-        "size": 41757696
+        "sha256": "96a93750cdebda65c3bd36565983b71cfb3d70b02464a2c24ee64f2e1638c973",
+        "size": 41762816
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -256,8 +265,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a5d6b538c1d15b6784496a900068d89a1987b69789587499d3fb1e13e98dff54",
-        "size": 27163130
+        "sha256": "224872e4a22c63be33b22aafd5bd66324e13f5d42a770de76c7952d4b618e8b9",
+        "size": 27163063
       }
     },
     "dm": {

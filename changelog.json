@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.6",
+      "date": "2026-12-06",
+      "items": [
+        "Double-click, or right-click and Open pouch, on a pouch in a storage grid opens its own grid so you can click items out into storage",
+        "Melee attack tabs (including Unarmed) no longer ask for target evasion: Attack shows what you rolled, Damage shows the damage",
+        "Item card icons now stay inside their box, and storage-picker tiles no longer let icons spill out"
+      ]
+    },
+    {
       "version": "1.6.5",
       "date": "2026-12-06",
       "items": [
