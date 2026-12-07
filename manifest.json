@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.11",
+      "version": "1.6.12",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.12",
+          "date": "2026-12-06",
+          "items": [
+            "HUD overlay restyled in an Endfield-inspired look that follows your sheet theme color. Wide windows get angled side panels; cramped windows get thin edge bars."
+          ]
+        },
         {
           "version": "1.6.11",
           "date": "2026-12-06",
@@ -291,8 +298,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "d976c7623d7e30063e1d1cfcc3cd99487ed81317fe9cc1f66628ac516c248148",
-        "size": 41779200
+        "sha256": "da69eb4cdb1cbcc2727a0de0d415f001f44eaa5f6534599092b67333dd830459",
+        "size": 41781760
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -300,8 +307,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a0e1eeb48b5cca1d9596ec33bf8798417fe20f19d102fc95e6d200104e495bb3",
-        "size": 27168579
+        "sha256": "ecbc83e0b05ef2b2e476acff178f8619035e1f165121e8d05e000d7488f042ce",
+        "size": 27169181
       }
     },
     "dm": {

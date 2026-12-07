@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.12",
+      "date": "2026-12-06",
+      "items": [
+        "HUD overlay restyled in an Endfield-inspired look that follows your sheet theme color. Wide windows get angled side panels; cramped windows get thin edge bars."
+      ]
+    },
+    {
       "version": "1.6.11",
       "date": "2026-12-06",
       "items": [
