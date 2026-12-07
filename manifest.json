@@ -679,9 +679,16 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.2.1",
+          "date": "2026-12-07",
+          "items": [
+            "Rebuilt without symbol stripping (same build settings as earlier versions) to reduce antivirus false positives"
+          ]
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-07",
@@ -762,13 +769,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "80e9cf4f5e39638d6887979a55c2ca6cd0c9a1b0069320eba0fdd9d5caa9f347",
-        "size": 13855744
+        "sha256": "a19598c0149547b988b1e8492faa73a7179dd720c98a449d86c0a18ba3117da0",
+        "size": 17204736
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "9becb72962aaab2ceebf6b1436bf4108d60728693f5545c1864c0c216d264222",
-        "size": 16432193
+        "sha256": "a1d7693bc24cfe397ef51ff8cbdac2c2ef042362047bf7b328d0803fb1577add",
+        "size": 21497183
       }
     }
   }

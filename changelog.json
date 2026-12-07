@@ -638,6 +638,13 @@
   ],
   "launcher": [
     {
+      "version": "1.2.1",
+      "date": "2026-12-07",
+      "items": [
+        "Rebuilt without symbol stripping (same build settings as earlier versions) to reduce antivirus false positives"
+      ]
+    },
+    {
       "version": "1.2.0",
       "date": "2026-12-07",
       "items": [
