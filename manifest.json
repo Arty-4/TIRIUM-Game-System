@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.32",
+      "version": "1.6.33",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.33",
+          "date": "2026-12-07",
+          "items": [
+            "The vest or rig's built-in pouches now always sit at the very top of the gear list on the home page."
+          ]
+        },
         {
           "version": "1.6.32",
           "date": "2026-12-07",
@@ -446,7 +453,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "bae7d3efcf1a4c57316f5f068d3db5dfefc231588a5ab2db32df75e221916d59",
+        "sha256": "816780777529064e346e9ab1f1921ecae389908f966631e211b66178b9c44e2a",
         "size": 41884672
       },
       "mac": {
@@ -455,8 +462,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "866a1c3cea41e4ae3fa650563c27e0c55bbd69ddd860ad25b0b76075d3a29525",
-        "size": 27115738
+        "sha256": "afe355845115f88eb80d15ff1c65cf507b577f3b346209748896a19350cebc00",
+        "size": 27115734
       }
     },
     "dm": {

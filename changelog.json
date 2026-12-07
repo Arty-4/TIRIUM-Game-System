@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.33",
+      "date": "2026-12-07",
+      "items": [
+        "The vest or rig's built-in pouches now always sit at the very top of the gear list on the home page."
+      ]
+    },
+    {
       "version": "1.6.32",
       "date": "2026-12-07",
       "items": [
