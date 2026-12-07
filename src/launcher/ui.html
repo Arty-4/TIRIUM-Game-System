@@ -31,6 +31,7 @@ button{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transfo
 button:hover:not(:disabled){background:var(--acc-soft);border-color:var(--acc);color:var(--white)}button:disabled{opacity:.38;cursor:default}
 button.pri{background:var(--acc);color:#0b0e11;border-color:var(--acc)}button.pri:hover:not(:disabled){background:#35c795;color:#0b0e11}
 .dd{position:relative;margin-left:auto}.ddm{display:none;position:absolute;right:0;bottom:calc(100% + 6px);min-width:210px;background:#13181b;border:1px solid var(--acc);box-shadow:4px 5px 0 rgba(0,0,0,.5);z-index:9;flex-direction:column;padding:4px;gap:4px;animation:ddin .14s ease-out}.dd.open .ddm{display:flex}.ddm button{clip-path:none;text-align:left;border:0;background:transparent;padding:9px 12px}.ddm button:hover:not(:disabled){background:var(--acc-soft)}@keyframes ddin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#rspin{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--acc);border-radius:50%;animation:rsp .7s linear infinite}@keyframes rsp{to{transform:rotate(360deg)}}#rmsg{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em}#rmsg.ok{color:#58d9a8}#rmsg.up{color:var(--acc)}#rmsg.err{color:var(--bad)}
 .bar{height:9px;background:#0b0e11;border:1px solid var(--line);display:none}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(115deg,var(--acc) 0 6px,#23926c 6px 12px);transition:width .2s}
 .cl{border:1px solid var(--line);background:rgba(11,14,17,.55);padding:8px 12px;font-size:12.5px;color:#c6c9ce}
 .cl summary{cursor:pointer;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--white);list-style:none}
@@ -53,7 +54,7 @@ footer button{padding:6px 12px;font-size:10.5px}
 <main id="cards"></main>
 <div id="hb" style="display:none;position:fixed;inset:0;z-index:20;flex-direction:column;background:#0b0e11"><div style="display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(19,22,23,.97);border-bottom:3px solid var(--acc)"><button id="hbclose">← Back to launcher</button><span style="font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase">Tirium Field Handbook</span></div><iframe id="hbf" style="flex:1;border:0;width:100%;background:#2a2e33"></iframe></div>
 <div class="credit" id="credit"></div>
-<footer><span id="ver"></span><span style="flex:1"></span><span>AFTER LAUNCH</span><select id="aft"><option value="stay">Stay open</option><option value="minimize">Minimize launcher</option><option value="close">Close launcher</option></select><span>GITHUB REPO</span><input id="repo" placeholder="yourname/tirium" spellcheck="false"><button id="saverepo">Save</button><button id="refresh">Check for updates</button></footer>
+<footer><span id="ver"></span><span style="flex:1"></span><span>AFTER LAUNCH</span><select id="aft"><option value="stay">Stay open</option><option value="minimize">Minimize launcher</option><option value="close">Close launcher</option></select><span>GITHUB REPO</span><input id="repo" placeholder="yourname/tirium" spellcheck="false"><button id="saverepo">Save</button><button id="refresh">Check for updates</button><span id="rchk" style="display:inline-flex;align-items:center;gap:8px"><i id="rspin" style="display:none"></i><span id="rmsg"></span></span></footer>
 <script>
 const $=s=>document.querySelector(s);let busy={};
 const SIZE=n=>n?(n/1048576).toFixed(n>1e7?0:1)+' MB':'';
@@ -84,6 +85,7 @@ async function load(){
   const e=$('#err');if(s.error){e.style.display='block';e.textContent=s.error}else e.style.display='none';
   const l=$('#lupd');if(s.launcherUpdate){l.style.display='block';l.innerHTML='<span id="lmsg">A new TIRIUM launcher ('+s.launcherUpdate+') is ready.</span> <button id="lupbtn" class="pri" style="padding:6px 14px;margin-left:12px">Update launcher</button>'}else l.style.display='none';
   $('#cards').innerHTML=s.apps.map(card).join('');
+  return s;
 }
 async function poll(id){
   const c=document.querySelector('[data-id="'+id+'"]');if(!c)return;
@@ -99,6 +101,11 @@ document.addEventListener('click',async e=>{
 });
 $('#saverepo').onclick=async()=>{await j('/api/repo',{method:'POST',body:JSON.stringify({repo:$('#repo').value})});load()};
 $('#repo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#saverepo').click()});
-$('#refresh').onclick=load;document.addEventListener('click',async e=>{if(!e.target.closest('#lupbtn'))return;const b=$('#lupbtn'),m=$('#lmsg');b.disabled=true;const r=await j('/api/install?app=launcher',{method:'POST'});if(r.error){m.textContent=r.error;b.disabled=false;return}const t=setInterval(async()=>{const p=await j('/api/progress?app=launcher');if(p.busy){m.textContent=p.phase+' '+(p.total?Math.round(p.done*100/p.total)+'%':'')}else{clearInterval(t);if(p.err){m.textContent=p.err;b.disabled=false}else m.textContent=p.msg||'Updated.'}},400)});$('#hbbtn').onclick=async()=>{const r=await j('/api/openhandbook',{method:'POST'});if(r&&r.error){const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'}};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
+$('#refresh').onclick=async()=>{const b=$('#refresh'),sp=$('#rspin'),m=$('#rmsg');b.disabled=true;sp.style.display='inline-block';m.className='';m.textContent='Checking…';
+let s=null,bad=false;try{[s]=await Promise.all([load(),new Promise(r=>setTimeout(r,900))])}catch(e){bad=true}
+sp.style.display='none';b.disabled=false;
+if(bad||!s||s.error){m.className='err';m.textContent='✗ Could not check for updates'}
+else{const n=s.apps.filter(a=>a.status==='update').length+(s.launcherUpdate?1:0);const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+if(n){m.className='up';m.textContent='● '+n+(n>1?' updates':' update')+' available · '+t}else{m.className='ok';m.textContent='✓ Everything is up to date · checked '+t}}};document.addEventListener('click',async e=>{if(!e.target.closest('#lupbtn'))return;const b=$('#lupbtn'),m=$('#lmsg');b.disabled=true;const r=await j('/api/install?app=launcher',{method:'POST'});if(r.error){m.textContent=r.error;b.disabled=false;return}const t=setInterval(async()=>{const p=await j('/api/progress?app=launcher');if(p.busy){m.textContent=p.phase+' '+(p.total?Math.round(p.done*100/p.total)+'%':'')}else{clearInterval(t);if(p.err){m.textContent=p.err;b.disabled=false}else m.textContent=p.msg||'Updated.'}},400)});$('#hbbtn').onclick=async()=>{const r=await j('/api/openhandbook',{method:'POST'});if(r&&r.error){const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'}};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
 setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');load();
 </script></body></html>

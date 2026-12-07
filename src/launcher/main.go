@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.1.1"
+const launcherVersion = "1.1.2"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"

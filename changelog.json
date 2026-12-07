@@ -236,6 +236,13 @@
   ],
   "launcher": [
     {
+      "version": "1.1.2",
+      "date": "2026-12-06",
+      "items": [
+        "Check for updates now greys out with a spinner and confirms the result (up to date, or how many updates are available)"
+      ]
+    },
+    {
       "version": "1.1.1",
       "date": "2026-12-06",
       "items": [

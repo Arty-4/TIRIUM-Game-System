@@ -276,9 +276,16 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-06",
+          "items": [
+            "Check for updates now greys out with a spinner and confirms the result (up to date, or how many updates are available)"
+          ]
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-06",
@@ -337,13 +344,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "debd4b49b3b6eac847d5b9dd4fc1dc541744a4c153d80b5838157e758f070fc9",
-        "size": 17190400
+        "sha256": "b447fbd90ace021a007c9251aa78188b1cc2f9180eb7ed773bf41cf26e9cdc6c",
+        "size": 17191424
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "2e0f5aad7d98952be6919e958f4eb31bc681e43da499b563fef63a24a4975738",
-        "size": 16419081
+        "sha256": "761eb0a924428c5806b43245df190e809118a1b9e7cf0e2e41c79100208370d6",
+        "size": 16419488
       }
     }
   }
