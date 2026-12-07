@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.62",
+      "date": "2026-12-07",
+      "items": [
+        "Clear all in the Mission Markers dialog now also removes the Area of Operations, so you start fresh"
+      ]
+    },
+    {
       "version": "1.6.61",
       "date": "2026-12-07",
       "items": [
@@ -651,6 +658,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.1.5",
+      "date": "2026-12-07",
+      "items": [
+        "Clear all on the Mission Map now also removes the Area of Operations"
+      ]
+    },
     {
       "version": "1.1.4",
       "date": "2026-12-07",
