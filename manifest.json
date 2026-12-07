@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.60",
+      "version": "1.6.61",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.61",
+          "date": "2026-12-07",
+          "items": [
+            "Horizon background now switches to city scenes automatically when you are in a city (picked from your map position or synced location), with variants for time of day, weather and temperature. Locations you are inside still use their own background",
+            "Fixed the Locations popup opening partly behind the top bar (a popup layering bug from 1.6.53)",
+            "Evasion in the top bar is now blue like Armor"
+          ]
+        },
         {
           "version": "1.6.60",
           "date": "2026-12-07",
@@ -654,8 +663,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "99897c78d5b9bd1b5c20240e0bb3acb6749f8041054f815ef3a622cac4cc361e",
-        "size": 42164736
+        "sha256": "f562b187ed40906eb6c07cf16896fd0676842e28e99fc365bdfd33d2cebf2378",
+        "size": 42168320
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -663,8 +672,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f5c6e88a99f4b25cbef42410bf779b04194522b26ea448df76da844217e7b829",
-        "size": 27350782
+        "sha256": "8a5ce78697993e7a306de09744d445cc0ea40ed1c7964ec38f192afcea841867",
+        "size": 27350349
       }
     },
     "dm": {

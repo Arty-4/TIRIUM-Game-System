@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.61",
+      "date": "2026-12-07",
+      "items": [
+        "Horizon background now switches to city scenes automatically when you are in a city (picked from your map position or synced location), with variants for time of day, weather and temperature. Locations you are inside still use their own background",
+        "Fixed the Locations popup opening partly behind the top bar (a popup layering bug from 1.6.53)",
+        "Evasion in the top bar is now blue like Armor"
+      ]
+    },
+    {
       "version": "1.6.60",
       "date": "2026-12-07",
       "items": [
