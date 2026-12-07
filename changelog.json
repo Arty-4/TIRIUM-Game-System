@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.32",
+      "date": "2026-12-07",
+      "items": [
+        "Home page pouches now look like the Equipment page: same grid size, an icon and used/total cell count in each header, and the vest front and pockets match. Tiles still open, drag and reorder as before, and the column keeps its width."
+      ]
+    },
+    {
       "version": "1.6.31",
       "date": "2026-12-07",
       "items": [

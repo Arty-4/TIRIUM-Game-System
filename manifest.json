@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.31",
+      "version": "1.6.32",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.32",
+          "date": "2026-12-07",
+          "items": [
+            "Home page pouches now look like the Equipment page: same grid size, an icon and used/total cell count in each header, and the vest front and pockets match. Tiles still open, drag and reorder as before, and the column keeps its width."
+          ]
+        },
         {
           "version": "1.6.31",
           "date": "2026-12-07",
@@ -439,8 +446,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "9a2110b79ef978c78c31b74beef8e628cc9aaa8e93deb40afdadfbab59cb3b60",
-        "size": 41883648
+        "sha256": "bae7d3efcf1a4c57316f5f068d3db5dfefc231588a5ab2db32df75e221916d59",
+        "size": 41884672
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -448,8 +455,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "b74a81aa7d48c68281b5ed347a43380d34c8cca23756c6912c586acb50ae8235",
-        "size": 27115600
+        "sha256": "866a1c3cea41e4ae3fa650563c27e0c55bbd69ddd860ad25b0b76075d3a29525",
+        "size": 27115738
       }
     },
     "dm": {
