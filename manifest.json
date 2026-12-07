@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.34",
+      "version": "1.6.35",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.35",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed items with a custom grid size (like 1x2 glasses) shrinking to 1x1 when moved between a pouch and storage"
+          ]
+        },
         {
           "version": "1.6.34",
           "date": "2026-12-07",
@@ -460,7 +467,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "40dc2c32c87629c758cf8cd2b49d3d9e705ab05188fce2217076818c8f774701",
+        "sha256": "5b58887d407db84293eaba7ca2f7d301e0108f3b0ba9a8043e3f014d7cdb3c73",
         "size": 41884672
       },
       "mac": {
@@ -469,8 +476,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "703980a0ebe80dc0e4cd90d4c4b9f4e67b2bc8f4ff5270328b6d2829c66c1ed8",
-        "size": 27115731
+        "sha256": "072a97195539455cc758187e7d894b150ee0e873172c65f815897790e112c94a",
+        "size": 27115766
       }
     },
     "dm": {
