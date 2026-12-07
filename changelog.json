@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.19",
+      "date": "2026-12-06",
+      "items": [
+        "A deployed arm shield now cuts your speed (SP) to a quarter instead of 1 SP."
+      ]
+    },
+    {
       "version": "1.6.18",
       "date": "2026-12-06",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.18",
+      "version": "1.6.19",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.19",
+          "date": "2026-12-06",
+          "items": [
+            "A deployed arm shield now cuts your speed (SP) to a quarter instead of 1 SP."
+          ]
+        },
         {
           "version": "1.6.18",
           "date": "2026-12-06",
@@ -341,8 +348,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "00b6e17ea68ade8d3d9300c255e1ce5b5c87f7221619d471e1a8017bfaaee138",
-        "size": 41814016
+        "sha256": "28fed555475a2a2307a7d48fdc015192f96bb82af428ec2ed19d3a4c98870464",
+        "size": 41814528
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -350,8 +357,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "47a9891abae24e4858d04ae9f9b9244225bdca9f62a884e09449e4e8fe346520",
-        "size": 27190412
+        "sha256": "8da9fbc4020407c62ff27a5dda7fc24ca28c696e905a0a5cb2634f5cd40c2fe2",
+        "size": 27190889
       }
     },
     "dm": {
