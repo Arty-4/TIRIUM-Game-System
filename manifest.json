@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.13",
+      "version": "1.6.14",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.14",
+          "date": "2026-12-06",
+          "items": [
+            "The exoframe's built-in placard now shows in the Equipment tab, and its pouches show under Vest / rig."
+          ]
+        },
         {
           "version": "1.6.13",
           "date": "2026-12-06",
@@ -305,8 +312,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "afbb021952a393cadfa1327455b30d58a0ef8c5a813e8b4cb1de3963ee0c9be6",
-        "size": 41781760
+        "sha256": "a5abac30ceed96fd10cf92d97aa7a642bd9bd6d4389c73f97249ce7f346d5396",
+        "size": 41782272
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -314,8 +321,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5b5a1e341a2828e1f77214335243d9919438dd38e88b2ffe39b87e799c06574d",
-        "size": 27169178
+        "sha256": "b5f64ba00bf2c29bb4d11ec756a8db3a951b150906c039be686073bfb995a0d7",
+        "size": 27169423
       }
     },
     "dm": {

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.14",
+      "date": "2026-12-06",
+      "items": [
+        "The exoframe's built-in placard now shows in the Equipment tab, and its pouches show under Vest / rig."
+      ]
+    },
+    {
       "version": "1.6.13",
       "date": "2026-12-06",
       "items": [
