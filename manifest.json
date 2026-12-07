@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.22",
+      "version": "1.6.23",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.23",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed the exosuit descriptions so each one lists its own melee damage die."
+          ]
+        },
         {
           "version": "1.6.22",
           "date": "2026-12-06",
@@ -369,7 +376,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "df6d9bbb783d3786193f479749400cf19cc6de42d4ec313b6938c87afd01088a",
+        "sha256": "1803e5e3f5449a391930a06c69d9d9ef616c308b6bbbb8ce5369692c3a7e4158",
         "size": 41815552
       },
       "mac": {
@@ -378,8 +385,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "01234d1343f0a20103823dbb7153ad9a5d82aa6eb33e8304deb28d7078cdd3f4",
-        "size": 27191315
+        "sha256": "45ceb3875e431d72293b0268bdffac791c95bdfb03d7bad492df2b61e48fbdc1",
+        "size": 27191314
       }
     },
     "dm": {
