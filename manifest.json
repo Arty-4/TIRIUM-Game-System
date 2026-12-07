@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.36",
+      "version": "1.6.37",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.37",
+          "date": "2026-12-07",
+          "items": [
+            "S&S PlateFrame now uses the icon already in the sheet instead of a duplicate copy"
+          ]
+        },
         {
           "version": "1.6.36",
           "date": "2026-12-07",
@@ -474,8 +481,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "4661bae289e6e498d54fb4c8446ebcc562b807a40a828b4146c4e47c87cfa062",
-        "size": 41898496
+        "sha256": "bcf25594efccbed7aafc7b0da50ee4ac95bd9ca6953d7e984825918b5c15730b",
+        "size": 41885696
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -483,8 +490,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "4e6feae77450254ca8f86741feb9906b9c970c6e6f0477b8078c01ec22e79ed7",
-        "size": 27126812
+        "sha256": "2b1f2a605669a8e3e2a81430f2c966e065d245faf5a949f8829c627355b34371",
+        "size": 27115888
       }
     },
     "dm": {
