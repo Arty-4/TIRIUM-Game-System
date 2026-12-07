@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.8",
+      "version": "1.6.9",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.9",
+          "date": "2026-12-06",
+          "items": [
+            "New HUD overlay for suits, helmets and visors with a HUD: faint vitals and readings panel, a compass strip with your locations, and occasional alerts. Settings are under Display."
+          ]
+        },
         {
           "version": "1.6.8",
           "date": "2026-12-06",
@@ -270,8 +277,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "534a2a907042e4c1a13a17ce8802c865914f70c44321d16a77db3bfd6ced532f",
-        "size": 41763328
+        "sha256": "491421db0be4249b16adf8a78c8170b78d27d9cd3d57a2f3474a7f662df6641b",
+        "size": 41775104
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -279,8 +286,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "199d5ba79e507dec279617f2cf6db5ac3afffa5ce27f27bfc807e47df030b6d0",
-        "size": 27162939
+        "sha256": "b3c70ecf92524d6bad27d732459a52c5c4b43ce27997807db1acc2a257c4d06b",
+        "size": 27167542
       }
     },
     "dm": {

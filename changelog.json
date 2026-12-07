@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.9",
+      "date": "2026-12-06",
+      "items": [
+        "New HUD overlay for suits, helmets and visors with a HUD: faint vitals and readings panel, a compass strip with your locations, and occasional alerts. Settings are under Display."
+      ]
+    },
+    {
       "version": "1.6.8",
       "date": "2026-12-06",
       "items": [
