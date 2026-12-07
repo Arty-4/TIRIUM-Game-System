@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.19",
+      "version": "1.6.20",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.20",
+          "date": "2026-12-06",
+          "items": [
+            "Exoframe melee bonus is now worded as 1d4 crushing damage, including on unarmed attacks."
+          ]
+        },
         {
           "version": "1.6.19",
           "date": "2026-12-06",
@@ -348,7 +355,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "28fed555475a2a2307a7d48fdc015192f96bb82af428ec2ed19d3a4c98870464",
+        "sha256": "8353db3651f2a3cc655844f4e27d44f1f292e3279c3749cf0d5493857819e23b",
         "size": 41814528
       },
       "mac": {
@@ -357,8 +364,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "8da9fbc4020407c62ff27a5dda7fc24ca28c696e905a0a5cb2634f5cd40c2fe2",
-        "size": 27190889
+        "sha256": "035fd649b60318ad6f7ae150f7b3bee30088f795efdf42bc54edacb476faf017",
+        "size": 27190925
       }
     },
     "dm": {

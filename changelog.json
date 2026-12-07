@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.20",
+      "date": "2026-12-06",
+      "items": [
+        "Exoframe melee bonus is now worded as 1d4 crushing damage, including on unarmed attacks."
+      ]
+    },
+    {
       "version": "1.6.19",
       "date": "2026-12-06",
       "items": [
