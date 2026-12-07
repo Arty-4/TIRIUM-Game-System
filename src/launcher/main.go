@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.1.3"
+const launcherVersion = "1.2.0"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -159,11 +159,57 @@ func saveState() {
 	_ = os.WriteFile(statePath(), b, 0644)
 }
 
-func baseURL() string {
+func branchBase() string {
 	if v := os.Getenv("TIRIUM_BASE"); v != "" {
 		return strings.TrimRight(v, "/") + "/"
 	}
 	return "https://raw.githubusercontent.com/" + st.Repo + "/" + st.Branch + "/"
+}
+
+// raw.githubusercontent.com caches branch URLs for minutes, so the manifest and the files could come from
+// different snapshots (stale "latest" version, checksum mismatch). Pin everything to the head commit instead.
+var (
+	pinMu   sync.Mutex
+	pinBase string
+	pinSha  string
+	pinAt   time.Time
+)
+
+func resolveBase(force bool) string {
+	if os.Getenv("TIRIUM_BASE") != "" {
+		return branchBase()
+	}
+	pinMu.Lock()
+	defer pinMu.Unlock()
+	if !force && pinSha != "" && time.Since(pinAt) < 20*time.Second {
+		return "https://raw.githubusercontent.com/" + st.Repo + "/" + pinSha + "/"
+	}
+	c := &http.Client{Timeout: 8 * time.Second}
+	req, _ := http.NewRequest("GET", "https://api.github.com/repos/"+st.Repo+"/commits/"+url.PathEscape(st.Branch)+"?t="+strconv.FormatInt(time.Now().UnixNano(), 10), nil)
+	req.Header.Set("Accept", "application/vnd.github.sha")
+	req.Header.Set("Cache-Control", "no-cache")
+	req.Header.Set("User-Agent", "TIRIUM-Launcher")
+	if r, err := c.Do(req); err == nil {
+		defer r.Body.Close()
+		if b, e := io.ReadAll(io.LimitReader(r.Body, 128)); e == nil && r.StatusCode == 200 {
+			sha := strings.TrimSpace(string(b))
+			if len(sha) == 40 && strings.Trim(sha, "0123456789abcdef") == "" {
+				pinSha, pinAt = sha, time.Now()
+				return "https://raw.githubusercontent.com/" + st.Repo + "/" + sha + "/"
+			}
+		}
+	}
+	return ""
+}
+
+func baseURL() string {
+	pinMu.Lock()
+	b := pinBase
+	pinMu.Unlock()
+	if b != "" {
+		return b
+	}
+	return branchBase()
 }
 func fileURL(p string) string {
 	parts := strings.Split(p, "/")
@@ -175,29 +221,60 @@ func fileURL(p string) string {
 
 var httpc = &http.Client{Timeout: 0}
 
-func getManifest() (*manifest, error) {
-	if st.Repo == "" && os.Getenv("TIRIUM_BASE") == "" {
-		return nil, fmt.Errorf("Enter your GitHub repository first (for example yourname/tirium).")
-	}
+func getManifest() (*manifest, error) { return getManifestF(false) }
+
+func fetchManifestAt(base string) (*manifest, int, error) {
 	c := &http.Client{Timeout: 20 * time.Second}
-	req, _ := http.NewRequest("GET", baseURL()+"manifest.json?t="+strconv.FormatInt(time.Now().Unix(), 10), nil)
+	req, _ := http.NewRequest("GET", base+"manifest.json?t="+strconv.FormatInt(time.Now().UnixNano(), 10), nil)
 	req.Header.Set("Cache-Control", "no-cache")
 	r, err := c.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("Could not reach GitHub. Check your internet connection.")
+		return nil, 0, err
 	}
 	defer r.Body.Close()
-	if r.StatusCode == 404 {
-		return nil, fmt.Errorf("No manifest.json found in %s (branch %s). Check the repository name and that it is public.", st.Repo, st.Branch)
-	}
 	if r.StatusCode != 200 {
-		return nil, fmt.Errorf("GitHub answered %d.", r.StatusCode)
+		return nil, r.StatusCode, nil
 	}
 	var m manifest
 	if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
-		return nil, fmt.Errorf("manifest.json is not valid.")
+		return nil, 200, fmt.Errorf("manifest.json is not valid.")
 	}
-	return &m, nil
+	return &m, 200, nil
+}
+
+func getManifestF(force bool) (*manifest, error) {
+	if st.Repo == "" && os.Getenv("TIRIUM_BASE") == "" {
+		return nil, fmt.Errorf("Enter your GitHub repository first (for example yourname/tirium).")
+	}
+	var bases []string
+	if b := resolveBase(force); b != "" {
+		bases = append(bases, b)
+	}
+	bases = append(bases, branchBase())
+	status := 0
+	for _, b := range bases {
+		m, code, err := fetchManifestAt(b)
+		if err != nil && code == 0 {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		if m != nil {
+			pinMu.Lock()
+			pinBase = b
+			pinMu.Unlock()
+			return m, nil
+		}
+		status = code
+	}
+	if status == 404 {
+		return nil, fmt.Errorf("No manifest.json found in %s (branch %s). Check the repository name and that it is public.", st.Repo, st.Branch)
+	}
+	if status != 0 {
+		return nil, fmt.Errorf("GitHub answered %d.", status)
+	}
+	return nil, fmt.Errorf("Could not reach GitHub. Check your internet connection.")
 }
 
 func ref(a *appEntry) *fileRef {
@@ -248,13 +325,19 @@ func setProg(app string, f func(p *prog)) {
 
 func download(app string, a *appEntry, fr *fileRef) error {
 	var err error
-	for i := 0; i < 3; i++ {
+	for i := 0; i < 5; i++ {
 		if err = downloadOnce(app, a, fr); err == nil || !strings.Contains(err.Error(), "checksum") {
 			return err
 		}
-		time.Sleep(3 * time.Second)
+		setProg(app, func(p *prog) { p.Phase = "Retrying"; p.Busy = true })
+		time.Sleep(time.Duration(2+i*3) * time.Second)
+		// the manifest we hold may be stale: re-resolve the newest commit and use its manifest and files
+		if m, e := getManifestF(true); e == nil && m.Apps[app] != nil && ref(m.Apps[app]) != nil {
+			*a = *m.Apps[app]
+			*fr = *ref(m.Apps[app])
+		}
 	}
-	return err
+	return fmt.Errorf("The download kept failing its checksum. GitHub may still be publishing the update; wait a couple of minutes and try again.")
 }
 
 func downloadOnce(app string, a *appEntry, fr *fileRef) error {

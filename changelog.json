@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.54",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map: hold right mouse button and drag to pan the map with any tool, including while drawing the AO"
+      ]
+    },
+    {
       "version": "1.6.53",
       "date": "2026-12-07",
       "items": [
@@ -593,6 +600,13 @@
   ],
   "dm": [
     {
+      "version": "1.1.3",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map: hold right mouse button and drag to pan the map with any tool, including while drawing the AO"
+      ]
+    },
+    {
       "version": "1.1.2",
       "date": "2026-12-07",
       "items": [
@@ -623,6 +637,14 @@
     }
   ],
   "launcher": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-07",
+      "items": [
+        "Updates are now read from one pinned GitHub commit, so the version list and the files always match (fixes stale 'latest' versions and checksum errors)",
+        "A checksum failure now re-checks for the newest release and retries up to 5 times before giving up"
+      ]
+    },
     {
       "version": "1.1.3",
       "date": "2026-12-07",

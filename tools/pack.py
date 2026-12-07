@@ -11,10 +11,14 @@ import sys, os, json, hashlib, argparse, datetime, shutil
 PART = 20 * 1024 * 1024
 NOSPLIT = 24 * 1024 * 1024  # files up to this size stay whole (GitHub web upload limit is 25 MB)
 ap = argparse.ArgumentParser(); ap.add_argument('src')
-ap.add_argument('--sheet-version', default='1.0.0'); ap.add_argument('--dm-version', default='1.0.0'); ap.add_argument('--launcher-version', default='1.0.0')
+ap.add_argument('--sheet-version', default=None); ap.add_argument('--dm-version', default=None); ap.add_argument('--launcher-version', default=None)  # omitted = keep the version already in manifest.json
 ap.add_argument('--sheet-notes', default='Tirium character sheet.'); ap.add_argument('--dm-notes', default='GM command dashboard.'); ap.add_argument('--launcher-notes', default='TIRIUM launcher.')
 for k in ('sheet','dm','launcher'): ap.add_argument('--%s-log' % k, action='append', default=[], help='one changelog line (repeat the flag for more lines)')
 a = ap.parse_args()
+_old = json.load(open('manifest.json')) if os.path.exists('manifest.json') else {'apps': {}}
+for _k in ('sheet', 'dm', 'launcher'):
+    if getattr(a, _k + '_version') is None:
+        setattr(a, _k + '_version', _old['apps'].get(_k, {}).get('version', '1.0.0'))
 # changelog.json keeps the history: {"sheet":[{"version","date","items"}], ...}, newest first
 CL = json.load(open('changelog.json')) if os.path.exists('changelog.json') else {}
 for k, ver in (('sheet', a.sheet_version), ('dm', a.dm_version), ('launcher', a.launcher_version)):

@@ -2287,6 +2287,15 @@ const TM = (function () {
             if (dead) return; const c = D.center || o.center || { lat: 40.758, lon: -73.9855, z: 12 };
             map = L.map(R('map'), { zoomControl: true, doubleClickZoom: true, attributionControl: false }).setView([c.lat, c.lon], c.z || 12);
             grp = L.layerGroup().addTo(map); layer(0); map.on('click', onClick); map.on('moveend', () => setCenter()); map.getContainer().addEventListener('pointerdown', dragTool);
+            map.getContainer().addEventListener('contextmenu', ev => { if (!ev.target.closest('.leaflet-control,.tme-sr')) ev.preventDefault(); });
+            map.getContainer().addEventListener('pointerdown', ev => { // right-button drag pans the map whatever tool is active
+                if (ev.button !== 2 || ev.target.closest('.leaflet-control,.tme-sr')) return;
+                ev.preventDefault(); const c = map.getContainer(); let lx = ev.clientX, ly = ev.clientY;
+                try { c.setPointerCapture(ev.pointerId); } catch (e) { }
+                const mv = e => { map.panBy([lx - e.clientX, ly - e.clientY], { animate: false }); lx = e.clientX; ly = e.clientY; };
+                const up = e => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); try { c.releasePointerCapture(e.pointerId); } catch (x) { } };
+                c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+            });
             const sr = document.createElement('div'); sr.className = 'tme-sr'; sr.innerHTML = '<input type="text" placeholder="Search place…"><button class="tme-b">Go</button>'; R('map').appendChild(sr); L.DomEvent.disableClickPropagation(sr);
             const go = () => { const v = sr.firstChild.value.trim(); if (!v) return; fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (j && j[0]) map.setView([+j[0].lat, +j[0].lon], 14); else sr.firstChild.value = 'Not found'; }).catch(() => { sr.firstChild.value = 'Search unavailable'; }); };
             sr.lastChild.onclick = go; sr.firstChild.addEventListener('keydown', e => { if (e.key === 'Enter') go(); e.stopPropagation(); });
