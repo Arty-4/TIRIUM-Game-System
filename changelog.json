@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.10",
+      "date": "2026-12-06",
+      "items": [
+        "Removed the HUD overlay that was added in 1.6.9. It was not approved yet. Everything else from 1.6.8 is unchanged."
+      ]
+    },
+    {
       "version": "1.6.9",
       "date": "2026-12-06",
       "items": [
