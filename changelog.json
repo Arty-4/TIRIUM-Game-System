@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.50",
+      "date": "2026-12-07",
+      "items": [
+        "Paper map now opens beside a DAGR-style handheld GPS (MGRS position, elevation, lat/lon and waypoint pages, MARK / FAST FIX / BACK / POS PAGE buttons) when you carry a dedicated GPS",
+        "GPS watches use the same paper map + GPS display",
+        "Move-to traverse dialog now appears over the map window"
+      ]
+    },
+    {
       "version": "1.6.49",
       "date": "2026-12-07",
       "items": [
