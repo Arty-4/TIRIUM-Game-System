@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.58",
+      "date": "2026-12-07",
+      "items": [
+        "Reaching a waypoint now removes it from your waypoint list, and the map centres on your new position (a waypoint you drifted away from or got lost on stays)"
+      ]
+    },
+    {
       "version": "1.6.57",
       "date": "2026-12-07",
       "items": [

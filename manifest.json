@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.57",
+      "version": "1.6.58",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.58",
+          "date": "2026-12-07",
+          "items": [
+            "Reaching a waypoint now removes it from your waypoint list, and the map centres on your new position (a waypoint you drifted away from or got lost on stays)"
+          ]
+        },
         {
           "version": "1.6.57",
           "date": "2026-12-07",
@@ -633,8 +640,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "ba88ade47cd7d7a480a48f291809ea49d4eb458c088d2cbec4c83968e43feb55",
-        "size": 42164224
+        "sha256": "621becc20810248526e25a6eeac95d0cafa34263375ec4009435d457dc38daee",
+        "size": 42164736
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -642,8 +649,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7841d1cb5bc0d840c72df9589ae634ce44eef6d40068088366f96cc2712466f3",
-        "size": 27351234
+        "sha256": "81a05b2c0211ed13381306f1ea4bcef709ba6b5a4fab994cd58d9e7c4744e2c3",
+        "size": 27351280
       }
     },
     "dm": {
