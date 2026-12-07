@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.63",
+      "version": "1.6.64",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.64",
+          "date": "2026-12-07",
+          "items": [
+            "Paper maps no longer show your position. Your location appears only in the phone's Maps app, or on a paper map when you also carry a GPS device (handheld GPS, GPS watch such as the Garmin Foretrex)",
+            "Items added to a location with + Add Item are now filed straight into a room's storage grid instead of sitting loose"
+          ]
+        },
         {
           "version": "1.6.63",
           "date": "2026-12-07",
@@ -677,8 +685,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "2bc84e2d4c035cdf1c78c3c0275085bcb96cbb388048ef4825763fce4482df0a",
-        "size": 42168320
+        "sha256": "9c8b3acda175a33d9aff9503134b932e02af54bcf5c08bed6e59b910bad9006c",
+        "size": 42169856
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -686,8 +694,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ae23194a10695a307bfc6cbcd857de966014e6bb65384349ded47b3b110718f3",
-        "size": 27350387
+        "sha256": "d74ad464f9dcf8df50e0a559e571b0d99fcf9c09c612efc961e39cdd9116c434",
+        "size": 27238450
       }
     },
     "dm": {

@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.64",
+      "date": "2026-12-07",
+      "items": [
+        "Paper maps no longer show your position. Your location appears only in the phone's Maps app, or on a paper map when you also carry a GPS device (handheld GPS, GPS watch such as the Garmin Foretrex)",
+        "Items added to a location with + Add Item are now filed straight into a room's storage grid instead of sitting loose"
+      ]
+    },
+    {
       "version": "1.6.63",
       "date": "2026-12-07",
       "items": [
