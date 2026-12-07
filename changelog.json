@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.25",
+      "date": "2026-12-07",
+      "items": [
+        "Eyewear, face masks and hearing protection are now standalone worn items, not helmet attachments: they stay on when you change helmets and have their own Add Item category. Night vision stays a helmet mount. New icons for eight pairs of glasses and ear protection, plus two new hearing items."
+      ]
+    },
+    {
       "version": "1.6.24",
       "date": "2026-12-07",
       "items": [
