@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.2",
+      "date": "2026-12-06",
+      "items": [
+        "Balance pass on power armor: suit armor now sits just above top human kit (about 10 to 12 fully fitted), STR bonuses trimmed on the heavy suits, arm shield gives +3"
+      ]
+    },
+    {
       "version": "1.6.1",
       "date": "2026-12-06",
       "items": [

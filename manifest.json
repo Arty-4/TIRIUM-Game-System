@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.2",
+          "date": "2026-12-06",
+          "items": [
+            "Balance pass on power armor: suit armor now sits just above top human kit (about 10 to 12 fully fitted), STR bonuses trimmed on the heavy suits, arm shield gives +3"
+          ]
+        },
         {
           "version": "1.6.1",
           "date": "2026-12-06",
@@ -214,7 +221,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "5612640cdb4b9ec12f5f775fecbdfa4ae56c464f47e30535314071bfaf8c8bda",
+        "sha256": "e50856ec1cfb9a06bd65e21a5359935e1d3f206a395de56aea87aea45ee34d56",
         "size": 41750528
       },
       "mac": {
@@ -223,8 +230,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0db1bddebce6ffb6ff9b235b6fb175a2359ce92f8ff22b1374c972b2c75d7053",
-        "size": 27160085
+        "sha256": "af148b3c1e5974e85a290e5f9e5ca190a33b3e586c599f0cfbf444bdb72f5f41",
+        "size": 27160082
       }
     },
     "dm": {
