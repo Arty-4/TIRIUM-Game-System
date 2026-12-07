@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.1.0"
+const launcherVersion = "1.1.1"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -461,6 +461,10 @@ func jsonOut(w http.ResponseWriter, v interface{}) {
 }
 
 func main() {
+	if len(os.Args) > 2 && os.Args[1] == "--handbook" {
+		runHandbookWindow(os.Args[2])
+		return
+	}
 	cleanOldLauncher()
 	loadState()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -668,7 +672,7 @@ func main() {
 		jsonOut(w, map[string]string{"ok": "1"})
 	})
 	mux.HandleFunc("/api/openhandbook", func(w http.ResponseWriter, r *http.Request) {
-		if err := openInBrowser("http://" + r.Host + "/handbook.html"); err != nil {
+		if err := openHandbookWindow("http://" + r.Host + "/handbook.html"); err != nil {
 			jsonOut(w, map[string]string{"error": err.Error()})
 			return
 		}

@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"syscall"
 	"unsafe"
 
@@ -51,5 +52,36 @@ func runUI(url string, done <-chan struct{}) {
 	installFrame(w)
 	w.Navigate(url)
 	go func() { <-done; w.Terminate() }()
+	w.Run()
+}
+
+// openHandbookWindow opens the handbook in its own standalone app window (a second copy of this
+// program in handbook mode), not in a browser.
+func openHandbookWindow(url string) error {
+	exe, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	return exec.Command(exe, "--handbook", url).Start()
+}
+
+func runHandbookWindow(url string) {
+	dir := filepath.Join(dataDir(), "webview-hb-"+strconv.Itoa(os.Getpid()))
+	_ = os.MkdirAll(dir, 0755)
+	defer os.RemoveAll(dir)
+	w := webview2.NewWithOptions(webview2.WebViewOptions{
+		DataPath:  dir,
+		AutoFocus: true,
+		WindowOptions: webview2.WindowOptions{
+			Title: "Tirium Field Handbook", Width: 1100, Height: 820, IconId: 1, Center: true,
+		},
+	})
+	if w == nil {
+		_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+		return
+	}
+	defer w.Destroy()
+	w.SetSize(1100, 820, webview2.HintNone)
+	w.Navigate(url)
 	w.Run()
 }

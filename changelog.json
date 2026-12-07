@@ -236,6 +236,13 @@
   ],
   "launcher": [
     {
+      "version": "1.1.1",
+      "date": "2026-12-06",
+      "items": [
+        "Field Handbook now opens in its own standalone window instead of a browser tab"
+      ]
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-06",
       "items": [

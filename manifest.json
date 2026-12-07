@@ -276,9 +276,16 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-06",
+          "items": [
+            "Field Handbook now opens in its own standalone window instead of a browser tab"
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-06",
@@ -330,13 +337,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "3b78410697d16cda27814665abafd0daccddcee9b5e0a95f4838425c28b4ac7f",
-        "size": 17195520
+        "sha256": "debd4b49b3b6eac847d5b9dd4fc1dc541744a4c153d80b5838157e758f070fc9",
+        "size": 17190400
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "baf88fa52699e009ad8c5a1d8a1c0ff852503f98a8a6a0963994523934826ed4",
-        "size": 16418622
+        "sha256": "2e0f5aad7d98952be6919e958f4eb31bc681e43da499b563fef63a24a4975738",
+        "size": 16419081
       }
     }
   }
