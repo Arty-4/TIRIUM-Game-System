@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.47",
+      "version": "1.6.48",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.48",
+          "date": "2026-12-07",
+          "items": [
+            "Paper map restyled as a modern topographic map: clean light frame and bars, no aged-paper look."
+          ]
+        },
         {
           "version": "1.6.47",
           "date": "2026-12-07",
@@ -552,7 +559,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "c38828f79e1ce0c9404cfea9e2f75c3ba834437d01085dafeb81f68781b36b6d",
+        "sha256": "a255ea65b24ea570aa71df1da10743e73aba87f578c28c3446fd0bc0f7353531",
         "size": 42053120
       },
       "mac": {
@@ -561,8 +568,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "81566b28f39e408e672ef62bcb54b7510fd8fedc1d07a53a38941eca0721095b",
-        "size": 27191176
+        "sha256": "7d07a080e283b4a0e2ea076f105d408cf670cc67497252fe13ff7be92a99d3df",
+        "size": 27191170
       }
     },
     "dm": {
