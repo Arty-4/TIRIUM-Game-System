@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.57",
+      "date": "2026-12-07",
+      "items": [
+        "Setting your location on the map (or finishing a move) now takes you out of any building you were in (vehicles stay with you)",
+        "When Real-World Sync is on, it now follows your map position: weather, temperature and local time come from where the operator actually is"
+      ]
+    },
+    {
       "version": "1.6.56",
       "date": "2026-12-07",
       "items": [

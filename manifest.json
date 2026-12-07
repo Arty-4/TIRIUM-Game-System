@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.56",
+      "version": "1.6.57",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.57",
+          "date": "2026-12-07",
+          "items": [
+            "Setting your location on the map (or finishing a move) now takes you out of any building you were in (vehicles stay with you)",
+            "When Real-World Sync is on, it now follows your map position: weather, temperature and local time come from where the operator actually is"
+          ]
+        },
         {
           "version": "1.6.56",
           "date": "2026-12-07",
@@ -625,8 +633,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f3c0f73281f6fa920641b866585297a1aa07256e4f6478ec7efde96e3ebcd9e1",
-        "size": 42162688
+        "sha256": "ba88ade47cd7d7a480a48f291809ea49d4eb458c088d2cbec4c83968e43feb55",
+        "size": 42164224
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -634,8 +642,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "153457efd2982ee934abd6fd599f5cb4f5f5477fa642c809940005c97d3f3233",
-        "size": 27350819
+        "sha256": "7841d1cb5bc0d840c72df9589ae634ce44eef6d40068088366f96cc2712466f3",
+        "size": 27351234
       }
     },
     "dm": {
