@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.15",
+      "date": "2026-12-06",
+      "items": [
+        "The exoframe's built-in placard tile now uses the suit's own icon."
+      ]
+    },
+    {
       "version": "1.6.14",
       "date": "2026-12-06",
       "items": [

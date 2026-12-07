@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.14",
+      "version": "1.6.15",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.15",
+          "date": "2026-12-06",
+          "items": [
+            "The exoframe's built-in placard tile now uses the suit's own icon."
+          ]
+        },
         {
           "version": "1.6.14",
           "date": "2026-12-06",
@@ -312,7 +319,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "a5abac30ceed96fd10cf92d97aa7a642bd9bd6d4389c73f97249ce7f346d5396",
+        "sha256": "56c249ece80af4162fe560fd3d8d55e7eb3535c848d5b41f2fab3ad1628062f5",
         "size": 41782272
       },
       "mac": {
@@ -321,8 +328,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "b5f64ba00bf2c29bb4d11ec756a8db3a951b150906c039be686073bfb995a0d7",
-        "size": 27169423
+        "sha256": "2941cda2911b6f0e53e62a2ef528e48df61725806def651745dbfcb465f01705",
+        "size": 27169429
       }
     },
     "dm": {
