@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.26",
+      "version": "1.6.27",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.27",
+          "date": "2026-12-07",
+          "items": [
+            "All glasses and goggles now have icons: sunglasses for glasses, goggle icon for goggles."
+          ]
+        },
         {
           "version": "1.6.26",
           "date": "2026-12-07",
@@ -397,8 +404,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "8e2bb4edf0cc7e72904d24950f7ef67caee4d4e1e7b67fdf153932b4ebd177f5",
-        "size": 41859584
+        "sha256": "55257b1682b280ab67f3d4c6a6a49e41d2cfa4ce1245b031f265f867f3346be9",
+        "size": 41861632
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -406,8 +413,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0ecc38be34d483f994ea16f8a697bbd225157dea15bf503c8f3bc7b4603aaff1",
-        "size": 27222628
+        "sha256": "840cf8fb5b8926ca2ccece3984d7b46c31aec5181205ac403e9a7cbe68203a9e",
+        "size": 27225037
       }
     },
     "dm": {

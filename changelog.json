@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.27",
+      "date": "2026-12-07",
+      "items": [
+        "All glasses and goggles now have icons: sunglasses for glasses, goggle icon for goggles."
+      ]
+    },
+    {
       "version": "1.6.26",
       "date": "2026-12-07",
       "items": [
