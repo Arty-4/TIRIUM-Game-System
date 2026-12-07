@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.17",
+      "date": "2026-12-06",
+      "items": [
+        "Removed the old Loose Rounds placeholder that came inside the Loose Ammo Pouch, including from existing characters."
+      ]
+    },
+    {
       "version": "1.6.16",
       "date": "2026-12-06",
       "items": [

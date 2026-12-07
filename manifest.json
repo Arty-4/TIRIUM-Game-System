@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.16",
+      "version": "1.6.17",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.17",
+          "date": "2026-12-06",
+          "items": [
+            "Removed the old Loose Rounds placeholder that came inside the Loose Ammo Pouch, including from existing characters."
+          ]
+        },
         {
           "version": "1.6.16",
           "date": "2026-12-06",
@@ -326,8 +333,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "2f272260ff786de1376a1251debd6501e05662f4168013b7d1c6eabc701c0ed4",
-        "size": 41783296
+        "sha256": "66190ea59bff8f83c5aacae6cd7a759ddeebeb6bb842867519986249d024ec64",
+        "size": 41784320
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -335,8 +342,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "350e7ae9ed33051130efa78fa02198b8d1a82f43f5ac531dc654949158293366",
-        "size": 27168860
+        "sha256": "2bc284eef1890df4252e4338706e7fe399644dddb479393b8b22036c27cf7e95",
+        "size": 27169439
       }
     },
     "dm": {
