@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.45",
+      "date": "2026-12-07",
+      "items": [
+        "Paper map now looks like a paper map (aged paper, creases, compass rose, pencil X for your estimate, scale bar) and the Paper Map item has its icon."
+      ]
+    },
+    {
       "version": "1.6.44",
       "date": "2026-12-07",
       "items": [

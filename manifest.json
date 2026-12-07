@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.44",
+      "version": "1.6.45",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.45",
+          "date": "2026-12-07",
+          "items": [
+            "Paper map now looks like a paper map (aged paper, creases, compass rose, pencil X for your estimate, scale bar) and the Paper Map item has its icon."
+          ]
+        },
         {
           "version": "1.6.44",
           "date": "2026-12-07",
@@ -531,8 +538,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "116ae33b90de7bda76d66323a73cfb28e766aeece9dafed2d440da183dbfe871",
-        "size": 42037760
+        "sha256": "5f3e672e030d0d4cb5d5ac7c44e1984b15ef66f86ea982e0a8ea9ec8df960bd8",
+        "size": 42051584
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -540,8 +547,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f26ca53a58c3219c748870aa4b8aefffac5881c796e0b0b567cb0bdf4124d8b1",
-        "size": 27184013
+        "sha256": "3d006ab1b83640d399733103c950993df38e0574ce939efa99680f8418dd0322",
+        "size": 27190820
       }
     },
     "dm": {
