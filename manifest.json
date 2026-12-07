@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.58",
+      "version": "1.6.59",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.59",
+          "date": "2026-12-07",
+          "items": [
+            "Phone Maps app: the landscape phone window is taller and the map shrinks to fit, so the waypoint list, hint line and map credit are no longer cut off"
+          ]
+        },
         {
           "version": "1.6.58",
           "date": "2026-12-07",
@@ -640,7 +647,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "621becc20810248526e25a6eeac95d0cafa34263375ec4009435d457dc38daee",
+        "sha256": "8291b8fccfb7a92e99b6a660f6c7dbf45bd200f71cfbb3a56fc1072832776553",
         "size": 42164736
       },
       "mac": {
@@ -649,8 +656,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "81a05b2c0211ed13381306f1ea4bcef709ba6b5a4fab994cd58d9e7c4744e2c3",
-        "size": 27351280
+        "sha256": "8906c9aeb8550a0b63194416b33bd1f93dd221b5cdb6257a40cf11a878a941b9",
+        "size": 27351337
       }
     },
     "dm": {

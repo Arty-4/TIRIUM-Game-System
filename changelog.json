@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.59",
+      "date": "2026-12-07",
+      "items": [
+        "Phone Maps app: the landscape phone window is taller and the map shrinks to fit, so the waypoint list, hint line and map credit are no longer cut off"
+      ]
+    },
+    {
       "version": "1.6.58",
       "date": "2026-12-07",
       "items": [
