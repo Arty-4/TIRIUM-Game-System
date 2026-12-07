@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.1",
+      "date": "2026-12-06",
+      "items": [
+        "R-11 Assault and R-31 Heavy power armor now use the R-series armor icon"
+      ]
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12-06",
       "items": [

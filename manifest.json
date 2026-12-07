@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.1",
+          "date": "2026-12-06",
+          "items": [
+            "R-11 Assault and R-31 Heavy power armor now use the R-series armor icon"
+          ]
+        },
         {
           "version": "1.6.0",
           "date": "2026-12-06",
@@ -207,7 +214,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "a10862c8c221d77f5e5cfd46b380fd594d9918f1b4b0bcd9acace235173753cb",
+        "sha256": "5612640cdb4b9ec12f5f775fecbdfa4ae56c464f47e30535314071bfaf8c8bda",
         "size": 41750528
       },
       "mac": {
@@ -216,8 +223,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5cae128eecdc9c3a67111908e74af6cbeebcca46f7c6d3eb57ca2ef12d4afb3d",
-        "size": 27160086
+        "sha256": "0db1bddebce6ffb6ff9b235b6fb175a2359ce92f8ff22b1374c972b2c75d7053",
+        "size": 27160085
       }
     },
     "dm": {
