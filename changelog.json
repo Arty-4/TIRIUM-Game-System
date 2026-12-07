@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.18",
+      "date": "2026-12-06",
+      "items": [
+        "Exo arm shields (and future deployable gear) now have a toggle in the Cover card on the home page: Deploy Shield: <name>. It applies the shield's effects.",
+        "Exoframes can now carry special Exo cases on their back mount: Skull, Medic, THICC, Baklan crate, 7truck and Bar cases. Normal backpacks stay locked while a suit is worn."
+      ]
+    },
+    {
       "version": "1.6.17",
       "date": "2026-12-06",
       "items": [

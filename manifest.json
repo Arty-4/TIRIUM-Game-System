@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.17",
+      "version": "1.6.18",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.18",
+          "date": "2026-12-06",
+          "items": [
+            "Exo arm shields (and future deployable gear) now have a toggle in the Cover card on the home page: Deploy Shield: <name>. It applies the shield's effects.",
+            "Exoframes can now carry special Exo cases on their back mount: Skull, Medic, THICC, Baklan crate, 7truck and Bar cases. Normal backpacks stay locked while a suit is worn."
+          ]
+        },
         {
           "version": "1.6.17",
           "date": "2026-12-06",
@@ -333,8 +341,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "66190ea59bff8f83c5aacae6cd7a759ddeebeb6bb842867519986249d024ec64",
-        "size": 41784320
+        "sha256": "00b6e17ea68ade8d3d9300c255e1ce5b5c87f7221619d471e1a8017bfaaee138",
+        "size": 41814016
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -342,8 +350,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2bc284eef1890df4252e4338706e7fe399644dddb479393b8b22036c27cf7e95",
-        "size": 27169439
+        "sha256": "47a9891abae24e4858d04ae9f9b9244225bdca9f62a884e09449e4e8fe346520",
+        "size": 27190412
       }
     },
     "dm": {
