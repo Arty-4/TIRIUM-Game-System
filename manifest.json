@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.38",
+      "version": "1.6.39",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.39",
+          "date": "2026-12-07",
+          "items": [
+            "Added the Mayflower APC and Tyr PICO icons"
+          ]
+        },
         {
           "version": "1.6.38",
           "date": "2026-12-07",
@@ -488,8 +495,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "83a5d96c50cde8fa959f30e9b34a9595ca2e90f147d59dd6c6a94d95333a3f09",
-        "size": 41885696
+        "sha256": "85457fbd71dae5901bf1852699c15d57e0d5d63e5753ec4dd4941b8caa570798",
+        "size": 41908224
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -497,8 +504,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a8b5ab9757826ddc0438fca830e6b3c028d3ff2eba1f694841271544cabc1631",
-        "size": 27115886
+        "sha256": "5a1ebb835d34b1c86d4c4cefade737b8d7211645d8a9e3ef2363f0af5d7f2a1f",
+        "size": 27138237
       }
     },
     "dm": {
