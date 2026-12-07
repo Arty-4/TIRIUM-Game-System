@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.6",
+      "version": "1.6.7",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.7",
+          "date": "2026-12-06",
+          "items": [
+            "UNDERTOW is now open to every background. The HUD screen no longer shows in the watch area."
+          ]
+        },
         {
           "version": "1.6.6",
           "date": "2026-12-06",
@@ -256,7 +263,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "96a93750cdebda65c3bd36565983b71cfb3d70b02464a2c24ee64f2e1638c973",
+        "sha256": "6f4e8e78050852e50719b581909b36f46e68b222b3a517cc6e6ee562d0442e58",
         "size": 41762816
       },
       "mac": {
@@ -265,8 +272,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "224872e4a22c63be33b22aafd5bd66324e13f5d42a770de76c7952d4b618e8b9",
-        "size": 27163063
+        "sha256": "f97e91770d0302b0417c60cfc9f6fb1b47ce056e70f11dc7cc587fcd83f8bd6d",
+        "size": 27162859
       }
     },
     "dm": {
