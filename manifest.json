@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.28",
+      "version": "1.6.29",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.29",
+          "date": "2026-12-07",
+          "items": [
+            "Chest rigs, vests and plate carriers now have a built-in grid layout, like Tarkov (97 of them, in the real Tarkov grid order where one exists). The grids hold magazines and any item, so extra mags no longer need pouches.",
+            "Rigs with a built-in front take no placard, and lose 1 to 2 pouch slots to make up for it. Open-MOLLE rigs and exosuits still take placards.",
+            "Exosuit built-in placards are now real grids of 1x2 spaces.",
+            "The base Mag Pouches slot now holds 1 magazine unless a placard adds more. Extra mags move into your front grids, other pouches or storage.",
+            "Pouches now grow wider before taller, so a pouch never turns into a long strip."
+          ]
+        },
         {
           "version": "1.6.28",
           "date": "2026-12-07",
@@ -411,8 +422,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "55257b1682b280ab67f3d4c6a6a49e41d2cfa4ce1245b031f265f867f3346be9",
-        "size": 41861632
+        "sha256": "9cf08c355c7a0f5e2f0835b4e5eef98036c00e17360428eb1bde99a5b1569fe2",
+        "size": 41881088
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -420,13 +431,13 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "95d73fa4dfb8066202f76291b9bef344b7ffdcf00ca83cb1dea7407ca9cfea11",
-        "size": 27225736
+        "sha256": "d013f19c29f80433504aa1ff98124c7aecf4af15e904c2236da7c9b47c275ee5",
+        "size": 27115121
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.0",
+      "version": "1.0.0",
       "notes": "GM command dashboard.",
       "changelog": [
         {
@@ -459,7 +470,7 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.1.3",
+      "version": "1.0.0",
       "notes": "TIRIUM launcher.",
       "changelog": [
         {

@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.6.29",
+      "date": "2026-12-07",
+      "items": [
+        "Chest rigs, vests and plate carriers now have a built-in grid layout, like Tarkov (97 of them, in the real Tarkov grid order where one exists). The grids hold magazines and any item, so extra mags no longer need pouches.",
+        "Rigs with a built-in front take no placard, and lose 1 to 2 pouch slots to make up for it. Open-MOLLE rigs and exosuits still take placards.",
+        "Exosuit built-in placards are now real grids of 1x2 spaces.",
+        "The base Mag Pouches slot now holds 1 magazine unless a placard adds more. Extra mags move into your front grids, other pouches or storage.",
+        "Pouches now grow wider before taller, so a pouch never turns into a long strip."
+      ]
+    },
+    {
       "version": "1.6.28",
       "date": "2026-12-07",
       "items": [
