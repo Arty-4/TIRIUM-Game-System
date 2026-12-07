@@ -459,9 +459,16 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.1.3",
+          "date": "2026-12-07",
+          "items": [
+            "Mac: clicking the launcher's or handbook's Dock icon to bring it back no longer leaves a blank Google tab. The blank window is closed and the launcher comes to the front."
+          ]
+        },
         {
           "version": "1.1.2",
           "date": "2026-12-06",
@@ -527,13 +534,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "b447fbd90ace021a007c9251aa78188b1cc2f9180eb7ed773bf41cf26e9cdc6c",
+        "sha256": "e04842f41f94f1a110fd90b233a7d6abe9f34caca6a72ec7626a215a19eec15f",
         "size": 17191424
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "761eb0a924428c5806b43245df190e809118a1b9e7cf0e2e41c79100208370d6",
-        "size": 16419488
+        "sha256": "f2afce62d3bd702375c318d59aace84a03ff6c2b0b6c28d6f0d2645728fcb5d6",
+        "size": 16428893
       }
     }
   }

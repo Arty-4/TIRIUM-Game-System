@@ -419,6 +419,13 @@
   ],
   "launcher": [
     {
+      "version": "1.1.3",
+      "date": "2026-12-07",
+      "items": [
+        "Mac: clicking the launcher's or handbook's Dock icon to bring it back no longer leaves a blank Google tab. The blank window is closed and the launcher comes to the front."
+      ]
+    },
+    {
       "version": "1.1.2",
       "date": "2026-12-06",
       "items": [
