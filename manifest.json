@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.12",
+      "version": "1.6.13",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.13",
+          "date": "2026-12-06",
+          "items": [
+            "Fixed location backgrounds breaking when entering a building while a HUD is worn."
+          ]
+        },
         {
           "version": "1.6.12",
           "date": "2026-12-06",
@@ -298,7 +305,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "da69eb4cdb1cbcc2727a0de0d415f001f44eaa5f6534599092b67333dd830459",
+        "sha256": "afbb021952a393cadfa1327455b30d58a0ef8c5a813e8b4cb1de3963ee0c9be6",
         "size": 41781760
       },
       "mac": {
@@ -307,8 +314,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ecbc83e0b05ef2b2e476acff178f8619035e1f165121e8d05e000d7488f042ce",
-        "size": 27169181
+        "sha256": "5b5a1e341a2828e1f77214335243d9919438dd38e88b2ffe39b87e799c06574d",
+        "size": 27169178
       }
     },
     "dm": {
