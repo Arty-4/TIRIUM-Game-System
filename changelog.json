@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.47",
+      "date": "2026-12-07",
+      "items": [
+        "Map fix: switched to map tiles that load from the sheet (the OpenStreetMap server was blocking them), bigger map window, removed the compass rose and paper effects, moved the map credit off the map."
+      ]
+    },
+    {
       "version": "1.6.46",
       "date": "2026-12-07",
       "items": [
