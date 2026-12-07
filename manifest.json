@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.30",
+      "version": "1.6.31",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.31",
+          "date": "2026-12-07",
+          "items": [
+            "The vest and rig pouch grids now also show on the home page, in a larger size so they are easy to see.",
+            "Every vest, rig and carrier grid set now has a Tarkov-style arrangement in rows (big grids on top, pockets underneath) instead of wrapping automatically. Exosuit grids follow the same layout.",
+            "Removed the Add to grid picker. Tap an empty grid to add a magazine or item."
+          ]
+        },
         {
           "version": "1.6.30",
           "date": "2026-12-07",
@@ -430,8 +439,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "4d477c8cf4d9140523872fa13d6e03271b640fe82742eff749ea06ee1d9c6e7a",
-        "size": 41882112
+        "sha256": "9a2110b79ef978c78c31b74beef8e628cc9aaa8e93deb40afdadfbab59cb3b60",
+        "size": 41883648
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -439,8 +448,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7e7991cce8e49d162c1ae676b8263c83144e7849fa0f67ca2c2cc6c9702e0523",
-        "size": 27115385
+        "sha256": "b74a81aa7d48c68281b5ed347a43380d34c8cca23756c6912c586acb50ae8235",
+        "size": 27115600
       }
     },
     "dm": {

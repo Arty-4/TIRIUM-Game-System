@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.31",
+      "date": "2026-12-07",
+      "items": [
+        "The vest and rig pouch grids now also show on the home page, in a larger size so they are easy to see.",
+        "Every vest, rig and carrier grid set now has a Tarkov-style arrangement in rows (big grids on top, pockets underneath) instead of wrapping automatically. Exosuit grids follow the same layout.",
+        "Removed the Add to grid picker. Tap an empty grid to add a magazine or item."
+      ]
+    },
+    {
       "version": "1.6.30",
       "date": "2026-12-07",
       "items": [
