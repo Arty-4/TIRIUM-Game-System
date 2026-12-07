@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.37",
+      "version": "1.6.38",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.38",
+          "date": "2026-12-07",
+          "items": [
+            "The S&S PlateFrame icon is now only on the PlateFrame. Mayflower APC and Tyr PICO no longer borrow it and are blank until they get their own icons"
+          ]
+        },
         {
           "version": "1.6.37",
           "date": "2026-12-07",
@@ -481,7 +488,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "bcf25594efccbed7aafc7b0da50ee4ac95bd9ca6953d7e984825918b5c15730b",
+        "sha256": "83a5d96c50cde8fa959f30e9b34a9595ca2e90f147d59dd6c6a94d95333a3f09",
         "size": 41885696
       },
       "mac": {
@@ -490,8 +497,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2b1f2a605669a8e3e2a81430f2c966e065d245faf5a949f8829c627355b34371",
-        "size": 27115888
+        "sha256": "a8b5ab9757826ddc0438fca830e6b3c028d3ff2eba1f694841271544cabc1631",
+        "size": 27115886
       }
     },
     "dm": {

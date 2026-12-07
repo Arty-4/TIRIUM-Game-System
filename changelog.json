@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.38",
+      "date": "2026-12-07",
+      "items": [
+        "The S&S PlateFrame icon is now only on the PlateFrame. Mayflower APC and Tyr PICO no longer borrow it and are blank until they get their own icons"
+      ]
+    },
+    {
       "version": "1.6.37",
       "date": "2026-12-07",
       "items": [
