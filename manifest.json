@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.29",
+      "version": "1.6.30",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.30",
+          "date": "2026-12-07",
+          "items": [
+            "Vest and rig pouches now show only the grids, with a title like \"FCPC V5 Pouches\" and no size labels. Tap an empty grid to add a magazine or item.",
+            "FCPC V5 now has its real in-game layout: three 1x2 grids on top, then 1x2, 2x2 and 1x2 below."
+          ]
+        },
         {
           "version": "1.6.29",
           "date": "2026-12-07",
@@ -422,8 +430,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "9cf08c355c7a0f5e2f0835b4e5eef98036c00e17360428eb1bde99a5b1569fe2",
-        "size": 41881088
+        "sha256": "4d477c8cf4d9140523872fa13d6e03271b640fe82742eff749ea06ee1d9c6e7a",
+        "size": 41882112
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -431,8 +439,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d013f19c29f80433504aa1ff98124c7aecf4af15e904c2236da7c9b47c275ee5",
-        "size": 27115121
+        "sha256": "7e7991cce8e49d162c1ae676b8263c83144e7849fa0f67ca2c2cc6c9702e0523",
+        "size": 27115385
       }
     },
     "dm": {

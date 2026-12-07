@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.30",
+      "date": "2026-12-07",
+      "items": [
+        "Vest and rig pouches now show only the grids, with a title like \"FCPC V5 Pouches\" and no size labels. Tap an empty grid to add a magazine or item.",
+        "FCPC V5 now has its real in-game layout: three 1x2 grids on top, then 1x2, 2x2 and 1x2 below."
+      ]
+    },
+    {
       "version": "1.6.29",
       "date": "2026-12-07",
       "items": [
