@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.65",
+      "date": "2026-12-07",
+      "items": [
+        "The Markers and Paper Map Folder popups in the Maps app now open inside the phone (or whatever device you're using) instead of over the whole sheet"
+      ]
+    },
+    {
       "version": "1.6.64",
       "date": "2026-12-07",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.64",
+      "version": "1.6.65",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.65",
+          "date": "2026-12-07",
+          "items": [
+            "The Markers and Paper Map Folder popups in the Maps app now open inside the phone (or whatever device you're using) instead of over the whole sheet"
+          ]
+        },
         {
           "version": "1.6.64",
           "date": "2026-12-07",
@@ -685,8 +692,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "9c8b3acda175a33d9aff9503134b932e02af54bcf5c08bed6e59b910bad9006c",
-        "size": 42169856
+        "sha256": "b76eb5490f2e07552e34d82ebd547d88b11f82110661f0620dd8b0235181d684",
+        "size": 42170880
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -694,8 +701,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d74ad464f9dcf8df50e0a559e571b0d99fcf9c09c612efc961e39cdd9116c434",
-        "size": 27238450
+        "sha256": "d512d16174f4b51de09854f99a7a4e80d593df73db78aced84b1adc9c721c788",
+        "size": 27238783
       }
     },
     "dm": {
