@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.43",
+      "version": "1.6.44",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.44",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed weapon reload not finding mags in vest grids and pockets. Interactive map on GPS devices, phone Maps and paper maps: right-click to set a waypoint or set your location, Move to a waypoint with a navigation roll (GPS gives advantage, cities are always exact). Single items can sit directly in a gear slot. New wallet icon."
+          ]
+        },
         {
           "version": "1.6.43",
           "date": "2026-12-07",
@@ -524,8 +531,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "8e7529650507bdc4ced6320269e588837586d6989f22f26db7ae31139628d472",
-        "size": 42001408
+        "sha256": "116ae33b90de7bda76d66323a73cfb28e766aeece9dafed2d440da183dbfe871",
+        "size": 42037760
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -533,8 +540,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3e63e2346aadcaf7860a754ac59a21a305650c7681bd0248feb7f3aad2e95342",
-        "size": 27167417
+        "sha256": "f26ca53a58c3219c748870aa4b8aefffac5881c796e0b0b567cb0bdf4124d8b1",
+        "size": 27184013
       }
     },
     "dm": {

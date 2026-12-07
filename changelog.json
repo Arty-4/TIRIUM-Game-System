@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.44",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed weapon reload not finding mags in vest grids and pockets. Interactive map on GPS devices, phone Maps and paper maps: right-click to set a waypoint or set your location, Move to a waypoint with a navigation roll (GPS gives advantage, cities are always exact). Single items can sit directly in a gear slot. New wallet icon."
+      ]
+    },
+    {
       "version": "1.6.43",
       "date": "2026-12-07",
       "items": [
