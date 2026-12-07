@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.33",
+      "version": "1.6.34",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.34",
+          "date": "2026-12-07",
+          "items": [
+            "Vests and rigs with a built-in grid front now hide the Placard slot completely in Equipment"
+          ]
+        },
         {
           "version": "1.6.33",
           "date": "2026-12-07",
@@ -453,7 +460,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "816780777529064e346e9ab1f1921ecae389908f966631e211b66178b9c44e2a",
+        "sha256": "40dc2c32c87629c758cf8cd2b49d3d9e705ab05188fce2217076818c8f774701",
         "size": 41884672
       },
       "mac": {
@@ -462,8 +469,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "afe355845115f88eb80d15ff1c65cf507b577f3b346209748896a19350cebc00",
-        "size": 27115734
+        "sha256": "703980a0ebe80dc0e4cd90d4c4b9f4e67b2bc8f4ff5270328b6d2829c66c1ed8",
+        "size": 27115731
       }
     },
     "dm": {

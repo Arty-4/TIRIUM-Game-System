@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.34",
+      "date": "2026-12-07",
+      "items": [
+        "Vests and rigs with a built-in grid front now hide the Placard slot completely in Equipment"
+      ]
+    },
+    {
       "version": "1.6.33",
       "date": "2026-12-07",
       "items": [
