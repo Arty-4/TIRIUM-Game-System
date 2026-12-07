@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.54",
+      "version": "1.6.55",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.55",
+          "date": "2026-12-07",
+          "items": [
+            "Every export (characters, mission maps, tokens, packs, images) now opens a Save As window so you choose where the file goes, instead of dropping into Downloads"
+          ]
+        },
         {
           "version": "1.6.54",
           "date": "2026-12-07",
@@ -611,8 +618,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "6ea184410ce7521ceb0b7b3b5c3be2858ca6c1b07238a6e5e1b74525ee73f61f",
-        "size": 42148864
+        "sha256": "a031a30f5fedc82f9470a479ff53391bbe581b10d6fb0a954a53f98001a89154",
+        "size": 42162688
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -620,15 +627,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0c95ae66543bbed0afb63b7c0e813fc13ba2386ff51bd133518b6e2092924c0b",
-        "size": 27349772
+        "sha256": "ba78d31f2e72f0b898b141f4f8dd3cb2ed4d24e20ed76e1849b3aa04579484da",
+        "size": 27350776
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.4",
+          "date": "2026-12-07",
+          "items": [
+            "Every export (session, mission maps, tokens) now opens a Save As window so you choose where the file goes, instead of dropping into Downloads"
+          ]
+        },
         {
           "version": "1.1.3",
           "date": "2026-12-07",
@@ -668,13 +682,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "894a655d84966b0a57be54a57baf88951becf3b5cff31f8517ffc1dfb9fbebea",
-        "size": 5057536
+        "sha256": "74dedc02de918cf8f8c59778794fe5ba4277eb9754ec6692289e6f978c0874be",
+        "size": 5076480
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "c92669b3c03601a905198ca87fdf13cf3caf8162c792d7690596ac26fca04014",
-        "size": 698407
+        "sha256": "26465664bc3c8b8bf6ecbd1edf55a518483f5f958bae5b775978c79fb838f27b",
+        "size": 700054
       }
     },
     "launcher": {

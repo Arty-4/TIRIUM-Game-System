@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.55",
+      "date": "2026-12-07",
+      "items": [
+        "Every export (characters, mission maps, tokens, packs, images) now opens a Save As window so you choose where the file goes, instead of dropping into Downloads"
+      ]
+    },
+    {
       "version": "1.6.54",
       "date": "2026-12-07",
       "items": [
@@ -599,6 +606,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.1.4",
+      "date": "2026-12-07",
+      "items": [
+        "Every export (session, mission maps, tokens) now opens a Save As window so you choose where the file goes, instead of dropping into Downloads"
+      ]
+    },
     {
       "version": "1.1.3",
       "date": "2026-12-07",
