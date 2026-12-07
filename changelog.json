@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.40",
+      "date": "2026-12-07",
+      "items": [
+        "Default unit histories now follow the game date, so future events stay hidden until the date reaches them, and GM notes are gone from unit text. Home page vest and pouch grids scale up to fill the column, and each section has a caret to open and close it"
+      ]
+    },
+    {
       "version": "1.6.39",
       "date": "2026-12-07",
       "items": [

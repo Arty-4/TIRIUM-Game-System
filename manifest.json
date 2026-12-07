@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.39",
+      "version": "1.6.40",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.40",
+          "date": "2026-12-07",
+          "items": [
+            "Default unit histories now follow the game date, so future events stay hidden until the date reaches them, and GM notes are gone from unit text. Home page vest and pouch grids scale up to fill the column, and each section has a caret to open and close it"
+          ]
+        },
         {
           "version": "1.6.39",
           "date": "2026-12-07",
@@ -495,8 +502,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "85457fbd71dae5901bf1852699c15d57e0d5d63e5753ec4dd4941b8caa570798",
-        "size": 41908224
+        "sha256": "002e13da71bbeb6b5145b57517fbe7cf979e58aa3de5b3c9101009a667d6dc43",
+        "size": 41914368
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -504,8 +511,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5a1ebb835d34b1c86d4c4cefade737b8d7211645d8a9e3ef2363f0af5d7f2a1f",
-        "size": 27138237
+        "sha256": "3a9324b8fed23674eeeee29733c8ecd91dea2f9d17df46ebb0838f785a3a4fe2",
+        "size": 27141985
       }
     },
     "dm": {
