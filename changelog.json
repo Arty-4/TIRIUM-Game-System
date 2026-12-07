@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.63",
+      "date": "2026-12-07",
+      "items": [
+        "The Electronics item catalogue is now called Tech & Navigation Gear, since it also holds paper maps and other non-electronic items"
+      ]
+    },
+    {
       "version": "1.6.62",
       "date": "2026-12-07",
       "items": [

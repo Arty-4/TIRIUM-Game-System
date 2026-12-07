@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.62",
+      "version": "1.6.63",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.63",
+          "date": "2026-12-07",
+          "items": [
+            "The Electronics item catalogue is now called Tech & Navigation Gear, since it also holds paper maps and other non-electronic items"
+          ]
+        },
         {
           "version": "1.6.62",
           "date": "2026-12-07",
@@ -670,7 +677,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "8295ba1ac38406c4fa2b99b93ade938ca2e1ac482764c75b35aff193c82b415f",
+        "sha256": "2bc84e2d4c035cdf1c78c3c0275085bcb96cbb388048ef4825763fce4482df0a",
         "size": 42168320
       },
       "mac": {
@@ -679,8 +686,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0a5138068cb980378036a00997870888229085ae342362eaf64d3283fb9768fa",
-        "size": 27350380
+        "sha256": "ae23194a10695a307bfc6cbcd857de966014e6bb65384349ded47b3b110718f3",
+        "size": 27350387
       }
     },
     "dm": {
