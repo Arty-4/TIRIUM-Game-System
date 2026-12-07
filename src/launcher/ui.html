@@ -30,6 +30,7 @@ main{flex:1;overflow:auto;padding:26px 30px;display:grid;gap:26px;grid-template-
 button{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:#1e2529;border:1px solid var(--line2);padding:10px 16px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
 button:hover:not(:disabled){background:var(--acc-soft);border-color:var(--acc);color:var(--white)}button:disabled{opacity:.38;cursor:default}
 button.pri{background:var(--acc);color:#0b0e11;border-color:var(--acc)}button.pri:hover:not(:disabled){background:#35c795;color:#0b0e11}
+.dd{position:relative;margin-left:auto}.ddm{display:none;position:absolute;right:0;bottom:calc(100% + 6px);min-width:210px;background:#13181b;border:1px solid var(--acc);box-shadow:4px 5px 0 rgba(0,0,0,.5);z-index:9;flex-direction:column;padding:4px;gap:4px;animation:ddin .14s ease-out}.dd.open .ddm{display:flex}.ddm button{clip-path:none;text-align:left;border:0;background:transparent;padding:9px 12px}.ddm button:hover:not(:disabled){background:var(--acc-soft)}@keyframes ddin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .bar{height:9px;background:#0b0e11;border:1px solid var(--line);display:none}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(115deg,var(--acc) 0 6px,#23926c 6px 12px);transition:width .2s}
 .cl{border:1px solid var(--line);background:rgba(11,14,17,.55);padding:8px 12px;font-size:12.5px;color:#c6c9ce}
 .cl summary{cursor:pointer;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--white);list-style:none}
@@ -72,8 +73,8 @@ function card(a,i){
   return `<div class="card" data-id="${a.id}"><div class="banner"><span class="num">0${i+1}</span>${a.name}<span class="pill ${st}">${label}</span></div><div class="body">
   <div class="ver">${a.installed?'INSTALLED '+(a.installedVersion||''):'NOT INSTALLED'}${a.latest?' · LATEST '+a.latest:''}${a.size?' · '+SIZE(a.size):''}</div>
   <div class="notes">${a.notes||''}</div>${clHtml(a)}<div class="bar"><i></i></div><div class="msg"></div>
-  <div class="row"><button class="pri" data-act="install" ${can&&!busy[a.id]?'':'disabled'}>${main}</button>
-  <button data-act="launch" ${a.installed?'':'disabled'}>Launch</button><button data-act="shortcut" ${a.installed?'':'disabled'}>Desktop shortcut</button></div></div></div>`}
+  <div class="row">${(st==='install'||st==='update')?`<button class="pri" data-act="install" ${busy[a.id]?'disabled':''}>${main}</button>`:''}${a.installed?`<button class="${st==='update'?'':'pri'}" data-act="launch">Launch</button>`:''}
+  ${a.installed?`<div class="dd"><button class="ddb" data-dd="1" title="More options">More ▾</button><div class="ddm"><button data-act="install" ${busy[a.id]?'disabled':''}>Reinstall</button><button data-act="shortcut">Add desktop shortcut</button></div></div>`:''}</div></div></div>`}
 async function load(){
   const s=await j('/api/state');
   $('#sys').textContent=({windows:'WINDOWS',mac:'MAC',linux:'LINUX'})[s.os]||s.os;
@@ -91,12 +92,13 @@ async function poll(id){
   else{busy[id]=false;await load();const c2=document.querySelector('[data-id="'+id+'"]'),m2=c2.querySelector('.msg');if(p.err){m2.className='msg err';m2.textContent=p.err}else if(p.msg){m2.className='msg ok';m2.textContent=p.msg}}
 }
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('button[data-act]');if(!b)return;const c=b.closest('.card'),id=c.dataset.id,m=c.querySelector('.msg');
+  const dd=e.target.closest('[data-dd]');document.querySelectorAll('.dd.open').forEach(x=>{if(!dd||x!==dd.parentNode)x.classList.remove('open')});if(dd){dd.parentNode.classList.toggle('open');return}
+  const b=e.target.closest('button[data-act]');if(!b)return;document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));const c=b.closest('.card'),id=c.dataset.id,m=c.querySelector('.msg');
   if(b.dataset.act==='install'){busy[id]=true;b.disabled=true;const r=await j('/api/install?app='+id,{method:'POST'});if(r.error){busy[id]=false;b.disabled=false;m.className='msg err';m.textContent=r.error;return}poll(id)}
   else{const r=await j('/api/'+b.dataset.act+'?app='+id,{method:'POST'});m.className='msg '+(r.error?'err':'ok');m.textContent=r.error?r.error:(r.ok==='1'?'Launching…':r.ok)}
 });
 $('#saverepo').onclick=async()=>{await j('/api/repo',{method:'POST',body:JSON.stringify({repo:$('#repo').value})});load()};
 $('#repo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#saverepo').click()});
-$('#refresh').onclick=load;document.addEventListener('click',async e=>{if(!e.target.closest('#lupbtn'))return;const b=$('#lupbtn'),m=$('#lmsg');b.disabled=true;const r=await j('/api/install?app=launcher',{method:'POST'});if(r.error){m.textContent=r.error;b.disabled=false;return}const t=setInterval(async()=>{const p=await j('/api/progress?app=launcher');if(p.busy){m.textContent=p.phase+' '+(p.total?Math.round(p.done*100/p.total)+'%':'')}else{clearInterval(t);if(p.err){m.textContent=p.err;b.disabled=false}else m.textContent=p.msg||'Updated.'}},400)});$('#hbbtn').onclick=()=>{const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
+$('#refresh').onclick=load;document.addEventListener('click',async e=>{if(!e.target.closest('#lupbtn'))return;const b=$('#lupbtn'),m=$('#lmsg');b.disabled=true;const r=await j('/api/install?app=launcher',{method:'POST'});if(r.error){m.textContent=r.error;b.disabled=false;return}const t=setInterval(async()=>{const p=await j('/api/progress?app=launcher');if(p.busy){m.textContent=p.phase+' '+(p.total?Math.round(p.done*100/p.total)+'%':'')}else{clearInterval(t);if(p.err){m.textContent=p.err;b.disabled=false}else m.textContent=p.msg||'Updated.'}},400)});$('#hbbtn').onclick=async()=>{const r=await j('/api/openhandbook',{method:'POST'});if(r&&r.error){const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'}};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
 setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');load();
 </script></body></html>

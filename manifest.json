@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.3",
+          "date": "2026-12-06",
+          "items": [
+            "Field Handbook now opens with an animated title splash and its pages slide in as you scroll"
+          ]
+        },
         {
           "version": "1.6.2",
           "date": "2026-12-06",
@@ -221,8 +228,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2"
         ],
-        "sha256": "e50856ec1cfb9a06bd65e21a5359935e1d3f206a395de56aea87aea45ee34d56",
-        "size": 41750528
+        "sha256": "bf493d9a06d5a190f9004c64be48849d60b9b8142cf0895d33f04676d96e1dc9",
+        "size": 41752576
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -230,13 +237,13 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "af148b3c1e5974e85a290e5f9e5ca190a33b3e586c599f0cfbf444bdb72f5f41",
-        "size": 27160082
+        "sha256": "c19cc3a8086db71808b869fe1963ce14ea85b5ee71cb98b3d54d6fd96aad56fb",
+        "size": 27160995
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "notes": "GM command dashboard.",
       "changelog": [
         {
@@ -269,9 +276,18 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "items": [
+            "Cards now show only Launch and Update; Reinstall and Add desktop shortcut moved into a More dropdown",
+            "Field Handbook opens in your browser in a new tab",
+            "Handbook has an opening animation"
+          ]
+        },
         {
           "version": "1.0.4",
           "date": "2026-12-05",
@@ -314,13 +330,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "6ac3f03c2927f1a742e3558a00d426fe89ad1f12f1c8c3026ffd175c80700e86",
-        "size": 17170944
+        "sha256": "3b78410697d16cda27814665abafd0daccddcee9b5e0a95f4838425c28b4ac7f",
+        "size": 17195520
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "87eebb217794c352313a773f99788a8f4636378f30bd9743987259a7fda89636",
-        "size": 16454126
+        "sha256": "baf88fa52699e009ad8c5a1d8a1c0ff852503f98a8a6a0963994523934826ed4",
+        "size": 16418622
       }
     }
   }

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.3",
+      "date": "2026-12-06",
+      "items": [
+        "Field Handbook now opens with an animated title splash and its pages slide in as you scroll"
+      ]
+    },
+    {
       "version": "1.6.2",
       "date": "2026-12-06",
       "items": [
@@ -228,6 +235,15 @@
     }
   ],
   "launcher": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-06",
+      "items": [
+        "Cards now show only Launch and Update; Reinstall and Add desktop shortcut moved into a More dropdown",
+        "Field Handbook opens in your browser in a new tab",
+        "Handbook has an opening animation"
+      ]
+    },
     {
       "version": "1.0.4",
       "date": "2026-12-05",

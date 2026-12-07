@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.0.4"
+const launcherVersion = "1.1.0"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -403,6 +403,16 @@ func unzipApp(zp string) (string, error) {
 	return root, nil
 }
 
+func openInBrowser(url string) error {
+	switch runtime.GOOS {
+	case "darwin":
+		return exec.Command("open", url).Start()
+	case "windows":
+		return exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+	}
+	return exec.Command("xdg-open", url).Start()
+}
+
 func launchApp(p string) error {
 	if _, err := os.Stat(p); err != nil {
 		return fmt.Errorf("That app is no longer installed.")
@@ -654,6 +664,13 @@ func main() {
 			go func() { time.Sleep(900 * time.Millisecond); os.Exit(0) }()
 		} else if al == "minimize" {
 			go func() { time.Sleep(700 * time.Millisecond); minimizeUI() }()
+		}
+		jsonOut(w, map[string]string{"ok": "1"})
+	})
+	mux.HandleFunc("/api/openhandbook", func(w http.ResponseWriter, r *http.Request) {
+		if err := openInBrowser("http://" + r.Host + "/handbook.html"); err != nil {
+			jsonOut(w, map[string]string{"error": err.Error()})
+			return
 		}
 		jsonOut(w, map[string]string{"ok": "1"})
 	})

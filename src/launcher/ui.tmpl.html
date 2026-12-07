@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TIRIUM</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Chakra Petch';font-weight:700;src:url(data:font/woff;base64,{{CHAKRA700}}) format('woff')}
+@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff;base64,{{JB600}}) format('woff')}
+@font-face{font-family:'Inter';font-weight:500;src:url(data:font/woff;base64,{{INTER500}}) format('woff')}
+:root{--acc:#2aaf83;--acc-soft:rgba(42,175,131,.16);--cell:#131617;--cell2:#1e2324;--line:#414b4d;--line2:#708183;--ink:#dfe1e4;--mute:#9ca1a8;--white:#f4f5f6;--bad:#ff7466}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#0b0e11;color:var(--ink);font:500 14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
+.bg{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;z-index:0}
+.bg.on{opacity:1}
+.veil{position:fixed;inset:0;z-index:1;background:linear-gradient(rgba(8,11,14,.46),rgba(8,11,14,.78));pointer-events:none}
+header,main,footer,.top,.errb{position:relative;z-index:2}
+header{display:flex;align-items:center;gap:18px;padding:18px 30px 14px;background:rgba(19,22,23,.9);border-bottom:3px solid var(--acc);backdrop-filter:blur(3px)}
+header img{width:58px;height:58px;border-radius:10px}
+h1{margin:0;font:700 34px/1 'Chakra Petch',sans-serif;letter-spacing:.2em}
+.sub{font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.24em;color:var(--mute);margin-top:7px;text-transform:uppercase}
+.chip{font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.16em;color:var(--white);border:1px solid var(--acc);background:var(--acc-soft);padding:5px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+main{flex:1;overflow:auto;padding:26px 30px;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));align-content:start}
+.card{border-top:3px solid var(--acc);box-shadow:4px 5px 0 rgba(255,255,255,.26);background-color:rgba(19,22,23,.9);background-image:linear-gradient(135deg,rgba(19,22,23,.97) 42%,rgba(19,22,23,.6) 100%),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:auto,6px 6px;display:flex;flex-direction:column}
+.banner{display:flex;align-items:center;gap:12px;background-color:#24272b;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px);color:var(--white);font:700 17px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-bottom:3px solid var(--acc)}
+.num{font:700 11px 'JetBrains Mono',monospace;color:var(--acc);border:1px solid var(--acc);padding:2px 7px;letter-spacing:.08em}
+.pill{margin-left:auto;font:700 10.5px 'Chakra Petch',sans-serif;letter-spacing:.14em;padding:3px 10px;text-transform:uppercase;background:var(--white);color:#15171a;box-shadow:inset 0 3px 0 var(--acc)}
+.pill.install{background:transparent;color:var(--white);box-shadow:none;border:1px solid var(--line2)}
+.pill.update{background:var(--acc);color:#0b0e11;box-shadow:none}
+.pill.unavailable,.pill.unknown{background:transparent;color:var(--bad);border:1px solid var(--bad);box-shadow:none}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.ver{font:600 11.5px 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:8px}
+.notes{color:#c6c9ce;font-size:13px;min-height:2.7em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:#1e2529;border:1px solid var(--line2);padding:10px 16px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+button:hover:not(:disabled){background:var(--acc-soft);border-color:var(--acc);color:var(--white)}button:disabled{opacity:.38;cursor:default}
+button.pri{background:var(--acc);color:#0b0e11;border-color:var(--acc)}button.pri:hover:not(:disabled){background:#35c795;color:#0b0e11}
+.dd{position:relative;margin-left:auto}.ddm{display:none;position:absolute;right:0;bottom:calc(100% + 6px);min-width:210px;background:#13181b;border:1px solid var(--acc);box-shadow:4px 5px 0 rgba(0,0,0,.5);z-index:9;flex-direction:column;padding:4px;gap:4px;animation:ddin .14s ease-out}.dd.open .ddm{display:flex}.ddm button{clip-path:none;text-align:left;border:0;background:transparent;padding:9px 12px}.ddm button:hover:not(:disabled){background:var(--acc-soft)}@keyframes ddin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bar{height:9px;background:#0b0e11;border:1px solid var(--line);display:none}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(115deg,var(--acc) 0 6px,#23926c 6px 12px);transition:width .2s}
+.cl{border:1px solid var(--line);background:rgba(11,14,17,.55);padding:8px 12px;font-size:12.5px;color:#c6c9ce}
+.cl summary{cursor:pointer;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--white);list-style:none}
+.cl summary::-webkit-details-marker{display:none}.cl summary:before{content:'+ ';color:var(--acc)}.cl[open] summary:before{content:'− '}
+.cl summary i{font-style:normal;color:var(--acc);margin-left:8px}
+.cl h4{margin:10px 0 3px;font:600 11px 'JetBrains Mono',monospace;color:var(--acc);letter-spacing:.08em}.cl ul{margin:0;padding-left:18px}.cl li{margin:2px 0}
+footer select{background:#0f1214;border:1px solid var(--line);color:var(--ink);padding:6px 8px;font:600 11.5px 'JetBrains Mono',monospace}
+.msg{font-size:12.5px;min-height:1.2em}.msg.err{color:var(--bad)}.msg.ok{color:#58d9a8}
+footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 30px;background:rgba(19,22,23,.92);border-top:1px solid var(--line);font:600 11px 'JetBrains Mono',monospace;color:var(--mute)}
+footer input{background:#0f1214;border:1px solid var(--line);color:var(--ink);padding:6px 9px;font:600 12px 'JetBrains Mono',monospace;width:230px;user-select:text;-webkit-user-select:text}
+footer button{padding:6px 12px;font-size:10.5px}
+.top{padding:9px 30px;background:#272010;color:#ffe08a;font-size:13px;display:none;border-bottom:1px solid #5b4b12}
+.errb{margin:18px 30px 0;padding:12px 14px;background:rgba(42,21,19,.92);border:1px solid #6b2a24;border-left:4px solid var(--bad);color:#ffc0b8;display:none;font-size:13px}
+.credit{position:fixed;right:12px;bottom:46px;z-index:2;font:600 10px 'JetBrains Mono',monospace;color:rgba(255,255,255,.45);letter-spacing:.12em;text-transform:uppercase}
+</style></head><body>
+<div class="bg" id="bgA"></div><div class="bg" id="bgB"></div><div class="veil"></div>
+<header><img src="/logo.png" alt=""><div><h1>TIRIUM</h1><div class="sub">Operations launcher // install · update · deploy</div></div><button id="hbbtn" class="pri" style="margin-left:auto">Field Handbook</button><span class="chip" id="sys" style="margin-left:0">--</span></header>
+<div class="top" id="lupd"></div>
+<div class="errb" id="err"></div>
+<main id="cards"></main>
+<div id="hb" style="display:none;position:fixed;inset:0;z-index:20;flex-direction:column;background:#0b0e11"><div style="display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(19,22,23,.97);border-bottom:3px solid var(--acc)"><button id="hbclose">← Back to launcher</button><span style="font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase">Tirium Field Handbook</span></div><iframe id="hbf" style="flex:1;border:0;width:100%;background:#2a2e33"></iframe></div>
+<div class="credit" id="credit"></div>
+<footer><span id="ver"></span><span style="flex:1"></span><span>AFTER LAUNCH</span><select id="aft"><option value="stay">Stay open</option><option value="minimize">Minimize launcher</option><option value="close">Close launcher</option></select><span>GITHUB REPO</span><input id="repo" placeholder="yourname/tirium" spellcheck="false"><button id="saverepo">Save</button><button id="refresh">Check for updates</button></footer>
+<script>
+const $=s=>document.querySelector(s);let busy={};
+const SIZE=n=>n?(n/1048576).toFixed(n>1e7?0:1)+' MB':'';
+async function j(u,o){const r=await fetch(u,o);return r.json()}
+const NAMES=['Sea Cliffs','Neon Rain Street','Desert','Snowy Mountain Forest','Lantern City at Night','Moonlit Lake','Autumn Forest','Rainy Plaza','Steel Bridge at Night','Mountain Meadow Path','Berlin Rooftops','Fighter Formation','Chinook in the Valley','Dusk Highlands','Cloudy Sea','Rail Street at Dusk'];
+(function(){const order=NAMES.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]]}
+let n=0,cur=0;const L=[$('#bgA'),$('#bgB')];
+function show(){const i=order[n%order.length],el=L[cur];el.style.backgroundImage='url(/bg/'+String(i).padStart(2,'0')+'.jpg)';
+const img=new Image();img.onload=()=>{L[1-cur].classList.remove('on');el.classList.add('on');$('#credit').textContent=NAMES[i];cur=1-cur;n++};img.src='/bg/'+String(i).padStart(2,'0')+'.jpg'}
+show();setInterval(show,10000)})();
+function clHtml(a){const c=a.changelog||[];if(!c.length)return '';const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+  return `<details class="cl" ${a.changelogNew&&a.status==='update'?'open':''}><summary>${a.changelogNew?"What's new":'Latest changes'}<i>${esc(c[0].version)}</i></summary>${c.map(e=>`<h4>${esc(e.version)}${e.date?' · '+esc(e.date):''}</h4><ul>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`}
+function card(a,i){
+  const st=a.status,label={install:'Not installed',update:'Update ready',current:'Up to date',unavailable:'Not for this system',unknown:'Unknown'}[st]||st;
+  const main=st==='install'?'Install':st==='update'?'Update':'Reinstall';
+  const can=st==='install'||st==='update'||st==='current';
+  return `<div class="card" data-id="${a.id}"><div class="banner"><span class="num">0${i+1}</span>${a.name}<span class="pill ${st}">${label}</span></div><div class="body">
+  <div class="ver">${a.installed?'INSTALLED '+(a.installedVersion||''):'NOT INSTALLED'}${a.latest?' · LATEST '+a.latest:''}${a.size?' · '+SIZE(a.size):''}</div>
+  <div class="notes">${a.notes||''}</div>${clHtml(a)}<div class="bar"><i></i></div><div class="msg"></div>
+  <div class="row">${(st==='install'||st==='update')?`<button class="pri" data-act="install" ${busy[a.id]?'disabled':''}>${main}</button>`:''}${a.installed?`<button class="${st==='update'?'':'pri'}" data-act="launch">Launch</button>`:''}
+  ${a.installed?`<div class="dd"><button class="ddb" data-dd="1" title="More options">More ▾</button><div class="ddm"><button data-act="install" ${busy[a.id]?'disabled':''}>Reinstall</button><button data-act="shortcut">Add desktop shortcut</button></div></div>`:''}</div></div></div>`}
+async function load(){
+  const s=await j('/api/state');
+  $('#sys').textContent=({windows:'WINDOWS',mac:'MAC',linux:'LINUX'})[s.os]||s.os;
+  $('#ver').textContent='LAUNCHER '+s.launcherVersion+(s.updated?' · REPO UPDATED '+s.updated:'');
+  $('#aft').value=s.afterLaunch||'stay';
+  if(document.activeElement!==$('#repo'))$('#repo').value=s.repo||'';
+  const e=$('#err');if(s.error){e.style.display='block';e.textContent=s.error}else e.style.display='none';
+  const l=$('#lupd');if(s.launcherUpdate){l.style.display='block';l.innerHTML='<span id="lmsg">A new TIRIUM launcher ('+s.launcherUpdate+') is ready.</span> <button id="lupbtn" class="pri" style="padding:6px 14px;margin-left:12px">Update launcher</button>'}else l.style.display='none';
+  $('#cards').innerHTML=s.apps.map(card).join('');
+}
+async function poll(id){
+  const c=document.querySelector('[data-id="'+id+'"]');if(!c)return;
+  const p=await j('/api/progress?app='+id),bar=c.querySelector('.bar'),m=c.querySelector('.msg');
+  if(p.busy){bar.style.display='block';bar.firstChild.style.width=(p.total?Math.min(100,p.done*100/p.total):5)+'%';m.className='msg';m.textContent=p.phase+'…';setTimeout(()=>poll(id),300)}
+  else{busy[id]=false;await load();const c2=document.querySelector('[data-id="'+id+'"]'),m2=c2.querySelector('.msg');if(p.err){m2.className='msg err';m2.textContent=p.err}else if(p.msg){m2.className='msg ok';m2.textContent=p.msg}}
+}
+document.addEventListener('click',async e=>{
+  const dd=e.target.closest('[data-dd]');document.querySelectorAll('.dd.open').forEach(x=>{if(!dd||x!==dd.parentNode)x.classList.remove('open')});if(dd){dd.parentNode.classList.toggle('open');return}
+  const b=e.target.closest('button[data-act]');if(!b)return;document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));const c=b.closest('.card'),id=c.dataset.id,m=c.querySelector('.msg');
+  if(b.dataset.act==='install'){busy[id]=true;b.disabled=true;const r=await j('/api/install?app='+id,{method:'POST'});if(r.error){busy[id]=false;b.disabled=false;m.className='msg err';m.textContent=r.error;return}poll(id)}
+  else{const r=await j('/api/'+b.dataset.act+'?app='+id,{method:'POST'});m.className='msg '+(r.error?'err':'ok');m.textContent=r.error?r.error:(r.ok==='1'?'Launching…':r.ok)}
+});
+$('#saverepo').onclick=async()=>{await j('/api/repo',{method:'POST',body:JSON.stringify({repo:$('#repo').value})});load()};
+$('#repo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#saverepo').click()});
+$('#refresh').onclick=load;document.addEventListener('click',async e=>{if(!e.target.closest('#lupbtn'))return;const b=$('#lupbtn'),m=$('#lmsg');b.disabled=true;const r=await j('/api/install?app=launcher',{method:'POST'});if(r.error){m.textContent=r.error;b.disabled=false;return}const t=setInterval(async()=>{const p=await j('/api/progress?app=launcher');if(p.busy){m.textContent=p.phase+' '+(p.total?Math.round(p.done*100/p.total)+'%':'')}else{clearInterval(t);if(p.err){m.textContent=p.err;b.disabled=false}else m.textContent=p.msg||'Updated.'}},400)});$('#hbbtn').onclick=async()=>{const r=await j('/api/openhandbook',{method:'POST'});if(r&&r.error){const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'}};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
+setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');load();
+</script></body></html>
