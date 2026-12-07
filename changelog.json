@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.22",
+      "date": "2026-12-06",
+      "items": [
+        "The exoframe melee bonus is an extra roll in the same damage type as the weapon (slash with an axe, crushing unarmed)."
+      ]
+    },
+    {
       "version": "1.6.21",
       "date": "2026-12-06",
       "items": [
