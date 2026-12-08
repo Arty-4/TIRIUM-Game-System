@@ -985,9 +985,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.8",
+          "date": "2026-12-08",
+          "items": [
+            "Intercepted comms: you now choose what is hidden. Wrap words in [[double brackets]] to black them out, {{double braces}} for [UNINTELLIGIBLE]. Random static is off by default (optional slider)"
+          ]
+        },
         {
           "version": "1.1.7",
           "date": "2026-12-08",
@@ -1056,13 +1063,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "5f2840a61749f53dffe1eaab46a608758d44cb5309f4a1062e090040d65f15a6",
+        "sha256": "ade37cc1c4e2d73a625528e966db710e52a874e381ddb3f38f2bd7b668d8fc87",
         "size": 15954432
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "b57e6671717b059186d329687188d49ea09b5e977b76b9e004b7fd16a5e06f2c",
-        "size": 8861984
+        "sha256": "d8ef8efb20b43d83fb2c87a52289ed20bf1421db39c47954e0b203b755a45b2f",
+        "size": 8862072
       }
     },
     "launcher": {

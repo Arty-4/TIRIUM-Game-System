@@ -959,6 +959,13 @@
   ],
   "dm": [
     {
+      "version": "1.1.8",
+      "date": "2026-12-08",
+      "items": [
+        "Intercepted comms: you now choose what is hidden. Wrap words in [[double brackets]] to black them out, {{double braces}} for [UNINTELLIGIBLE]. Random static is off by default (optional slider)"
+      ]
+    },
+    {
       "version": "1.1.7",
       "date": "2026-12-08",
       "items": [
