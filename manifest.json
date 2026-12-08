@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.78",
+      "version": "1.6.79",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.79",
+          "date": "2026-12-07",
+          "items": [
+            "Top bar now slides out of the way when you scroll down and comes back when you scroll up"
+          ]
+        },
         {
           "version": "1.6.78",
           "date": "2026-12-07",
@@ -793,8 +800,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "7835e700bf5a6667a6c78bc44860b51b363314eae38c4f426428aff0dce1f860",
-        "size": 42904576
+        "sha256": "378b73732dbb3c907c6473120e0b6f88ed56f5ada49a095d2c6792e491211aa5",
+        "size": 42905600
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -802,8 +809,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "aa6bcee183462562065dfa7855f640720380c36ed390535c090e494526726ec9",
-        "size": 27893190
+        "sha256": "d18e56ec1b10d743bb8155fffbb302480a3c95004f7b7e6de662550d305f7679",
+        "size": 27893550
       }
     },
     "dm": {
