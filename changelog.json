@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.70",
+      "date": "2026-12-07",
+      "items": [
+        "New Parcel Pickup button at the top of the sheet. Every online order from any website lands there, so you never have to remember which site you used. Collect a parcel there when your GM says it has arrived, and the delivery screen opens.",
+        "Shop websites no longer have their own collect buttons. Add Item still opens the delivery screen.",
+        "Equipment page columns and the delivery screen now scroll independently, so you can reach the bottom of your backpack while the rest stays put."
+      ]
+    },
+    {
       "version": "1.6.69",
       "date": "2026-12-07",
       "items": [

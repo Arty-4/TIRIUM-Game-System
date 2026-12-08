@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.69",
+      "version": "1.6.70",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.70",
+          "date": "2026-12-07",
+          "items": [
+            "New Parcel Pickup button at the top of the sheet. Every online order from any website lands there, so you never have to remember which site you used. Collect a parcel there when your GM says it has arrived, and the delivery screen opens.",
+            "Shop websites no longer have their own collect buttons. Add Item still opens the delivery screen.",
+            "Equipment page columns and the delivery screen now scroll independently, so you can reach the bottom of your backpack while the rest stays put."
+          ]
+        },
         {
           "version": "1.6.69",
           "date": "2026-12-07",
@@ -726,8 +735,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "fa5dc002eb386bca52dc7386ba262e34db10e54bbc334f342fff884166ccd7c1",
-        "size": 42320384
+        "sha256": "d0c25762d35b8a9e0299dc20ed7c31c25cb23965eeb0f4ec393a1863a6551492",
+        "size": 42326016
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -735,8 +744,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "27f135daec89933a8f7d1f40d0d311e1afd99f2852bfe4f0905f1e71cdd50b0d",
-        "size": 27453863
+        "sha256": "5ac5f0469f8fc902825a97a9bbbe01240f24fcc64559781ca2dd962e5655b194",
+        "size": 27454175
       }
     },
     "dm": {
