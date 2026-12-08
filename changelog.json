@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.89",
+      "date": "2026-12-08",
+      "items": [
+        "City backgrounds now follow the region your character is synced to, so a night in a US city no longer shows a Chinese or Japanese street. Fixed the location label showing a storage path like Apartment > Bedroom > Drawer after leaving a place."
+      ]
+    },
+    {
       "version": "1.6.88",
       "date": "2026-12-08",
       "items": [
