@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.65",
+      "version": "1.6.66",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.66",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed items dropped on the top row of a storage grid (Equipment page, open container) appearing one or more rows lower than where they were placed",
+            "The Maps app and Mission Map now keep the shape of the device they are on (a phone stays a phone, portrait or landscape) instead of turning into a wide tablet"
+          ]
+        },
         {
           "version": "1.6.65",
           "date": "2026-12-07",
@@ -692,8 +700,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "b76eb5490f2e07552e34d82ebd547d88b11f82110661f0620dd8b0235181d684",
-        "size": 42170880
+        "sha256": "c240445f27a8b41c796a49e448fd408bb1f1cb907c2cbbad51df83a68a09bd2f",
+        "size": 42171392
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -701,8 +709,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d512d16174f4b51de09854f99a7a4e80d593df73db78aced84b1adc9c721c788",
-        "size": 27238783
+        "sha256": "97d6b290e2e366871a753b9605265af306b9958fe4c8f5bc2a04e7da21e92be7",
+        "size": 27239058
       }
     },
     "dm": {

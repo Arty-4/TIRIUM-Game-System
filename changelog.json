@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.66",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed items dropped on the top row of a storage grid (Equipment page, open container) appearing one or more rows lower than where they were placed",
+        "The Maps app and Mission Map now keep the shape of the device they are on (a phone stays a phone, portrait or landscape) instead of turning into a wide tablet"
+      ]
+    },
+    {
       "version": "1.6.65",
       "date": "2026-12-07",
       "items": [
