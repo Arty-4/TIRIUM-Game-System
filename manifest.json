@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.73",
+      "version": "1.6.74",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.74",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed Juice Box showing an ammo box icon. Only real ammo boxes get the ammo box pictures now."
+          ]
+        },
         {
           "version": "1.6.73",
           "date": "2026-12-07",
@@ -758,7 +765,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "03778b39aafef9b8272b16997ecd512e4b97edb555921c6762cd77eeac3ee22f",
+        "sha256": "2ca6485df73620228cdb793682438401f2520bbeca945fac2c2d368e94cf13af",
         "size": 42326016
       },
       "mac": {
@@ -767,8 +774,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "4aea6300866077da9f7b2fba1e901e6985b7175f8d1471dc95c30a8736165015",
-        "size": 27454283
+        "sha256": "f4f32e84b5418ddc8fec36cba53d942832fb82c1a7c4f4077736cd004ee4ae09",
+        "size": 27454288
       }
     },
     "dm": {
