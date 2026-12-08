@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.94",
+      "version": "1.6.95",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.95",
+          "date": "2026-12-08",
+          "items": [
+            "Fixed the phone frame image not loading (broken in 1.6.94)"
+          ]
+        },
         {
           "version": "1.6.94",
           "date": "2026-12-08",
@@ -910,7 +917,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "5a6b54d0dd0917c0cb33019066f2a5a2327a7e2ece2b76b31768fba3b7002559",
+        "sha256": "204b011b48261be86206a7583af3d7640a1f0e582aafd5770960ec12582acde1",
         "size": 43022336
       },
       "mac": {
@@ -919,8 +926,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "80504ab1a63b935c990ad74c14c770cde7affa33ef8e1daa6fcfd7dfc4cd0db1",
-        "size": 27950846
+        "sha256": "f59bb19a55be2abc286d38e6e829304b1c444df5c0765600eb4017e43ba86df1",
+        "size": 27950835
       }
     },
     "dm": {

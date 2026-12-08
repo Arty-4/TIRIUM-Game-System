@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.95",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed the phone frame image not loading (broken in 1.6.94)"
+      ]
+    },
+    {
       "version": "1.6.94",
       "date": "2026-12-08",
       "items": [
