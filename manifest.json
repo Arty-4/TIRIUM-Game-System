@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.92",
+      "version": "1.6.93",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.93",
+          "date": "2026-12-08",
+          "items": [
+            "Fixed teleporting by map right-click not updating synced location, time and weather when the map had been scrolled across the world edge (longitude is now wrapped)",
+            "A weather/time sync that starts while another is running is now queued instead of being dropped"
+          ]
+        },
         {
           "version": "1.6.92",
           "date": "2026-12-08",
@@ -895,8 +903,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "9cf04f2a05b948c74183e64bd18c382dd279900c0c3f04c25b32ecf216da754e",
-        "size": 43021312
+        "sha256": "ff525affe068bb41fc46c5fcac91fa7ccabaadd9e9bff481cc54a7235261aa85",
+        "size": 43021824
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -904,8 +912,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "898e8bec30cea4b8749da55ef0fe06bbceee4e6d4c515c1257de7da23660f69d",
-        "size": 27949933
+        "sha256": "313dea4c9bcf4654641d055fcec441852d1cbd40ef51737d2cb65d23fdf9bc44",
+        "size": 27949983
       }
     },
     "dm": {

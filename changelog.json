@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.93",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed teleporting by map right-click not updating synced location, time and weather when the map had been scrolled across the world edge (longitude is now wrapped)",
+        "A weather/time sync that starts while another is running is now queued instead of being dropped"
+      ]
+    },
+    {
       "version": "1.6.92",
       "date": "2026-12-08",
       "items": [
