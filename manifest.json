@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.99",
+      "version": "1.6.100",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.100",
+          "date": "2026-12-08",
+          "items": [
+            "The phone home button now visibly presses in when clicked (sinks, darkens and springs back) before the app closes"
+          ]
+        },
         {
           "version": "1.6.99",
           "date": "2026-12-08",
@@ -948,8 +955,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "97f809c930f6e2c30265e5b50c425532fcffb376de257fbe00f72b5df92ba0b3",
-        "size": 43084800
+        "sha256": "aef0b1350cb43cd8a6cf8d48e711d6145cd285c2557ae36b4f4861c619150aa1",
+        "size": 43085824
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -957,8 +964,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5fe99b682af92e74a990e096195f47b3b2750bb5fd2a9d0025eec61a6484d867",
-        "size": 27988083
+        "sha256": "c5fe098560e13c246a4bea1b1180c47c83e6eeba3a4dcdafe12996dd88101392",
+        "size": 27988383
       }
     },
     "dm": {

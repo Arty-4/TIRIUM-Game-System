@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.100",
+      "date": "2026-12-08",
+      "items": [
+        "The phone home button now visibly presses in when clicked (sinks, darkens and springs back) before the app closes"
+      ]
+    },
+    {
       "version": "1.6.99",
       "date": "2026-12-08",
       "items": [
