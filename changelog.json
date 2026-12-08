@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.71",
+      "date": "2026-12-07",
+      "items": [
+        "Phone maps and the Locations tab now sync both ways. Entering a place moves your map position there: exact coordinates if the place has them, otherwise its city, region or country.",
+        "Setting your spot on the map within about 150 m of a saved place puts you in that place."
+      ]
+    },
+    {
       "version": "1.6.70",
       "date": "2026-12-07",
       "items": [

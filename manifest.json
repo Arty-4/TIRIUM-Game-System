@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.70",
+      "version": "1.6.71",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.71",
+          "date": "2026-12-07",
+          "items": [
+            "Phone maps and the Locations tab now sync both ways. Entering a place moves your map position there: exact coordinates if the place has them, otherwise its city, region or country.",
+            "Setting your spot on the map within about 150 m of a saved place puts you in that place."
+          ]
+        },
         {
           "version": "1.6.70",
           "date": "2026-12-07",
@@ -735,8 +743,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d0c25762d35b8a9e0299dc20ed7c31c25cb23965eeb0f4ec393a1863a6551492",
-        "size": 42326016
+        "sha256": "b0b5aaa37882edde511f4d1cbd6d1bdc44fc58a0cd64ae5e1c5f79b63e8581c9",
+        "size": 42328576
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -744,8 +752,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5ac5f0469f8fc902825a97a9bbbe01240f24fcc64559781ca2dd962e5655b194",
-        "size": 27454175
+        "sha256": "eeb4eedad9a2a56abd05ca4e10399d3ff759f294b57493249bafbfe56803d2ff",
+        "size": 27454379
       }
     },
     "dm": {
