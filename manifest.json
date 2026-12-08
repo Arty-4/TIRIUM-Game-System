@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.102",
+      "version": "1.6.103",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.103",
+          "date": "2026-12-08",
+          "items": [
+            "Cleaner top bar: Display, Event Log and Saves now live in a cogwheel menu next to Characters",
+            "Export Token moved into the Characters window"
+          ]
+        },
         {
           "version": "1.6.102",
           "date": "2026-12-08",
@@ -970,8 +978,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "8dfc5816e8f89a8fc96f3f61ef8fa12238fc6d0e3469b27353b907fce536e153",
-        "size": 43090432
+        "sha256": "c3227a840ef8fa9004113086ea9654d674927ea2763c50dd90b60e3218c1460e",
+        "size": 43093504
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -979,8 +987,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5a846f4526f28dd1dcd24daa1b38f4109093dc70f62388ccb3437571f471d7c2",
-        "size": 27984312
+        "sha256": "63f0d055548950312b1b09a7d444d6af8817e1c7e876401ad80c50d5cb13f792",
+        "size": 27985124
       }
     },
     "dm": {

@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.103",
+      "date": "2026-12-08",
+      "items": [
+        "Cleaner top bar: Display, Event Log and Saves now live in a cogwheel menu next to Characters",
+        "Export Token moved into the Characters window"
+      ]
+    },
+    {
       "version": "1.6.102",
       "date": "2026-12-08",
       "items": [
