@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.84",
+      "version": "1.6.85",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.85",
+          "date": "2026-12-07",
+          "items": [
+            "Power armor and exosuits removed from the ordinary clothing shops. Horizon and Jormungandr sell them at $10,000 and up, with realistic weights. Online shop prices now vary by store and item."
+          ]
+        },
         {
           "version": "1.6.84",
           "date": "2026-12-07",
@@ -835,8 +842,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "5612bd33e79ee29056cc933e6b8d2873d2c3d779a8644c81c23a944a0f991670",
-        "size": 42916864
+        "sha256": "9a86c729d7010b5f6cbe4bfbf08726fa5775ca135875ff0a82cf5f1c9f8abb6e",
+        "size": 42917888
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -844,8 +851,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "89d1e100b9c88eace634bc233172b508a7aa6bcd14fcc267c3fe19260b379564",
-        "size": 27895918
+        "sha256": "6cfd52f0bf5859d444ddda50445a620fccc60995d15d7d5ea9120dde7f6fb41b",
+        "size": 27896027
       }
     },
     "dm": {

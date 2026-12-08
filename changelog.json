@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.85",
+      "date": "2026-12-07",
+      "items": [
+        "Power armor and exosuits removed from the ordinary clothing shops. Horizon and Jormungandr sell them at $10,000 and up, with realistic weights. Online shop prices now vary by store and item."
+      ]
+    },
+    {
       "version": "1.6.84",
       "date": "2026-12-07",
       "items": [
