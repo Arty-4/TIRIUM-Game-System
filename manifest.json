@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.97",
+      "version": "1.6.98",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.98",
+          "date": "2026-12-08",
+          "items": [
+            "Phones now play a quick startup animation when opened: screen wakes from black with the device name",
+            "Opening an app and pressing the home button now animate: apps zoom open, going home shrinks the app away and the home screen zooms in"
+          ]
+        },
         {
           "version": "1.6.97",
           "date": "2026-12-08",
@@ -933,8 +941,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "cade619a77ea6366c3b136864459aa1dab8fa53eec83cd15b5e05bf35a2856bc",
-        "size": 43079680
+        "sha256": "ff6dbe1a52d5cadcbb1cbe92cefb05c1be3c77deb619c55f49c435044b08547a",
+        "size": 43082240
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -942,8 +950,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f46a8f118126ea92b315e60d2c583c424426db73d27e4741bcec1df705b9e055",
-        "size": 27985986
+        "sha256": "b47ce96b1b818f951b50ec1b6efb910ca4dcc33880958921d5fe1c8b78698eb3",
+        "size": 27987348
       }
     },
     "dm": {

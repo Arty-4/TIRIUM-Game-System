@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.98",
+      "date": "2026-12-08",
+      "items": [
+        "Phones now play a quick startup animation when opened: screen wakes from black with the device name",
+        "Opening an app and pressing the home button now animate: apps zoom open, going home shrinks the app away and the home screen zooms in"
+      ]
+    },
+    {
       "version": "1.6.97",
       "date": "2026-12-08",
       "items": [
