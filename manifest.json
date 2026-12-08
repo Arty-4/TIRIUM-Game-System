@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.85",
+      "version": "1.6.86",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.86",
+          "date": "2026-12-08",
+          "items": [
+            "Backpack grids use the bigger gear cell size. Top bar collapses on every tab, including when you scroll inside a column. Phone map no longer shows an old spot (like London) when your character is in another place."
+          ]
+        },
         {
           "version": "1.6.85",
           "date": "2026-12-07",
@@ -842,8 +849,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "9a86c729d7010b5f6cbe4bfbf08726fa5775ca135875ff0a82cf5f1c9f8abb6e",
-        "size": 42917888
+        "sha256": "b2eea2df3019083a2d1e9aa0f2dbe9073a1d708575648853a7c51b9645571427",
+        "size": 42919424
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -851,8 +858,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6cfd52f0bf5859d444ddda50445a620fccc60995d15d7d5ea9120dde7f6fb41b",
-        "size": 27896027
+        "sha256": "c278fa5f74ecd643171dd93bb79f9477469c2704e5b5871efcb0bafd3108eaaa",
+        "size": 27897002
       }
     },
     "dm": {

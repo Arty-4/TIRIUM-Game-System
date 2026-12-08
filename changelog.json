@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.86",
+      "date": "2026-12-08",
+      "items": [
+        "Backpack grids use the bigger gear cell size. Top bar collapses on every tab, including when you scroll inside a column. Phone map no longer shows an old spot (like London) when your character is in another place."
+      ]
+    },
+    {
       "version": "1.6.85",
       "date": "2026-12-07",
       "items": [
