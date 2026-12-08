@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.81",
+      "version": "1.6.82",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.82",
+          "date": "2026-12-07",
+          "items": [
+            "New InterShip app on phones and internet devices replaces Parcel Pickup: track incoming orders and mark them delivered. Illicit orders (Jormungandr) show disguised contents like Curtain rods and Tupperware set."
+          ]
+        },
         {
           "version": "1.6.81",
           "date": "2026-12-07",
@@ -814,8 +821,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "3052fab9221f352aa51aa536e15be16d7ba68066976abd74568386aae28000a5",
-        "size": 42905600
+        "sha256": "63aa32f32df818af296b9e0d4baa763e1aea6fae162829895bd35581ac48e7f7",
+        "size": 42916864
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -823,8 +830,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "07b32b49b916dd35fa07a846759ef906c942e96c958559af3db02423f0f77364",
-        "size": 27893545
+        "sha256": "ee5b21461d2654527f28da87e2b1273327479e97df2ab0b6cf6b29d3e5a74562",
+        "size": 27895890
       }
     },
     "dm": {
