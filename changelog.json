@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.68",
+      "date": "2026-12-07",
+      "items": [
+        "Ammo cans are real containers now: a can takes 2x2 but holds a 5x5 grid inside. Open it to take the ammo boxes out or to store ammo, mags and small kit. It stays with you.",
+        "Big ammo orders arrive as cans pre-filled with boxes. Small orders arrive as loose boxes you unpack.",
+        "Ordered guns arrive in a matching case (pistol, rifle, medical, small equipment or heavy equipment crate). Open the case to take the gun out. Cases are also in Add Item under Packs."
+      ]
+    },
+    {
       "version": "1.6.67",
       "date": "2026-12-07",
       "items": [

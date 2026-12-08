@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.67",
+      "version": "1.6.68",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.68",
+          "date": "2026-12-07",
+          "items": [
+            "Ammo cans are real containers now: a can takes 2x2 but holds a 5x5 grid inside. Open it to take the ammo boxes out or to store ammo, mags and small kit. It stays with you.",
+            "Big ammo orders arrive as cans pre-filled with boxes. Small orders arrive as loose boxes you unpack.",
+            "Ordered guns arrive in a matching case (pistol, rifle, medical, small equipment or heavy equipment crate). Open the case to take the gun out. Cases are also in Add Item under Packs."
+          ]
+        },
         {
           "version": "1.6.67",
           "date": "2026-12-07",
@@ -709,8 +718,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d09b36174b46b1cc12b8069809401a19e4403d04aae456cd869a461862fb63b4",
-        "size": 42308096
+        "sha256": "e1e0e39ed760ea4262fe2d5950f7ddca578d12629aea235d059086c0d7a8eb10",
+        "size": 42311168
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -718,8 +727,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "64b68b75b2d1b12e0460837caee8d82ef756a565fafb589c41e26d91ceb4ca42",
-        "size": 27337772
+        "sha256": "70587e17d9c364a9bab17b943f2dc53d56222eb1c8ef2409ed06e1416b68d35a",
+        "size": 27451920
       }
     },
     "dm": {
