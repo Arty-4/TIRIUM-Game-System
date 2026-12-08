@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.73",
+      "date": "2026-12-07",
+      "items": [
+        "Medical items (medkits, surgical kits, bandages, painkillers) now use the new Inspect screen with Stats, Condition and Actions tabs. Healing limbs from a kit's HP pool, treating injuries, handing out HP, Move, Edit and Discard all work as before."
+      ]
+    },
+    {
       "version": "1.6.72",
       "date": "2026-12-07",
       "items": [
