@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.99",
+      "date": "2026-12-08",
+      "items": [
+        "Phone startup now shows a lock screen: it swipes up, a PIN is entered, then the home screen opens (replaces the device-name splash)"
+      ]
+    },
+    {
       "version": "1.6.98",
       "date": "2026-12-08",
       "items": [
