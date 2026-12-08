@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.91",
+      "version": "1.6.92",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.92",
+          "date": "2026-12-08",
+          "items": [
+            "New Panel opacity slider in Display: fade the panels and the boxes inside them to see more of the background (100% looks exactly like before)"
+          ]
+        },
         {
           "version": "1.6.91",
           "date": "2026-12-08",
@@ -888,8 +895,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d1bd2035d82652ab343a60e5ca867ac0d38267d2b624a6d458dbe0204578edf7",
-        "size": 43016704
+        "sha256": "9cf04f2a05b948c74183e64bd18c382dd279900c0c3f04c25b32ecf216da754e",
+        "size": 43021312
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -897,8 +904,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "fc186f4dd7dd5dfc2c10a4e8d16d4687f2bf8f5d8708a10c32b7c8fb8a8ef02b",
-        "size": 27949365
+        "sha256": "898e8bec30cea4b8749da55ef0fe06bbceee4e6d4c515c1257de7da23660f69d",
+        "size": 27949933
       }
     },
     "dm": {

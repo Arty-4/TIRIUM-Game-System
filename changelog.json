@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.92",
+      "date": "2026-12-08",
+      "items": [
+        "New Panel opacity slider in Display: fade the panels and the boxes inside them to see more of the background (100% looks exactly like before)"
+      ]
+    },
+    {
       "version": "1.6.91",
       "date": "2026-12-08",
       "items": [
