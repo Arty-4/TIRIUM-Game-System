@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.81",
+      "date": "2026-12-07",
+      "items": [
+        "Top bar only returns when you scroll back to the top"
+      ]
+    },
+    {
       "version": "1.6.80",
       "date": "2026-12-07",
       "items": [

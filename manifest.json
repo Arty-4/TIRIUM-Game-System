@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.80",
+      "version": "1.6.81",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.81",
+          "date": "2026-12-07",
+          "items": [
+            "Top bar only returns when you scroll back to the top"
+          ]
+        },
         {
           "version": "1.6.80",
           "date": "2026-12-07",
@@ -807,7 +814,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0aa1c0df68b5de0fbc1c37054c196d9e52c950aa3511a3d6f9a428ebfa1cb39d",
+        "sha256": "3052fab9221f352aa51aa536e15be16d7ba68066976abd74568386aae28000a5",
         "size": 42905600
       },
       "mac": {
@@ -816,8 +823,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "47f0a2a95347233f39aa70d6d5867d046472bfa1a587bcf70f8d7b3916eb6333",
-        "size": 27893550
+        "sha256": "07b32b49b916dd35fa07a846759ef906c942e96c958559af3db02423f0f77364",
+        "size": 27893545
       }
     },
     "dm": {
