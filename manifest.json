@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.103",
+      "version": "1.6.104",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.104",
+          "date": "2026-12-08",
+          "items": [
+            "Shoes and gloves now have their own pictures (104 icons)",
+            "Added Outdoor Research Ironsight Sensor Gloves and PIG FDT Delta+ Utility Gloves"
+          ]
+        },
         {
           "version": "1.6.103",
           "date": "2026-12-08",
@@ -978,8 +986,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "c3227a840ef8fa9004113086ea9654d674927ea2763c50dd90b60e3218c1460e",
-        "size": 43093504
+        "sha256": "ac0cdf735e18c65769a334c9fbc62d672ad7df1d4f1ff18c477abb1b12bfa28c",
+        "size": 48651776
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -987,8 +995,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "63f0d055548950312b1b09a7d444d6af8817e1c7e876401ad80c50d5cb13f792",
-        "size": 27985124
+        "sha256": "ee467b9c376c8c9204b1bfb9470a60bd38c03ce8927a3f4e415f4d2c0eeb80cd",
+        "size": 32193340
       }
     },
     "dm": {
