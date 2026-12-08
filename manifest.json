@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.76",
+      "version": "1.6.77",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.77",
+          "date": "2026-12-07",
+          "items": [
+            "Military Duffel Bag now uses the green duffel icon"
+          ]
+        },
         {
           "version": "1.6.76",
           "date": "2026-12-07",
@@ -779,7 +786,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "cc63a2eb69561eb172014dd4ddeb7ceceda325f8b9551ae92c2923977981eaed",
+        "sha256": "0d6d899f450507b11c213a837c7b3818006772de4d36b5f0645dfb6472d8ed7b",
         "size": 42339328
       },
       "mac": {
@@ -788,7 +795,7 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c8495e54f7b0c0c1375e8dcf7b917581bba1a7c872390d700857a48e47bb8ddc",
+        "sha256": "b3e6408d9000de2649b9090532b0902d4d9774c1d5e44de02f7bdcca17d7bf82",
         "size": 27464788
       }
     },
