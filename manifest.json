@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.87",
+      "version": "1.6.88",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.88",
+          "date": "2026-12-08",
+          "items": [
+            "Backpack pouches can be dragged straight onto an empty rig pouch slot, and rig pouches dragged back into the backpack. Right-clicking a backpack pouch now offers Open, Take out to stash and Discard. Every medical item now has an icon, including new art for painkillers, antibiotics, burn dressings and heat packs."
+          ]
+        },
         {
           "version": "1.6.87",
           "date": "2026-12-08",
@@ -856,8 +863,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0bf1e8101b7fc8b28fc0ff7177d422e8dfa7d0dc08149fa0c1f6645c46494d44",
-        "size": 42921984
+        "sha256": "3bc1caa902048cbbc1f84319beb6692a9794c361c1c6dc655b3ed7873693e3cc",
+        "size": 42955776
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -865,8 +872,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c0ef0bb8772077268da086164e65ad2417a24ac6d1dffbb460527b60e69b7bf5",
-        "size": 27783149
+        "sha256": "b18ee69b159ed33183c9a0cfbf106d4c46612ac00edbdc4c6c12e724a5d775b1",
+        "size": 27804887
       }
     },
     "dm": {

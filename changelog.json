@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.88",
+      "date": "2026-12-08",
+      "items": [
+        "Backpack pouches can be dragged straight onto an empty rig pouch slot, and rig pouches dragged back into the backpack. Right-clicking a backpack pouch now offers Open, Take out to stash and Discard. Every medical item now has an icon, including new art for painkillers, antibiotics, burn dressings and heat packs."
+      ]
+    },
+    {
       "version": "1.6.87",
       "date": "2026-12-08",
       "items": [
