@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.90",
+      "version": "1.6.91",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.91",
+          "date": "2026-12-08",
+          "items": [
+            "Fixed device windows jittering while dragged and not staying where dropped (Mac); phones and laptops can now also be dragged by their bezel"
+          ]
+        },
         {
           "version": "1.6.90",
           "date": "2026-12-08",
@@ -881,8 +888,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d8fa9096a85e91f7c7c9d438ef3c629fa41d547e4be32974c5272a7793f77d2f",
-        "size": 43015680
+        "sha256": "d1bd2035d82652ab343a60e5ca867ac0d38267d2b624a6d458dbe0204578edf7",
+        "size": 43016704
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -890,8 +897,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0a78eaad28dc9b98886d87e3600d6f329244ce6ef18f848cb828fb910e8742d0",
-        "size": 27949290
+        "sha256": "fc186f4dd7dd5dfc2c10a4e8d16d4687f2bf8f5d8708a10c32b7c8fb8a8ef02b",
+        "size": 27949365
       }
     },
     "dm": {

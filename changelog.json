@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.91",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed device windows jittering while dragged and not staying where dropped (Mac); phones and laptops can now also be dragged by their bezel"
+      ]
+    },
+    {
       "version": "1.6.90",
       "date": "2026-12-08",
       "items": [
