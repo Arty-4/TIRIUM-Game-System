@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.89",
+      "version": "1.6.90",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.90",
+          "date": "2026-12-08",
+          "items": [
+            "Laptops and desktop computers now run apps as draggable windows inside the screen, with minimize, maximize and close buttons, a taskbar and Start menu",
+            "Black laptop frame, and the phone frame now works in landscape too; fixed a see-through gap around the phone screen",
+            "Device and map windows float, drag, stack and close with X or Esc while the sheet stays usable",
+            "Settings app (wallpaper per device) and Files app (create, import and export .tirfile mission briefs)",
+            "Detectors read from damage dice per turn, with the table settings behind a Calibrate button"
+          ]
+        },
         {
           "version": "1.6.89",
           "date": "2026-12-08",
@@ -870,8 +881,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "290200f11bd9e5d273d9327a73c76d719e1d8555a3930ce9ae6092a16a78ec15",
-        "size": 42957824
+        "sha256": "d8fa9096a85e91f7c7c9d438ef3c629fa41d547e4be32974c5272a7793f77d2f",
+        "size": 43015680
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -879,8 +890,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e038e4972a741e8a72db76fdd7c5dce8742c6e3aac4c66b2b7b7c9f1d395675e",
-        "size": 27806409
+        "sha256": "0a78eaad28dc9b98886d87e3600d6f329244ce6ef18f848cb828fb910e8742d0",
+        "size": 27949290
       }
     },
     "dm": {

@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.6.90",
+      "date": "2026-12-08",
+      "items": [
+        "Laptops and desktop computers now run apps as draggable windows inside the screen, with minimize, maximize and close buttons, a taskbar and Start menu",
+        "Black laptop frame, and the phone frame now works in landscape too; fixed a see-through gap around the phone screen",
+        "Device and map windows float, drag, stack and close with X or Esc while the sheet stays usable",
+        "Settings app (wallpaper per device) and Files app (create, import and export .tirfile mission briefs)",
+        "Detectors read from damage dice per turn, with the table settings behind a Calibrate button"
+      ]
+    },
+    {
       "version": "1.6.89",
       "date": "2026-12-08",
       "items": [
