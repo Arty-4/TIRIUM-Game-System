@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.102",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed: right-click on a pouch in your stash now offers Open pouch and Discard"
+      ]
+    },
+    {
       "version": "1.6.101",
       "date": "2026-12-08",
       "items": [
@@ -951,6 +958,14 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.1.7",
+      "date": "2026-12-08",
+      "items": [
+        "New Intel tab: mock news report, redacted document, surveillance still (CCTV/night vision/thermal/drone), intercepted comms, phone message thread, target dossier - all export to PNG",
+        "Intel tools include a built-in library of 118 background pictures (plus upload your own)"
+      ]
+    },
     {
       "version": "1.1.6",
       "date": "2026-12-08",

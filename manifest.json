@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.101",
+      "version": "1.6.102",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.102",
+          "date": "2026-12-08",
+          "items": [
+            "Fixed: right-click on a pouch in your stash now offers Open pouch and Discard"
+          ]
+        },
         {
           "version": "1.6.101",
           "date": "2026-12-08",
@@ -963,8 +970,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "4894223f37b58f27ff96cf671247486648724e215fed085de8423e8c29fd087b",
-        "size": 43091968
+        "sha256": "8dfc5816e8f89a8fc96f3f61ef8fa12238fc6d0e3469b27353b907fce536e153",
+        "size": 43090432
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -972,15 +979,23 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a4c0ac982484cd901ec1197d8fa374e2e82d58bc011ef20b93dd82a9f00c13d5",
-        "size": 27990251
+        "sha256": "5a846f4526f28dd1dcd24daa1b38f4109093dc70f62388ccb3437571f471d7c2",
+        "size": 27984312
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.7",
+          "date": "2026-12-08",
+          "items": [
+            "New Intel tab: mock news report, redacted document, surveillance still (CCTV/night vision/thermal/drone), intercepted comms, phone message thread, target dossier - all export to PNG",
+            "Intel tools include a built-in library of 118 background pictures (plus upload your own)"
+          ]
+        },
         {
           "version": "1.1.6",
           "date": "2026-12-08",
@@ -1041,13 +1056,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "774aa0f12f00b23478c2307fc92eb4abb90a1599251ea45cdf0300456a3763c3",
-        "size": 5089280
+        "sha256": "5f2840a61749f53dffe1eaab46a608758d44cb5309f4a1062e090040d65f15a6",
+        "size": 15954432
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "543e618dab7533578fc88e4013ad37703025afa58be909fe5ff4a5dd298e7269",
-        "size": 703872
+        "sha256": "b57e6671717b059186d329687188d49ea09b5e977b76b9e004b7fd16a5e06f2c",
+        "size": 8861984
       }
     },
     "launcher": {
