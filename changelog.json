@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.72",
+      "date": "2026-12-07",
+      "items": [
+        "Delivery menu and Parcel Pickup now sit above the sheet's top bar instead of being cropped by it.",
+        "Dragging an item in the delivery menu shows the green drop highlight on the cells it will fill (red if it will not fit)."
+      ]
+    },
+    {
       "version": "1.6.71",
       "date": "2026-12-07",
       "items": [

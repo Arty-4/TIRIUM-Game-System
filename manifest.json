@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.71",
+      "version": "1.6.72",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.72",
+          "date": "2026-12-07",
+          "items": [
+            "Delivery menu and Parcel Pickup now sit above the sheet's top bar instead of being cropped by it.",
+            "Dragging an item in the delivery menu shows the green drop highlight on the cells it will fill (red if it will not fit)."
+          ]
+        },
         {
           "version": "1.6.71",
           "date": "2026-12-07",
@@ -743,7 +751,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "b0b5aaa37882edde511f4d1cbd6d1bdc44fc58a0cd64ae5e1c5f79b63e8581c9",
+        "sha256": "c07a8b42b18b1e0b3a891f85033697df153a0819e1965e60bf79eee8c4167b2b",
         "size": 42328576
       },
       "mac": {
@@ -752,8 +760,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "eeb4eedad9a2a56abd05ca4e10399d3ff759f294b57493249bafbfe56803d2ff",
-        "size": 27454379
+        "sha256": "4584a9b6dff6295b17f1c8c5aa22e9dd7a8f0cf3b91eb8ad75c222b92f90f4eb",
+        "size": 27454391
       }
     },
     "dm": {
