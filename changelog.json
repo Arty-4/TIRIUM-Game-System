@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.67",
+      "date": "2026-12-07",
+      "items": [
+        "All ammo (loose rounds, boxes and cans) now takes exactly one grid cell",
+        "Ammo ordered from any in-world shop now arrives in factory boxes that you unpack (right-click > Unpack box) into loose rounds; large orders arrive as ammo cans holding 10 boxes (right-click > Open can). Boxes and cans have their own icons by ammo type",
+        "Add Item now offers both loose ammo stacks and boxes of ammo"
+      ]
+    },
+    {
       "version": "1.6.66",
       "date": "2026-12-07",
       "items": [

@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.66",
+      "version": "1.6.67",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.67",
+          "date": "2026-12-07",
+          "items": [
+            "All ammo (loose rounds, boxes and cans) now takes exactly one grid cell",
+            "Ammo ordered from any in-world shop now arrives in factory boxes that you unpack (right-click > Unpack box) into loose rounds; large orders arrive as ammo cans holding 10 boxes (right-click > Open can). Boxes and cans have their own icons by ammo type",
+            "Add Item now offers both loose ammo stacks and boxes of ammo"
+          ]
+        },
         {
           "version": "1.6.66",
           "date": "2026-12-07",
@@ -700,8 +709,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "c240445f27a8b41c796a49e448fd408bb1f1cb907c2cbbad51df83a68a09bd2f",
-        "size": 42171392
+        "sha256": "d09b36174b46b1cc12b8069809401a19e4403d04aae456cd869a461862fb63b4",
+        "size": 42308096
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -709,8 +718,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "97d6b290e2e366871a753b9605265af306b9958fe4c8f5bc2a04e7da21e92be7",
-        "size": 27239058
+        "sha256": "64b68b75b2d1b12e0460837caee8d82ef756a565fafb589c41e26d91ceb4ca42",
+        "size": 27337772
       }
     },
     "dm": {
