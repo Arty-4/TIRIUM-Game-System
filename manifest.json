@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.95",
+      "version": "1.6.96",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.96",
+          "date": "2026-12-08",
+          "items": [
+            "Stays now come furnished: hotels, hostels, guest houses, rentals, safehouses, quarters, barracks, cabins and vans get rooms, storage, furniture and comforts that fit the place. Budget, business, luxury hotels and penthouse suites each have their own layout",
+            "Add a stay has a 'How nice is it' choice for hotel rooms; booking on Waypoint furnishes by the tier you book",
+            "Rugged Smartphone now uses a cut-out rugged case frame (landscape by default, rotate for portrait)"
+          ]
+        },
         {
           "version": "1.6.95",
           "date": "2026-12-08",
@@ -917,8 +926,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "204b011b48261be86206a7583af3d7640a1f0e582aafd5770960ec12582acde1",
-        "size": 43022336
+        "sha256": "47570221b1df2805f451565dfb9c8d9b97a5664754dd90e971ec925cfce9dbd7",
+        "size": 43064832
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -926,8 +935,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f59bb19a55be2abc286d38e6e829304b1c444df5c0765600eb4017e43ba86df1",
-        "size": 27950835
+        "sha256": "eea7caa9bd444ea98c098b9ce0a470e9e478a21f6110b3362410b676b7b9daa8",
+        "size": 27976758
       }
     },
     "dm": {

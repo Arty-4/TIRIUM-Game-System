@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.96",
+      "date": "2026-12-08",
+      "items": [
+        "Stays now come furnished: hotels, hostels, guest houses, rentals, safehouses, quarters, barracks, cabins and vans get rooms, storage, furniture and comforts that fit the place. Budget, business, luxury hotels and penthouse suites each have their own layout",
+        "Add a stay has a 'How nice is it' choice for hotel rooms; booking on Waypoint furnishes by the tier you book",
+        "Rugged Smartphone now uses a cut-out rugged case frame (landscape by default, rotate for portrait)"
+      ]
+    },
+    {
       "version": "1.6.95",
       "date": "2026-12-08",
       "items": [
