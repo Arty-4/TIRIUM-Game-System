@@ -2394,12 +2394,12 @@ function render() {
         '<button class="btn' + (V.view === 'menu' ? ' pri' : '') + '" data-act="menu">Squads (' + S.squads.length + ')</button>' +
         '<button class="btn pri" data-act="gen">+ Generate Squad</button><button class="btn" data-act="unitdlg">+ Vehicle / Emplacement</button>' +
         '<button class="btn' + (V.view === 'map' ? ' pri' : '') + '" data-act="map" title="Place NATO markers and drawings, export a mission map for players">Mission Map</button>' +
-        '<button class="btn" data-act="facdlg">Factions</button><span class="grow"></span>' +
+        '<button class="btn" data-act="facdlg">Factions</button><button class="btn' + (V.view === 'intel' ? ' pri' : '') + '" data-act="intel" title="Generate mock news reports and other intel for players">Intel</button><span class="grow"></span>' +
         '<button class="btn" data-act="nextround" title="Medical ticks for everyone and fires burn">Round ' + S.round + ' &#9654; Next</button>' +
         '<button class="btn" data-act="tokdlg" title="Export squad tokens as PNG">Tokens</button><button class="btn" data-act="log">Log</button><button class="btn" data-act="export">Export</button><button class="btn" data-act="import">Import</button>';
     if (V.ed) { try { V.ed.destroy(); } catch (e) { } V.ed = null; }
     $('main#app, #app').classList.toggle('wide', V.view === 'map');
-    if (V.view === 'map') { $('#app').innerHTML = '<div id="tm-host"></div>'; mountMission(); } else $('#app').innerHTML = V.view === 'squad' && curSq() ? (curSq().kind === 'unit' ? unitView(curSq()) : squadView(curSq())) : menuView();
+    if (V.view === 'map') { $('#app').innerHTML = '<div id="tm-host"></div>'; mountMission(); } else if (V.view === 'intel') { $('#app').innerHTML = intelView(); mountIntel(); } else $('#app').innerHTML = V.view === 'squad' && curSq() ? (curSq().kind === 'unit' ? unitView(curSq()) : squadView(curSq())) : menuView();
     if (V.modal) { $('#modal').classList.remove('hidden'); } else { $('#modal').classList.add('hidden'); }
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
 }
@@ -3009,7 +3009,74 @@ function doExport() { const b = new Blob([JSON.stringify(S, null, 1)], { type: '
 function doImport() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json'; i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if (!j.squads) throw 0; Object.assign(S, { squads: [], cur: null, log: [], customFactions: [], customUnits: [], round: 1 }, j); V.view = 'menu'; save(); render(); toast('Session loaded.'); } catch (e) { toast('That file is not a Tirium DM session.'); } }; r.readAsText(f); }; i.click(); }
 function parseHits(text) { return REPORT.parse(text); }
 const ROWNUM = { 'Head': 5, 'Thorax': 6, 'Stomach': 7, 'L. Arm': 8, 'R. Arm': 9, 'L. Leg': 10, 'R. Leg': 11 };
+/* ===== INTEL tools: mock news report generator (exports PNG) ===== */
+const NEWS_DEF = { style: 'tv', outlet: 'GNN World News', headline: 'MILITARY CONVOY LOST CONTACT NEAR BORDER', sub: 'Officials decline to comment as search continues', place: 'KARAMOR PROVINCE', date: '', byline: 'Reporting: M. Delacroix', body: 'Defence officials confirmed late Tuesday that a supply convoy failed to check in after crossing the northern ridge road. Local residents report hearing distant gunfire and seeing aircraft overhead through the night.', ticker: 'MARKETS SLIDE AS TENSIONS RISE  •  WEATHER: STORM FRONT EXPECTED OVER THE COAST  •  RED CROSS REPORTS ACCESS DENIED TO NORTHERN VILLAGES', breaking: true, tag: 'BREAKING NEWS', accent: '#c8102e', grain: true, img: null };
+function newsS() { S.intel = S.intel || {}; S.intel.news = Object.assign({}, NEWS_DEF, S.intel.news || {}); return S.intel.news; }
+function nwWrap(x, text, maxW) { const out = []; String(text || '').split('\n').forEach(par => { let line = ''; par.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); out.push(line); }); return out; }
+function nwFit(x, text, maxW, maxLines, size, font, minSize) { let s = size, ls; for (; s >= (minSize || 18); s -= 2) { x.font = font(s); ls = nwWrap(x, text, maxW); if (ls.length <= maxLines) return { s, ls }; } x.font = font(s); ls = nwWrap(x, text, maxW).slice(0, maxLines); return { s, ls }; }
+function nwCover(x, im, X, Y, W, H) { const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; x.drawImage(im, X + (W - w) / 2, Y + (H - h) / 2, w, h); }
+function nwBackdrop(x, W, H, im) {
+    if (im) { nwCover(x, im, 0, 0, W, H); } else { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#26323b'); g.addColorStop(.55, '#161d23'); g.addColorStop(1, '#2b2620'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.04)'; for (let i = 0; i < 14; i++) x.fillRect(W * .08 * i, 0, 2, H); }
+}
+function nwGrain(x, W, H, str) { const id = x.getImageData(0, 0, W, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * str; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0); for (let y = 0; y < H; y += 3) { x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, y, W, 1); } const v = x.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = v; x.fillRect(0, 0, W, H); }
+function nwDrawTV(c, n, im) {
+    const W = c.width = 1280, H = c.height = 720, x = c.getContext('2d'); nwBackdrop(x, W, H, im);
+    const sh = x.createLinearGradient(0, H * .35, 0, H); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.65)'); x.fillStyle = sh; x.fillRect(0, H * .35, W, H * .65);
+    // top bar: outlet + place/date
+    x.fillStyle = 'rgba(8,12,18,.88)'; x.fillRect(0, 0, W, 54); x.fillStyle = n.accent; x.fillRect(0, 0, 14, 54);
+    x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.font = '900 28px Impact, "Arial Black", sans-serif'; x.fillText((n.outlet || '').toUpperCase(), 32, 28);
+    x.textAlign = 'right'; x.font = '600 20px Arial, sans-serif'; x.fillStyle = '#d6dde5'; x.fillText([n.place, n.date].filter(Boolean).join('  |  ').toUpperCase(), W - 28, 28); x.textAlign = 'left';
+    // lower third
+    const bx = 56, bw = W - 112, by = 430, bh = 190;
+    if (n.breaking) { x.fillStyle = n.accent; x.fillRect(bx, by - 46, 330, 46); x.fillStyle = '#fff'; x.font = '900 26px Impact, "Arial Black", sans-serif'; x.fillText((n.tag || 'BREAKING NEWS').toUpperCase(), bx + 18, by - 22); }
+    x.fillStyle = 'rgba(10,14,20,.93)'; x.fillRect(bx, by, bw, bh); x.fillStyle = n.accent; x.fillRect(bx, by, 8, bh);
+    const hf = nwFit(x, (n.headline || '').toUpperCase(), bw - 60, 2, 54, s => '900 ' + s + 'px Impact, "Arial Black", sans-serif', 28);
+    x.fillStyle = '#fff'; x.font = '900 ' + hf.s + 'px Impact, "Arial Black", sans-serif'; hf.ls.forEach((l, i) => x.fillText(l, bx + 32, by + 14 + hf.s * (i + .55) * 1.05));
+    const sf = nwFit(x, n.sub || '', bw - 60, 1, 28, s => '500 ' + s + 'px Arial, sans-serif', 16); x.fillStyle = '#c4ccd6'; x.font = '500 ' + sf.s + 'px Arial, sans-serif'; x.fillText(sf.ls[0] || '', bx + 32, by + bh - 28);
+    // ticker
+    x.fillStyle = '#f4f6f8'; x.fillRect(0, H - 56, W, 56); x.fillStyle = n.accent; x.fillRect(0, H - 56, 190, 56); x.fillStyle = '#fff'; x.font = '900 24px Impact, "Arial Black", sans-serif'; x.fillText('LATEST', 34, H - 27);
+    x.save(); x.beginPath(); x.rect(190, H - 56, W - 190, 56); x.clip(); x.fillStyle = '#10161d'; x.font = '700 24px Arial, sans-serif'; x.fillText(n.ticker || '', 212, H - 27); x.restore();
+    if (n.byline) { x.font = '600 18px Arial, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.textAlign = 'right'; x.fillText(n.byline, W - 56, by - 20); x.textAlign = 'left'; }
+    if (n.grain) nwGrain(x, W, H, 26);
+}
+function nwDrawPaper(c, n, im) {
+    const W = c.width = 1080, H = c.height = 1350, x = c.getContext('2d'); x.fillStyle = '#e9e1cd'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+    x.fillStyle = '#1b1a17'; x.textAlign = 'center'; const nm = nwFit(x, n.outlet || 'THE DAILY', W - 120, 1, 92, s => 'bold ' + s + 'px Georgia, "Times New Roman", serif', 40); x.font = 'bold ' + nm.s + 'px Georgia, "Times New Roman", serif'; x.fillText(nm.ls[0], W / 2, 120);
+    x.fillRect(50, 140, W - 100, 4); x.fillRect(50, 150, W - 100, 1.5); x.font = '600 20px Georgia, serif'; x.textAlign = 'left'; x.fillText((n.place || '').toUpperCase(), 52, 180); x.textAlign = 'right'; x.fillText(n.date || '', W - 52, 180); x.fillRect(50, 192, W - 100, 1.5);
+    x.textAlign = 'left'; if (n.breaking) { x.fillStyle = n.accent; x.font = 'bold 24px Georgia, serif'; x.fillText((n.tag || 'BREAKING').toUpperCase(), 52, 236); x.fillStyle = '#1b1a17'; }
+    const hf = nwFit(x, (n.headline || '').toUpperCase(), W - 104, 3, 78, s => 'bold ' + s + 'px Georgia, "Times New Roman", serif', 36); x.font = 'bold ' + hf.s + 'px Georgia, "Times New Roman", serif'; let y = (n.breaking ? 236 : 220) + hf.s * .95; hf.ls.forEach(l => { x.fillText(l, 52, y); y += hf.s * 1.05; });
+    x.font = 'italic 28px Georgia, serif'; const sl = nwWrap(x, n.sub || '', W - 104); sl.slice(0, 2).forEach(l => { y += 6; x.fillText(l, 52, y + 18); y += 30; }); y += 20;
+    const ph = 440; x.save(); x.beginPath(); x.rect(52, y, W - 104, ph); x.clip(); if (im) nwCover(x, im, 52, y, W - 104, ph); else { x.fillStyle = '#6b665a'; x.fillRect(52, y, W - 104, ph); x.fillStyle = 'rgba(255,255,255,.15)'; x.font = '24px Georgia, serif'; x.textAlign = 'center'; x.fillText('[ PHOTO ]', W / 2, y + ph / 2); x.textAlign = 'left'; } x.restore();
+    x.filter = 'none'; x.strokeStyle = '#1b1a17'; x.lineWidth = 2; x.strokeRect(52, y, W - 104, ph); y += ph + 34; x.fillStyle = '#1b1a17'; x.font = 'italic 20px Georgia, serif'; if (n.byline) { x.fillText(n.byline.toUpperCase(), 52, y); y += 14; }
+    x.font = '25px Georgia, serif'; const colW = (W - 104 - 36) / 2, ls = nwWrap(x, n.body || '', colW), per = Math.max(1, Math.floor((H - y - 70) / 34)), top = y + 18;
+    ls.slice(0, per * 2).forEach((l, i) => { const col = Math.floor(i / per), row = i % per; x.fillText(l, 52 + col * (colW + 36), top + row * 34); });
+    x.fillRect(52 + colW + 18, top - 14, 1.5, per * 34); x.font = '600 16px Georgia, serif'; x.textAlign = 'center'; x.fillText((n.ticker || '').split('•')[0].trim().toUpperCase().slice(0, 90), W / 2, H - 28); x.textAlign = 'left';
+    if (n.grain) { const id = x.getImageData(0, 0, W, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const k = (Math.random() - .5) * 22; d[i] += k; d[i + 1] += k; d[i + 2] += k * .8; } x.putImageData(id, 0, 0); const v = x.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .85); v.addColorStop(0, 'rgba(120,90,40,0)'); v.addColorStop(1, 'rgba(120,90,40,.28)'); x.fillStyle = v; x.fillRect(0, 0, W, H); }
+}
+function newsDraw() {
+    const c = document.getElementById('nwc'); if (!c) return; const n = newsS(), go = im => { (n.style === 'paper' ? nwDrawPaper : nwDrawTV)(c, n, im); };
+    if (n.img) { if (newsDraw._src !== n.img) { newsDraw._im = new Image(); newsDraw._src = n.img; newsDraw._im.onload = () => go(newsDraw._im); newsDraw._im.src = n.img; } else go(newsDraw._im); } else go(null);
+}
+function intelView() {
+    const n = newsS(), f = (k, lab, ta) => '<label class="nwl">' + lab + (ta ? '<textarea data-nf="' + k + '" rows="' + ta + '">' + esc(n[k]) + '</textarea>' : '<input type="text" data-nf="' + k + '" value="' + esc(n[k]) + '">') + '</label>';
+    return '<div class="row" style="margin-bottom:12px;align-items:center"><h2 style="margin:0">Intel</h2><span class="muted small">&nbsp;Mock documents for players. More tools will be added here.</span></div>' +
+        '<div class="panel"><h4>Mock news report</h4><div class="pb"><div style="display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:16px;align-items:start"><div>' +
+        '<label class="nwl">Style<select data-nf="style"><option value="tv"' + (n.style === 'tv' ? ' selected' : '') + '>TV broadcast (16:9)</option><option value="paper"' + (n.style === 'paper' ? ' selected' : '') + '>Newspaper front page</option></select></label>' +
+        f('outlet', 'Outlet name') + f('headline', 'Headline') + f('sub', 'Subheadline') + f('place', 'Dateline / location') + f('date', 'Date shown') + f('byline', 'Byline / reporter') + f('body', 'Article text (newspaper style)', 5) + f('ticker', 'Ticker (separate items with  •  )', 3) +
+        '<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><label><input type="checkbox" data-nf="breaking"' + (n.breaking ? ' checked' : '') + '> Banner</label><input type="text" data-nf="tag" value="' + esc(n.tag) + '" style="width:150px"><label>Colour <input type="color" data-nf="accent" value="' + esc(n.accent) + '"></label><label><input type="checkbox" data-nf="grain"' + (n.grain ? ' checked' : '') + '> Grain</label></div>' +
+        '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-act="nfimg">' + (n.img ? 'Change photo' : 'Add photo') + '</button>' + (n.img ? '<button class="btn" data-act="nfclr">Remove photo</button>' : '') + '<button class="btn pri" data-act="nfexp">Export PNG</button></div></div>' +
+        '<div><canvas id="nwc" style="width:100%;height:auto;border:1px solid var(--border-color);border-radius:6px;background:#000"></canvas></div></div></div></div>' +
+        '<style>.nwl{display:block;font-size:11px;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}.nwl input,.nwl textarea,.nwl select{display:block;width:100%;margin-top:3px;box-sizing:border-box;text-transform:none;letter-spacing:0}</style>';
+}
+function mountIntel() { const n = newsS(); if (!n.date) { n.date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(); save(); const d = document.querySelector('[data-nf=date]'); if (d) d.value = n.date; } newsDraw(); }
+document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.nf) return; const n = newsS(); n[el.dataset.nf] = el.type === 'checkbox' ? el.checked : el.value; save(); newsDraw(); });
+document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.nf && (el.type === 'checkbox' || el.tagName === 'SELECT')) { const n = newsS(); n[el.dataset.nf] = el.type === 'checkbox' ? el.checked : el.value; save(); newsDraw(); } });
+
 const ACT = {
+    intel() { V.view = 'intel'; S.cur = null; render(); },
+    nfimg() { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); newsS().img = c.toDataURL('image/jpeg', .85); save(); render(); }; im.src = r.result; }; r.readAsDataURL(f); }; i.click(); },
+    nfclr() { newsS().img = null; save(); render(); },
+    nfexp() { const c = document.getElementById('nwc'); if (!c) return; c.toBlob(b => { tokSave(b, 'news_report_' + (newsS().style === 'paper' ? 'paper' : 'tv') + '.png'); toast('News report exported.'); }, 'image/png'); },
     menu() { V.view = 'menu'; S.cur = null; render(); },
     map() { V.view = 'map'; S.cur = null; render(); },
     tokdlg(el) { tokOpen(el.dataset.id); }, tokgo() { tokGo(); }, tokbase(el) { tokBase(el.dataset.side); }, tokreset(el) { delete (S.tokBase || {})[el.dataset.side]; save(); tokDialog(); },

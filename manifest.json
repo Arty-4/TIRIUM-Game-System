@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.96",
+      "version": "1.6.97",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.97",
+          "date": "2026-12-08",
+          "items": [
+            "Rugged Smartphone case frame redone from a cleaner photo: the mounting clamp, arm and tripod are gone and the case is whole"
+          ]
+        },
         {
           "version": "1.6.96",
           "date": "2026-12-08",
@@ -926,8 +933,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "47570221b1df2805f451565dfb9c8d9b97a5664754dd90e971ec925cfce9dbd7",
-        "size": 43064832
+        "sha256": "cade619a77ea6366c3b136864459aa1dab8fa53eec83cd15b5e05bf35a2856bc",
+        "size": 43079680
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -935,15 +942,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "eea7caa9bd444ea98c098b9ce0a470e9e478a21f6110b3362410b676b7b9daa8",
-        "size": 27976758
+        "sha256": "f46a8f118126ea92b315e60d2c583c424426db73d27e4741bcec1df705b9e055",
+        "size": 27985986
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.6",
+          "date": "2026-12-08",
+          "items": [
+            "New Intel tab with a mock news report generator: TV broadcast or newspaper front page, your own photo, editable headline, ticker and more, exports as a PNG"
+          ]
+        },
         {
           "version": "1.1.5",
           "date": "2026-12-07",
@@ -997,13 +1011,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "32c6fe8622c42e5ce76cb278c077713c66fcb17247cdbf1ae256815c32564446",
-        "size": 5076480
+        "sha256": "774aa0f12f00b23478c2307fc92eb4abb90a1599251ea45cdf0300456a3763c3",
+        "size": 5089280
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "0d0800f25ffe5c91febb046692cbbedd9138fcbc26656fcb35f0074cfe2ee989",
-        "size": 700086
+        "sha256": "543e618dab7533578fc88e4013ad37703025afa58be909fe5ff4a5dd298e7269",
+        "size": 703872
       }
     },
     "launcher": {

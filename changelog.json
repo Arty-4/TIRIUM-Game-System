@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.97",
+      "date": "2026-12-08",
+      "items": [
+        "Rugged Smartphone case frame redone from a cleaner photo: the mounting clamp, arm and tripod are gone and the case is whole"
+      ]
+    },
+    {
       "version": "1.6.96",
       "date": "2026-12-08",
       "items": [
@@ -914,6 +921,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.1.6",
+      "date": "2026-12-08",
+      "items": [
+        "New Intel tab with a mock news report generator: TV broadcast or newspaper front page, your own photo, editable headline, ticker and more, exports as a PNG"
+      ]
+    },
     {
       "version": "1.1.5",
       "date": "2026-12-07",
