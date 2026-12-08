@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.69",
+      "date": "2026-12-07",
+      "items": [
+        "New delivery menu: shop orders, parcels and + Add Item now open a two-sided screen. New items wait on the left; drag them onto your gear or into a location's grid on the right.",
+        "RECEIVE ALL files everything automatically. Close it and a DELIVERY button keeps the leftovers waiting."
+      ]
+    },
+    {
       "version": "1.6.68",
       "date": "2026-12-07",
       "items": [

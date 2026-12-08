@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.68",
+      "version": "1.6.69",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.69",
+          "date": "2026-12-07",
+          "items": [
+            "New delivery menu: shop orders, parcels and + Add Item now open a two-sided screen. New items wait on the left; drag them onto your gear or into a location's grid on the right.",
+            "RECEIVE ALL files everything automatically. Close it and a DELIVERY button keeps the leftovers waiting."
+          ]
+        },
         {
           "version": "1.6.68",
           "date": "2026-12-07",
@@ -718,8 +726,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e1e0e39ed760ea4262fe2d5950f7ddca578d12629aea235d059086c0d7a8eb10",
-        "size": 42311168
+        "sha256": "fa5dc002eb386bca52dc7386ba262e34db10e54bbc334f342fff884166ccd7c1",
+        "size": 42320384
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -727,8 +735,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "70587e17d9c364a9bab17b943f2dc53d56222eb1c8ef2409ed06e1416b68d35a",
-        "size": 27451920
+        "sha256": "27f135daec89933a8f7d1f40d0d311e1afd99f2852bfe4f0905f1e71cdd50b0d",
+        "size": 27453863
       }
     },
     "dm": {
