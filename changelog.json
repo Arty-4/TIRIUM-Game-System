@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.80",
+      "date": "2026-12-07",
+      "items": [
+        "Removed the Reset Default button from the top bar"
+      ]
+    },
+    {
       "version": "1.6.79",
       "date": "2026-12-07",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.79",
+      "version": "1.6.80",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.80",
+          "date": "2026-12-07",
+          "items": [
+            "Removed the Reset Default button from the top bar"
+          ]
+        },
         {
           "version": "1.6.79",
           "date": "2026-12-07",
@@ -800,7 +807,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "378b73732dbb3c907c6473120e0b6f88ed56f5ada49a095d2c6792e491211aa5",
+        "sha256": "0aa1c0df68b5de0fbc1c37054c196d9e52c950aa3511a3d6f9a428ebfa1cb39d",
         "size": 42905600
       },
       "mac": {
@@ -809,7 +816,7 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d18e56ec1b10d743bb8155fffbb302480a3c95004f7b7e6de662550d305f7679",
+        "sha256": "47f0a2a95347233f39aa70d6d5867d046472bfa1a587bcf70f8d7b3916eb6333",
         "size": 27893550
       }
     },
