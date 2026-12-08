@@ -985,9 +985,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.1.9",
+          "date": "2026-12-08",
+          "items": [
+            "New Mission brief tool in the Intel tab: operation name, location, date, element, threat level, optional picture or map, and sections for situation, mission, objectives, enemy forces, ROE, extraction, comms, special instructions and compensation. Dark tactical or paper style, [[hidden]] text blacked out, exports as a PNG"
+          ]
+        },
         {
           "version": "1.1.8",
           "date": "2026-12-08",
@@ -1063,13 +1070,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "ade37cc1c4e2d73a625528e966db710e52a874e381ddb3f38f2bd7b668d8fc87",
-        "size": 15954432
+        "sha256": "6acad6ff8fc7f19130cff6ef74a176052c07eb48034a294d97b259036b5b6c25",
+        "size": 15962624
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "d8ef8efb20b43d83fb2c87a52289ed20bf1421db39c47954e0b203b755a45b2f",
-        "size": 8862072
+        "sha256": "e38ade3f238ef12bae9abe94f79a72cd43365e58f504187ebf0157d52fe7976d",
+        "size": 8864416
       }
     },
     "launcher": {

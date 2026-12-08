@@ -959,6 +959,13 @@
   ],
   "dm": [
     {
+      "version": "1.1.9",
+      "date": "2026-12-08",
+      "items": [
+        "New Mission brief tool in the Intel tab: operation name, location, date, element, threat level, optional picture or map, and sections for situation, mission, objectives, enemy forces, ROE, extraction, comms, special instructions and compensation. Dark tactical or paper style, [[hidden]] text blacked out, exports as a PNG"
+      ]
+    },
+    {
       "version": "1.1.8",
       "date": "2026-12-08",
       "items": [
