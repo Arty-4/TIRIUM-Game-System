@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.94",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed device windows (phone, laptop) drifting up and left on every click and jumping when dropped after a drag when Text & UI size is not 100%; device frames now also fit the screen at larger UI sizes"
+      ]
+    },
+    {
       "version": "1.6.93",
       "date": "2026-12-08",
       "items": [
