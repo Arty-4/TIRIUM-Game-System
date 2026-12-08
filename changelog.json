@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.84",
+      "date": "2026-12-07",
+      "items": [
+        "Color theme moved into the Display menu and now saved per character. Event Log, Export Token, Characters and Saves sit on the same row as Display and Handbook."
+      ]
+    },
+    {
       "version": "1.6.83",
       "date": "2026-12-07",
       "items": [

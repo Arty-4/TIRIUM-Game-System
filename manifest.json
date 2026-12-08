@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.83",
+      "version": "1.6.84",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.84",
+          "date": "2026-12-07",
+          "items": [
+            "Color theme moved into the Display menu and now saved per character. Event Log, Export Token, Characters and Saves sit on the same row as Display and Handbook."
+          ]
+        },
         {
           "version": "1.6.83",
           "date": "2026-12-07",
@@ -828,7 +835,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "621b257c40a15b9d150eea824375e1448411d9f5e712768e846089316b568081",
+        "sha256": "5612bd33e79ee29056cc933e6b8d2873d2c3d779a8644c81c23a944a0f991670",
         "size": 42916864
       },
       "mac": {
@@ -837,8 +844,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "9a93b7d5f90ce9934488c49c1d76dac0704ecda56f610ff315a9513fdf9fa919",
-        "size": 27895891
+        "sha256": "89d1e100b9c88eace634bc233172b508a7aa6bcd14fcc267c3fe19260b379564",
+        "size": 27895918
       }
     },
     "dm": {
