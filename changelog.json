@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.83",
+      "date": "2026-12-07",
+      "items": [
+        "On wide screens the unit logo moves out into the empty space beside the sheet instead of hiding behind the callsign"
+      ]
+    },
+    {
       "version": "1.6.82",
       "date": "2026-12-07",
       "items": [

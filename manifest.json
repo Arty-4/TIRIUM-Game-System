@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.82",
+      "version": "1.6.83",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.83",
+          "date": "2026-12-07",
+          "items": [
+            "On wide screens the unit logo moves out into the empty space beside the sheet instead of hiding behind the callsign"
+          ]
+        },
         {
           "version": "1.6.82",
           "date": "2026-12-07",
@@ -821,7 +828,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "63aa32f32df818af296b9e0d4baa763e1aea6fae162829895bd35581ac48e7f7",
+        "sha256": "621b257c40a15b9d150eea824375e1448411d9f5e712768e846089316b568081",
         "size": 42916864
       },
       "mac": {
@@ -830,8 +837,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ee5b21461d2654527f28da87e2b1273327479e97df2ab0b6cf6b29d3e5a74562",
-        "size": 27895890
+        "sha256": "9a93b7d5f90ce9934488c49c1d76dac0704ecda56f610ff315a9513fdf9fa919",
+        "size": 27895891
       }
     },
     "dm": {
