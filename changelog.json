@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.6.101",
+      "date": "2026-12-08",
+      "items": [
+        "Phones can be powered off: press home on the home screen for a red power button, then the phone locks, goes black and is put away. The phone's X button plays the same animation as a shortcut",
+        "Laptops and desktops no longer have a close X: shut them down from the Start menu (Shut down), which plays a shutdown screen before the computer is put away"
+      ]
+    },
+    {
       "version": "1.6.100",
       "date": "2026-12-08",
       "items": [

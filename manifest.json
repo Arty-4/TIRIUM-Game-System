@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.100",
+      "version": "1.6.101",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.101",
+          "date": "2026-12-08",
+          "items": [
+            "Phones can be powered off: press home on the home screen for a red power button, then the phone locks, goes black and is put away. The phone's X button plays the same animation as a shortcut",
+            "Laptops and desktops no longer have a close X: shut them down from the Start menu (Shut down), which plays a shutdown screen before the computer is put away"
+          ]
+        },
         {
           "version": "1.6.100",
           "date": "2026-12-08",
@@ -955,8 +963,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "aef0b1350cb43cd8a6cf8d48e711d6145cd285c2557ae36b4f4861c619150aa1",
-        "size": 43085824
+        "sha256": "4894223f37b58f27ff96cf671247486648724e215fed085de8423e8c29fd087b",
+        "size": 43091968
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -964,8 +972,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c5fe098560e13c246a4bea1b1180c47c83e6eeba3a4dcdafe12996dd88101392",
-        "size": 27988383
+        "sha256": "a4c0ac982484cd901ec1197d8fa374e2e82d58bc011ef20b93dd82a9f00c13d5",
+        "size": 27990251
       }
     },
     "dm": {
