@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.77",
+      "version": "1.6.78",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.78",
+          "date": "2026-12-07",
+          "items": [
+            "Glass top bar with a see-through pane look. Unit logo now sits behind the bar and fades at its edges, with new cut-out bar logos for ten units (your real unit logos are unchanged). New Display setting to put the logo on the left or right."
+          ]
+        },
         {
           "version": "1.6.77",
           "date": "2026-12-07",
@@ -786,8 +793,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0d6d899f450507b11c213a837c7b3818006772de4d36b5f0645dfb6472d8ed7b",
-        "size": 42339328
+        "sha256": "7835e700bf5a6667a6c78bc44860b51b363314eae38c4f426428aff0dce1f860",
+        "size": 42904576
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -795,8 +802,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "b3e6408d9000de2649b9090532b0902d4d9774c1d5e44de02f7bdcca17d7bf82",
-        "size": 27464788
+        "sha256": "aa6bcee183462562065dfa7855f640720380c36ed390535c090e494526726ec9",
+        "size": 27893190
       }
     },
     "dm": {

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.78",
+      "date": "2026-12-07",
+      "items": [
+        "Glass top bar with a see-through pane look. Unit logo now sits behind the bar and fades at its edges, with new cut-out bar logos for ten units (your real unit logos are unchanged). New Display setting to put the logo on the left or right."
+      ]
+    },
+    {
       "version": "1.6.77",
       "date": "2026-12-07",
       "items": [
