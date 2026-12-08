@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.74",
+      "version": "1.6.75",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.75",
+          "date": "2026-12-07",
+          "items": [
+            "USMC Sea Bag now uses the duffel icon you supplied"
+          ]
+        },
         {
           "version": "1.6.74",
           "date": "2026-12-07",
@@ -765,8 +772,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "2ca6485df73620228cdb793682438401f2520bbeca945fac2c2d368e94cf13af",
-        "size": 42326016
+        "sha256": "a04eb639fe39fb00a1ba732795207d368bca7f5701a83aa8f2b8c4929e1d008d",
+        "size": 42338816
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -774,8 +781,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f4f32e84b5418ddc8fec36cba53d942832fb82c1a7c4f4077736cd004ee4ae09",
-        "size": 27454288
+        "sha256": "15ac92c98c72e9bd8cb3b60033c5aca1343e7865b1665034b111715806f76d93",
+        "size": 27464707
       }
     },
     "dm": {
