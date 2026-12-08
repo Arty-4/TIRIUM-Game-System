@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.76",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed pack icons: Pelican Case Frame Pack, Vertx EDC Medic Pack, USMC Sea Bag, Condor Sling Bag and the others now find their picture even though the item name has no size suffix"
+      ]
+    },
+    {
       "version": "1.6.75",
       "date": "2026-12-07",
       "items": [

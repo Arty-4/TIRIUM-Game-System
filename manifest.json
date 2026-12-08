@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.75",
+      "version": "1.6.76",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.76",
+          "date": "2026-12-07",
+          "items": [
+            "Fixed pack icons: Pelican Case Frame Pack, Vertx EDC Medic Pack, USMC Sea Bag, Condor Sling Bag and the others now find their picture even though the item name has no size suffix"
+          ]
+        },
         {
           "version": "1.6.75",
           "date": "2026-12-07",
@@ -772,8 +779,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a04eb639fe39fb00a1ba732795207d368bca7f5701a83aa8f2b8c4929e1d008d",
-        "size": 42338816
+        "sha256": "cc63a2eb69561eb172014dd4ddeb7ceceda325f8b9551ae92c2923977981eaed",
+        "size": 42339328
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -781,8 +788,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "15ac92c98c72e9bd8cb3b60033c5aca1343e7865b1665034b111715806f76d93",
-        "size": 27464707
+        "sha256": "c8495e54f7b0c0c1375e8dcf7b917581bba1a7c872390d700857a48e47bb8ddc",
+        "size": 27464788
       }
     },
     "dm": {
