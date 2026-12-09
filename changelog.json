@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.7.25",
+      "date": "2026-12-09",
+      "items": [
+        "Digital locations are gone: their files now live in your phone's Files app (existing digital items are moved there automatically; physical items in them are kept in your storage)",
+        "Vehicle tabs updated: the compact worn-gear and Carried column now shows on every vehicle tab, and the overview, weapons, condition, fuel and storage panels use the same cards and chips as Equipment",
+        "Booking and ticket confirmations are now texted to your phone from the hotel or carrier, as well as saved in your Files"
+      ]
+    },
+    {
       "version": "1.7.24",
       "date": "2026-12-09",
       "items": [
