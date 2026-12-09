@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.1",
+      "version": "1.7.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.2",
+          "date": "2026-12-08",
+          "items": [
+            "Handbook: one page per default unit (35) with an index page; Paper map: Find position roll using Survival, plus a small DM landmark override"
+          ]
+        },
         {
           "version": "1.7.1",
           "date": "2026-12-08",
@@ -1044,8 +1051,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "bc27e05b4cdc5957da3680952c4812dd1db3bb4992b706c65b9fadae416d6839",
-        "size": 49354752
+        "sha256": "667b4791f9f629163946cb69520c0fba7eb0a9098bd0180d9bd742f721b10cf3",
+        "size": 50056704
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1053,8 +1060,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c66c6ac8c3f5f979f7ee82d438241d4492a9c3e3dea5a526f00c98ba3584a27c",
-        "size": 32205421
+        "sha256": "2ca998bf5c60a09afb63fbc0d5fad7ce04a55e3f46343922fd49daaa0f5a979f",
+        "size": 32699076
       }
     },
     "dm": {
