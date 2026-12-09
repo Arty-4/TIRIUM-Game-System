@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.108",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger redesigned as a phone-style app with contact cards and organization badges"
+      ]
+    },
+    {
       "version": "1.6.107",
       "date": "2026-12-08",
       "items": [
@@ -997,6 +1004,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.2.2",
+      "date": "2026-12-08",
+      "items": [
+        "Organization (default unit with logo, or custom name and logo) on saved senders"
+      ]
+    },
     {
       "version": "1.2.1",
       "date": "2026-12-08",
