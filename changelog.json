@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.18",
+      "date": "2026-12-08",
+      "items": [
+        "Vehicle backgrounds (car interior, two plane interiors) with time and weather tint; launch sync repaints lightly; no more away-time survival catch-up"
+      ]
+    },
+    {
       "version": "1.7.17",
       "date": "2026-12-08",
       "items": [
