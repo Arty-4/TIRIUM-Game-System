@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.32",
+      "version": "1.7.33",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.33",
+          "date": "2026-12-09",
+          "items": [
+            "Left-clicking your worn watch now opens it in the draggable watch window (stays up while you use the sheet), like your devices. Right-click > Inspect still shows the item card."
+          ]
+        },
         {
           "version": "1.7.32",
           "date": "2026-12-09",
@@ -1271,8 +1278,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e3e1dd3e5f74d20b2e6b3043821dac0f9f4e32e4c9a958f8199110bd4bac4eaf",
-        "size": 50542080
+        "sha256": "29b160178bda612ebd03a1e5b2934626f6906f9f46bd8cb26db8b4c371406903",
+        "size": 50542592
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1280,8 +1287,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2291a11e0bde5be7fcb1d9bc0a4e13371b7e0ca59cd375197c84d86fdd8691bb",
-        "size": 33058057
+        "sha256": "cd793f63dfa9a6639b91ae9cb0a9205eb62a86d52fbdb982992671248aa86d96",
+        "size": 33058190
       }
     },
     "dm": {

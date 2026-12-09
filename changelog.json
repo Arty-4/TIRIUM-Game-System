@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.33",
+      "date": "2026-12-09",
+      "items": [
+        "Left-clicking your worn watch now opens it in the draggable watch window (stays up while you use the sheet), like your devices. Right-click > Inspect still shows the item card."
+      ]
+    },
+    {
       "version": "1.7.32",
       "date": "2026-12-09",
       "items": [
