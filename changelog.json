@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.30",
+      "date": "2026-12-09",
+      "items": [
+        "The weather sync message now respects your gear: the exact time only shows if you carry a watch, phone or HUD, and the exact temperature only with a thermometer, phone or HUD. Otherwise it just says how the weather feels."
+      ]
+    },
+    {
       "version": "1.7.29",
       "date": "2026-12-09",
       "items": [

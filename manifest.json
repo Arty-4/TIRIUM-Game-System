@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.29",
+      "version": "1.7.30",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.30",
+          "date": "2026-12-09",
+          "items": [
+            "The weather sync message now respects your gear: the exact time only shows if you carry a watch, phone or HUD, and the exact temperature only with a thermometer, phone or HUD. Otherwise it just says how the weather feels."
+          ]
+        },
         {
           "version": "1.7.29",
           "date": "2026-12-09",
@@ -1250,8 +1257,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f2b1a165192679ea856d2a81def0d8d71b83dbb5ad5cfacebded6365c88ae766",
-        "size": 50506240
+        "sha256": "63fe1e5b64a1f625daf8ff2ea76c42a78e156ee12f27e24c1f1f3d62347b3d7d",
+        "size": 50506752
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1259,8 +1266,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "700234a055458f145323b83506f7d9b8551201f7640c1c1c54d8f1b0e8b0ea44",
-        "size": 33029270
+        "sha256": "6777f8a5f08e3bfdcb90c3db168a2f099ea30d8e1045d590659c2fa9dcda5347",
+        "size": 33029368
       }
     },
     "dm": {
