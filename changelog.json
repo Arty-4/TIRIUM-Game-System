@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.7.8",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed the sheet stuttering: the once-a-minute clock tick no longer redraws the whole sheet, saves serialize your character once instead of twice, undo history is capped by size, and the home gear grids lay out in one pass",
+        "Plate carriers and vests keep what is in their front panel when you take them off or stash them, and you can right-click a stored carrier and choose Open vest to take items out",
+        "Items an earlier carrier change had parked out of sight are given back to the front panel",
+        "The Delivery menu and other full-screen menus no longer slide under the Windows title bar",
+        "Home weather card shows a vehicle, boat or plane instead of a house when you are sheltered in one"
+      ]
+    },
+    {
       "version": "1.7.7",
       "date": "2026-12-08",
       "items": [

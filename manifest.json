@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.7",
+      "version": "1.7.8",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.8",
+          "date": "2026-12-08",
+          "items": [
+            "Fixed the sheet stuttering: the once-a-minute clock tick no longer redraws the whole sheet, saves serialize your character once instead of twice, undo history is capped by size, and the home gear grids lay out in one pass",
+            "Plate carriers and vests keep what is in their front panel when you take them off or stash them, and you can right-click a stored carrier and choose Open vest to take items out",
+            "Items an earlier carrier change had parked out of sight are given back to the front panel",
+            "The Delivery menu and other full-screen menus no longer slide under the Windows title bar",
+            "Home weather card shows a vehicle, boat or plane instead of a house when you are sheltered in one"
+          ]
+        },
         {
           "version": "1.7.7",
           "date": "2026-12-08",
@@ -1086,8 +1097,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "c9b39214a274b7d777cbb80054ba9f7e4caf6ff5b99a3c04e0d24c155f7bb0b3",
-        "size": 49965056
+        "sha256": "af10cf626cad6be5582c8069aaee5c405165b132570c70d250fcfff3d0de1f38",
+        "size": 49971200
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1095,8 +1106,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "b52c5af9d452f6fc3a6f5e838d3c825bc1923a91027ab52cc316968120ed90b7",
-        "size": 32651660
+        "sha256": "60243353ff44001bd25a362f6637fc4d2e568f510f19b6657dd2af386b5499ca",
+        "size": 32653845
       }
     },
     "dm": {
