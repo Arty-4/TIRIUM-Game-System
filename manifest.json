@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.8",
+      "version": "1.7.9",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.9",
+          "date": "2026-12-08",
+          "items": [
+            "Smoother sheet: the game clock now repaints only the survival cards and weather card each minute (full redraw only when a new hour turns, and then when the sheet is idle), barrel cooling updates just the heat readouts, and background saves run quietly in idle time instead of blocking"
+          ]
+        },
         {
           "version": "1.7.8",
           "date": "2026-12-08",
@@ -1097,8 +1104,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "af10cf626cad6be5582c8069aaee5c405165b132570c70d250fcfff3d0de1f38",
-        "size": 49971200
+        "sha256": "f2ee9bf73d55bf2d5badbb5ee6a85ec5b14ce51814b82bbc01fa6a5717594e1b",
+        "size": 49973760
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1106,8 +1113,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "60243353ff44001bd25a362f6637fc4d2e568f510f19b6657dd2af386b5499ca",
-        "size": 32653845
+        "sha256": "0920a56fdc3048d07221c926db9d161fc777a6e71c02b4f46c8c3bd580c96b24",
+        "size": 32655961
       }
     },
     "dm": {

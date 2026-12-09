@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.9",
+      "date": "2026-12-08",
+      "items": [
+        "Smoother sheet: the game clock now repaints only the survival cards and weather card each minute (full redraw only when a new hour turns, and then when the sheet is idle), barrel cooling updates just the heat readouts, and background saves run quietly in idle time instead of blocking"
+      ]
+    },
+    {
       "version": "1.7.8",
       "date": "2026-12-08",
       "items": [
