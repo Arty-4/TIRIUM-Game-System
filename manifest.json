@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.23",
+      "version": "1.7.24",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.24",
+          "date": "2026-12-09",
+          "items": [
+            "Locations & Vehicles rebuilt in the Equipment style: opening a location shows a compact copy of your worn gear and Carried panel on the left and the place's rooms and container grids on the right (room and container management is under a button); the tab's cards, chips and tiles match Equipment",
+            "Fixed the 'items don't fit in your pack' warning always showing when no pack is equipped"
+          ]
+        },
         {
           "version": "1.7.23",
           "date": "2026-12-09",
@@ -1204,8 +1212,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "6e48a320117680b6a987a06151b2be7ba181bdbeb9c67e4d4a33c03b012c803b",
-        "size": 50319872
+        "sha256": "05dd62d9d4d18c18c089f0ac1b41426c60dd811e1df807dcf11279eee7cc4efa",
+        "size": 50323456
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1213,8 +1221,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "66c63397f8fb6022af0cf989db9e38db23f8d902e0aa1aa6038d1990eae94e8a",
-        "size": 32908296
+        "sha256": "91d38949a885661a933b9319e872803feb1b7f1672da5e6d17ecd315616a7149",
+        "size": 32909155
       }
     },
     "dm": {

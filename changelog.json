@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.7.24",
+      "date": "2026-12-09",
+      "items": [
+        "Locations & Vehicles rebuilt in the Equipment style: opening a location shows a compact copy of your worn gear and Carried panel on the left and the place's rooms and container grids on the right (room and container management is under a button); the tab's cards, chips and tiles match Equipment",
+        "Fixed the 'items don't fit in your pack' warning always showing when no pack is equipped"
+      ]
+    },
+    {
       "version": "1.7.23",
       "date": "2026-12-09",
       "items": [
