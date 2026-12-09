@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.4",
+      "date": "2026-12-08",
+      "items": [
+        "Weapon Sling card: the swap Primary / Sidearm buttons now sit beneath the weapon slot, so narrowing the window no longer hides the weapon icon"
+      ]
+    },
+    {
       "version": "1.7.3",
       "date": "2026-12-08",
       "items": [

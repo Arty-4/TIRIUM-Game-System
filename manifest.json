@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.3",
+      "version": "1.7.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.4",
+          "date": "2026-12-08",
+          "items": [
+            "Weapon Sling card: the swap Primary / Sidearm buttons now sit beneath the weapon slot, so narrowing the window no longer hides the weapon icon"
+          ]
+        },
         {
           "version": "1.7.3",
           "date": "2026-12-08",
@@ -1058,8 +1065,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d1b7521533f32067bc74f0044b0f270fd2b506174cc94bd755c0747ccb627bb7",
-        "size": 49989632
+        "sha256": "b7a40c27cf9a6b5beef07b047c3e7be97eb25be8b00f839b1e9607039791ddb0",
+        "size": 49990144
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1067,8 +1074,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e75213a9e5304e31749e46a28b150ebb1da445c4b6491eb8fed28d5f5bf46061",
-        "size": 32673283
+        "sha256": "5befb91a1e3482453d180171ba117615b9d02daf5c237278bef15851929bf3ac",
+        "size": 32673317
       }
     },
     "dm": {
