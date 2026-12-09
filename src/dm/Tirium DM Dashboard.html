@@ -3399,7 +3399,7 @@ async function mgTick() {
         (j.inbox || []).forEach(r => {
             const b = r.body || {}, p = M.roster[r.cid] || (M.roster[r.cid] = { name: r.name || r.cid });
             if (b.type === 'ack') { const k = String(b.ref).split('.'), h = M.hist.find(x => x.id === k[0]); if (h) { h.st = h.st || {}; h.st[r.cid] = 'applied'; h.bal = h.bal || {}; h.bal[r.cid] = b.balance; } }
-            else if (b.type === 'reg' || b.type === 'p2p' || b.type === 'p2pread' || b.type === 'bump' || b.type === 'exch') mgRoute(r, b);
+            else if (b.type === 'reg' || b.type === 'p2p' || b.type === 'p2pread') mgRoute(r, b);
             else if (b.type === 'msg') { (M.threads[r.cid] = M.threads[r.cid] || []).push({ id: b.id || '', ts: r.ts, dir: 'in', body: b.body || '', thread: b.thread || '', rcpt: false }); if (M.threads[r.cid].length > 200) M.threads[r.cid].shift(); M.unread[r.cid] = (M.unread[r.cid] || 0) + 1; }
             ch = true;
         });
@@ -3523,17 +3523,9 @@ function mgCheckConflicts() {
     Object.keys(M.cf).forEach(c => { if (!nf[c]) mgSendTo(c, { id: mgXid(), type: 'conflict', on: false }); });
     M.cf = nf;
 }
-function mgExchange(a, b) {
-    const M = mgS(), A = M.dir[a], B = M.dir[b]; if (!A || !B) return;
-    if (B.num || B.em) mgSendTo(a, { id: mgXid(), type: 'contact', name: B.name, num: B.num, em: B.em });
-    if (A.num || A.em) mgSendTo(b, { id: mgXid(), type: 'contact', name: A.name, num: A.num, em: A.em });
-    M.p2p.push({ ts: Date.now(), from: a, to: b, text: 'swapped contacts' }); if (M.p2p.length > 300) M.p2p.shift();
-}
 function mgRoute(r, b) {
     const M = mgS(), c = r.cid, nm = r.name || (M.roster[c] || {}).name || c;
     if (b.type === 'reg') { const d = { num: mgNormA(b.num), em: mgNormA(b.em), code: String(b.code || ''), name: b.name || nm, ts: r.ts }; const o = M.dir[c]; M.dir[c] = d; if (!o || o.num !== d.num || o.em !== d.em) mgCheckConflicts(); return; }
-    if (b.type === 'bump') { MG.bumps = MG.bumps || {}; const now = Date.now(); MG.bumps[c] = now; const o = Object.keys(MG.bumps).find(x => x !== c && now - MG.bumps[x] < 20000); if (o) { delete MG.bumps[o]; delete MG.bumps[c]; mgExchange(c, o); } return; }
-    if (b.type === 'exch') { const o = Object.keys(M.dir).find(x => x !== c && M.dir[x].code === String(b.code)); if (o) mgExchange(c, o); return; }
     if (b.type === 'p2pread') { const t = mgDirFind(b.to, c); if (t && !M.blocked[c] && !M.blocked[t]) mgSendTo(t, { id: mgXid(), type: 'read', ts: Date.now(), refs: b.refs || [] }); return; }
     if (b.type !== 'p2p') return;
     const fail = t => mgSendTo(c, { id: mgXid(), type: 'rcpt', ref: b.id, fail: t });
