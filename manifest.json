@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.6",
+      "version": "1.7.7",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.7",
+          "date": "2026-12-08",
+          "items": [
+            "Rhodes Island people rewritten as original characters for our setting (founder Dr. Ilinca Radu, CMO Dr. Adaeze Obi, CEO Lena Sorescu, Col. Daniel Weiss), no Arknights characters"
+          ]
+        },
         {
           "version": "1.7.6",
           "date": "2026-12-08",
@@ -1079,8 +1086,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "72c3393b29b470598a86b8eb584163d83d02d5e699c089e0d5c1f420f4b92e04",
-        "size": 49964544
+        "sha256": "c9b39214a274b7d777cbb80054ba9f7e4caf6ff5b99a3c04e0d24c155f7bb0b3",
+        "size": 49965056
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1088,8 +1095,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "afa116278ab21b519bf02824f913e45edafd34a45de3255a70be3f0723d5640b",
-        "size": 32651517
+        "sha256": "b52c5af9d452f6fc3a6f5e838d3c825bc1923a91027ab52cc316968120ed90b7",
+        "size": 32651660
       }
     },
     "dm": {
