@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.32",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet appearance moved: left-click or right-click > Open still opens the wallet, and Inspect now opens the regular inspect screen, where you pick between the standard wallet, black leather, designer monogram and aluminum card clip."
+      ]
+    },
+    {
       "version": "1.7.31",
       "date": "2026-12-09",
       "items": [

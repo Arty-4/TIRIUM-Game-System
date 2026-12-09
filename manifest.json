@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.31",
+      "version": "1.7.32",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.32",
+          "date": "2026-12-09",
+          "items": [
+            "Wallet appearance moved: left-click or right-click > Open still opens the wallet, and Inspect now opens the regular inspect screen, where you pick between the standard wallet, black leather, designer monogram and aluminum card clip."
+          ]
+        },
         {
           "version": "1.7.31",
           "date": "2026-12-09",
@@ -1264,8 +1271,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e9f430d66648d337b5f554f15feee96d5a910c0c520d189c596420d344963fc1",
-        "size": 50541568
+        "sha256": "e3e1dd3e5f74d20b2e6b3043821dac0f9f4e32e4c9a958f8199110bd4bac4eaf",
+        "size": 50542080
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1273,8 +1280,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "97efd9b0c7bc15f454b0448cee0b257dc8cee6d14a00a28a8fa5d3f8ded668a8",
-        "size": 33059157
+        "sha256": "2291a11e0bde5be7fcb1d9bc0a4e13371b7e0ca59cd375197c84d86fdd8691bb",
+        "size": 33058057
       }
     },
     "dm": {
