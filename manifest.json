@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.108",
+      "version": "1.6.109",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.109",
+          "date": "2026-12-08",
+          "items": [
+            "Messenger: Delivered shows as soon as the DM receives your reply, faster retry, text bar raised clear of the phone frame"
+          ]
+        },
         {
           "version": "1.6.108",
           "date": "2026-12-08",
@@ -1016,8 +1023,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "7cf71388925a9123af5729710e77472525990706810c0007328f34ca1e43985d",
-        "size": 49333248
+        "sha256": "108fc768234c97ff6bb91c1448715ac1ba4bfb3fc9d33489fe0f2867d998f5be",
+        "size": 49333760
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1025,8 +1032,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "89cdcd0ae861bd664a2bc0afe261911ebe0bb8ab7c50696e336f05858b535967",
-        "size": 32200392
+        "sha256": "180612fbe69608716046e65a05bb40f5e73bcd77b9b80b65f99f85c7a93ee10f",
+        "size": 32200409
       }
     },
     "dm": {

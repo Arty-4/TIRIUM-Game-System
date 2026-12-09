@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.109",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: Delivered shows as soon as the DM receives your reply, faster retry, text bar raised clear of the phone frame"
+      ]
+    },
+    {
       "version": "1.6.108",
       "date": "2026-12-08",
       "items": [
