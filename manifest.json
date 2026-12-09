@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.14",
+      "version": "1.7.15",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.15",
+          "date": "2026-12-08",
+          "items": [
+            "Unarmored headwear takes 1x1 in storage"
+          ]
+        },
         {
           "version": "1.7.14",
           "date": "2026-12-08",
@@ -1139,8 +1146,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "58137dd06a8099beb4c4624c8008d988addc81bab68fa8797dfe2f4afa5722ce",
-        "size": 50039296
+        "sha256": "59b4bf93d1285a411fa94987655a1dad88bd012962624f735c5e8e596eaf88c4",
+        "size": 50039808
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1148,8 +1155,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2662a2f7c28d174bfacb1a749302fe04de7e96af647b7868cfe9e56e3e5a0bb4",
-        "size": 32702627
+        "sha256": "e4117ded2d337c2f1ea7d68891339a038ead8834a2aaa9766e505c9cc217ccc8",
+        "size": 32702631
       }
     },
     "dm": {

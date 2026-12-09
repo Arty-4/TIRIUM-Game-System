@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.15",
+      "date": "2026-12-08",
+      "items": [
+        "Unarmored headwear takes 1x1 in storage"
+      ]
+    },
+    {
       "version": "1.7.14",
       "date": "2026-12-08",
       "items": [
