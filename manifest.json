@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.13",
+      "version": "1.7.14",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.14",
+          "date": "2026-12-08",
+          "items": [
+            "Headwear icons now have transparent backgrounds"
+          ]
+        },
         {
           "version": "1.7.13",
           "date": "2026-12-08",
@@ -1132,8 +1139,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "44c0764124fe15a07c13755ceabe193560c0df0d35574c973599b4acc1f26d0f",
-        "size": 49992192
+        "sha256": "58137dd06a8099beb4c4624c8008d988addc81bab68fa8797dfe2f4afa5722ce",
+        "size": 50039296
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1141,8 +1148,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "470289f43c33841abfe12f65a2c01e29b94bdb2a734242ecbaf011deecb3a4e0",
-        "size": 32665152
+        "sha256": "2662a2f7c28d174bfacb1a749302fe04de7e96af647b7868cfe9e56e3e5a0bb4",
+        "size": 32702627
       }
     },
     "dm": {

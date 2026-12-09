@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.14",
+      "date": "2026-12-08",
+      "items": [
+        "Headwear icons now have transparent backgrounds"
+      ]
+    },
+    {
       "version": "1.7.13",
       "date": "2026-12-08",
       "items": [
