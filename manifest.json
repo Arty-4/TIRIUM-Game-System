@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.12",
+      "version": "1.7.13",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.13",
+          "date": "2026-12-08",
+          "items": [
+            "Headwear: 7 unarmored hats (Beanie, UF Pro Beanie, Fleece Beanie, Door Kicker Boonie, 5.11 Flag Bearer Hat, Multicam Hat, Multicam Black Hat); catalogue Helmets renamed Headwear"
+          ]
+        },
         {
           "version": "1.7.12",
           "date": "2026-12-08",
@@ -1125,8 +1132,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "bec7bf0f9982f9d26ff2b2572b98e7bcdfeed7ad930052080af5d6dc38d4edb4",
-        "size": 49978368
+        "sha256": "44c0764124fe15a07c13755ceabe193560c0df0d35574c973599b4acc1f26d0f",
+        "size": 49992192
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1134,8 +1141,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2bddca0e1e34a45c32b0d10e7e51a0c50a728016465e170ac4ecaa6d73a97734",
-        "size": 32656971
+        "sha256": "470289f43c33841abfe12f65a2c01e29b94bdb2a734242ecbaf011deecb3a4e0",
+        "size": 32665152
       }
     },
     "dm": {
