@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.106",
+      "version": "1.6.107",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.107",
+          "date": "2026-12-08",
+          "items": [
+            "Messenger shows sender profile pictures in the thread list and header"
+          ]
+        },
         {
           "version": "1.6.106",
           "date": "2026-12-08",
@@ -1002,8 +1009,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0a7aa0fa20c56fa9c00c9004ffcb094137fcd9989d9e208e34bb155f267096e7",
-        "size": 49325568
+        "sha256": "e92d112c08b58063a9cbdbfd901d53bb8dd49c2108e7df90e4fe94c5241a6050",
+        "size": 49326080
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1011,15 +1018,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7adc73d7cb4f5bd0a32e6f0a77241e6a9fadeb991575e93ea13a69b1c7305ac5",
-        "size": 32196992
+        "sha256": "63aa67175b2c83867606050ef6ebdb9db63e19881bba94c8a058af972bf1ceb3",
+        "size": 32197144
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.2.1",
+          "date": "2026-12-08",
+          "items": [
+            "Saved senders (numbers, emails, names) with profile pictures; operator library and upload with crop"
+          ]
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-08",
@@ -1111,13 +1125,17 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "c01f2b6cfd83496761d3d352fffd08bcbaefc8f68c8c8552bd37fe61ec7bcd05",
-        "size": 21307392
+        "parts": [
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
+        ],
+        "sha256": "8a6a92b03ac00cc4e93dd9058e248cabc5114908b6ccd9fa45057145c7f4a744",
+        "size": 31671808
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "44b4a691eba2a7bdcf714dba6c136a115ab71498f15c0ba61345cc00bab7e60c",
-        "size": 8870455
+        "sha256": "1501c772daecc2f941e54e51f8105a64af561d2d101167cbfceaf1dba57cbf23",
+        "size": 16699027
       }
     },
     "launcher": {

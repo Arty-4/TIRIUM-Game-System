@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.107",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger shows sender profile pictures in the thread list and header"
+      ]
+    },
+    {
       "version": "1.6.106",
       "date": "2026-12-08",
       "items": [
@@ -990,6 +997,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.2.1",
+      "date": "2026-12-08",
+      "items": [
+        "Saved senders (numbers, emails, names) with profile pictures; operator library and upload with crop"
+      ]
+    },
     {
       "version": "1.2.0",
       "date": "2026-12-08",
