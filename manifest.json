@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.25",
+      "version": "1.7.26",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.26",
+          "date": "2026-12-09",
+          "items": [
+            "Military ground vehicles (Humvees, MRAPs, trucks, APCs, tanks) now show an armored-vehicle interior as the backdrop when you are inside, and boats show a storm-at-sea scene"
+          ]
+        },
         {
           "version": "1.7.25",
           "date": "2026-12-09",
@@ -1221,8 +1228,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "11563c1910d8086bf2f4c5f196ce38ecdc783de6efee1ec298757071688c4b94",
-        "size": 50324480
+        "sha256": "1a9cd21688c1f54c2b301d0ec789a9c02ab5f17386e46641da1c3f23b52d1d94",
+        "size": 50476032
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1230,8 +1237,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "058d1cdb67434c9cad13af5d689bf204cc44670107eb4ca6e9de6caa2c447562",
-        "size": 32908151
+        "sha256": "852c02d12d80adea17d1dd10c70f02b350cf1f04e37d62cc78e323e13d8ad671",
+        "size": 33022070
       }
     },
     "dm": {

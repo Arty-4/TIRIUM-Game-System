@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.26",
+      "date": "2026-12-09",
+      "items": [
+        "Military ground vehicles (Humvees, MRAPs, trucks, APCs, tanks) now show an armored-vehicle interior as the backdrop when you are inside, and boats show a storm-at-sea scene"
+      ]
+    },
+    {
       "version": "1.7.25",
       "date": "2026-12-09",
       "items": [
