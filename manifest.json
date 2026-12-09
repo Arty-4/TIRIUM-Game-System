@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.105",
+      "version": "1.6.106",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.106",
+          "date": "2026-12-08",
+          "items": [
+            "Messenger now shows your character's name to the DM, not your callsign"
+          ]
+        },
         {
           "version": "1.6.105",
           "date": "2026-12-08",
@@ -995,8 +1002,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d51975dfc0acb0e5e7391643d4ec2f6a8dde16723e5bc9bd3b4b2ce7f88d94d3",
-        "size": 49325056
+        "sha256": "0a7aa0fa20c56fa9c00c9004ffcb094137fcd9989d9e208e34bb155f267096e7",
+        "size": 49325568
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1004,8 +1011,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "bfb52244cc0bdfcd59e42b8cdf9286abeb41a1f912381a8ccc4894438620b175",
-        "size": 32196968
+        "sha256": "7adc73d7cb4f5bd0a32e6f0a77241e6a9fadeb991575e93ea13a69b1c7305ac5",
+        "size": 32196992
       }
     },
     "dm": {

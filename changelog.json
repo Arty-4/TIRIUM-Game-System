@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.106",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger now shows your character's name to the DM, not your callsign"
+      ]
+    },
+    {
       "version": "1.6.105",
       "date": "2026-12-08",
       "items": [
