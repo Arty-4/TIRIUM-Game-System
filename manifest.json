@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.2",
+      "version": "1.7.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.3",
+          "date": "2026-12-08",
+          "items": [
+            "Handbook unit pages now cover lore only: what the unit is, its history before and during the Tirium era"
+          ]
+        },
         {
           "version": "1.7.2",
           "date": "2026-12-08",
@@ -1051,8 +1058,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "667b4791f9f629163946cb69520c0fba7eb0a9098bd0180d9bd742f721b10cf3",
-        "size": 50056704
+        "sha256": "d1b7521533f32067bc74f0044b0f270fd2b506174cc94bd755c0747ccb627bb7",
+        "size": 49989632
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1060,8 +1067,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2ca998bf5c60a09afb63fbc0d5fad7ce04a55e3f46343922fd49daaa0f5a979f",
-        "size": 32699076
+        "sha256": "e75213a9e5304e31749e46a28b150ebb1da445c4b6491eb8fed28d5f5bf46061",
+        "size": 32673283
       }
     },
     "dm": {
