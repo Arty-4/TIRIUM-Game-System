@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.31",
+      "date": "2026-12-09",
+      "items": [
+        "New wallet looks: right-click your wallet and pick Change appearance (or open it and press Appearance) to switch between the standard wallet, black leather, designer monogram and an aluminum card clip. It only changes the icon; your wallet still can't be removed."
+      ]
+    },
+    {
       "version": "1.7.30",
       "date": "2026-12-09",
       "items": [
