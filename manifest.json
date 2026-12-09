@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.19",
+      "version": "1.7.20",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.20",
+          "date": "2026-12-08",
+          "items": [
+            "Vehicle interiors only show while you are inside a vehicle; location pictures unchanged. New Performance log in Display settings."
+          ]
+        },
         {
           "version": "1.7.19",
           "date": "2026-12-08",
@@ -1174,8 +1181,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "37c782a01fd511dd82952e3f4809c1e15dda79f6458880e94871ce47eade383b",
-        "size": 50298880
+        "sha256": "59fa58edbeae2e955de2bedc108252aeb2ebbd60f4119269eab95c6f9915cae8",
+        "size": 50303488
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1183,8 +1190,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3f7ed2b8728bbeaa403018635086bb83a88cdb485fd8095d39fbea73aadcec0c",
-        "size": 32896340
+        "sha256": "423b548073325bcd633b3522e74298f1faf2fcf0fe2594c2ace5f7b8ac2e9fd5",
+        "size": 32898283
       }
     },
     "dm": {

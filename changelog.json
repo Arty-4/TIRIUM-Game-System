@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.20",
+      "date": "2026-12-08",
+      "items": [
+        "Vehicle interiors only show while you are inside a vehicle; location pictures unchanged. New Performance log in Display settings."
+      ]
+    },
+    {
       "version": "1.7.19",
       "date": "2026-12-08",
       "items": [
