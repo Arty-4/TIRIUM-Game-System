@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.7.23",
+      "date": "2026-12-09",
+      "items": [
+        "Shops now drift with the in-game day: every shop's prices slowly rise and fall, with weekly sales and shortages per product category, regional price differences, and a note at the top of each shop when prices are off their usual level",
+        "Shops now sell the items they were missing: real food, electronics and watches (grocers, electronics shops, Horizon, Jormungandr), gun cleaning kits (Hollis & Hollis, arms dealers, Horizon), night vision (Horizon, Jormungandr), melee weapons (Horizon, some arms dealers), suit mounts (Jormungandr)"
+      ]
+    },
+    {
       "version": "1.7.22",
       "date": "2026-12-09",
       "items": [

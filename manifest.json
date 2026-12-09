@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.22",
+      "version": "1.7.23",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.23",
+          "date": "2026-12-09",
+          "items": [
+            "Shops now drift with the in-game day: every shop's prices slowly rise and fall, with weekly sales and shortages per product category, regional price differences, and a note at the top of each shop when prices are off their usual level",
+            "Shops now sell the items they were missing: real food, electronics and watches (grocers, electronics shops, Horizon, Jormungandr), gun cleaning kits (Hollis & Hollis, arms dealers, Horizon), night vision (Horizon, Jormungandr), melee weapons (Horizon, some arms dealers), suit mounts (Jormungandr)"
+          ]
+        },
         {
           "version": "1.7.22",
           "date": "2026-12-09",
@@ -1196,8 +1204,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "b7f14891c7475f71777a456bd68ed836472c280aaa6272dccbd719d88911b8e6",
-        "size": 50309632
+        "sha256": "6e48a320117680b6a987a06151b2be7ba181bdbeb9c67e4d4a33c03b012c803b",
+        "size": 50319872
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1205,8 +1213,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0c857423323d333d82a229a32e4574c828d1dc0ff77c1b780f12f60c4fe2e6c8",
-        "size": 32903927
+        "sha256": "66c63397f8fb6022af0cf989db9e38db23f8d902e0aa1aa6038d1990eae94e8a",
+        "size": 32908296
       }
     },
     "dm": {
