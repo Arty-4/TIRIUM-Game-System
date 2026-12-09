@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.6.110",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: replies show Read once the DM opens or answers them"
+      ]
+    },
+    {
       "version": "1.6.109",
       "date": "2026-12-08",
       "items": [
@@ -1011,6 +1018,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.2.3",
+      "date": "2026-12-08",
+      "items": [
+        "Sends a read receipt when you open or reply to a player's message"
+      ]
+    },
     {
       "version": "1.2.2",
       "date": "2026-12-08",

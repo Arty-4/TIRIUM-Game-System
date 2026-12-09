@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.109",
+      "version": "1.6.110",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.110",
+          "date": "2026-12-08",
+          "items": [
+            "Messenger: replies show Read once the DM opens or answers them"
+          ]
+        },
         {
           "version": "1.6.109",
           "date": "2026-12-08",
@@ -1023,8 +1030,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "108fc768234c97ff6bb91c1448715ac1ba4bfb3fc9d33489fe0f2867d998f5be",
-        "size": 49333760
+        "sha256": "9eaf3656d7ac81ffe2e37b189d5ffe2a423db67d4f3ee13936e7de5b1880b70d",
+        "size": 49333248
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1032,15 +1039,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "180612fbe69608716046e65a05bb40f5e73bcd77b9b80b65f99f85c7a93ee10f",
-        "size": 32200409
+        "sha256": "3bd2bad6494150074682e6f2769cfd461c1a5121c193bfc5e569f6d4cc2778d6",
+        "size": 32200502
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.2.3",
+          "date": "2026-12-08",
+          "items": [
+            "Sends a read receipt when you open or reply to a player's message"
+          ]
+        },
         {
           "version": "1.2.2",
           "date": "2026-12-08",
@@ -1150,13 +1164,13 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "133a83eb63f556f69b8a560ff0fa94861c2835f90fbdaee8c77d993b566754ad",
-        "size": 31888384
+        "sha256": "7dedefc89d1cfa9f7a33f235e0d96ae3b59169f286e4dd429e1e710763b367fb",
+        "size": 31888896
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "900f9c47bff52c363f9c4eac188a500ef10ac7faa6236a77efb349ad959f5da6",
-        "size": 16859038
+        "sha256": "0d7b2349f70e3ef0f362011442420c35d8ef65b40b2829a437992ce1ed89766e",
+        "size": 16859184
       }
     },
     "launcher": {
