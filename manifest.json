@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.20",
+      "version": "1.7.21",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.21",
+          "date": "2026-12-09",
+          "items": [
+            "Windows app no longer freezes while saving to disk or looking for the DM Dashboard (both moved off the window thread); performance log removed"
+          ]
+        },
         {
           "version": "1.7.20",
           "date": "2026-12-08",
@@ -1181,8 +1188,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "59fa58edbeae2e955de2bedc108252aeb2ebbd60f4119269eab95c6f9915cae8",
-        "size": 50303488
+        "sha256": "e07ec16b7324edae0347056a89d205aae17798f710f85520bc91ff8655592c1c",
+        "size": 50305536
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1190,8 +1197,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "423b548073325bcd633b3522e74298f1faf2fcf0fe2594c2ace5f7b8ac2e9fd5",
-        "size": 32898283
+        "sha256": "378da9c27d026b66381c0b6a65feafef2a922210c9a3b0cd06f67b276a9f9c89",
+        "size": 32896219
       }
     },
     "dm": {

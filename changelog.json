@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.21",
+      "date": "2026-12-09",
+      "items": [
+        "Windows app no longer freezes while saving to disk or looking for the DM Dashboard (both moved off the window thread); performance log removed"
+      ]
+    },
+    {
       "version": "1.7.20",
       "date": "2026-12-08",
       "items": [
