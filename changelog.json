@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.6",
+      "date": "2026-12-08",
+      "items": [
+        "UNDERTOW is now RHODES ISLAND: new cut-out logo, landship, cast and lore adapted from Arknights (Kal'tsit, Amiya, the Doctor, Dobermann), updated in the handbook and unit pages"
+      ]
+    },
+    {
       "version": "1.7.5",
       "date": "2026-12-08",
       "items": [
@@ -1060,6 +1067,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.3.2",
+      "date": "2026-12-08",
+      "items": [
+        "UNDERTOW renamed RHODES ISLAND with the new logo"
+      ]
+    },
     {
       "version": "1.3.1",
       "date": "2026-12-08",
