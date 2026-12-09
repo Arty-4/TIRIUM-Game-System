@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.7.27",
+      "date": "2026-12-09",
+      "items": [
+        "New Gunsmith screen replaces the attachments menu: pick a slot on a front-to-back build map, compare parts side by side at every range, preview the whole build before you fit anything, then press Fit. Fits and removes use your stash exactly as before, and the sidearm has its own tab",
+        "New optional Gun bench rule (a switch on the Gunsmith screen, off by default): when on, changing a barrel, handguard, trigger or stock needs a Gun bench at your location. Add one under Locations, a room, Add storage, Gun bench"
+      ]
+    },
+    {
       "version": "1.7.26",
       "date": "2026-12-09",
       "items": [

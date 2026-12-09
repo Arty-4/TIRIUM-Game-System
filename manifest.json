@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.26",
+      "version": "1.7.27",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.27",
+          "date": "2026-12-09",
+          "items": [
+            "New Gunsmith screen replaces the attachments menu: pick a slot on a front-to-back build map, compare parts side by side at every range, preview the whole build before you fit anything, then press Fit. Fits and removes use your stash exactly as before, and the sidearm has its own tab",
+            "New optional Gun bench rule (a switch on the Gunsmith screen, off by default): when on, changing a barrel, handguard, trigger or stock needs a Gun bench at your location. Add one under Locations, a room, Add storage, Gun bench"
+          ]
+        },
         {
           "version": "1.7.26",
           "date": "2026-12-09",
@@ -1228,8 +1236,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "1a9cd21688c1f54c2b301d0ec789a9c02ab5f17386e46641da1c3f23b52d1d94",
-        "size": 50476032
+        "sha256": "f8bd49224e04b5dffd6b413e00300d632bce7616da129c51ed48392712c8141a",
+        "size": 50504704
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1237,8 +1245,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "852c02d12d80adea17d1dd10c70f02b350cf1f04e37d62cc78e323e13d8ad671",
-        "size": 33022070
+        "sha256": "9b8a69a5259518a24b349573063aa5dab4e5796fbbcb1869860796069527f374",
+        "size": 33028366
       }
     },
     "dm": {
