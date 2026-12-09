@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.21",
+      "version": "1.7.22",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.22",
+          "date": "2026-12-09",
+          "items": [
+            "DM Dashboard check runs once at startup; if it fails, phones and computers say they failed to connect to the network, and the player can retry manually from Settings > Network or the Messenger app (no repeating automatic retries)",
+            "Every device now boots with the player's unit logo (phones show a logo splash before the lock screen; laptops and desktops get a new boot screen)"
+          ]
+        },
         {
           "version": "1.7.21",
           "date": "2026-12-09",
@@ -1188,8 +1196,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e07ec16b7324edae0347056a89d205aae17798f710f85520bc91ff8655592c1c",
-        "size": 50305536
+        "sha256": "b7f14891c7475f71777a456bd68ed836472c280aaa6272dccbd719d88911b8e6",
+        "size": 50309632
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1197,8 +1205,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "378da9c27d026b66381c0b6a65feafef2a922210c9a3b0cd06f67b276a9f9c89",
-        "size": 32896219
+        "sha256": "0c857423323d333d82a229a32e4574c828d1dc0ff77c1b780f12f60c4fe2e6c8",
+        "size": 32903927
       }
     },
     "dm": {

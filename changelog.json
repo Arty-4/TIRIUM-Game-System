@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.7.22",
+      "date": "2026-12-09",
+      "items": [
+        "DM Dashboard check runs once at startup; if it fails, phones and computers say they failed to connect to the network, and the player can retry manually from Settings > Network or the Messenger app (no repeating automatic retries)",
+        "Every device now boots with the player's unit logo (phones show a logo splash before the lock screen; laptops and desktops get a new boot screen)"
+      ]
+    },
+    {
       "version": "1.7.21",
       "date": "2026-12-09",
       "items": [
