@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.15",
+      "version": "1.7.16",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.16",
+          "date": "2026-12-08",
+          "items": [
+            "Smoother menus: a slow save now waits for an idle moment instead of running mid-click"
+          ]
+        },
         {
           "version": "1.7.15",
           "date": "2026-12-08",
@@ -1146,8 +1153,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "59b4bf93d1285a411fa94987655a1dad88bd012962624f735c5e8e596eaf88c4",
-        "size": 50039808
+        "sha256": "bbb0cfdc1f2f9c45ac6b27fbfaf8335c3035a686b01b808f726fd30c17241cbb",
+        "size": 50041856
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1155,8 +1162,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e4117ded2d337c2f1ea7d68891339a038ead8834a2aaa9766e505c9cc217ccc8",
-        "size": 32702631
+        "sha256": "1d61f786ab8f922dc6052a710f17fa035bd6ba7154a8cea941e246ae8da4daaf",
+        "size": 32701619
       }
     },
     "dm": {

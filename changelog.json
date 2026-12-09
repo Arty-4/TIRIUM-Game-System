@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.16",
+      "date": "2026-12-08",
+      "items": [
+        "Smoother menus: a slow save now waits for an idle moment instead of running mid-click"
+      ]
+    },
+    {
       "version": "1.7.15",
       "date": "2026-12-08",
       "items": [
