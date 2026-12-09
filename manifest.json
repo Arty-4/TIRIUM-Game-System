@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.27",
+      "version": "1.7.28",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.28",
+          "date": "2026-12-09",
+          "items": [
+            "Fixed/checked: guns put in a stash or container and taken out again keep their attachments and zero (tested every route). New places now come furnished: houses get beds, nightstands, wardrobes, sofas, kitchens, bathrooms, offices and a garage workbench; bases and bunkers get barracks bunks and a gun bench in the armory. Existing places are not changed."
+          ]
+        },
         {
           "version": "1.7.27",
           "date": "2026-12-09",
@@ -1236,8 +1243,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f8bd49224e04b5dffd6b413e00300d632bce7616da129c51ed48392712c8141a",
-        "size": 50504704
+        "sha256": "249863960258fdc052c568fac0f1aec1973368a6ac2a90a97fae2b4ec55c66f1",
+        "size": 50506240
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1245,8 +1252,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "9b8a69a5259518a24b349573063aa5dab4e5796fbbcb1869860796069527f374",
-        "size": 33028366
+        "sha256": "cfc5965a8ac4cfd5d9391cb89d694a438bc9b98bb625386404b4f50e66bf30da",
+        "size": 33029255
       }
     },
     "dm": {
