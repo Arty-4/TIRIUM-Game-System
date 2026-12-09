@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.10",
+      "version": "1.7.11",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.11",
+          "date": "2026-12-08",
+          "items": [
+            "Vest and rig pouches now leave with the carrier when you take it off, and return when you wear it again"
+          ]
+        },
         {
           "version": "1.7.10",
           "date": "2026-12-08",
@@ -1111,8 +1118,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "707d779e1b3ffd30664dd7067fa5f3d5254457a962bcd13d0adaedbcfd61b882",
-        "size": 49977856
+        "sha256": "0cf61d98b405ba220781316a9d5f4b506a6436f0b4abc8935c6931f017663bba",
+        "size": 49978368
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1120,8 +1127,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "616950d1c96632939e4da9c7477a70781ad107911ed10cdce31d27d919b1bd6c",
-        "size": 32656677
+        "sha256": "c296ba85d26a3135041fecd326c5036b002cefa9410ebdc26d0adc501a0b1cee",
+        "size": 32656972
       }
     },
     "dm": {

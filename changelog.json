@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.11",
+      "date": "2026-12-08",
+      "items": [
+        "Vest and rig pouches now leave with the carrier when you take it off, and return when you wear it again"
+      ]
+    },
+    {
       "version": "1.7.10",
       "date": "2026-12-08",
       "items": [
