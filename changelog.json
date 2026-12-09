@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.0",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: contacts, own number and email, bump and code swapping, player-to-player texts, wires and files, matching-number lock, mission file viewer"
+      ]
+    },
+    {
       "version": "1.6.110",
       "date": "2026-12-08",
       "items": [
@@ -1018,6 +1025,13 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-08",
+      "items": [
+        "Routes player-to-player messages (see and block), sends mission files (image, PDF, Intel output), matching-number detection"
+      ]
+    },
     {
       "version": "1.2.3",
       "date": "2026-12-08",

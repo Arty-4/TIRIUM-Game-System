@@ -3383,8 +3383,8 @@ load(); render();
 <script>
 /* ===== Messages: texts and bank wires to players' sheets over the local network (Windows app) ===== */
 const MGH = 'http://127.0.0.1:47300';
-const MG = { up: false, now: 0, peers: [], pending: {}, ips: [], inboxN: 0, delivN: 0, first: true, busy: false, tab: 'compose', sel: {}, f: { kind: 'number', from: '', body: '', img: '', pfp: '', org: '', orgName: '', orgLogo: '', contact: '', save: true, reply: true, acct: 'LOCAL', dir: 'in', amt: '', wfrom: '', memo: '', bank: '', text: '' }, open: '' };
-function mgS() { const m = S.msgr || (S.msgr = {}); if (!m.roster) m.roster = {}; if (!Array.isArray(m.hist)) m.hist = []; if (!m.threads) m.threads = {}; if (!m.unread) m.unread = {}; if (!Array.isArray(m.senders)) m.senders = []; if (!Array.isArray(m.contacts)) { m.contacts = m.senders.map(x => ({ id: 'k' + Math.random().toString(36).slice(2, 8), kind: /@/.test(x) ? 'email' : /^[+\d(][\d\s()+-]{5,}$/.test(x) ? 'number' : 'name', label: x, pfp: '' })); } if (typeof m.inboxN !== 'number') m.inboxN = 0; if (typeof m.delivN !== 'number') m.delivN = 0; return m; }
+const MG = { up: false, now: 0, peers: [], pending: {}, ips: [], inboxN: 0, delivN: 0, first: true, busy: false, tab: 'compose', sel: {}, f: { kind: 'number', from: '', body: '', img: '', pfp: '', file: null, intelTool: '', org: '', orgName: '', orgLogo: '', contact: '', save: true, reply: true, acct: 'LOCAL', dir: 'in', amt: '', wfrom: '', memo: '', bank: '', text: '' }, open: '' };
+function mgS() { const m = S.msgr || (S.msgr = {}); if (!m.roster) m.roster = {}; if (!Array.isArray(m.hist)) m.hist = []; if (!m.threads) m.threads = {}; if (!m.unread) m.unread = {}; if (!Array.isArray(m.senders)) m.senders = []; if (!m.dir) m.dir = {}; if (!m.blocked) m.blocked = {}; if (!Array.isArray(m.p2p)) m.p2p = []; if (!m.cf) m.cf = {}; if (!Array.isArray(m.contacts)) { m.contacts = m.senders.map(x => ({ id: 'k' + Math.random().toString(36).slice(2, 8), kind: /@/.test(x) ? 'email' : /^[+\d(][\d\s()+-]{5,}$/.test(x) ? 'number' : 'name', label: x, pfp: '' })); } if (typeof m.inboxN !== 'number') m.inboxN = 0; if (typeof m.delivN !== 'number') m.delivN = 0; return m; }
 async function mgGet(path) { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500); try { const r = await fetch(MGH + path, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } }
 async function mgPost(path, body) { const r = await fetch(MGH + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }); if (!r.ok) throw 0; return r.json(); }
 function mgId() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -3399,6 +3399,7 @@ async function mgTick() {
         (j.inbox || []).forEach(r => {
             const b = r.body || {}, p = M.roster[r.cid] || (M.roster[r.cid] = { name: r.name || r.cid });
             if (b.type === 'ack') { const k = String(b.ref).split('.'), h = M.hist.find(x => x.id === k[0]); if (h) { h.st = h.st || {}; h.st[r.cid] = 'applied'; h.bal = h.bal || {}; h.bal[r.cid] = b.balance; } }
+            else if (b.type === 'reg' || b.type === 'p2p' || b.type === 'p2pread' || b.type === 'bump' || b.type === 'exch') mgRoute(r, b);
             else if (b.type === 'msg') { (M.threads[r.cid] = M.threads[r.cid] || []).push({ id: b.id || '', ts: r.ts, dir: 'in', body: b.body || '', thread: b.thread || '', rcpt: false }); if (M.threads[r.cid].length > 200) M.threads[r.cid].shift(); M.unread[r.cid] = (M.unread[r.cid] || 0) + 1; }
             ch = true;
         });
@@ -3415,7 +3416,7 @@ async function mgResend() {
 }
 function mgBody(h, cid) {
     const b = { id: h.id + '.' + cid, type: h.type, ts: h.ts, from: h.from, kind: h.kind };
-    if (h.type === 'msg') { b.body = h.body; if (h.img) b.img = h.img; b.noReply = !h.reply; if (h.org) b.org = h.org; const pc = h.pfpId && mgS().contacts.find(x => x.id === h.pfpId); const pf = (pc && pc.pfp) || h.pfp; if (pf) b.pfp = pf; }
+    if (h.type === 'msg') { b.body = h.body; if (h.img) b.img = h.img; b.noReply = !h.reply; if (h.org) b.org = h.org; if (h.file) b.file = h.file; const pc = h.pfpId && mgS().contacts.find(x => x.id === h.pfpId); const pf = (pc && pc.pfp) || h.pfp; if (pf) b.pfp = pf; }
     else { b.amount = h.amount; b.account = h.account; b.memo = h.memo; if (h.bank) b.bank = h.bank; if (h.text) b.text = h.text; }
     return b;
 }
@@ -3458,7 +3459,7 @@ function mgComposeHtml() {
         mgOrgRow(f) +
         mgFld('Message', '<textarea data-mgf="body" rows="5" placeholder="Type the message">' + esc(f.body) + '</textarea>') +
         '<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><button class="btn" data-act="mgpic">Attach picture</button><input type="file" id="mg-file" accept="image/*" style="display:none">' + (f.img ? '<img src="' + f.img + '" style="height:44px;border:1px solid var(--border-color)"><button class="btn" data-act="mgnopic">Remove</button>' : '') + '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-mgf="reply"' + (f.reply ? ' checked' : '') + ' style="width:auto"> Player can reply</label></div>' +
-        '<button class="btn pri" data-act="mgsend"' + (sel.length ? '' : ' disabled') + '>Send message' + (sel.length > 1 ? ' to ' + sel.length + ' players' : '') + '</button> <span id="mg-msg" class="muted small"></span>';
+        mgFileRow(f) + '<button class="btn pri" data-act="mgsend"' + (sel.length ? '' : ' disabled') + '>Send message' + (sel.length > 1 ? ' to ' + sel.length + ' players' : '') + '</button> <span id="mg-msg" class="muted small"></span>';
 }
 function mgWireHtml() {
     const f = MG.f, sel = mgSelected();
@@ -3484,15 +3485,15 @@ function mgShell() {
     const tabs = [['compose', 'Message'], ['wire', 'Wire money'], ['inbox', 'Replies'], ['hist', 'Sent log']];
     return '<div class="row" style="margin-bottom:10px;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Messages</h2><span class="muted small" id="mg-link"></span></div><div id="mg-body" style="display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start"><div class="panel"><h4>Players</h4><div class="pb" id="mg-players"></div></div><div class="panel"><h4 id="mg-tabs"></h4><div class="pb" id="mg-pane"></div></div></div>';
 }
-function mgTabsHtml() { const M = mgS(), un = Object.keys(M.unread).reduce((a, k) => a + (M.unread[k] || 0), 0); return [['compose', 'Message'], ['wire', 'Wire money'], ['inbox', 'Replies' + (un ? ' (' + un + ')' : '')], ['hist', 'Sent log']].map(t => '<button class="btn' + (MG.tab === t[0] ? ' pri' : '') + '" data-act="mgtab" data-t="' + t[0] + '" style="margin-right:6px">' + t[1] + '</button>').join(''); }
+function mgTabsHtml() { const M = mgS(), un = Object.keys(M.unread).reduce((a, k) => a + (M.unread[k] || 0), 0); return [['compose', 'Message'], ['wire', 'Wire money'], ['inbox', 'Replies' + (un ? ' (' + un + ')' : '')], ['p2p', 'Player chat'], ['hist', 'Sent log']].map(t => '<button class="btn' + (MG.tab === t[0] ? ' pri' : '') + '" data-act="mgtab" data-t="' + t[0] + '" style="margin-right:6px">' + t[1] + '</button>').join(''); }
 function mgPaint(full) {
     if (V.view !== 'msg' || !document.getElementById('mg-body')) return;
     const L = document.getElementById('mg-link'); if (L) L.innerHTML = MG.up ? '<span style="color:#4ade80">&#9679; Hub running.</span> Players on your network find you automatically. If one cannot, give them: <b style="color:#e2e8f0">' + MG.ips.map(i => esc(i) + ':47300').join(' or ') + '</b>' : '<span style="color:#fbbf24">Messaging works in the Windows DM Dashboard app (it needs to open a network port). It is not running here.</span>';
     const P = document.getElementById('mg-players'); if (P) P.innerHTML = mgPlayersHtml();
     const T = document.getElementById('mg-tabs'); if (T) T.innerHTML = mgTabsHtml();
     const pane = document.getElementById('mg-pane'); if (!pane) return;
-    const live = MG.tab === 'inbox' || MG.tab === 'hist';
-    if (full || live) pane.innerHTML = ({ compose: mgComposeHtml, wire: mgWireHtml, inbox: mgInboxHtml, hist: mgHistHtml })[MG.tab]();
+    const live = MG.tab === 'inbox' || MG.tab === 'hist' || MG.tab === 'p2p';
+    if (full || live) pane.innerHTML = ({ compose: mgComposeHtml, wire: mgWireHtml, inbox: mgInboxHtml, p2p: mgP2pHtml, hist: mgHistHtml })[MG.tab]();
     else { const b = pane.querySelector('[data-act="mgsend"],[data-act="mgwire"]'), s = mgSelected(); if (b) b.disabled = !s.length; }
 }
 function mgReceipt(c) {
@@ -3502,14 +3503,75 @@ function mgReceipt(c) {
 }
 async function mgDeliver(h, cids) {
     const M = mgS(); h.st = {}; cids.forEach(c => { h.st[c] = 'queued'; });
-    M.hist.push(h); if (M.hist.length > 300) M.hist.shift(); M.hist.forEach((x, i) => { if (x.img && i < M.hist.length - 20) delete x.img; });
+    M.hist.push(h); if (M.hist.length > 300) M.hist.shift(); M.hist.forEach((x, i) => { if (x.img && i < M.hist.length - 20) delete x.img; if (x.file && x.file.data && i < M.hist.length - 8) x.file = { kind: x.file.kind, title: x.file.title }; });
     save();
     try { await mgPost('/dm/send', { items: cids.map(c => ({ to: c, body: mgBody(h, c) })) }); } catch (e) { return false; }
     return true;
 }
+
+/* ---- player-to-player routing: every message passes through here, so the DM can see and block it ---- */
+function mgNormA(a) { a = String(a || '').trim(); if (/@/.test(a)) return a.toLowerCase(); let d = a.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d; }
+function mgFmtA(a) { const d = mgNormA(a); return /^\d{10}$/.test(d) ? '+1 (' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : String(a || ''); }
+function mgSendTo(cid, body) { return mgPost('/dm/send', { items: [{ to: cid, body }] }).catch(() => { }); }
+function mgXid() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function mgDirFind(addr, not) { const M = mgS(), n = mgNormA(addr); if (!n) return ''; return Object.keys(M.dir).find(c => c !== not && (M.dir[c].num === n || M.dir[c].em === n)) || ''; }
+function mgAlive(c) { const p = (MG.peers || []).find(x => x.cid === c); return !!p && (MG.now || Date.now()) - p.last < 60000; }
+function mgCheckConflicts() {
+    const M = mgS(), by = {}; Object.keys(M.dir).forEach(c => { if (!mgAlive(c)) return; [M.dir[c].num, M.dir[c].em].forEach(v => { if (v) (by[v] = by[v] || []).push(c); }); });
+    const nf = {}; Object.keys(by).forEach(v => { if (by[v].length > 1) by[v].forEach(c => { if (!nf[c]) nf[c] = { value: v, who: by[v].filter(x => x !== c).map(x => (M.dir[x] || {}).name || x).join(', ') }; }); });
+    Object.keys(nf).forEach(c => { if (!M.cf[c] || M.cf[c].value !== nf[c].value || M.cf[c].who !== nf[c].who) mgSendTo(c, { id: mgXid(), type: 'conflict', on: true, value: mgFmtA(nf[c].value), who: nf[c].who }); });
+    Object.keys(M.cf).forEach(c => { if (!nf[c]) mgSendTo(c, { id: mgXid(), type: 'conflict', on: false }); });
+    M.cf = nf;
+}
+function mgExchange(a, b) {
+    const M = mgS(), A = M.dir[a], B = M.dir[b]; if (!A || !B) return;
+    if (B.num || B.em) mgSendTo(a, { id: mgXid(), type: 'contact', name: B.name, num: B.num, em: B.em });
+    if (A.num || A.em) mgSendTo(b, { id: mgXid(), type: 'contact', name: A.name, num: A.num, em: A.em });
+    M.p2p.push({ ts: Date.now(), from: a, to: b, text: 'swapped contacts' }); if (M.p2p.length > 300) M.p2p.shift();
+}
+function mgRoute(r, b) {
+    const M = mgS(), c = r.cid, nm = r.name || (M.roster[c] || {}).name || c;
+    if (b.type === 'reg') { const d = { num: mgNormA(b.num), em: mgNormA(b.em), code: String(b.code || ''), name: b.name || nm, ts: r.ts }; const o = M.dir[c]; M.dir[c] = d; if (!o || o.num !== d.num || o.em !== d.em) mgCheckConflicts(); return; }
+    if (b.type === 'bump') { MG.bumps = MG.bumps || {}; const now = Date.now(); MG.bumps[c] = now; const o = Object.keys(MG.bumps).find(x => x !== c && now - MG.bumps[x] < 20000); if (o) { delete MG.bumps[o]; delete MG.bumps[c]; mgExchange(c, o); } return; }
+    if (b.type === 'exch') { const o = Object.keys(M.dir).find(x => x !== c && M.dir[x].code === String(b.code)); if (o) mgExchange(c, o); return; }
+    if (b.type === 'p2pread') { const t = mgDirFind(b.to, c); if (t && !M.blocked[c] && !M.blocked[t]) mgSendTo(t, { id: mgXid(), type: 'read', ts: Date.now(), refs: b.refs || [] }); return; }
+    if (b.type !== 'p2p') return;
+    const fail = t => mgSendTo(c, { id: mgXid(), type: 'rcpt', ref: b.id, fail: t });
+    const to = mgDirFind(b.to, c), src = M.dir[c] || {}, log = txt => { M.p2p.push({ ts: Date.now(), from: c, to: to || b.to, text: txt }); if (M.p2p.length > 300) M.p2p.shift(); save(); };
+    if (M.cf[c]) { log('[blocked: matching number] ' + (b.body || '')); return fail('Not delivered'); }
+    if (M.blocked[c] || (to && M.blocked[to])) { log('[blocked by DM] ' + (b.body || (b.wire ? 'money' : 'file'))); return fail('Not delivered'); }
+    if (!to) { log('[no such number] ' + (b.body || '')); return fail('Number not in service'); }
+    const em = /@/.test(String(b.to)), fa = em ? (src.em || src.num) : (src.num || src.em), disp = em || !src.num ? (src.em || nm) : mgFmtA(src.num);
+    const id = String(b.id) + '.' + to.slice(-6), base = { id, ts: Number(b.ts) || Date.now(), from: fa ? (/@/.test(fa) ? fa : mgFmtA(fa)) : nm, fromAddr: fa || nm, p2p: true, ref: b.id };
+    if (b.wire && Number(b.wire.amount) > 0) { mgSendTo(to, Object.assign({}, base, { type: 'wire', amount: Math.round(Number(b.wire.amount) * 100) / 100, account: 'LOCAL', memo: String(b.wire.memo || '').slice(0, 80), bank: 'Meridian Bank' })); log('wired $' + Number(b.wire.amount).toFixed(2) + (b.wire.memo ? ' (' + b.wire.memo + ')' : '')); return; }
+    const item = Object.assign({}, base, { type: 'msg', kind: /@/.test(fa || '') ? 'email' : 'number', body: String(b.body || '').slice(0, 4000), noReply: false }); if (b.img) item.img = b.img; if (b.file && typeof b.file === 'object') item.file = b.file;
+    mgSendTo(to, item); log((b.body || '') + (b.file ? ' [file: ' + (b.file.title || b.file.kind) + ']' : ''));
+}
+function mgP2pHtml() {
+    const M = mgS(), ids = Object.keys(M.dir).sort((a, b) => (M.dir[a].name || '').localeCompare(M.dir[b].name || '')), nmOf = c => esc((M.dir[c] || M.roster[c] || {}).name || c);
+    const dir = ids.length ? '<table style="width:100%;border-collapse:collapse;margin-bottom:12px"><tr class="muted small" style="text-align:left"><th>Player</th><th>Number</th><th>Email</th><th></th></tr>' + ids.map(c => { const d = M.dir[c]; return '<tr style="border-top:1px solid var(--border-color)"><td style="padding:5px 4px"><b>' + esc(d.name) + '</b>' + (M.cf[c] ? ' <span style="background:#7f1d1d;color:#fff;border-radius:9px;padding:0 6px;font-size:11px">matching number</span>' : '') + (mgAlive(c) ? '' : ' <span class="muted small">(offline)</span>') + '</td><td>' + (d.num ? esc(mgFmtA(d.num)) : '<span class="muted">none</span>') + '</td><td>' + (d.em ? esc(d.em) : '<span class="muted">none</span>') + '</td><td style="text-align:right"><button class="btn' + (M.blocked[c] ? ' pri' : '') + '" data-act="mgblock" data-c="' + esc(c) + '">' + (M.blocked[c] ? 'Blocked, click to allow' : 'Block messaging') + '</button></td></tr>'; }).join('') + '</table>' : '<div class="muted small" style="margin-bottom:12px">No player has set a number yet. Players set theirs in Messenger, My number.</div>';
+    const lg = M.p2p.slice(-60).reverse().map(l => '<div style="margin:3px 0;font-size:13px"><span class="muted small">' + new Date(l.ts).toLocaleTimeString() + '</span> <b>' + nmOf(l.from) + '</b> &rarr; <b>' + (M.dir[l.to] || M.roster[l.to] ? nmOf(l.to) : esc(String(l.to))) + '</b>: ' + esc(l.text) + '</div>').join('');
+    return '<div class="muted small" style="margin-bottom:8px">Player-to-player texts, wires and files all pass through here. You can read them and block any player.</div>' + dir + '<h4 style="margin:0 0 6px">Recent traffic</h4>' + (lg || '<div class="muted small">Nothing yet.</div>');
+}
+
+function mgFileRow(f) {
+    const tools = (typeof INTEL_TOOLS !== 'undefined' ? INTEL_TOOLS : []);
+    return '<div style="border:1px solid var(--border-color);padding:8px;margin-bottom:10px"><div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="muted small">Mission file</span><button class="btn" data-act="mgfileup">Attach image or PDF</button><input type="file" id="mg-docfile" accept="image/*,application/pdf" style="display:none">' +
+        '<select data-mgf="intelTool" style="min-width:180px"><option value="">Intel module file…</option>' + tools.map(t => '<option value="' + esc(t.id) + '"' + (f.intelTool === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>').join('') + '</select><button class="btn" data-act="mgintel">Attach Intel file</button></div>' +
+        (f.file ? '<div class="row" style="gap:8px;align-items:center;margin-top:8px">' + (f.file.kind === 'image' ? '<img src="' + f.file.data + '" style="height:44px;border:1px solid var(--border-color)">' : '<span style="font-size:26px">&#128196;</span>') + '<input data-mgfile="title" value="' + esc(f.file.title) + '" style="flex:1" placeholder="File name players see"><button class="btn" data-act="mgfileclr">Remove</button></div>' : '<div class="muted small" style="margin-top:4px">Players see it as a file card in the message. Images open full size; PDFs open in a viewer.</div>') + '</div>';
+}
+function mgFileFrom(file) {
+    if (file.type === 'application/pdf') { if (file.size > 5.5e6) { mgNote('mg-msg', 'That PDF is over 5 MB. Compress it first.', 1); return; } const r = new FileReader(); r.onload = () => { MG.f.file = { kind: 'pdf', title: file.name.replace(/\.pdf$/i, ''), data: r.result }; mgPaint(true); }; r.readAsDataURL(file); return; }
+    const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); MG.f.file = { kind: 'image', title: file.name.replace(/\.[a-z0-9]+$/i, ''), data: c.toDataURL('image/jpeg', 0.86) }; mgPaint(true); }; im.src = r.result; }; r.readAsDataURL(file);
+}
+async function mgIntelFile() {
+    const t = INTEL_TOOLS.find(x => x.id === MG.f.intelTool); if (!t) return mgNote('mg-msg', 'Pick an Intel module first.', 1);
+    const c = document.createElement('canvas'), n = intelState(t.id); try { t.draw(c, n, intelGet); await new Promise(r => setTimeout(r, 700)); t.draw(c, n, intelGet); } catch (e) { return mgNote('mg-msg', 'Could not render that file.', 1); }
+    MG.f.file = { kind: 'image', title: t.name, data: c.toDataURL('image/jpeg', 0.88) }; mgPaint(true);
+}
 function mgNote(id, t, bad) { const e = document.getElementById(id); if (e) { e.textContent = t; e.style.color = bad ? '#fca5a5' : '#86efac'; } }
-document.addEventListener('input', e => { const k = e.target && e.target.dataset && e.target.dataset.mgf; if (k) { MG.f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; } });
-document.addEventListener('change', e => { const k = e.target && e.target.dataset && e.target.dataset.mgf; if (k) { MG.f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (k === 'contact') { const c = mgS().contacts.find(x => x.id === e.target.value); if (c) { MG.f.kind = c.kind; MG.f.from = c.label; MG.f.pfp = c.pfp || ''; const o = c.org || {}; MG.f.org = o.sel || ''; MG.f.orgName = o.name || ''; MG.f.orgLogo = o.logo || ''; } mgPaint(true); } else if (k === 'kind' || k === 'dir' || k === 'org') mgPaint(true); } const c = e.target && e.target.dataset && e.target.dataset.act === 'mgsel'; if (c) { MG.sel[e.target.dataset.c] = e.target.checked; mgPaint(); } if (e.target && e.target.id === 'mg-file' && e.target.files[0]) mgPic(e.target.files[0]);  if (e.target && e.target.id === 'mg-logofile' && e.target.files[0]) { mgLogoFile(e.target.files[0]); e.target.value = ''; } if (e.target && e.target.id === 'mg-pfpfile' && e.target.files[0]) { dmCrop(e.target.files[0], url => { MG.f.pfp = url; MG.f.contact = ''; mgPaint(true); }, { outW: 320 }); e.target.value = ''; } });
+document.addEventListener('input', e => { if (e.target && e.target.dataset && e.target.dataset.mgfile === 'title' && MG.f.file) MG.f.file.title = e.target.value; const k = e.target && e.target.dataset && e.target.dataset.mgf; if (k) { MG.f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; } });
+document.addEventListener('change', e => { const k = e.target && e.target.dataset && e.target.dataset.mgf; if (k) { MG.f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (k === 'contact') { const c = mgS().contacts.find(x => x.id === e.target.value); if (c) { MG.f.kind = c.kind; MG.f.from = c.label; MG.f.pfp = c.pfp || ''; const o = c.org || {}; MG.f.org = o.sel || ''; MG.f.orgName = o.name || ''; MG.f.orgLogo = o.logo || ''; } mgPaint(true); } else if (k === 'kind' || k === 'dir' || k === 'org') mgPaint(true); } const c = e.target && e.target.dataset && e.target.dataset.act === 'mgsel'; if (c) { MG.sel[e.target.dataset.c] = e.target.checked; mgPaint(); } if (e.target && e.target.id === 'mg-file' && e.target.files[0]) mgPic(e.target.files[0]);  if (e.target && e.target.id === 'mg-docfile' && e.target.files[0]) { mgFileFrom(e.target.files[0]); e.target.value = ''; } if (e.target && e.target.id === 'mg-logofile' && e.target.files[0]) { mgLogoFile(e.target.files[0]); e.target.value = ''; } if (e.target && e.target.id === 'mg-pfpfile' && e.target.files[0]) { dmCrop(e.target.files[0], url => { MG.f.pfp = url; MG.f.contact = ''; mgPaint(true); }, { outW: 320 }); e.target.value = ''; } });
 function mgPic(file) {
     const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); MG.f.img = c.toDataURL('image/jpeg', 0.72); mgPaint(true); }; im.src = r.result; }; r.readAsDataURL(file);
 }
@@ -3522,6 +3584,10 @@ Object.assign(ACT, {
     mgrand() { const d = n => String(Math.floor(Math.random() * Math.pow(10, n))).padStart(n, '0'); MG.f.kind = 'number'; MG.f.from = '+1 (555) 01' + d(1) + '-' + d(4); mgPaint(true); },
     mglogoup() { const f = document.getElementById('mg-logofile'); if (f) f.click(); },
     mglogoclr() { MG.f.orgLogo = ''; MG.f.contact = ''; mgPaint(true); },
+    mgfileup() { const f = document.getElementById('mg-docfile'); if (f) f.click(); },
+    mgfileclr() { MG.f.file = null; mgPaint(true); },
+    mgintel() { mgIntelFile(); },
+    mgblock(el) { const M = mgS(), c = el.dataset.c; if (M.blocked[c]) delete M.blocked[c]; else M.blocked[c] = true; save(); mgPaint(true); },
     mgpfpup() { const f = document.getElementById('mg-pfpfile'); if (f) f.click(); },
     mgpfplib() { plOpen(url => { MG.f.pfp = url; MG.f.contact = ''; mgPaint(true); }); },
     mgpfpclr() { MG.f.pfp = ''; mgPaint(true); },
@@ -3532,12 +3598,12 @@ Object.assign(ACT, {
     mgreply(el) { const c = el.dataset.c; MG.sel = {}; MG.sel[c] = true; mgS().unread[c] = 0; mgReceipt(c); MG.tab = 'compose'; save(); mgPaint(true); mgBadge(); },
     async mgsend() {
         const f = MG.f, sel = mgSelected(), body = String(f.body || '').trim(); if (!sel.length) return mgNote('mg-msg', 'Pick at least one player.', 1);
-        if (!body && !f.img) return mgNote('mg-msg', 'Write a message or attach a picture.', 1);
+        if (!body && !f.img && !f.file) return mgNote('mg-msg', 'Write a message or attach a picture or file.', 1);
         const from = (f.kind === 'unknown' ? (f.from.trim() || 'Unknown sender') : f.from.trim()); if (!from) return mgNote('mg-msg', 'Say who it is from.', 1);
         const M = mgS(); let pfpId = '', pfpInline = '';
         if (f.kind !== 'unknown' && f.save) { let c = M.contacts.find(x => x.kind === f.kind && x.label.toLowerCase() === from.toLowerCase()); if (!c) { c = { id: 'k' + Math.random().toString(36).slice(2, 8), kind: f.kind, label: from, pfp: '' }; M.contacts.unshift(c); } if (f.pfp) c.pfp = f.pfp; else if (f.contact === c.id) c.pfp = ''; c.org = f.org ? { sel: f.org, name: f.orgName, logo: f.orgLogo } : null; f.contact = c.id; pfpId = c.id; } else if (f.pfp) pfpInline = f.pfp;
-        const ok = await mgDeliver({ id: mgId(), ts: Date.now(), type: 'msg', from, kind: f.kind, body, img: f.img, reply: f.reply, pfpId, pfp: pfpInline, org: mgOrgOf(f) }, sel);
-        f.body = ''; f.img = ''; mgNote('mg-msg', ok ? 'Sent to ' + sel.length + ' player' + (sel.length > 1 ? 's' : '') + '. They get it as soon as they are connected.' : 'The hub is not running. It will send when it is back.', !ok); mgPaint(true); mgNote('mg-msg', ok ? 'Sent.' : 'Not sent: the hub is not running. It will retry on restart.', !ok);
+        const ok = await mgDeliver({ id: mgId(), ts: Date.now(), type: 'msg', from, kind: f.kind, body, img: f.img, reply: f.reply, pfpId, pfp: pfpInline, org: mgOrgOf(f), file: f.file || null }, sel);
+        f.body = ''; f.img = ''; f.file = null; mgNote('mg-msg', ok ? 'Sent to ' + sel.length + ' player' + (sel.length > 1 ? 's' : '') + '. They get it as soon as they are connected.' : 'The hub is not running. It will send when it is back.', !ok); mgPaint(true); mgNote('mg-msg', ok ? 'Sent.' : 'Not sent: the hub is not running. It will retry on restart.', !ok);
     },
     async mgwire() {
         const f = MG.f, sel = mgSelected(), amt = Math.round(parseFloat(String(f.amt).replace(/[^0-9.]/g, '')) * 100) / 100; if (!sel.length) return mgNote('mg-wmsg', 'Pick at least one player.', 1);
