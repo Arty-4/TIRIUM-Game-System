@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.18",
+      "version": "1.7.19",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.19",
+          "date": "2026-12-08",
+          "items": [
+            "Vehicle locations use the new interior pictures (cars, vans, troop cabins, cargo bays) as their card backgrounds as well as the Horizon background"
+          ]
+        },
         {
           "version": "1.7.18",
           "date": "2026-12-08",
@@ -1167,8 +1174,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "812149723aa1a7604994bdc93fb3a8f690e55481203b011030bfd9b9bc8c6129",
-        "size": 50297856
+        "sha256": "37c782a01fd511dd82952e3f4809c1e15dda79f6458880e94871ce47eade383b",
+        "size": 50298880
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1176,8 +1183,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a86dc3090bf1679814e2d37264d1da9f7f6adde9e87fcd0e2202a768a2984f29",
-        "size": 32896290
+        "sha256": "3f7ed2b8728bbeaa403018635086bb83a88cdb485fd8095d39fbea73aadcec0c",
+        "size": 32896340
       }
     },
     "dm": {

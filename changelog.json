@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.19",
+      "date": "2026-12-08",
+      "items": [
+        "Vehicle locations use the new interior pictures (cars, vans, troop cabins, cargo bays) as their card backgrounds as well as the Horizon background"
+      ]
+    },
+    {
       "version": "1.7.18",
       "date": "2026-12-08",
       "items": [
