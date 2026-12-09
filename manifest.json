@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.16",
+      "version": "1.7.17",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.17",
+          "date": "2026-12-08",
+          "items": [
+            "Undo keeps the last 5 steps"
+          ]
+        },
         {
           "version": "1.7.16",
           "date": "2026-12-08",
@@ -1153,8 +1160,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "bbb0cfdc1f2f9c45ac6b27fbfaf8335c3035a686b01b808f726fd30c17241cbb",
-        "size": 50041856
+        "sha256": "7e3f8bd19b5bc42090f37b6b9118553af42aebfb5c2bed25d4c90526a3824d1e",
+        "size": 50041344
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1162,8 +1169,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "1d61f786ab8f922dc6052a710f17fa035bd6ba7154a8cea941e246ae8da4daaf",
-        "size": 32701619
+        "sha256": "d2b6b1695a599682e4bca1709d843186d3a5450449da8a0c52816e26221ec59b",
+        "size": 32701578
       }
     },
     "dm": {

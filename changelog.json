@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.17",
+      "date": "2026-12-08",
+      "items": [
+        "Undo keeps the last 5 steps"
+      ]
+    },
+    {
       "version": "1.7.16",
       "date": "2026-12-08",
       "items": [
