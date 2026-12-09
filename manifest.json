@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.6.104",
+      "version": "1.6.105",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.6.105",
+          "date": "2026-12-08",
+          "items": [
+            "New Messenger app on phones, tablets, laptops and desktops: texts, pictures and bank wires from your DM arrive over the local network",
+            "Money wired by the DM lands in your account, shows in your transaction history and comes with a bank text",
+            "The Windows sheet finds the DM by itself; you can also type the DM's address in Messenger"
+          ]
+        },
         {
           "version": "1.6.104",
           "date": "2026-12-08",
@@ -986,8 +995,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "ac0cdf735e18c65769a334c9fbc62d672ad7df1d4f1ff18c477abb1b12bfa28c",
-        "size": 48651776
+        "sha256": "d51975dfc0acb0e5e7391643d4ec2f6a8dde16723e5bc9bd3b4b2ce7f88d94d3",
+        "size": 49325056
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -995,15 +1004,24 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ee467b9c376c8c9204b1bfb9470a60bd38c03ce8927a3f4e415f4d2c0eeb80cd",
-        "size": 32193340
+        "sha256": "bfb52244cc0bdfcd59e42b8cdf9286abeb41a1f912381a8ccc4894438620b175",
+        "size": 32196968
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.1.9",
+      "version": "1.2.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-08",
+          "items": [
+            "New Messages tab: send texts (from any number, email, name or unknown sender, with a picture) and wire or charge money",
+            "Pick several players at once; see who is online, delivery status, balances after wires, and players' replies",
+            "Windows app only: the DM app opens a small network port (Windows may ask to allow it the first time)"
+          ]
+        },
         {
           "version": "1.1.9",
           "date": "2026-12-08",
@@ -1086,13 +1104,13 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM_DM_Dashboard.exe",
-        "sha256": "6acad6ff8fc7f19130cff6ef74a176052c07eb48034a294d97b259036b5b6c25",
-        "size": 15962624
+        "sha256": "c01f2b6cfd83496761d3d352fffd08bcbaefc8f68c8c8552bd37fe61ec7bcd05",
+        "size": 21307392
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "e38ade3f238ef12bae9abe94f79a72cd43365e58f504187ebf0157d52fe7976d",
-        "size": 8864416
+        "sha256": "44b4a691eba2a7bdcf714dba6c136a115ab71498f15c0ba61345cc00bab7e60c",
+        "size": 8870455
       }
     },
     "launcher": {

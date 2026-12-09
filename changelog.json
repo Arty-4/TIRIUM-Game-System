@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.6.105",
+      "date": "2026-12-08",
+      "items": [
+        "New Messenger app on phones, tablets, laptops and desktops: texts, pictures and bank wires from your DM arrive over the local network",
+        "Money wired by the DM lands in your account, shows in your transaction history and comes with a bank text",
+        "The Windows sheet finds the DM by itself; you can also type the DM's address in Messenger"
+      ]
+    },
+    {
       "version": "1.6.104",
       "date": "2026-12-08",
       "items": [
@@ -974,6 +983,15 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-08",
+      "items": [
+        "New Messages tab: send texts (from any number, email, name or unknown sender, with a picture) and wire or charge money",
+        "Pick several players at once; see who is online, delivery status, balances after wires, and players' replies",
+        "Windows app only: the DM app opens a small network port (Windows may ask to allow it the first time)"
+      ]
+    },
     {
       "version": "1.1.9",
       "date": "2026-12-08",
