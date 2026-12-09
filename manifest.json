@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.4",
+      "version": "1.7.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.5",
+          "date": "2026-12-08",
+          "items": [
+            "Handbook unit pages re-laid out: centered patch, type, parent and command beneath it, then larger description text with bold section headers, so the pages are no longer mostly blank"
+          ]
+        },
         {
           "version": "1.7.4",
           "date": "2026-12-08",
@@ -1065,8 +1072,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "b7a40c27cf9a6b5beef07b047c3e7be97eb25be8b00f839b1e9607039791ddb0",
-        "size": 49990144
+        "sha256": "82092fb90340ea81c988dbaee24de295b1accca0f92da4370a9d4528cdb154cc",
+        "size": 49985536
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1074,8 +1081,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5befb91a1e3482453d180171ba117615b9d02daf5c237278bef15851929bf3ac",
-        "size": 32673317
+        "sha256": "e7c12294a8b6cbdc1b1c4338abdbe1489a131fe6686228bc3f3aabcf0d66d303",
+        "size": 32672938
       }
     },
     "dm": {

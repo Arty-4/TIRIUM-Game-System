@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.5",
+      "date": "2026-12-08",
+      "items": [
+        "Handbook unit pages re-laid out: centered patch, type, parent and command beneath it, then larger description text with bold section headers, so the pages are no longer mostly blank"
+      ]
+    },
+    {
       "version": "1.7.4",
       "date": "2026-12-08",
       "items": [
