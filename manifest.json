@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.11",
+      "version": "1.7.12",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.12",
+          "date": "2026-12-08",
+          "items": [
+            "Mouse wheel now scrolls the page when over the Carried, Readout and Open container columns"
+          ]
+        },
         {
           "version": "1.7.11",
           "date": "2026-12-08",
@@ -1118,7 +1125,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0cf61d98b405ba220781316a9d5f4b506a6436f0b4abc8935c6931f017663bba",
+        "sha256": "bec7bf0f9982f9d26ff2b2572b98e7bcdfeed7ad930052080af5d6dc38d4edb4",
         "size": 49978368
       },
       "mac": {
@@ -1127,8 +1134,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c296ba85d26a3135041fecd326c5036b002cefa9410ebdc26d0adc501a0b1cee",
-        "size": 32656972
+        "sha256": "2bddca0e1e34a45c32b0d10e7e51a0c50a728016465e170ac4ecaa6d73a97734",
+        "size": 32656971
       }
     },
     "dm": {

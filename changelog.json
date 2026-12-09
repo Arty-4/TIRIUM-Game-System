@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.12",
+      "date": "2026-12-08",
+      "items": [
+        "Mouse wheel now scrolls the page when over the Carried, Readout and Open container columns"
+      ]
+    },
+    {
       "version": "1.7.11",
       "date": "2026-12-08",
       "items": [
