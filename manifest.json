@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.28",
+      "version": "1.7.29",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.29",
+          "date": "2026-12-09",
+          "items": [
+            "Fixed the false 'Can't reach the weather service' message that showed on every startup right after a successful weather sync."
+          ]
+        },
         {
           "version": "1.7.28",
           "date": "2026-12-09",
@@ -1243,7 +1250,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "249863960258fdc052c568fac0f1aec1973368a6ac2a90a97fae2b4ec55c66f1",
+        "sha256": "f2b1a165192679ea856d2a81def0d8d71b83dbb5ad5cfacebded6365c88ae766",
         "size": 50506240
       },
       "mac": {
@@ -1252,8 +1259,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "cfc5965a8ac4cfd5d9391cb89d694a438bc9b98bb625386404b4f50e66bf30da",
-        "size": 33029255
+        "sha256": "700234a055458f145323b83506f7d9b8551201f7640c1c1c54d8f1b0e8b0ea44",
+        "size": 33029270
       }
     },
     "dm": {

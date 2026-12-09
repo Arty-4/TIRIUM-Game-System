@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.29",
+      "date": "2026-12-09",
+      "items": [
+        "Fixed the false 'Can't reach the weather service' message that showed on every startup right after a successful weather sync."
+      ]
+    },
+    {
       "version": "1.7.28",
       "date": "2026-12-09",
       "items": [
