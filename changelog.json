@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.57",
+      "date": "2026-12-10",
+      "items": [
+        "Fix expanded watch layouts; wizard pouches/armor/clothing now use the catalogue; wallet label fix"
+      ]
+    },
+    {
       "version": "1.7.56",
       "date": "2026-12-09",
       "items": [

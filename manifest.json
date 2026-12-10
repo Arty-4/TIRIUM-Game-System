@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.56",
+      "version": "1.7.57",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.57",
+          "date": "2026-12-10",
+          "items": [
+            "Fix expanded watch layouts; wizard pouches/armor/clothing now use the catalogue; wallet label fix"
+          ]
+        },
         {
           "version": "1.7.56",
           "date": "2026-12-09",
@@ -1440,8 +1447,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "2c18413285100a0814e979e4334605f1431bdae0a32c58ffad76a8f7fefee54b",
-        "size": 50698752
+        "sha256": "9abc3683b3405f771b2e8c8329d58e74e510d3c1610dd27231fcf131961c1b9e",
+        "size": 50708480
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1449,8 +1456,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "cb06fa6e671863db04e63c507a487af7b883e2dfe363182a91f94365de5d522d",
-        "size": 33106388
+        "sha256": "6031945af24fd4cf7c8133c3d74422571c68278f81b726607f30ebbc29ceb161",
+        "size": 33108162
       }
     },
     "dm": {
