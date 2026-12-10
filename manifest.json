@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.46",
+      "version": "1.7.47",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.47",
+          "date": "2026-12-09",
+          "items": [
+            "Messages picture viewer: Back and zoom buttons moved in from the rounded corners so the phone frame no longer crops them."
+          ]
+        },
         {
           "version": "1.7.46",
           "date": "2026-12-09",
@@ -1370,7 +1377,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "bcc117be1627f3aa01666a942d7fbc8941f498b9b33a05055d1784b4f31f9397",
+        "sha256": "1e4033025cda358db9bf06c706ae333c94b14d77203ed530f7f44ddfb9edcc63",
         "size": 50589696
       },
       "mac": {
@@ -1379,8 +1386,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "4a8f6c4333e3422e5df81ba27ca1c3e60e6d0ea35cd8f7b2356880fec9ca5435",
-        "size": 33072152
+        "sha256": "3f981678a9f2b8552867c2fe6bf93c8e1d5d7932da97509a2e38be6092d242a0",
+        "size": 33072155
       }
     },
     "dm": {

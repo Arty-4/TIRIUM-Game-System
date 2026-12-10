@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.47",
+      "date": "2026-12-09",
+      "items": [
+        "Messages picture viewer: Back and zoom buttons moved in from the rounded corners so the phone frame no longer crops them."
+      ]
+    },
+    {
       "version": "1.7.46",
       "date": "2026-12-09",
       "items": [
