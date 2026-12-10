@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.37",
+      "date": "2026-12-09",
+      "items": [
+        "Phone lock screen only shows a unit logo when the character is actually in a unit."
+      ]
+    },
+    {
       "version": "1.7.36",
       "date": "2026-12-09",
       "items": [
