@@ -4465,6 +4465,42 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         }
         save(); render(); setTimeout(() => say('Imported ' + n + ' slideshow' + (n === 1 ? '' : 's') + '.'), 50);
     }
+
+    /* ---- square cropper for the radio portrait: drag to move, slider or wheel to zoom ---- */
+    function cropSquare(file, outSize) {
+        return new Promise((resolve, reject) => {
+            const fr = new FileReader(); fr.onerror = reject;
+            fr.onload = () => {
+                const im = new Image(); im.onerror = reject;
+                im.onload = () => {
+                    const V = 340, o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;z-index:9300;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+                    o.innerHTML = '<div style="background:#12161a;border:1px solid var(--border-color);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center"><b style="letter-spacing:.1em">CROP PORTRAIT</b><canvas width="' + V + '" height="' + V + '" style="width:' + V + 'px;height:' + V + 'px;cursor:grab;touch-action:none;background:#000;border:1px solid var(--border-color)"></canvas><input type="range" min="100" max="400" value="100" style="width:' + V + 'px"><div class="muted small">Drag to move. Zoom with the slider or mouse wheel.</div><div class="row" style="gap:8px"><button class="btn pri" data-ok>Use this crop</button><button class="btn" data-no>Cancel</button></div></div>';
+                    document.body.appendChild(o);
+                    const cv = o.querySelector('canvas'), x = cv.getContext('2d'), sl = o.querySelector('input'), base = Math.max(V / im.width, V / im.height);
+                    let z = 1, px = 0, py = 0;
+                    const clamp = () => { const w = im.width * base * z, h = im.height * base * z; px = Math.min(0, Math.max(V - w, px)); py = Math.min(0, Math.max(V - h, py)); };
+                    const draw = () => { clamp(); x.fillStyle = '#000'; x.fillRect(0, 0, V, V); x.drawImage(im, px, py, im.width * base * z, im.height * base * z); };
+                    const setZ = nz => { nz = Math.min(4, Math.max(1, nz)); const cx = (V / 2 - px) / (base * z), cy = (V / 2 - py) / (base * z); z = nz; px = V / 2 - cx * base * z; py = V / 2 - cy * base * z; sl.value = Math.round(z * 100); draw(); };
+                    px = (V - im.width * base) / 2; py = (V - im.height * base) / 2; draw();
+                    let drag = null;
+                    cv.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, px, py }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; };
+                    cv.onpointermove = e => { if (!drag) return; px = drag.px + (e.clientX - drag.x); py = drag.py + (e.clientY - drag.y); draw(); };
+                    cv.onpointerup = () => { drag = null; cv.style.cursor = 'grab'; };
+                    cv.onwheel = e => { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); };
+                    sl.oninput = () => setZ(sl.value / 100);
+                    const done = v => { o.remove(); v ? resolve(v) : reject(new Error('cancel')); };
+                    o.querySelector('[data-no]').onclick = () => done(null);
+                    o.querySelector('[data-ok]').onclick = () => {
+                        const out = document.createElement('canvas'); out.width = out.height = outSize || 512; const s = out.width / V;
+                        const ox = out.getContext('2d'); ox.drawImage(im, px * s, py * s, im.width * base * z * s, im.height * base * z * s);
+                        done(out.toDataURL('image/jpeg', 0.9));
+                    };
+                };
+                im.src = fr.result;
+            };
+            fr.readAsDataURL(file);
+        });
+    }
     /* ---- events ---- */
     async function readCut(file) { // keeps transparency (PNG), at most 1400 px tall
         const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
@@ -4542,7 +4578,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (t.id === 'cn-impfile' && t.files && t.files[0]) { await importFile(t.files[0]); t.value = ''; }
         if (t.id === 'cn-chfile2' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch2 = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-chfile' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
-        if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0], 512); card().av = { id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
+        if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const url = await cropSquare(t.files[0], 512), id = uid(); await idbPut('up_' + id, url); CN.up[id] = url; card().av = { id }; save(); paintEdit(); } catch (er) { if (!er || er.message !== 'cancel') say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-file' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0]); card().bg = { k: 'up', id }; save(); paintEdit(); paintList(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
     });
     window.cnOpenView = function () { V.view = 'cine'; S.cur = null; render(); try { mgTick(); } catch (e) { } };

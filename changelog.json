@@ -1521,6 +1521,13 @@
   ],
   "dm": [
     {
+      "version": "1.7.1",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: crop the radio speaker portrait (drag and zoom) when you upload your own picture"
+      ]
+    },
+    {
       "version": "1.7.0",
       "date": "2026-12-10",
       "items": [
@@ -1917,6 +1924,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.7.1",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: crop the radio speaker portrait (drag and zoom) when you upload your own picture"
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-12-10",

@@ -1635,9 +1635,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.7.1",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematics: crop the radio speaker portrait (drag and zoom) when you upload your own picture"
+          ]
+        },
         {
           "version": "1.7.0",
           "date": "2026-12-10",
@@ -1867,15 +1874,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "110970e3c17bed251c8a97a1f8e5e672ab79857b17c287fe03ebae5341c61855",
-        "size": 35152384
+        "sha256": "54203981f24bf4f9f322ebb61dd5ed21b03d5d27da509b69142b26b693f1c516",
+        "size": 35155968
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "81b61480c8a506db1c57c1f6e38e8348728cc3f7461626b9ea49527b988f40a6",
-        "size": 24566945,
-        "version": "1.7.0",
+        "sha256": "fa324c09cfc4cd384a124c6a53d91ade7c701a3ec4fb687280a7c347ec9d839a",
+        "size": 24567958,
+        "version": "1.7.1",
         "changelog": [
+          {
+            "version": "1.7.1",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematics: crop the radio speaker portrait (drag and zoom) when you upload your own picture"
+            ]
+          },
           {
             "version": "1.7.0",
             "date": "2026-12-10",
