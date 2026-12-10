@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.40",
+      "date": "2026-12-09",
+      "items": [
+        "Watch faces now repaint immediately when the character's time zone shifts the clock by 12+ hours (the watch window could show the old time until the next minute change)."
+      ]
+    },
+    {
       "version": "1.7.39",
       "date": "2026-12-09",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.39",
+      "version": "1.7.40",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.40",
+          "date": "2026-12-09",
+          "items": [
+            "Watch faces now repaint immediately when the character's time zone shifts the clock by 12+ hours (the watch window could show the old time until the next minute change)."
+          ]
+        },
         {
           "version": "1.7.39",
           "date": "2026-12-09",
@@ -1320,7 +1327,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "cbc59bf4926b6471f6e2a69101d6390f79bfb115759b4159f16cd05e976f3d7e",
+        "sha256": "9cabc6556a5a2667251762201480474a2be5fb661c3009fbb34c199d518177a7",
         "size": 50578432
       },
       "mac": {
@@ -1329,8 +1336,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "56fa0813301fababbae510042ef1ef61c1213d71b4e860bf53803cabcabb4979",
-        "size": 33068500
+        "sha256": "844a0a3bbc8c1b8b7ccb9288e792108ef24473137ee6f446daf6a100be95dd2a",
+        "size": 33068551
       }
     },
     "dm": {
