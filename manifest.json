@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.55",
+      "version": "1.7.56",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.56",
+          "date": "2026-12-09",
+          "items": [
+            "Fix: 'No Helmet/Carrier/Plate/Belt' no longer add default weight"
+          ]
+        },
         {
           "version": "1.7.55",
           "date": "2026-12-09",
@@ -1433,7 +1440,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "05ca99310775cdfbb6647f7f8fd0271809e11a95137e5988ad9dce73237568bf",
+        "sha256": "2c18413285100a0814e979e4334605f1431bdae0a32c58ffad76a8f7fefee54b",
         "size": 50698752
       },
       "mac": {
@@ -1442,8 +1449,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "9f99e9644f8f54153339c0f27321defee0ec7825c3f61c909ee220ddbcd852a4",
-        "size": 33106379
+        "sha256": "cb06fa6e671863db04e63c507a487af7b883e2dfe363182a91f94365de5d522d",
+        "size": 33106388
       }
     },
     "dm": {

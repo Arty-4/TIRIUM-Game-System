@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.56",
+      "date": "2026-12-09",
+      "items": [
+        "Fix: 'No Helmet/Carrier/Plate/Belt' no longer add default weight"
+      ]
+    },
+    {
       "version": "1.7.55",
       "date": "2026-12-09",
       "items": [
