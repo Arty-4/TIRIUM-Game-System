@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -223,11 +224,33 @@ document.addEventListener('click',function(e){try{var a=e.target&&e.target.close
 if(/^(https?:|mailto:)/i.test(h)&&h.indexOf(location.origin)!==0){e.preventDefault();window.__openURL(h);}}catch(x){}},true);
 var wo=window.open;window.open=function(u){try{if(u){window.__openURL(String(u));}}catch(x){}return null;};})();`
 
-func main() {
-	c := config()
-	if !singleInstance(c) {
+// A small step-by-step log (~/Library/Logs/Tirium/<app>.log) so a crash can be traced to the step it happened in.
+func trace(msg string) {
+	home, _ := os.UserHomeDir()
+	d := filepath.Join(home, "Library", "Logs", "Tirium")
+	_ = os.MkdirAll(d, 0755)
+	exe, _ := os.Executable()
+	n := "Tirium"
+	if x := filepath.Base(filepath.Dir(filepath.Dir(filepath.Dir(exe)))); strings.HasSuffix(x, ".app") {
+		n = strings.TrimSuffix(x, ".app")
+	}
+	f, err := os.OpenFile(filepath.Join(d, n+".log"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	if err != nil {
 		return
 	}
+	defer f.Close()
+	fmt.Fprintf(f, "%s %s\n", time.Now().Format("15:04:05.000"), msg)
+	_ = f.Sync()
+}
+
+func main() {
+	trace("start " + runtime.GOARCH)
+	c := config()
+	if !singleInstance(c) {
+		trace("another copy is running, exiting")
+		return
+	}
+	trace("single instance ok")
 	started := false
 	if err := run(c, &started); err != nil && !started {
 		fallback(c, err)
@@ -238,6 +261,7 @@ func main() {
 // opening the page in a Chrome-style app window so the app still opens.
 func fallback(c appCfg, err error) {
 	fmt.Fprintln(os.Stderr, "native window failed:", err)
+	trace("native window failed: " + err.Error())
 	script := filepath.Join(filepath.Dir(htmlPath(c)), "fallback.sh")
 	if _, e := os.Stat(script); e == nil {
 		_ = syscall.Exec("/bin/bash", []string{"bash", script}, os.Environ())
@@ -262,13 +286,15 @@ func run(c appCfg, started *bool) (err error) {
 	if e != nil {
 		return e
 	}
+	trace("server up, creating window")
 	w := webview.New(false)
+	trace("window created")
 	defer w.Destroy()
 	w.SetTitle(c.title)
 	w.SetSize(1500, 950, webview.HintNone)
 	w.Bind("__setTitle", func(t string) {
 		if strings.TrimSpace(t) != "" {
-			w.SetTitle(t)
+			w.Dispatch(func() { w.SetTitle(t) }) // window changes must happen on the main thread
 		}
 	})
 	w.Bind("__openURL", func(u string) bool { return openURL(u) })
@@ -407,8 +433,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&tm){
 window.addEventListener('pagehide',function(){if(tm){clearTimeout(tm);flush();}});
 window.__diskSave={dir:` + string(dj) + `,open:function(){try{window.__diskOpen()}catch(e){}}};
 }catch(e){}})();`)
-	w.Dispatch(func() { installMenu(c.title) })
+	trace("binds done")
+	w.Dispatch(func() { trace("menu"); installMenu(c.title); trace("menu done") })
 	w.Navigate(base)
+	trace("navigated, running")
 	*started = true
 	w.Run()
 	return nil

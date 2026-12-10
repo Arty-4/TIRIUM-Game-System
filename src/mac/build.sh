@@ -14,7 +14,21 @@ MOD="$(go list -m -f '{{.Dir}}' github.com/abemedia/go-webview)"
 python3 "$ROOT/tools/macfat.py" "$OUT/tmp/libwebview.dylib" "$MOD/embedded/darwin_arm64/libwebview.dylib" "$MOD/embedded/darwin_amd64/libwebview.dylib"
 mk() { # name id html icon fallback
   A="$OUT/$1.app/Contents"; rm -rf "$OUT/$1.app"; mkdir -p "$A/MacOS" "$A/Resources" "$A/Frameworks"
-  cp "$OUT/tmp/tirium" "$A/MacOS/tirium"; chmod +x "$A/MacOS/tirium"; cp "$OUT/tmp/libwebview.dylib" "$A/Frameworks/libwebview.dylib"; chmod 644 "$A/Frameworks/libwebview.dylib"
+  cp "$OUT/tmp/tirium" "$A/MacOS/tirium-bin"; chmod +x "$A/MacOS/tirium-bin"
+  cat > "$A/MacOS/tirium" <<'LA'
+#!/bin/bash
+# Starts the native window. If it crashes or fails, the older browser-window way opens instead, so the app always opens.
+D="$(cd "$(dirname "$0")" && pwd)"; R="$D/../Resources"
+L="$HOME/Library/Logs/Tirium"; mkdir -p "$L"
+N="$(basename "$(cd "$D/../.." && pwd)" .app)"
+"$D/tirium-bin" "$@" >>"$L/$N.out.log" 2>&1
+rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "$(date +%T) native exited with code $rc, using the fallback" >>"$L/$N.log"
+  exec /bin/bash "$R/fallback.sh"
+fi
+LA
+  chmod +x "$A/MacOS/tirium"; cp "$OUT/tmp/libwebview.dylib" "$A/Frameworks/libwebview.dylib"; chmod 644 "$A/Frameworks/libwebview.dylib"
   cp "$3" "$A/Resources/$6"; cp "$4" "$A/Resources/app.icns"; cp "$5" "$A/Resources/fallback.sh"; chmod +x "$A/Resources/fallback.sh"
   cat > "$A/Info.plist" <<PL
 <?xml version="1.0" encoding="UTF-8"?>
