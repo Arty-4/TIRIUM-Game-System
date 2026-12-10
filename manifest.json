@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.52",
+      "version": "1.7.53",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.53",
+          "date": "2026-12-09",
+          "items": [
+            "Special Action Library: 555 special actions and abilities in 21 categories, searchable, opened from the character wizard and the new-skill window. Bonus points can now go to each firing range band, each weapon type, single shots, bursts, braced fire, darkness, and many more skill categories."
+          ]
+        },
         {
           "version": "1.7.52",
           "date": "2026-12-09",
@@ -1412,8 +1419,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a66db0968c3d5f42b12791e904084b71f24dff4cda05d40af773e2c059c218ee",
-        "size": 50597888
+        "sha256": "380561621fae87179c834e7df35cabd52ddc6d9b7cbfb4d79b01024770979423",
+        "size": 50673152
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1421,8 +1428,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5206e12dbc772a48a5bc045cc3e8b1573234bd9198c3e6a7f79daa3ff9122178",
-        "size": 33073315
+        "sha256": "4f0d9a0f91f1b68792a4562ed79ff6a4acc31318d69ce5a0a06b5fd50dd3835e",
+        "size": 33098987
       }
     },
     "dm": {
