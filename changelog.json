@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.38",
+      "date": "2026-12-09",
+      "items": [
+        "Fixed: in the Locations window (and the parcel pickup window) the rooms and spots of a container, like a vehicle's Cabin, Cargo and seats, can be clicked again. The watch window only blocks clicks where the watch actually is."
+      ]
+    },
+    {
       "version": "1.7.37",
       "date": "2026-12-09",
       "items": [

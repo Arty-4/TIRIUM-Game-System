@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.37",
+      "version": "1.7.38",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.38",
+          "date": "2026-12-09",
+          "items": [
+            "Fixed: in the Locations window (and the parcel pickup window) the rooms and spots of a container, like a vehicle's Cabin, Cargo and seats, can be clicked again. The watch window only blocks clicks where the watch actually is."
+          ]
+        },
         {
           "version": "1.7.37",
           "date": "2026-12-09",
@@ -1315,8 +1322,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6c3f2fe51f70e1d091898a1ceb60525f798b6ceb732c3eed2f54da9efb0df253",
-        "size": 33068060
+        "sha256": "995381a88242e00f89a2a05fd99d3b5dbb09789ef6b825b07e83800d75123f5e",
+        "size": 33068376
       }
     },
     "dm": {
