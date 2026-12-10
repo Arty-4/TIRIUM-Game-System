@@ -4017,7 +4017,6 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.titledrop.run .big.t1{animation:tcnpop 3.2s .5s steps(1,end) forwards}@keyframes tcnpop{0%{opacity:1}100%{opacity:0}}' +
     '.tcn.titledrop.run .big.t1.stay{animation:tcnon 0s .5s forwards}@keyframes tcnon{to{opacity:1}}' +
     '.tcn.titledrop.run .big.t2{animation:tcnon 0s 3.7s forwards}' +
-    '.tcn.titledrop .big.t2{color:#e8c46a}' +
     /* objective */
     '.tcn.objective .vig{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%)}' +
     '.tcn.objective .pan{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:56%;border-left:.4cqw solid #e0a82e;padding:.4cqw 0 .4cqw 2.4cqw;z-index:6}' +
@@ -4032,10 +4031,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.timeskip .sub{font-size:1.5cqw;letter-spacing:.34em;text-transform:uppercase;color:#d6b370;opacity:0}.tcn.timeskip.run .sub{animation:tcnfin 1.4s 2.2s forwards}' +
     /* comms */
     '.tcn.comms .vig{background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 55%)}' +
-    '.tcn.comms .pan{position:absolute;left:6%;bottom:9%;width:62%;z-index:6;background:rgba(8,12,15,.82);border:1px solid #31404a;border-left:.4cqw solid #4fd1c5;padding:1.6cqw 2cqw;opacity:0}.tcn.comms.run .pan{animation:tcnfin .5s .4s forwards}' +
-    '.tcn.comms .hd{display:flex;align-items:center;gap:1.4cqw;font-size:1.25cqw;letter-spacing:.22em;color:#4fd1c5;text-transform:uppercase;flex-wrap:wrap}' +
-    '.tcn.comms .hd b{font-size:1.9cqw;color:#eafffc;letter-spacing:.14em}.tcn.comms .hd em{font-style:normal;color:#8fa0aa}' +
-    '.tcn.comms .wv{display:inline-flex;align-items:flex-end;gap:.25cqw;height:1.8cqw;margin-left:auto}.tcn.comms .wv i{width:.3cqw;background:#4fd1c5;height:30%;animation:tcnwv .9s infinite ease-in-out}.tcn.comms .wv i:nth-child(2n){animation-delay:.15s}.tcn.comms .wv i:nth-child(3n){animation-delay:.3s}.tcn.comms .wv i:nth-child(5n){animation-delay:.45s}@keyframes tcnwv{0%,100%{height:20%}50%{height:100%}}' +
+    '.tcn.comms{--ac:#4fd1c5}.tcn.comms .pan{position:absolute;left:6%;bottom:9%;width:62%;z-index:6;background:rgba(8,12,15,.82);border:1px solid #31404a;border-left:.4cqw solid var(--ac);padding:1.6cqw 2cqw;opacity:0;display:flex;gap:2cqw;align-items:flex-start}.tcn.comms.run .pan{animation:tcnfin .5s .4s forwards}' +
+    '.tcn.comms .av{flex:none;width:9cqw;height:9cqw;background:#000 center/cover no-repeat;border:1px solid var(--ac);box-shadow:0 0 1.4cqw -.2cqw var(--ac)}.tcn.comms .cb{flex:1;min-width:0}' +
+    '.tcn.comms .hd{display:flex;align-items:center;gap:1.4cqw;font-size:1.25cqw;letter-spacing:.22em;color:var(--ac);text-transform:uppercase;flex-wrap:wrap}' +
+    '.tcn.comms .hd b{font-size:1.9cqw;color:#fff;letter-spacing:.14em}.tcn.comms .hd em{font-style:normal;color:#8fa0aa}' +
+    '.tcn.comms .wv{display:inline-flex;align-items:flex-end;gap:.25cqw;height:1.8cqw;margin-left:auto}.tcn.comms .wv i{width:.3cqw;background:var(--ac);height:30%;animation:tcnwv .9s infinite ease-in-out}.tcn.comms .wv i:nth-child(2n){animation-delay:.15s}.tcn.comms .wv i:nth-child(3n){animation-delay:.3s}.tcn.comms .wv i:nth-child(5n){animation-delay:.45s}@keyframes tcnwv{0%,100%{height:20%}50%{height:100%}}' +
     '.tcn.comms .msg{margin-top:1.1cqw;font-size:2cqw;line-height:1.5;color:#f0f4f5;min-height:3em}' +
     /* alert */
     '.tcn.alert .red{background:radial-gradient(ellipse at center,rgba(120,0,0,.2),rgba(150,0,0,.55));animation:tcnpulse 3.2s ease-in-out infinite}@keyframes tcnpulse{0%,100%{opacity:.75}50%{opacity:1}}' +
@@ -4068,6 +4068,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         { k: 'chapter', n: 'Chapter', d: 'A chapter number, big title and a thin rule.', f: { sub: 'Chapter / act', title: 'Title', tag: 'Small line under the rule' }, bars: 'off', dim: 62 },
         { k: 'quote', n: 'Quote on black', d: 'A line of text on near-black, for a quiet beat or a quote.', f: { text: 'Text', sub: 'Who said it' }, bars: 'off', dim: 88 }
     ];
+    var THEMES = { teal: '#4fd1c5', amber: '#e0a82e', red: '#ef4444', green: '#4ade80', blue: '#60a5fa', violet: '#a78bfa', white: '#e5e7eb' };
     var ZOOM = { off: [0, 1], slow: [11, 1.1], med: [8, 1.18], strong: [6, 1.32] };
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var styleOf = function (k) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i].k === k) return STYLES[i]; return STYLES[0]; };
@@ -4118,7 +4119,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         stage.style.setProperty('--zd', (z[0] || 1) + 's'); stage.style.setProperty('--ze', z[1]);
         var bgSrc = o.bgSrc || '', dim = card.dim == null ? st.dim : card.dim;
         var bars = card.bars === 'on' || ((card.bars == null || card.bars === 'auto') && st.bars === 'on');
-        var c = { title: card.title || '', sub: card.sub || '', time: card.time || '', text: card.text || '', tag: card.tag || '' };
+        var c = { title: card.title || '', sub: card.sub || '', time: card.time || '', text: card.text || '', tag: card.tag || '', theme: card.theme, av: card.av };
         var h = (bgSrc ? '<div class="bg" style="background-image:url(&quot;' + bgSrc.replace(/"/g, '%22') + '&quot;)"></div>' : '') + '<div class="L dim" style="opacity:' + (dim / 100) + '"></div>';
         var after = null;
         switch (st.k) {
@@ -4138,7 +4139,8 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             case 'timeskip':
                 h += '<div class="mid"><div class="ln"><i></i><div class="ttl" data-fit=".5">' + esc(c.title) + '</div><i></i></div><div class="sub">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div></div>'; break;
             case 'comms':
-                h += '<div class="L vig"></div><div class="pan"><div class="hd"><b>' + esc(c.title.toUpperCase()) + '</b><em>' + esc(c.sub) + '</em><em>' + esc(c.time) + '</em><span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="msg"></div></div>';
+                var avs = o.avSrc || (c.av && c.av.data) || '', th = THEMES[c.theme] || THEMES.teal;
+                h += '<div class="L vig"></div><div class="pan" style="--ac:' + th + '">' + (avs ? '<div class="av" style="background-image:url(&quot;' + avs.replace(/"/g, '%22') + '&quot;)"></div>' : '') + '<div class="cb"><div class="hd"><b>' + esc(c.title.toUpperCase()) + '</b><em>' + esc(c.sub) + '</em><em>' + esc(c.time) + '</em><span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="msg"></div></div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.msg'), c.text, 34, 1000); }; break;
             case 'alert':
                 h += '<div class="L red"></div><div class="hz t"></div><div class="hz b"></div><div class="mid"><div class="tag">' + esc((c.tag || 'WARNING').toUpperCase()) + '</div><div class="ttl">' + esc(c.title) + '</div><div class="sub">' + esc(c.sub) + '</div></div>'; break;
@@ -4183,7 +4185,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         var r = scr.root; if (!r || !scr.cur) return; var c = scr.cur; scr.cur = null;
         r.style.opacity = 0; r.style.pointerEvents = 'none'; setTimeout(function () { c.stop(); }, 800);
     }
-    G.TiriumCine = { STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM };
+    G.TiriumCine = { STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES };
 })(window);
 
 </script>
@@ -4214,8 +4216,10 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (c.bg.k === 'up') { if (!CN.up[c.bg.id]) CN.up[c.bg.id] = await idbGet('up_' + c.bg.id); return CN.up[c.bg.id] || ''; }
         return '';
     }
+    async function avOf(c) { if (!c.av || !c.av.id) return ''; if (!CN.up[c.av.id]) CN.up[c.av.id] = await idbGet('up_' + c.av.id); return CN.up[c.av.id] || ''; }
     async function wire(c) { // what players get: library pictures go by id (their sheets have them), uploads go as data
         const o = { style: c.style, title: c.title, sub: c.sub, time: c.time, text: c.text, tag: c.tag, dim: c.dim, zoom: c.zoom, bars: c.bars };
+        if (c.style === 'comms') { o.theme = c.theme || 'teal'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
         if (c.bg && c.bg.k === 'lib') o.bg = { k: 'lib', id: c.bg.id };
         else if (c.bg && c.bg.k === 'up') o.bg = { k: 'up', data: await bgOf(c) };
         return o;
@@ -4266,18 +4270,19 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="muted small" style="margin-bottom:4px">Style</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:6px">' + ST().map(s => '<button class="btn' + (s.k === c.style ? ' pri' : '') + '" data-cnb="style" data-k="' + s.k + '" style="justify-content:flex-start;text-transform:none">' + s.n + '</button>').join('') + '</div>' +
             '<div class="muted small" style="margin-bottom:10px">' + esc(st.d) + '</div>' +
             Object.keys(f).map(k => inp(k, f[k], k === 'text' ? 3 : 0)).join('') +
+            (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="upav">Choose portrait</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + ((c.theme || 'teal') === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
             '<div class="row" style="gap:12px;align-items:end">' +
             '<label><div class="muted small">Darken picture (' + (c.dim == null ? st.dim : c.dim) + '%)</div><input type="range" min="0" max="95" value="' + (c.dim == null ? st.dim : c.dim) + '" data-cnf="dim" style="width:140px"></label>' +
             '<label><div class="muted small">Slow zoom</div><select data-cnf="zoom">' + [['off', 'Off'], ['slow', 'Slow'], ['med', 'Medium'], ['strong', 'Strong']].map(z => '<option value="' + z[0] + '"' + (c.zoom === z[0] ? ' selected' : '') + '>' + z[1] + '</option>').join('') + '</select></label>' +
             '<label><div class="muted small">Letterbox bars</div><select data-cnf="bars">' + [['auto', 'Auto (style default)'], ['on', 'On'], ['off', 'Off']].map(z => '<option value="' + z[0] + '"' + ((c.bars || 'auto') === z[0] ? ' selected' : '') + '>' + z[1] + '</option>').join('') + '</select></label>' +
             '<label><div class="muted small">Move on after (seconds, 0 = wait for me)</div><input type="number" min="0" max="600" data-cnf="dur" value="' + (c.dur || 0) + '" style="width:90px"></label></div>';
-        replay();
+        replay(); if (c.style === 'comms' && c.av && c.av.id) avOf(c).then(u => { const t = document.getElementById('cn-avthumb'); if (t && u) t.style.backgroundImage = 'url(' + u + ')'; });
     }
     let prevH = null;
     async function replay() {
         const w = document.getElementById('cn-prev'); if (!w) return; if (prevH) { prevH.stop(); prevH = null; } w.innerHTML = '';
-        const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c) });
+        const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c), avSrc: await avOf(c) });
     }
     function paintPres() {
         const el = document.getElementById('cn-pres'); if (!el) return; const M = mgS(), ids = Object.keys(M.roster).sort((a, b) => ((M.roster[b].seen || 0) - (M.roster[a].seen || 0))), d = deck(), n = Object.keys(CN.sel).filter(k => CN.sel[k]).length;
@@ -4301,10 +4306,10 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         g.innerHTML = CINE_LIB.items.filter(i => (CN.cat < 0 || i.c.indexOf(CN.cat) >= 0) && (!q || i.n.toLowerCase().indexOf(q) >= 0)).map(i => '<div data-cnb="usebg" data-id="' + i.id + '" style="cursor:pointer;border:2px solid ' + (i.id === cur ? 'var(--theme-primary)' : 'transparent') + '"><div style="aspect-ratio:16/9;background:#000 url(' + i.t + ') center/cover"></div><div class="small" style="padding:3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(i.n) + '</div></div>').join('') || '<div class="muted">Nothing matches.</div>';
     }
     function closePick() { const o = document.getElementById('cn-pick'); if (o) o.remove(); }
-    async function readUpload(file) {
+    async function readUpload(file, max) {
         const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
         const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-        const k = Math.min(1, 1920 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
+        const k = Math.min(1, (max || 1920) / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
         cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); const out = cv.toDataURL('image/jpeg', 0.82), id = uid();
         await idbPut('up_' + id, out); CN.up[id] = out; return id;
     }
@@ -4325,6 +4330,9 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'pickbg') { openPick(); return; }
         if (a === 'closepick') { closePick(); return; }
         if (a === 'usebg') { const c = card(); c.bg = { k: 'lib', id: el.dataset.id }; save(); closePick(); paintEdit(); paintList(); return; }
+        if (a === 'upav') { document.getElementById('cn-avfile').click(); return; }
+        if (a === 'noav') { card().av = null; save(); paintEdit(); return; }
+        if (a === 'theme') { card().theme = el.dataset.k; save(); paintEdit(); return; }
         if (a === 'nobg') { card().bg = { k: 'none' }; save(); paintEdit(); return; }
         if (a === 'upbg') { document.getElementById('cn-file').click(); return; }
         if (a === 'newdeck') { const n = { id: uid(), name: 'Scene ' + (cx.decks.length + 1), cards: [newCard('cinematic')] }; cx.decks.push(n); cx.deck = n.id; cx.idx = 0; save(); render(); return; }
@@ -4350,6 +4358,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (t.dataset && t.dataset.cn === 'deck') { cs().deck = t.value; cs().idx = 0; save(); render(); }
         if (t.dataset && t.dataset.cnsel) { CN.sel[t.dataset.cnsel] = t.checked; paintPres(); }
         if (t.id === 'cn-cat') { CN.cat = Number(t.value); fillPick(); }
+        if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0], 512); card().av = { id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-file' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0]); card().bg = { k: 'up', id }; save(); paintEdit(); paintList(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
     });
     window.cnOpenView = function () { V.view = 'cine'; S.cur = null; render(); try { mgTick(); } catch (e) { } };

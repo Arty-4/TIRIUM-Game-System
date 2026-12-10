@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
       "version": "1.8.1",
       "date": "2026-12-10",
       "items": [
@@ -1472,6 +1479,13 @@
   ],
   "dm": [
     {
+      "version": "1.5.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
       "version": "1.5.1",
       "date": "2026-12-10",
       "items": [
@@ -1719,6 +1733,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
       "version": "1.8.1",
       "date": "2026-12-10",
       "items": [
@@ -1756,6 +1777,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.5.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
     {
       "version": "1.5.1",
       "date": "2026-12-10",
