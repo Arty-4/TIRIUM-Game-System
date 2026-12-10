@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.38",
+      "version": "1.7.39",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.39",
+          "date": "2026-12-09",
+          "items": [
+            "Fixed: the watch's hands (and glass sheen) no longer disappear when you switch tabs with the watch window up."
+          ]
+        },
         {
           "version": "1.7.38",
           "date": "2026-12-09",
@@ -1313,8 +1320,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "4ccbf553c166b9558bee255734cc15099f79fce8fd23b60b5ad61102fc6ce966",
-        "size": 50577408
+        "sha256": "cbc59bf4926b6471f6e2a69101d6390f79bfb115759b4159f16cd05e976f3d7e",
+        "size": 50578432
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1322,8 +1329,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "eb8948d94eae6b05de9a48ad5c1afc96824ce913892fcb544d41329779cde7b0",
-        "size": 33068376
+        "sha256": "56fa0813301fababbae510042ef1ef61c1213d71b4e860bf53803cabcabb4979",
+        "size": 33068500
       }
     },
     "dm": {
