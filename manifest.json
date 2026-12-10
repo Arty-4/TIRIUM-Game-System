@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.34",
+      "version": "1.7.35",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.35",
+          "date": "2026-12-09",
+          "items": [
+            "Phone start-up: the unit logo is now the lock-screen wallpaper (behind the clock and faintly behind the PIN pad) instead of a separate logo screen before the lock screen."
+          ]
+        },
         {
           "version": "1.7.34",
           "date": "2026-12-09",
@@ -1285,8 +1292,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "ddb2d396337e44623efa5cd8d6df6f1611d7d72c6d5ca83311a9181290264d47",
-        "size": 50575872
+        "sha256": "352c75cb0d8ae23481aa481fe705a98bad3110292ee7abbb167017d4eeac659e",
+        "size": 50576896
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1294,8 +1301,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a326182f3d47c88cf4f898203c1d4bd1c2bac0c4fd7b220a3ae07e96aff76e05",
-        "size": 33067233
+        "sha256": "add66fc3b3ea7506aa8b4d693ef488e6f5d6e2a1a34d82f039f44ce03f86fb26",
+        "size": 33068014
       }
     },
     "dm": {

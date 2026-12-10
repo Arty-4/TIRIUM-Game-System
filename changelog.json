@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.35",
+      "date": "2026-12-09",
+      "items": [
+        "Phone start-up: the unit logo is now the lock-screen wallpaper (behind the clock and faintly behind the PIN pad) instead of a separate logo screen before the lock screen."
+      ]
+    },
+    {
       "version": "1.7.34",
       "date": "2026-12-09",
       "items": [
