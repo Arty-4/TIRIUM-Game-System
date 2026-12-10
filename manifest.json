@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.2",
+          "date": "2026-12-10",
+          "items": [
+            "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+          ]
+        },
         {
           "version": "1.9.1",
           "date": "2026-12-10",
@@ -1504,8 +1511,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "8dc53b5e0b89dc166d041e59aca8a69c85bd335dd30ee268655cae3bdf919889",
-        "size": 50744320
+        "sha256": "f5ad02a14d2818cf42b030caf120a6678a3041f6de9c137dfd702a71c764f817",
+        "size": 50744832
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1513,10 +1520,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f688da9e9bd7e9114120cc17b4646372cd26e26423f4697f08fb77a6d698a766",
-        "size": 38495893,
-        "version": "1.9.1",
+        "sha256": "2d089bdee2898c7cfcff753ef70b866396078b46e27c7434fbb4dca592553d3d",
+        "size": 38496142,
+        "version": "1.9.2",
         "changelog": [
+          {
+            "version": "1.9.2",
+            "date": "2026-12-10",
+            "items": [
+              "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+            ]
+          },
           {
             "version": "1.9.1",
             "date": "2026-12-10",
@@ -1579,9 +1593,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.6.3",
+          "date": "2026-12-10",
+          "items": [
+            "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+          ]
+        },
         {
           "version": "1.6.2",
           "date": "2026-12-10",
@@ -1776,15 +1797,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "ddb13377369202e9ddf87fe0faccc5520dced82da95d14144a970df0220a6a94",
-        "size": 35144192
+        "sha256": "54231f192c702f7126e823e0c10c66a059ca7d4c732de2e4c6072fb64da989c5",
+        "size": 35147264
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "f9224a82dfa3eb65232c4d76c44e76972b1249a3a2c2871af18131f16e636d0a",
-        "size": 24564665,
-        "version": "1.6.2",
+        "sha256": "3387164cbb7f236b6c67afa52e88d9d687233948df661d6d59d5fff9f96c46f5",
+        "size": 24565258,
+        "version": "1.6.3",
         "changelog": [
+          {
+            "version": "1.6.3",
+            "date": "2026-12-10",
+            "items": [
+              "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+            ]
+          },
           {
             "version": "1.6.2",
             "date": "2026-12-10",

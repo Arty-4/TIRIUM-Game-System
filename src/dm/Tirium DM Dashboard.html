@@ -4021,10 +4021,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.dialogue .vig{background:linear-gradient(rgba(0,0,0,0) 40%,rgba(0,0,0,.65) 100%)}' +
     '.tcn.dialogue .ch{position:absolute;bottom:0;height:97%;z-index:4;opacity:0;pointer-events:none}.tcn.dialogue .ch img{height:100%;width:auto;display:block;filter:drop-shadow(0 0 2.2cqw rgba(0,0,0,.55))}' +
     '.tcn.dialogue .ch.l{left:5%}.tcn.dialogue .ch.r{right:5%}.tcn.dialogue .ch.c{left:50%;margin-left:-0%}.tcn.dialogue .ch.c img{transform:translateX(-50%)}.tcn.dialogue .ch.fl img{transform:scaleX(-1)}.tcn.dialogue .ch.c.fl img{transform:translateX(-50%) scaleX(-1)}' +
+    '.tcn.dialogue .ch img{transition:filter .5s ease}.tcn.dialogue .ch.off img{filter:brightness(.42) saturate(.7) drop-shadow(0 0 2.2cqw rgba(0,0,0,.55))}' +
     '.tcn.dialogue.run .ch{animation:tcnchin .7s .25s ease forwards}@keyframes tcnchin{from{opacity:0;margin-bottom:-2.4cqw}to{opacity:1;margin-bottom:0}}' +
     '.tcn.dialogue .box{position:absolute;bottom:5%;z-index:6;background:rgba(8,12,15,.86);border:1px solid #31404a;border-top:.3cqw solid #e0a82e;padding:2.6cqw 2.4cqw 1.8cqw;min-height:13cqw;opacity:0}.tcn.dialogue.run .box{animation:tcnfin .5s .45s forwards}' +
-    '.tcn.dialogue .nm{position:absolute;top:-1.9cqw;left:1.6cqw;background:#e0a82e;color:#14110a;font-weight:800;font-size:1.7cqw;letter-spacing:.16em;text-transform:uppercase;padding:.5cqw 1.6cqw}' +
-    '.tcn.dialogue .rl{position:absolute;top:-1.5cqw;right:1.6cqw;font-size:1.1cqw;letter-spacing:.24em;text-transform:uppercase;color:#d6b370;text-shadow:0 1px 6px #000}' +
+    '.tcn.dialogue .nm{position:absolute;top:-1.9cqw;background:#e0a82e;color:#14110a;font-weight:800;font-size:1.7cqw;letter-spacing:.16em;text-transform:uppercase;padding:.5cqw 1.6cqw}' +
+    '.tcn.dialogue .rl{position:absolute;top:-1.5cqw;font-size:1.1cqw;letter-spacing:.24em;text-transform:uppercase;color:#d6b370;text-shadow:0 1px 6px #000}' +
     '.tcn.dialogue .tx{font-family:Georgia,serif;font-size:2.25cqw;line-height:1.55;color:#f1ece0;min-height:3.1em}' +
     /* objective */
     '.tcn.objective .vig{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%)}' +
@@ -4144,9 +4145,12 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
                 h += '<div class="L scan"></div><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i><div class="rec">&#9679; LOCATION FIX</div><div class="hud"><div class="k">POSITION ACQUIRED</div><div class="ttl"></div><div class="row">' + [c.sub, c.time, c.tag].filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.ttl'), c.title.toUpperCase(), 55, 1100); }; break;
             case 'dialogue':
-                var chs = o.chSrc || chResolve(card.ch), sd = card.side === 'right' ? 'r' : card.side === 'center' ? 'c' : 'l';
-                var bx = sd === 'l' ? 'left:31%;right:6%' : sd === 'r' ? 'left:6%;right:31%' : 'left:9%;right:9%';
-                h += '<div class="L vig"></div>' + (chs ? '<div class="ch ' + sd + (card.flip ? ' fl' : '') + '"><img src="' + chs.replace(/"/g, '%22') + '" alt=""></div>' : '') + '<div class="box" style="' + bx + '">' + (c.title ? '<div class="nm">' + esc(c.title) + '</div>' : '') + (c.sub ? '<div class="rl">' + esc(c.sub) + '</div>' : '') + '<div class="tx"></div></div>';
+                var chs = o.chSrc || chResolve(card.ch), chs2 = o.ch2Src || chResolve(card.ch2), two = !!chs2, sd = card.side === 'right' ? 'r' : card.side === 'center' ? 'c' : 'l';
+                var spk = two && card.spk === 2 ? 2 : 1, bx, nmSide;
+                if (two) { sd = sd === 'r' ? 'r' : 'l'; bx = 'left:9%;right:9%'; nmSide = spk === 2 ? 'right:1.6cqw' : 'left:1.6cqw'; }
+                else { bx = sd === 'l' ? 'left:31%;right:6%' : sd === 'r' ? 'left:6%;right:31%' : 'left:9%;right:9%'; nmSide = 'left:1.6cqw'; }
+                var one = function (src, side, fl, on) { return src ? '<div class="ch ' + side + (fl ? ' fl' : '') + (two && !on ? ' off' : '') + '"><img src="' + src.replace(/"/g, '%22') + '" alt=""></div>' : ''; };
+                h += '<div class="L vig"></div>' + one(chs, sd, card.flip, spk === 1) + (two ? one(chs2, sd === 'l' ? 'r' : 'l', card.flip2, spk === 2) : '') + '<div class="box" style="' + bx + '">' + (c.title ? '<div class="nm" style="' + nmSide + '">' + esc(c.title) + '</div>' : '') + (c.sub ? '<div class="rl" style="' + (nmSide.indexOf('right') === 0 ? 'left:1.6cqw' : 'right:1.6cqw') + '">' + esc(c.sub) + '</div>' : '') + '<div class="tx"></div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.tx'), c.text, 30, 1000); }; break;
             case 'narration':
                 h += '<div class="L vig"></div><div class="wrap"><div class="tag">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div><div class="nar"></div></div>';
@@ -4263,11 +4267,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         return '';
     }
     async function avOf(c) { if (!c.av || !c.av.id) return ''; if (!CN.up[c.av.id]) CN.up[c.av.id] = await idbGet('up_' + c.av.id); return CN.up[c.av.id] || ''; }
-    async function chUp(c) { if (!c.ch || c.ch.k !== 'up') return ''; if (!CN.up[c.ch.id]) CN.up[c.ch.id] = await idbGet('up_' + c.ch.id); return CN.up[c.ch.id] || ''; }
+    async function chUp(c, key) { const h = c[key || 'ch']; if (!h || h.k !== 'up') return ''; if (!CN.up[h.id]) CN.up[h.id] = await idbGet('up_' + h.id); return CN.up[h.id] || ''; }
     async function wire(c) { // what players get: library pictures go by id (their sheets have them), uploads go as data
         const o = { style: c.style, title: c.title, sub: c.sub, time: c.time, text: c.text, tag: c.tag, dim: c.dim, zoom: c.zoom, bars: c.bars };
         if ((c.tpn || '').trim() || (c.tpc || '').trim()) { const m = String(c.tpc || '').match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/); o.tp = { name: (c.tpn || '').trim() }; if (m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180) { o.tp.lat = +m[1]; o.tp.lon = +m[2]; } }
-        if (c.style === 'dialogue') { o.side = c.side || 'left'; o.flip = !!c.flip; if (c.ch && c.ch.k === 'lib') o.ch = { k: 'lib', id: c.ch.id }; else if (c.ch && c.ch.k === 'up') o.ch = { k: 'up', data: await chUp(c) }; }
+        if (c.style === 'dialogue') { o.side = c.side || 'left'; o.flip = !!c.flip; o.flip2 = !!c.flip2; o.spk = c.spk === 2 ? 2 : 1; if (c.ch2 && c.ch2.k === 'lib') o.ch2 = { k: 'lib', id: c.ch2.id }; else if (c.ch2 && c.ch2.k === 'up') o.ch2 = { k: 'up', data: await chUp(c, 'ch2') }; if (c.ch && c.ch.k === 'lib') o.ch = { k: 'lib', id: c.ch.id }; else if (c.ch && c.ch.k === 'up') o.ch = { k: 'up', data: await chUp(c) }; }
         if (c.style === 'comms') { o.theme = c.theme || 'teal'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
         if (c.bg && c.bg.k === 'lib') o.bg = { k: 'lib', id: c.bg.id };
         else if (c.bg && c.bg.k === 'up') o.bg = { k: 'up', data: await bgOf(c) };
@@ -4324,7 +4328,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="muted small" style="margin-bottom:4px">Style</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:6px">' + ST().map(s => '<button class="btn' + (s.k === c.style ? ' pri' : '') + '" data-cnb="style" data-k="' + s.k + '" style="justify-content:flex-start;text-transform:none">' + s.n + '</button>').join('') + '</div>' +
             '<div class="muted small" style="margin-bottom:10px">' + esc(st.d) + '</div>' +
             Object.keys(f).map(k => inp(k, f[k], k === 'text' ? 3 : 0)).join('') +
-            (c.style === 'dialogue' ? '<div class="muted small" style="margin-bottom:4px">Character</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div id="cn-chthumb" style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch && c.ch.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib">Operator library</button><button class="btn" data-cnb="upch">Upload cutout (PNG)</button>' + (c.ch ? '<button class="btn" data-cnb="noch">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].map(z => '<button class="btn sm' + ((c.side || 'left') === z[0] ? ' pri' : '') + '" data-cnb="side" data-k="' + z[0] + '">' + z[1] + '</button>').join('') + '<label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip" ' + (c.flip ? 'checked' : '') + ' style="width:auto">Mirror</label></div></div><input type="file" id="cn-chfile" accept="image/png,image/webp,image/*" style="display:none"></div>' : '') +
+            (c.style === 'dialogue' ? '<div class="muted small" style="margin-bottom:4px">Character</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div id="cn-chthumb" style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch && c.ch.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib">Operator library</button><button class="btn" data-cnb="upch">Upload cutout (PNG)</button>' + (c.ch ? '<button class="btn" data-cnb="noch">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].map(z => '<button class="btn sm' + ((c.side || 'left') === z[0] ? ' pri' : '') + '" data-cnb="side" data-k="' + z[0] + '">' + z[1] + '</button>').join('') + '<label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip" ' + (c.flip ? 'checked' : '') + ' style="width:auto">Mirror</label></div></div><input type="file" id="cn-chfile" accept="image/png,image/webp,image/*" style="display:none"></div>' + '<div class="muted small" style="margin-bottom:4px">Second character (optional, shown on the opposite side)</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch2 && c.ch2.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch2.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib2">Operator library</button><button class="btn" data-cnb="upch2">Upload cutout (PNG)</button>' + (c.ch2 ? '<button class="btn" data-cnb="noch2">Remove</button>' : '') + '</div>' + (c.ch2 ? '<div class="row" style="gap:6px"><span class="muted small">Who is speaking:</span><button class="btn sm' + (c.spk !== 2 ? ' pri' : '') + '" data-cnb="spk" data-k="1">First</button><button class="btn sm' + (c.spk === 2 ? ' pri' : '') + '" data-cnb="spk" data-k="2">Second</button><label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip2" ' + (c.flip2 ? 'checked' : '') + ' style="width:auto">Mirror second</label></div>' : '') + '</div><input type="file" id="cn-chfile2" accept="image/png,image/webp,image/*" style="display:none"></div>' : '') +
             (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="avlib">Operator library</button><button class="btn" data-cnb="upav">Upload your own</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + ((c.theme || 'teal') === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
             '<div class="muted small" style="margin-bottom:4px">Move players when this card shows (optional)</div><div class="row" style="gap:10px;margin-bottom:10px;align-items:end"><label style="flex:1"><div class="muted small">Place name (as saved in their Locations tab)</div><input data-cnf="tpn" value="' + esc(c.tpn || '') + '" placeholder="e.g. Safehouse" style="width:100%"></label><label style="flex:1"><div class="muted small">Or map coordinates: latitude, longitude</div><input data-cnf="tpc" value="' + esc(c.tpc || '') + '" placeholder="e.g. 30.2672, -97.7431" style="width:100%"></label></div>' +
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
@@ -4338,7 +4342,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     let prevH = null;
     async function replay() {
         const w = document.getElementById('cn-prev'); if (!w) return; if (prevH) { prevH.stop(); prevH = null; } w.innerHTML = '';
-        const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c), avSrc: await avOf(c), chSrc: c.style === 'dialogue' && c.ch && c.ch.k === 'up' ? await chUp(c) : '' });
+        const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c), avSrc: await avOf(c), chSrc: c.style === 'dialogue' ? await chUp(c) : '', ch2Src: c.style === 'dialogue' ? await chUp(c, 'ch2') : '' });
     }
     function paintPres() {
         const el = document.getElementById('cn-pres'); if (!el) return; const M = mgS(), ids = Object.keys(M.roster).sort((a, b) => ((M.roster[b].seen || 0) - (M.roster[a].seen || 0))), d = deck(), n = Object.keys(CN.sel).filter(k => CN.sel[k]).length;
@@ -4372,7 +4376,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     }
 
     /* ---- speaker portrait from the Operator Library (same pictures and backgrounds as the sheet's character creation) ---- */
-    const AV = { mode: 'av', sel: null, bg: '', frame: 'full', folder: 'Arknights', group: '', q: '', cat: -1, imgs: {} };
+    const AV = { mode: 'av', slot: 'ch', sel: null, bg: '', frame: 'full', folder: 'Arknights', group: '', q: '', cat: -1, imgs: {} };
     const avItems = () => Array.isArray(window.__PORT_LIB) ? window.__PORT_LIB : [];
     const avLoad = src => new Promise(res => { if (!src) return res(null); if (AV.imgs[src]) return res(AV.imgs[src]); const im = new Image(); im.onload = () => { AV.imgs[src] = im; res(im); }; im.onerror = () => res(null); im.src = src; });
     async function avCompose(item, bgId, frame, S) {
@@ -4447,7 +4451,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'closepick') { closePick(); return; }
         if (a === 'usebg') { const c = card(); c.bg = { k: 'lib', id: el.dataset.id }; save(); closePick(); paintEdit(); paintList(); return; }
         if (a === 'avlib') { AV.mode = 'av'; openAv(); return; }
-        if (a === 'chlib') { AV.mode = 'ch'; openAv(); return; }
+        if (a === 'chlib2') { AV.mode = 'ch'; AV.slot = 'ch2'; openAv(); return; }
+        if (a === 'upch2') { document.getElementById('cn-chfile2').click(); return; }
+        if (a === 'noch2') { card().ch2 = null; card().spk = 1; save(); paintEdit(); return; }
+        if (a === 'spk') { card().spk = Number(el.dataset.k); save(); paintEdit(); return; }
+        if (a === 'chlib') { AV.slot = 'ch'; AV.mode = 'ch'; openAv(); return; }
         if (a === 'upch') { document.getElementById('cn-chfile').click(); return; }
         if (a === 'noch') { card().ch = null; save(); paintEdit(); return; }
         if (a === 'side') { card().side = el.dataset.k; save(); paintEdit(); return; }
@@ -4457,7 +4465,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'avgroup') { AV.group = el.dataset.k; avBar(); avGrid(); return; }
         if (a === 'avbg') { AV.bg = el.dataset.id || ''; avSide(); return; }
         if (a === 'avframe') { AV.frame = el.dataset.k; avSide(); return; }
-        if (a === 'avuse') { if (!AV.sel) return; if (AV.mode === 'ch') { card().ch = { k: 'lib', id: AV.sel.id }; save(); closeAv(); paintEdit(); return; } const c = card(), id = uid(); const cv = await avCompose(AV.sel, AV.bg, AV.frame, 512); const out = cv.toDataURL('image/jpeg', 0.9); await idbPut('up_' + id, out); CN.up[id] = out; c.av = { id }; save(); closeAv(); paintEdit(); return; }
+        if (a === 'avuse') { if (!AV.sel) return; if (AV.mode === 'ch') { card()[AV.slot || 'ch'] = { k: 'lib', id: AV.sel.id }; save(); closeAv(); paintEdit(); return; } const c = card(), id = uid(); const cv = await avCompose(AV.sel, AV.bg, AV.frame, 512); const out = cv.toDataURL('image/jpeg', 0.9); await idbPut('up_' + id, out); CN.up[id] = out; c.av = { id }; save(); closeAv(); paintEdit(); return; }
         if (a === 'upav') { document.getElementById('cn-avfile').click(); return; }
         if (a === 'noav') { card().av = null; save(); paintEdit(); return; }
         if (a === 'theme') { card().theme = el.dataset.k; save(); paintEdit(); return; }
@@ -4488,6 +4496,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (t.dataset && t.dataset.cnsel) { CN.sel[t.dataset.cnsel] = t.checked; paintPres(); }
         if (t.id === 'cn-avcat') { AV.cat = Number(t.value); avSide(); }
         if (t.id === 'cn-cat') { CN.cat = Number(t.value); fillPick(); }
+        if (t.id === 'cn-chfile2' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch2 = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-chfile' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0], 512); card().av = { id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-file' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0]); card().bg = { k: 'up', id }; save(); paintEdit(); paintList(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
