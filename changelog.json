@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.60",
+      "date": "2026-12-10",
+      "items": [
+        "Locations: new '\ud83e\udd7e Walk to and enter' button. It measures the distance from your map position to the place, opens the Traverse popup with it filled in (time, food, water, weather, events), and enters the place on arrival, moving your map position there. 'Enter' still teleports."
+      ]
+    },
+    {
       "version": "1.7.58",
       "date": "2026-12-10",
       "items": [
@@ -1676,6 +1683,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.7.60",
+      "date": "2026-12-10",
+      "items": [
+        "Locations: new 'Walk to and enter' button (see above)."
+      ]
+    },
     {
       "version": "1.7.59",
       "date": "2026-12-10",

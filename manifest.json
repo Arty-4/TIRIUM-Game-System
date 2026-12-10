@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.58",
+      "version": "1.7.60",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.60",
+          "date": "2026-12-10",
+          "items": [
+            "Locations: new '\ud83e\udd7e Walk to and enter' button. It measures the distance from your map position to the place, opens the Traverse popup with it filled in (time, food, water, weather, events), and enters the place on arrival, moving your map position there. 'Enter' still teleports."
+          ]
+        },
         {
           "version": "1.7.58",
           "date": "2026-12-10",
@@ -1455,8 +1462,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "cca907472390f3d64c542124a941eec6ff34cff830cc4c7c9b297f1c70fceee5",
-        "size": 50708992
+        "sha256": "1bb8166c6688d0293c35392956f33df2b701112cecf8fd65e3d6cb3ef5208537",
+        "size": 50712064
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1464,10 +1471,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6b3f056fad745b196b5a4f2b85b5c370bf9952f00290e8179a6ab87465c97b4c",
-        "size": 38481451,
-        "version": "1.7.59",
+        "sha256": "983a790997ad8e8fc42b5ccd3c6aabe00a34d79bf94e5c83bc48df93f16d1d24",
+        "size": 38485586,
+        "version": "1.7.60",
         "changelog": [
+          {
+            "version": "1.7.60",
+            "date": "2026-12-10",
+            "items": [
+              "Locations: new 'Walk to and enter' button (see above)."
+            ]
+          },
           {
             "version": "1.7.59",
             "date": "2026-12-10",
