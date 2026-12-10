@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.49",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: one-line cash row (+50 +25 +15 +10 +5 [box] -5 -10 -15 -25 -50). Typing in the box swaps it for Add + / - Spend. The wallet window no longer changes size."
+      ]
+    },
+    {
       "version": "1.7.48",
       "date": "2026-12-09",
       "items": [

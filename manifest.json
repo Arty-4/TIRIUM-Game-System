@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.48",
+      "version": "1.7.49",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.49",
+          "date": "2026-12-09",
+          "items": [
+            "Wallet: one-line cash row (+50 +25 +15 +10 +5 [box] -5 -10 -15 -25 -50). Typing in the box swaps it for Add + / - Spend. The wallet window no longer changes size."
+          ]
+        },
         {
           "version": "1.7.48",
           "date": "2026-12-09",
@@ -1384,8 +1391,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "3f9a9c3067f639a1d5ffa4ebbdbdfeacaca727a20f002453535c754b1056c3fd",
-        "size": 50589184
+        "sha256": "0fe808f87cb0db9d83e2cf08029b4bed53e286dfeac95b4c7e02f6f7e03c9d39",
+        "size": 50593792
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1393,8 +1400,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7f50ba04d5857805551cb25adf645a89ecd2067eb15dd9cefa5c512a4f066a45",
-        "size": 33072173
+        "sha256": "3f986959c9d290d8fcf77c2c5f9aef4c9f8a2df48ccfc7f2f34e0138eb267dd8",
+        "size": 33073028
       }
     },
     "dm": {
