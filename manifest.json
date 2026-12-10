@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.60",
+      "version": "1.7.61",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.61",
+          "date": "2026-12-10",
+          "items": [
+            "The sheet now keeps looking for the DM Dashboard every 5 seconds until it links, then stops searching. It starts again only if the link drops."
+          ]
+        },
         {
           "version": "1.7.60",
           "date": "2026-12-10",
@@ -1462,8 +1469,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "1bb8166c6688d0293c35392956f33df2b701112cecf8fd65e3d6cb3ef5208537",
-        "size": 50712064
+        "sha256": "1ed6bda5eab5807ec09689ecca7ae49cf9a1474d9e6c7d5db3ae1346d68e7b95",
+        "size": 50713600
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1471,10 +1478,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "983a790997ad8e8fc42b5ccd3c6aabe00a34d79bf94e5c83bc48df93f16d1d24",
-        "size": 38485586,
-        "version": "1.7.60",
+        "sha256": "6dda354c37fbcbbff0f40bce98934243f224d1f2da88421919c29b60318cfa12",
+        "size": 38486593,
+        "version": "1.7.61",
         "changelog": [
+          {
+            "version": "1.7.61",
+            "date": "2026-12-10",
+            "items": [
+              "The sheet now keeps looking for the DM Dashboard every 5 seconds until it links, then stops searching. It starts again only if the link drops."
+            ]
+          },
           {
             "version": "1.7.60",
             "date": "2026-12-10",

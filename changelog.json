@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.61",
+      "date": "2026-12-10",
+      "items": [
+        "The sheet now keeps looking for the DM Dashboard every 5 seconds until it links, then stops searching. It starts again only if the link drops."
+      ]
+    },
+    {
       "version": "1.7.60",
       "date": "2026-12-10",
       "items": [
@@ -1683,6 +1690,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.7.61",
+      "date": "2026-12-10",
+      "items": [
+        "The sheet now keeps looking for the DM Dashboard every 5 seconds until it links, then stops searching. It starts again only if the link drops."
+      ]
+    },
     {
       "version": "1.7.60",
       "date": "2026-12-10",
