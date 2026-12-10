@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.5",
+      "version": "1.9.6",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.6",
+          "date": "2026-12-10",
+          "items": [
+            "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+          ]
+        },
         {
           "version": "1.9.5",
           "date": "2026-12-10",
@@ -1532,8 +1539,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "fe9d8b842ad951a99e4a32d68f6c6106392a9fc22e72aac72f6e6610f3297387",
-        "size": 50748928
+        "sha256": "7a639c1ec2a3870be32ae1675f0d7702f690e742c60d9418b9463f86d3150867",
+        "size": 50750976
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1541,10 +1548,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c10f519203668da9dd0c0f58f636fec04636376638efc4790905463806cf70bf",
-        "size": 38497455,
-        "version": "1.9.5",
+        "sha256": "a048572eb186657c8b28009512b53140573f38372c41be203008f61d2b681362",
+        "size": 38498083,
+        "version": "1.9.6",
         "changelog": [
+          {
+            "version": "1.9.6",
+            "date": "2026-12-10",
+            "items": [
+              "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+            ]
+          },
           {
             "version": "1.9.5",
             "date": "2026-12-10",
@@ -1635,9 +1649,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.7.2",
+      "version": "1.7.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.7.3",
+          "date": "2026-12-10",
+          "items": [
+            "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+          ]
+        },
         {
           "version": "1.7.2",
           "date": "2026-12-10",
@@ -1881,15 +1902,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "62cfd6beb9d29983bacd0ac67c5e2c0a21654d0c409053ac05eff4cd8cc957f3",
-        "size": 35156480
+        "sha256": "d60ee85f793d06838e3032aac4fc312ff57d0e6c4d270936d374f13d07d89b95",
+        "size": 35158016
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "81451c4e5972d39a0b726e65355eb2ce35d45f8f50a8baccc0d0dda838b0d619",
-        "size": 24568002,
-        "version": "1.7.2",
+        "sha256": "eab0fb02d74a53d87674e36dcc5040c1aa8fc02faabe1b824868f9ebd87280f3",
+        "size": 24568598,
+        "version": "1.7.3",
         "changelog": [
+          {
+            "version": "1.7.3",
+            "date": "2026-12-10",
+            "items": [
+              "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+            ]
+          },
           {
             "version": "1.7.2",
             "date": "2026-12-10",

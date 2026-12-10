@@ -3989,6 +3989,8 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn .dim{background:#000}' +
     '.tcn .bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:8}.tcn .bar.t{top:0}.tcn .bar.b{bottom:0}' +
     '.tcn.run .bar{animation:tcnbars 1.3s cubic-bezier(.2,.8,.2,1) forwards}@keyframes tcnbars{to{height:11%}}' +
+    '@keyframes tcnblink{0%,100%{opacity:1}50%{opacity:.35}}' +
+    '.tcn.skip *:not(.bg):not(i){animation-delay:0s!important;animation-duration:.01s!important}' +
     '@keyframes tcnfin{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}@keyframes tcnop{to{opacity:1}}@keyframes tcnout{to{opacity:0}}' +
     /* cinematic */
     '.tcn.cinematic .vig{background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.72) 100%)}' +
@@ -4106,9 +4108,10 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (ch.k === 'lib') { var L = window.__PORT_LIB || [], i; for (i = 0; i < L.length; i++) if (L[i].id === ch.id) return L[i].src; }
         return '';
     }
+    var TY = null;
     function typeInto(timers, el, txt, speed, delay) {
-        var i = 0; el.textContent = '';
-        timers.push(setTimeout(function () { var t = setInterval(function () { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(t); }, speed); timers.push(t); }, delay));
+        var i = 0, rec = { el: el, txt: txt, done: false }; el.textContent = ''; if (TY) TY.push(rec);
+        timers.push(setTimeout(function () { var t = setInterval(function () { el.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(t); rec.done = true; if (rec.cb) rec.cb(); } }, speed); timers.push(t); }, delay));
     }
     function fitOne(stage, el, frac) {
         var W = stage.clientWidth; if (!W) return;
@@ -4195,10 +4198,16 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         h += '<div class="L fadeout"></div>';
         stage.innerHTML = h; container.appendChild(stage);
         var fits = function () { var e = stage.querySelectorAll('[data-fit]'); for (var i = 0; i < e.length; i++) fitOne(stage, e[i], parseFloat(e[i].getAttribute('data-fit'))); if (st.k === 'titledrop') tdFit(stage, c); };
+        var typers = [], settled = false;
+        var settle = function () { if (settled) return; settled = true; if (o.onSettled) o.onSettled(); };
+        var checkTyped = function () { for (var q = 0; q < typers.length; q++) if (!typers[q].done) return; timers.push(setTimeout(settle, 450)); };
         fits(); void stage.offsetWidth; stage.classList.add('run');
-        if (after) after();
+        TY = typers; if (after) after(); TY = null;
+        if (typers.length) typers.forEach(function (r) { r.cb = checkTyped; }); else timers.push(setTimeout(settle, st.k === 'titledrop' && (c.sub || c.time) ? 4300 : st.k === 'objective' ? 3200 : 2200));
         return {
             el: stage, refit: fits,
+            isSettled: function () { return settled; },
+            finish: function () { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers.length = 0; typers.forEach(function (r) { r.el.textContent = r.txt; r.done = true; }); stage.classList.add('skip'); timers.push(setTimeout(settle, 120)); },
             fadeOut: function (ms) { var f = stage.querySelector('.fadeout'); if (f) { f.style.transition = 'opacity ' + (ms || 600) + 'ms'; f.style.opacity = 1; } },
             stop: function () { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); if (stage.parentNode) stage.parentNode.removeChild(stage); }
         };
@@ -4211,13 +4220,13 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         var r = document.createElement('div'); r.id = 'tcn-screen';
         r.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;pointer-events:none;transition:opacity .7s ease';
         r.addEventListener('dblclick', function () { if (!scr.deck) hide(); });
-        r.addEventListener('click', function () { if (scr.deck) step(1); });
+        r.addEventListener('click', function () { act(1); });
         document.addEventListener('keydown', function (e) {
             if (!scr.cur) return;
             if (e.key === 'Escape') { hide(); return; }
             if (!scr.deck) return;
-            if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); step(1); }
-            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+            if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); if (!e.repeat) act(1); }
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); if (!e.repeat) act(-1); }
         }, true);
         window.addEventListener('resize', function () { if (scr.cur) scr.cur.refit(); });
         document.body.appendChild(r); scr.root = r; return r;
@@ -4226,7 +4235,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (!quiet && card && card.tp && G.TiriumCine && G.TiriumCine.onTeleport) { try { G.TiriumCine.onTeleport(card.tp, card); } catch (e) { } }
         if (!keepDeck) { scr.deck = null; hideHint(); }
         var r = ensureRoot(), old = scr.cur;
-        var next = render(r, card, { bgSrc: bgSrc });
+        scr.ready = false; var mine = null; var next = render(r, card, { bgSrc: bgSrc, onSettled: function () { if (scr.cur === mine) { scr.ready = true; hint(); } } }); mine = next;
         next.el.style.opacity = 0; next.el.style.transition = 'opacity .8s ease'; void next.el.offsetWidth; next.el.style.opacity = 1;
         r.style.pointerEvents = 'auto'; r.style.opacity = 1;
         if (old) setTimeout(function () { old.stop(); }, 900);
@@ -4241,7 +4250,15 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     function hint() {
         var d = scr.deck; if (!d) return; var r = ensureRoot();
         if (!scr.hint) { var h = document.createElement('div'); h.style.cssText = 'position:absolute;right:2.2%;bottom:2.6%;z-index:50;font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);text-shadow:0 1px 6px #000;pointer-events:none'; r.appendChild(h); scr.hint = h; }
-        scr.hint.textContent = (d.i + 1) + ' / ' + d.items.length + '   ·   click or space to continue';
+        scr.hint.textContent = (d.i + 1) + ' / ' + d.items.length + (scr.ready ? '   ·   \u25BC click to continue' : '');
+        scr.hint.style.color = scr.ready ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.4)'; scr.hint.style.animation = scr.ready ? 'tcnblink 1.4s ease-in-out infinite' : 'none';
+    }
+    var lockUntil = 0;
+    function act(n) {
+        var d = scr.deck; if (!d || !scr.cur) return;
+        var now = Date.now(); if (now < lockUntil) return;     /* quick repeated clicks never skip more than one card */
+        if (n > 0 && !scr.ready) { lockUntil = now + 250; scr.cur.finish(); return; }   /* first click shows the whole card, the next one moves on */
+        lockUntil = now + 450; step(n);
     }
     function step(n) {
         var d = scr.deck; if (!d) return; var i = d.i + n;

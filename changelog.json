@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.6",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
       "version": "1.9.5",
       "date": "2026-12-10",
       "items": [
@@ -1521,6 +1528,13 @@
   ],
   "dm": [
     {
+      "version": "1.7.3",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
       "version": "1.7.2",
       "date": "2026-12-10",
       "items": [
@@ -1845,6 +1859,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.6",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
       "version": "1.9.5",
       "date": "2026-12-10",
       "items": [
@@ -1931,6 +1952,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.7.3",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
     {
       "version": "1.7.2",
       "date": "2026-12-10",
