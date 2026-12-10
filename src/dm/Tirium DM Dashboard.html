@@ -4014,10 +4014,10 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     /* title drop */
     '.tcn.titledrop .big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Impact,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;color:#f4f4f1;text-align:center;opacity:0;z-index:6}' +
     '.tcn.titledrop .big div{white-space:nowrap;letter-spacing:.04em}' +
-    '.tcn.titledrop.run .big{animation:tcnpop var(--td,3.6s) .5s linear forwards}@keyframes tcnpop{0%{opacity:0}4%{opacity:1}72%{opacity:1}100%{opacity:0}}' +
-    '.tcn.titledrop .corner{position:absolute;left:4.5%;bottom:7%;opacity:0;border-left:.3cqw solid #e0a82e;padding-left:1.2cqw;z-index:6}' +
-    '.tcn.titledrop .corner b{display:block;font-size:2cqw;letter-spacing:.14em;text-transform:uppercase}.tcn.titledrop .corner span{display:block;font-size:1.4cqw;letter-spacing:.2em;text-transform:uppercase;color:#d6b370;margin-top:.4cqw}' +
-    '.tcn.titledrop.run .corner{animation:tcnop 1.4s var(--tc,4.3s) ease forwards}' +
+    '.tcn.titledrop.run .big.t1{animation:tcnpop 3.2s .5s steps(1,end) forwards}@keyframes tcnpop{0%{opacity:1}100%{opacity:0}}' +
+    '.tcn.titledrop.run .big.t1.stay{animation:tcnon 0s .5s forwards}@keyframes tcnon{to{opacity:1}}' +
+    '.tcn.titledrop.run .big.t2{animation:tcnon 0s 3.7s forwards}' +
+    '.tcn.titledrop .big.t2{color:#e8c46a}' +
     /* objective */
     '.tcn.objective .vig{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%)}' +
     '.tcn.objective .pan{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:56%;border-left:.4cqw solid #e0a82e;padding:.4cqw 0 .4cqw 2.4cqw;z-index:6}' +
@@ -4060,7 +4060,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         { k: 'cinematic', n: 'Cinematic', d: 'Letterbox and slow push-in, the title fades up. For arriving somewhere important.', f: { title: 'Title', sub: 'Place', time: 'Time' }, bars: 'on', dim: 25 },
         { k: 'terminal', n: 'Field terminal', d: 'HUD brackets and a typed title with grid and time stamps. For briefings and checkpoints.', f: { title: 'Title', sub: 'Place', time: 'Time', tag: 'Grid / coordinates' }, bars: 'off', dim: 62 },
         { k: 'narration', n: 'Narration', d: 'Typed read-aloud text over a dark lower third.', f: { text: 'Narration text', sub: 'Place', time: 'Time' }, bars: 'off', dim: 10 },
-        { k: 'titledrop', n: 'Title drop', d: 'Huge fitted title that fades, then place and time settle in the corner.', f: { title: 'Title', sub: 'Place', time: 'Time' }, bars: 'off', dim: 50 },
+        { k: 'titledrop', n: 'Title drop', d: 'Huge fitted title pops on, cuts, then place and time pop up in the same space.', f: { title: 'Title', sub: 'Place', time: 'Time' }, bars: 'off', dim: 50 },
         { k: 'objective', n: 'Objective', d: 'New or updated objective with a short list of lines.', f: { tag: 'Heading (OBJECTIVE UPDATED)', title: 'Objective', text: 'Lines (one per line)', sub: 'Place or note' }, bars: 'off', dim: 30 },
         { k: 'timeskip', n: 'Time skip', d: 'A centred line between two rules, like "Three hours later".', f: { title: 'Line', sub: 'Small line under it' }, bars: 'off', dim: 72 },
         { k: 'comms', n: 'Radio / comms', d: 'A speaker panel with a live signal and typed message.', f: { title: 'Speaker / callsign', sub: 'Channel', time: 'Time', text: 'Message' }, bars: 'off', dim: 20 },
@@ -4086,14 +4086,14 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     /* Title drop: break the title into 1 to 4 lines and pick the break that makes the letters biggest while the block still fills the screen. */
     function fitBlock(stage, host, title) {
         var W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
-        var words = String(title).toUpperCase().split(/\s+/).filter(Boolean); if (!words.length) return;
+        var fixed = Array.isArray(title), words = (fixed ? title.map(function (x) { return String(x).toUpperCase(); }) : String(title).toUpperCase().split(/\s+/).filter(Boolean)); if (!words.length) return;
         var meas = document.createElement('div'); meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:900 100px Impact,"Arial Black",sans-serif;letter-spacing:.04em;left:0;top:0'; stage.appendChild(meas);
         var wOf = function (t) { meas.textContent = t; return meas.getBoundingClientRect().width || 1; };
         var best = null, n, i, j;
         var splits = function (k) { // all ways to cut words into k consecutive lines (k<=4)
             var out = []; (function rec(start, left, acc) { if (left === 1) { out.push(acc.concat([words.slice(start).join(' ')])); return; } for (var e = start + 1; e <= words.length - left + 1; e++) rec(e, left - 1, acc.concat([words.slice(start, e).join(' ')])); })(0, k, []); return out;
         };
-        for (n = 1; n <= Math.min(4, words.length); n++) {
+        for (n = fixed ? words.length : 1; n <= (fixed ? words.length : Math.min(4, words.length)); n++) {
             splits(n).forEach(function (ls) {
                 var mx = 0; ls.forEach(function (l) { mx = Math.max(mx, wOf(l)); });
                 var s = Math.min(100 * W * .94 / mx, H * .92 / (n * .98));
@@ -4102,6 +4102,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         }
         stage.removeChild(meas);
         host.innerHTML = best.ls.map(function (l) { return '<div style="font-size:' + best.s + 'px;line-height:.98">' + esc(l) + '</div>'; }).join('');
+    }
+
+    function tdFit(stage, c) {
+        fitBlock(stage, stage.querySelector('.big.t1'), c.title);
+        var l = [c.sub, c.time].filter(Boolean); if (l.length) fitBlock(stage, stage.querySelector('.big.t2'), l);
     }
 
     /* Draws one card into a container. Returns { stop(), refit() }. */
@@ -4126,8 +4131,8 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
                 h += '<div class="L vig"></div><div class="wrap"><div class="tag">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div><div class="nar"></div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.nar'), c.text, 36, 1100); }; break;
             case 'titledrop':
-                h += '<div class="big"></div><div class="corner"><b>' + esc(c.sub) + '</b><span>' + esc(c.time) + '</span></div>';
-                after = function () { fitBlock(stage, stage.querySelector('.big'), c.title); }; break;
+                h += '<div class="big t1' + (c.sub || c.time ? '' : ' stay') + '"></div><div class="big t2"></div>';
+                after = function () { tdFit(stage, c); }; break;
             case 'objective':
                 h += '<div class="L vig"></div><div class="pan"><div class="tag">' + esc((c.tag || 'OBJECTIVE UPDATED').toUpperCase()) + '</div><div class="ttl">' + esc(c.title) + '</div><ul>' + c.text.split(/\n/).filter(function (x) { return x.trim(); }).map(function (x, i) { return '<li style="animation:tcnfin .7s ' + (2 + i * .6) + 's forwards">' + esc(x) + '</li>'; }).join('') + '</ul><div class="sub">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div></div>'; break;
             case 'timeskip':
@@ -4145,7 +4150,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (bars) h += '<div class="bar t"></div><div class="bar b"></div>';
         h += '<div class="L fadeout"></div>';
         stage.innerHTML = h; container.appendChild(stage);
-        var fits = function () { var e = stage.querySelectorAll('[data-fit]'); for (var i = 0; i < e.length; i++) fitOne(stage, e[i], parseFloat(e[i].getAttribute('data-fit'))); if (st.k === 'titledrop') fitBlock(stage, stage.querySelector('.big'), c.title); };
+        var fits = function () { var e = stage.querySelectorAll('[data-fit]'); for (var i = 0; i < e.length; i++) fitOne(stage, e[i], parseFloat(e[i].getAttribute('data-fit'))); if (st.k === 'titledrop') tdFit(stage, c); };
         fits(); void stage.offsetWidth; stage.classList.add('run');
         if (after) after();
         return {

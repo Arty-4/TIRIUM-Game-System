@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.8.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
       "version": "1.8.0",
       "date": "2026-12-10",
       "items": [
@@ -1465,6 +1472,13 @@
   ],
   "dm": [
     {
+      "version": "1.5.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12-10",
       "items": [
@@ -1705,6 +1719,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.8.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
       "version": "1.8.0",
       "date": "2026-12-10",
       "items": [
@@ -1735,6 +1756,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.5.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
     {
       "version": "1.5.0",
       "date": "2026-12-10",

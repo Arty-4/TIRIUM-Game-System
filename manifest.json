@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.8.1",
+          "date": "2026-12-10",
+          "items": [
+            "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+          ]
+        },
         {
           "version": "1.8.0",
           "date": "2026-12-10",
@@ -1476,7 +1483,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "6fd0ddb87b8ea93302959a0c0c83a118603c79a55394b81b5c86de6b380a94e2",
+        "sha256": "7e13020541ad8e229c70c9f2a53d2c04ac49feadfae6c4d768c7aed2759c6b01",
         "size": 50737152
       },
       "mac": {
@@ -1485,10 +1492,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "b0544b0b1c7c1be6f2c0ec07d7e8f501df48c83b39d4de1d1004ec110f2e7048",
-        "size": 38493740,
-        "version": "1.8.0",
+        "sha256": "b7af6a762ba0d669468c8ca69d06c036ff28884f8ba7e0cd57e8e0945c9cdcb9",
+        "size": 38493794,
+        "version": "1.8.1",
         "changelog": [
+          {
+            "version": "1.8.1",
+            "date": "2026-12-10",
+            "items": [
+              "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+            ]
+          },
           {
             "version": "1.8.0",
             "date": "2026-12-10",
@@ -1523,9 +1537,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.5.1",
+          "date": "2026-12-10",
+          "items": [
+            "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+          ]
+        },
         {
           "version": "1.5.0",
           "date": "2026-12-10",
@@ -1685,15 +1706,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "4842841e3615c37e110a3c934c76cde0befd493c6e32ff11c41be24de821a9e1",
+        "sha256": "dba1c29c3ebe37780dd726f631f055f03fabc98fce6948a859b91f536acc0e9c",
         "size": 35123200
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "ec98a7be60a6a15ad3c5a887393fc769f53fbc9042ef99c446a0899b76a97b8e",
-        "size": 24559473,
-        "version": "1.5.0",
+        "sha256": "820479a047079b36d1a54402d6ba9c890571ae12c436922f00a52b4cd28f7cc6",
+        "size": 24559527,
+        "version": "1.5.1",
         "changelog": [
+          {
+            "version": "1.5.1",
+            "date": "2026-12-10",
+            "items": [
+              "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+            ]
+          },
           {
             "version": "1.5.0",
             "date": "2026-12-10",
