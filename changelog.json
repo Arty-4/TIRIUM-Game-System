@@ -1521,6 +1521,13 @@
   ],
   "dm": [
     {
+      "version": "1.7.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: Export and Import buttons move slideshows (with your uploaded pictures) between computers"
+      ]
+    },
+    {
       "version": "1.6.6",
       "date": "2026-12-10",
       "items": [
@@ -1910,6 +1917,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.7.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: Export and Import buttons move slideshows (with your uploaded pictures) between computers"
+      ]
+    },
     {
       "version": "1.6.6",
       "date": "2026-12-10",

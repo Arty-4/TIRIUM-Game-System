@@ -4323,7 +4323,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const d = deck(), c = cs();
         return '<div class="row" style="margin-bottom:10px;gap:8px"><h2 style="margin:0">Cinematics</h2><span class="muted small">Cards and slideshows that fill your players\' screens.</span><span class="grow"></span>' +
             '<select id="cn-deck" data-cn="deck">' + c.decks.map(x => '<option value="' + x.id + '"' + (x.id === d.id ? ' selected' : '') + '>' + esc(x.name) + ' (' + x.cards.length + ')</option>').join('') + '</select>' +
-            '<button class="btn" data-cnb="newdeck">+ New slideshow</button><button class="btn" data-cnb="rendeck">Rename</button><button class="btn danger" data-cnb="deldeck">Delete</button></div>' +
+            '<button class="btn" data-cnb="newdeck">+ New slideshow</button><button class="btn" data-cnb="rendeck">Rename</button><button class="btn danger" data-cnb="deldeck">Delete</button><span style="width:10px"></span><button class="btn" data-cnb="expdeck" title="Save this slideshow, pictures included, to a file">Export</button><button class="btn" data-cnb="expall" title="Save every slideshow to one file">Export all</button><button class="btn" data-cnb="impdeck" title="Load slideshows from a file made by Export">Import</button><input type="file" id="cn-impfile" accept=".json,application/json" style="display:none"></div>' +
             '<div id="cn-grid" style="display:grid;grid-template-columns:230px minmax(0,1fr) 270px;gap:14px;align-items:start">' +
             '<div class="panel"><h4>Cards</h4><div class="pb"><div id="cn-list"></div><div class="row" style="margin-top:8px"><select id="cn-addst">' + ST().map(s => '<option value="' + s.k + '">' + s.n + '</option>').join('') + '</select><button class="btn pri" data-cnb="add">+ Add</button></div></div></div>' +
             '<div class="panel"><h4>Card</h4><div class="pb" id="cn-edit"></div></div>' +
@@ -4444,6 +4444,27 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         s.innerHTML = '<canvas id="cn-avprev" width="280" height="280" style="width:100%;aspect-ratio:1/1;border:1px solid var(--border-color);background:#0c0f12"></canvas><div class="small">' + (it ? esc(it.name) : 'Pick an image on the left.') + '</div>' + (it && !it.cut ? '<div class="muted small">This picture has its own backdrop, so there is no background to choose.</div>' : '') + bgH + fr + '<div class="row" style="gap:6px;margin-top:4px"><button class="btn pri" data-cnb="avuse"' + (it ? '' : ' disabled') + ' style="flex:1">' + (AV.mode === 'ch' ? 'Use character' : 'Use portrait') + '</button><button class="btn" data-cnb="closeav">Cancel</button></div>';
         if (it) { const my = ++avSeq; avCompose(it, AV.bg, AV.frame, 280).then(cv => { if (my !== avSeq) return; const p = document.getElementById('cn-avprev'); if (p) p.getContext('2d').drawImage(cv, 0, 0); }); }
     }
+
+    /* ---- export / import (move slideshows between computers) ---- */
+    const upIds = c => [c.bg, c.av, c.ch, c.ch2].filter(x => x && x.k === 'up' && x.id).map(x => x.id);
+    async function exportDecks(decks, fname) {
+        const images = {}; for (const dk of decks) for (const c of dk.cards) for (const id of upIds(c)) if (!images[id]) { const u = CN.up[id] || await idbGet('up_' + id); if (u) { CN.up[id] = u; images[id] = u; } }
+        const out = { tirium: 'cinematic-slideshows', v: 1, decks: JSON.parse(JSON.stringify(decks)), images };
+        const b = new Blob([JSON.stringify(out)], { type: 'application/json' }), a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = fname.replace(/[\\/:*?"<>|]+/g, '_') + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 1000);
+        say('Exported ' + decks.length + ' slideshow' + (decks.length === 1 ? '' : 's') + ' with ' + Object.keys(images).length + ' of your own picture' + (Object.keys(images).length === 1 ? '' : 's') + '.');
+    }
+    async function importFile(file) {
+        let j; try { j = JSON.parse(await file.text()); } catch (e) { say('That file could not be read.'); return; }
+        if (!j || j.tirium !== 'cinematic-slideshows' || !Array.isArray(j.decks)) { say('That is not a slideshow export file.'); return; }
+        const map = {}, cx = cs(); let n = 0;
+        for (const id of Object.keys(j.images || {})) { const nid = uid(); map[id] = nid; await idbPut('up_' + nid, j.images[id]); CN.up[nid] = j.images[id]; }
+        for (const dk of j.decks) {
+            const nd = { id: uid(), name: String(dk.name || 'Imported').slice(0, 40), self: !!dk.self, cards: (dk.cards || []).map(c => { const k = JSON.parse(JSON.stringify(c)); k.id = uid(); ['bg', 'av', 'ch', 'ch2'].forEach(f => { if (k[f] && k[f].k === 'up') k[f].id = map[k[f].id] || ''; }); return k; }) };
+            if (!nd.cards.length) continue; if (cx.decks.some(x => x.name === nd.name)) nd.name += ' (imported)'; cx.decks.push(nd); cx.deck = nd.id; cx.idx = 0; n++;
+        }
+        save(); render(); setTimeout(() => say('Imported ' + n + ' slideshow' + (n === 1 ? '' : 's') + '.'), 50);
+    }
     /* ---- events ---- */
     async function readCut(file) { // keeps transparency (PNG), at most 1400 px tall
         const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
@@ -4490,6 +4511,9 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'theme') { card().theme = el.dataset.k; save(); paintEdit(); return; }
         if (a === 'nobg') { card().bg = { k: 'none' }; save(); paintEdit(); return; }
         if (a === 'upbg') { document.getElementById('cn-file').click(); return; }
+        if (a === 'expdeck') { exportDecks([d], 'tirium-slideshow-' + d.name); return; }
+        if (a === 'expall') { exportDecks(cx.decks, 'tirium-slideshows-all'); return; }
+        if (a === 'impdeck') { document.getElementById('cn-impfile').click(); return; }
         if (a === 'newdeck') { const n = { id: uid(), name: 'Scene ' + (cx.decks.length + 1), cards: [newCard('cinematic')] }; cx.decks.push(n); cx.deck = n.id; cx.idx = 0; save(); render(); return; }
         if (a === 'rendeck') { const nm = window.prompt ? window.prompt('Name for this slideshow', d.name) : null; if (nm && nm.trim()) { d.name = nm.trim().slice(0, 40); save(); render(); } return; }
         if (a === 'deldeck') { if (cx.decks.length > 1 && (!window.confirm || window.confirm('Delete the slideshow "' + d.name + '"?'))) { cx.decks = cx.decks.filter(x => x.id !== d.id); cx.deck = cx.decks[0].id; cx.idx = 0; save(); render(); } return; }
@@ -4515,6 +4539,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (t.dataset && t.dataset.cnsel) { CN.sel[t.dataset.cnsel] = t.checked; paintPres(); }
         if (t.id === 'cn-avcat') { AV.cat = Number(t.value); avSide(); }
         if (t.id === 'cn-cat') { CN.cat = Number(t.value); fillPick(); }
+        if (t.id === 'cn-impfile' && t.files && t.files[0]) { await importFile(t.files[0]); t.value = ''; }
         if (t.id === 'cn-chfile2' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch2 = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-chfile' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0], 512); card().av = { id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
