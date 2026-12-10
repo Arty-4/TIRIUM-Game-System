@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.44",
+      "date": "2026-12-09",
+      "items": [
+        "Phone: zoom buttons (\u2212 / +) in the phone's title bar, or Ctrl + scroll, to enlarge text up to 250%; full-screen picture viewer now stays inside the phone screen."
+      ]
+    },
+    {
       "version": "1.7.43",
       "date": "2026-12-09",
       "items": [
