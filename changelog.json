@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.36",
+      "date": "2026-12-09",
+      "items": [
+        "Powering a phone off now goes to the same lock screen, with the unit logo as the wallpaper behind the clock."
+      ]
+    },
+    {
       "version": "1.7.35",
       "date": "2026-12-09",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.35",
+      "version": "1.7.36",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.36",
+          "date": "2026-12-09",
+          "items": [
+            "Powering a phone off now goes to the same lock screen, with the unit logo as the wallpaper behind the clock."
+          ]
+        },
         {
           "version": "1.7.35",
           "date": "2026-12-09",
@@ -1292,7 +1299,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "352c75cb0d8ae23481aa481fe705a98bad3110292ee7abbb167017d4eeac659e",
+        "sha256": "fb9be7633868db39903ca0bc7751fa7ac2df82134928ed05a1c79f28d808bebf",
         "size": 50576896
       },
       "mac": {
@@ -1301,8 +1308,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "add66fc3b3ea7506aa8b4d693ef488e6f5d6e2a1a34d82f039f44ce03f86fb26",
-        "size": 33068014
+        "sha256": "4562f8e50adb2dfff0d4a8c72739fd53a3a2e5b3c19236069e122a18de163088",
+        "size": 33068045
       }
     },
     "dm": {
