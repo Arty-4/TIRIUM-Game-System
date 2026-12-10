@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.44",
+      "version": "1.7.45",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.45",
+          "date": "2026-12-09",
+          "items": [
+            "Phone: the \u2212 / + buttons (or Ctrl + scroll) now enlarge the whole phone, case included, up to the size of your window."
+          ]
+        },
         {
           "version": "1.7.44",
           "date": "2026-12-09",
@@ -1356,8 +1363,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e3b8ee45d5b7dcae4ff541027940e534e30724f5ec64fc8fc5a33afe5b94f5d6",
-        "size": 50587648
+        "sha256": "a187c3c2c9ecace4abaa495c7b3b2fd5bea8a22f81040eb2cd06a74556c0cd07",
+        "size": 50588160
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1365,8 +1372,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "67b8709a0fa666662013afd8600615277c6b791938cf99f7cbad3d5732de0219",
-        "size": 33070711
+        "sha256": "ceadcfb61786729568edeb152d460eaa0ab9a5b301b65ae770f2271576157826",
+        "size": 33070892
       }
     },
     "dm": {
