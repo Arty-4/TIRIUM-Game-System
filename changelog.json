@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.51",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: button box only appears with the buttons, thinner row, and the 'on you' total sits below it."
+      ]
+    },
+    {
       "version": "1.7.50",
       "date": "2026-12-09",
       "items": [

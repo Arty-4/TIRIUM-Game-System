@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.50",
+      "version": "1.7.51",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.51",
+          "date": "2026-12-09",
+          "items": [
+            "Wallet: button box only appears with the buttons, thinner row, and the 'on you' total sits below it."
+          ]
+        },
         {
           "version": "1.7.50",
           "date": "2026-12-09",
@@ -1398,8 +1405,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "488b8ddc16906e89c95601372208430a5daa45c2f515eb072b1c92edf10f6d57",
-        "size": 50595328
+        "sha256": "32141cd3acb134268542e22857c5ef0d53a27ce570fa36bebbbd263c6e46761d",
+        "size": 50594816
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1407,8 +1414,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7323bc642a539a109185ad99cef240cd55d82c2d26a770c634bffcd8030d815b",
-        "size": 33073298
+        "sha256": "cc6d1dbbd14d30cf3a3c8aa9c3e777e0b71134f1649aada1c907bfcb973197b4",
+        "size": 33073280
       }
     },
     "dm": {
