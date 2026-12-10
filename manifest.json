@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.57",
+      "version": "1.7.58",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.58",
+          "date": "2026-12-10",
+          "items": [
+            "Native Mac app (no Chrome needed).",
+            "Message 'Read' receipts now show the character's in-game time instead of the real-world clock."
+          ]
+        },
         {
           "version": "1.7.57",
           "date": "2026-12-10",
@@ -1447,8 +1455,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "9abc3683b3405f771b2e8c8329d58e74e510d3c1610dd27231fcf131961c1b9e",
-        "size": 50708480
+        "sha256": "cca907472390f3d64c542124a941eec6ff34cff830cc4c7c9b297f1c70fceee5",
+        "size": 50708992
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1456,15 +1464,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6031945af24fd4cf7c8133c3d74422571c68278f81b726607f30ebbc29ceb161",
-        "size": 33108162
+        "sha256": "a01b86a8243af26f379c1b90b384bd660459c0cbb7a3aa19e272355dc2d0cf01",
+        "size": 38477262
       }
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.4.1",
+          "date": "2026-12-10",
+          "items": [
+            "Native Mac app (no Chrome needed)."
+          ]
+        },
         {
           "version": "1.4.0",
           "date": "2026-12-09",
@@ -1615,8 +1630,8 @@
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "08c09f2fb4fefe1bdf0eca2aa7f1d3850fb46afddf40c12ec5ba8d597618f174",
-        "size": 16878693
+        "sha256": "b4dc3296f962dd26fbd08fb6ba7cb81beccf6564f0e39dee88775f1f5cd2c836",
+        "size": 22247694
       }
     },
     "launcher": {
