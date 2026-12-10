@@ -1521,6 +1521,13 @@
   ],
   "dm": [
     {
+      "version": "1.7.2",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: choosing a radio portrait from the operator library now opens the crop window too"
+      ]
+    },
+    {
       "version": "1.7.1",
       "date": "2026-12-10",
       "items": [
@@ -1924,6 +1931,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.7.2",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: choosing a radio portrait from the operator library now opens the crop window too"
+      ]
+    },
     {
       "version": "1.7.1",
       "date": "2026-12-10",

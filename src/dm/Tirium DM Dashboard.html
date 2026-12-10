@@ -4541,7 +4541,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'avgroup') { AV.group = el.dataset.k; avBar(); avGrid(); return; }
         if (a === 'avbg') { AV.bg = el.dataset.id || ''; avSide(); return; }
         if (a === 'avframe') { AV.frame = el.dataset.k; avSide(); return; }
-        if (a === 'avuse') { if (!AV.sel) return; if (AV.mode === 'ch') { card()[AV.slot || 'ch'] = { k: 'lib', id: AV.sel.id }; save(); closeAv(); paintEdit(); return; } const c = card(), id = uid(); const cv = await avCompose(AV.sel, AV.bg, AV.frame, 512); const out = cv.toDataURL('image/jpeg', 0.9); await idbPut('up_' + id, out); CN.up[id] = out; c.av = { id }; save(); closeAv(); paintEdit(); return; }
+        if (a === 'avuse') { if (!AV.sel) return; if (AV.mode === 'ch') { card()[AV.slot || 'ch'] = { k: 'lib', id: AV.sel.id }; save(); closeAv(); paintEdit(); return; } const c = card(), id = uid(); const cv = await avCompose(AV.sel, AV.bg, AV.frame, 1024); const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92)); let out; try { out = await cropSquare(blob, 512); } catch (er) { return; } await idbPut('up_' + id, out); CN.up[id] = out; c.av = { id }; save(); closeAv(); paintEdit(); return; }
         if (a === 'upav') { document.getElementById('cn-avfile').click(); return; }
         if (a === 'noav') { card().av = null; save(); paintEdit(); return; }
         if (a === 'theme') { card().theme = el.dataset.k; save(); paintEdit(); return; }
