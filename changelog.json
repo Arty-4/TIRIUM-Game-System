@@ -1486,6 +1486,13 @@
   ],
   "dm": [
     {
+      "version": "1.6.1",
+      "date": "2026-12-10",
+      "items": [
+        "Radio/comms cards can use the Operator Library (pictures with backgrounds, like character creation) or an uploaded picture for the speaker"
+      ]
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12-10",
       "items": [
@@ -1798,6 +1805,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.6.1",
+      "date": "2026-12-10",
+      "items": [
+        "Radio/comms cards can use the Operator Library (pictures with backgrounds, like character creation) or an uploaded picture for the speaker"
+      ]
+    },
     {
       "version": "1.6.0",
       "date": "2026-12-10",

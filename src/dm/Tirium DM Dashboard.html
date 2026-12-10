@@ -4302,7 +4302,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="muted small" style="margin-bottom:4px">Style</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:6px">' + ST().map(s => '<button class="btn' + (s.k === c.style ? ' pri' : '') + '" data-cnb="style" data-k="' + s.k + '" style="justify-content:flex-start;text-transform:none">' + s.n + '</button>').join('') + '</div>' +
             '<div class="muted small" style="margin-bottom:10px">' + esc(st.d) + '</div>' +
             Object.keys(f).map(k => inp(k, f[k], k === 'text' ? 3 : 0)).join('') +
-            (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="upav">Choose portrait</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + ((c.theme || 'teal') === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
+            (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="avlib">Operator library</button><button class="btn" data-cnb="upav">Upload your own</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + ((c.theme || 'teal') === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
             '<div class="muted small" style="margin-bottom:4px">Move players when this card shows (optional)</div><div class="row" style="gap:10px;margin-bottom:10px;align-items:end"><label style="flex:1"><div class="muted small">Place name (as saved in their Locations tab)</div><input data-cnf="tpn" value="' + esc(c.tpn || '') + '" placeholder="e.g. Safehouse" style="width:100%"></label><label style="flex:1"><div class="muted small">Or map coordinates: latitude, longitude</div><input data-cnf="tpc" value="' + esc(c.tpc || '') + '" placeholder="e.g. 30.2672, -97.7431" style="width:100%"></label></div>' +
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
             '<div class="row" style="gap:12px;align-items:end">' +
@@ -4347,6 +4347,56 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); const out = cv.toDataURL('image/jpeg', 0.82), id = uid();
         await idbPut('up_' + id, out); CN.up[id] = out; return id;
     }
+
+    /* ---- speaker portrait from the Operator Library (same pictures and backgrounds as the sheet's character creation) ---- */
+    const AV = { sel: null, bg: '', frame: 'full', folder: 'Arknights', group: '', q: '', cat: -1, imgs: {} };
+    const avItems = () => Array.isArray(window.__PORT_LIB) ? window.__PORT_LIB : [];
+    const avLoad = src => new Promise(res => { if (!src) return res(null); if (AV.imgs[src]) return res(AV.imgs[src]); const im = new Image(); im.onload = () => { AV.imgs[src] = im; res(im); }; im.onerror = () => res(null); im.src = src; });
+    async function avCompose(item, bgId, frame, S) {
+        const W = S, H = S, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+        x.fillStyle = '#0c0f12'; x.fillRect(0, 0, W, H);
+        const bgi = bgId && window.CINE_LIB ? CINE_LIB.items.find(b => b.id === bgId) : null;
+        if (item.cut && bgi) { const b = await avLoad(bgi.t); if (b) { const s = Math.max(W / b.width, H / b.height); x.drawImage(b, (W - b.width * s) / 2, (H - b.height * s) / 2, b.width * s, b.height * s); x.fillStyle = 'rgba(8,11,14,.22)'; x.fillRect(0, 0, W, H); } }
+        const im = await avLoad(item.src); if (!im) return c;
+        if (item.cut) {
+            let s, dx, dy;
+            if (frame === 'bust') { s = Math.max((H * 0.98) / (im.height * 0.5), W * 0.7 / im.width); dx = (W - im.width * s) / 2; dy = H * 0.02; }
+            else { s = Math.min(W * 0.96 / im.width, H * 0.97 / im.height); dx = (W - im.width * s) / 2; dy = H - im.height * s - H * 0.015; }
+            x.drawImage(im, dx, dy, im.width * s, im.height * s);
+        } else if (frame === 'bust') { const s = Math.max(W / im.width, H / im.height); x.drawImage(im, (W - im.width * s) / 2, 0, im.width * s, im.height * s); }
+        else { const s = Math.min(W / im.width, H / im.height); x.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); }
+        return c;
+    }
+    function closeAv() { const o = document.getElementById('cn-av'); if (o) o.remove(); }
+    function openAv() {
+        closeAv(); if (!avItems().length) { say('The operator library is not available.'); return; }
+        const c = card(); AV.sel = null; AV.bg = ''; AV.frame = 'full'; AV.q = ''; AV.cat = -1; AV.group = ''; AV.folder = 'Arknights';
+        const o = document.createElement('div'); o.id = 'cn-av'; o.style.cssText = 'position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px';
+        o.innerHTML = '<div style="background:#12161a;border:1px solid var(--border-color);width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column"><div class="row" style="padding:10px 12px;border-bottom:1px solid var(--border-color);gap:8px"><b style="letter-spacing:.1em">OPERATOR LIBRARY</b><input id="cn-avq" placeholder="Search" style="width:150px"><span class="grow"></span><button class="btn" data-cnb="closeav">Close</button></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:12px;overflow:hidden;min-height:0"><div style="min-width:0;display:flex;flex-direction:column;min-height:0"><div id="cn-avbar" class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"></div><div id="cn-avgrid" style="overflow:auto;max-height:62vh;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px"></div></div><div id="cn-avside" style="display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:70vh"></div></div></div>';
+        document.body.appendChild(o); avBar(); avGrid(); avSide();
+    }
+    function avBar() {
+        const el = document.getElementById('cn-avbar'); if (!el) return; const chip = (a, k, l, on) => '<button class="btn sm' + (on ? ' pri' : '') + '" data-cnb="' + a + '" data-k="' + esc(k) + '">' + esc(l) + '</button>';
+        const groups = [...new Set(avItems().filter(i => i.folder === AV.folder).map(i => i.group))];
+        el.innerHTML = ['Arknights', 'Misc'].map(f => chip('avfolder', f, f, AV.folder === f)).join('') + '<span style="width:8px"></span>' + chip('avgroup', '', 'All', !AV.group) + groups.map(g => chip('avgroup', g, g, AV.group === g)).join('');
+    }
+    function avGrid() {
+        const g = document.getElementById('cn-avgrid'); if (!g) return; const q = AV.q.toLowerCase();
+        const it = avItems().filter(i => i.folder === AV.folder && (!AV.group || i.group === AV.group) && (!q || i.name.toLowerCase().indexOf(q) >= 0));
+        g.innerHTML = it.length ? it.map(i => '<button data-cnb="avpick" data-id="' + i.id + '" title="' + esc(i.name) + '" style="border:2px solid ' + (AV.sel && AV.sel.id === i.id ? '#10b981' : '#2e3740') + ';background:#0c0f12;padding:0;overflow:hidden;cursor:pointer;text-align:left"><div style="aspect-ratio:1/1;background:#0c0f12 url(' + i.src + ') ' + (i.cut ? 'center bottom/contain' : 'center/cover') + ' no-repeat"></div><div class="small" style="padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(i.name) + '</div></button>').join('') : '<div class="muted">No images match.</div>';
+    }
+    let avSeq = 0;
+    function avSide() {
+        const s = document.getElementById('cn-avside'); if (!s) return; const it = AV.sel, L = window.CINE_LIB;
+        let bgH = '';
+        if (it && it.cut && L) {
+            const list = L.items.filter(b => AV.cat < 0 || b.c.indexOf(AV.cat) >= 0);
+            bgH = '<div class="muted small">Background</div><select id="cn-avcat"><option value="-1">All locations</option>' + L.cats.map((c, i) => '<option value="' + i + '"' + (AV.cat === i ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px;max-height:150px;overflow:auto"><button data-cnb="avbg" data-id="" style="height:42px;background:#0c0f12;color:#94a3b8;border:2px solid ' + (!AV.bg ? '#10b981' : '#2e3740') + ';cursor:pointer">None</button>' + list.map(b => '<button data-cnb="avbg" data-id="' + b.id + '" title="' + esc(b.n) + '" style="height:42px;background:#0c0f12 url(' + b.t + ') center/cover;border:2px solid ' + (AV.bg === b.id ? '#10b981' : '#2e3740') + ';cursor:pointer"></button>').join('') + '</div>';
+        }
+        const fr = it ? '<div class="muted small">Framing</div><div class="row" style="gap:6px"><button class="btn sm' + (AV.frame === 'full' ? ' pri' : '') + '" data-cnb="avframe" data-k="full">' + (it.cut ? 'Full body' : 'Whole picture') + '</button><button class="btn sm' + (AV.frame === 'bust' ? ' pri' : '') + '" data-cnb="avframe" data-k="bust">' + (it.cut ? 'Close-up' : 'Top crop') + '</button></div>' : '';
+        s.innerHTML = '<canvas id="cn-avprev" width="280" height="280" style="width:100%;aspect-ratio:1/1;border:1px solid var(--border-color);background:#0c0f12"></canvas><div class="small">' + (it ? esc(it.name) : 'Pick an image on the left.') + '</div>' + (it && !it.cut ? '<div class="muted small">This picture has its own backdrop, so there is no background to choose.</div>' : '') + bgH + fr + '<div class="row" style="gap:6px;margin-top:4px"><button class="btn pri" data-cnb="avuse"' + (it ? '' : ' disabled') + ' style="flex:1">Use portrait</button><button class="btn" data-cnb="closeav">Cancel</button></div>';
+        if (it) { const my = ++avSeq; avCompose(it, AV.bg, AV.frame, 280).then(cv => { if (my !== avSeq) return; const p = document.getElementById('cn-avprev'); if (p) p.getContext('2d').drawImage(cv, 0, 0); }); }
+    }
     /* ---- events ---- */
     const dirty = () => { save(); paintList(); clearTimeout(CN.tm); CN.tm = setTimeout(replay, 450); };
     document.addEventListener('click', async e => {
@@ -4365,6 +4415,14 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'pickbg') { openPick(); return; }
         if (a === 'closepick') { closePick(); return; }
         if (a === 'usebg') { const c = card(); c.bg = { k: 'lib', id: el.dataset.id }; save(); closePick(); paintEdit(); paintList(); return; }
+        if (a === 'avlib') { openAv(); return; }
+        if (a === 'closeav') { closeAv(); return; }
+        if (a === 'avpick') { AV.sel = (window.__PORT_LIB || []).find(i => i.id === el.dataset.id) || null; if (AV.sel) AV.frame = AV.sel.cut ? 'full' : 'bust'; avGrid(); avSide(); return; }
+        if (a === 'avfolder') { AV.folder = el.dataset.k; AV.group = ''; avBar(); avGrid(); return; }
+        if (a === 'avgroup') { AV.group = el.dataset.k; avBar(); avGrid(); return; }
+        if (a === 'avbg') { AV.bg = el.dataset.id || ''; avSide(); return; }
+        if (a === 'avframe') { AV.frame = el.dataset.k; avSide(); return; }
+        if (a === 'avuse') { if (!AV.sel) return; const c = card(), id = uid(); const cv = await avCompose(AV.sel, AV.bg, AV.frame, 512); const out = cv.toDataURL('image/jpeg', 0.9); await idbPut('up_' + id, out); CN.up[id] = out; c.av = { id }; save(); closeAv(); paintEdit(); return; }
         if (a === 'upav') { document.getElementById('cn-avfile').click(); return; }
         if (a === 'noav') { card().av = null; save(); paintEdit(); return; }
         if (a === 'theme') { card().theme = el.dataset.k; save(); paintEdit(); return; }
@@ -4386,12 +4444,14 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const t = e.target; if (!t || !t.dataset) return;
         if (t.dataset.cnf) { const c = card(); c[t.dataset.cnf] = t.type === 'number' || t.type === 'range' ? Number(t.value) : t.value; if (t.dataset.cnf === 'dim') { const lab = t.parentNode.querySelector('.muted'); if (lab) lab.textContent = 'Darken picture (' + t.value + '%)'; } dirty(); }
         if (t.id === 'cn-q') { CN.q = t.value; fillPick(); }
+        if (t.id === 'cn-avq') { AV.q = t.value; avGrid(); }
     });
     document.addEventListener('change', async e => {
         const t = e.target; if (!t) return;
         if (t.dataset && t.dataset.cnf) { const c = card(); c[t.dataset.cnf] = t.type === 'number' ? Number(t.value) : t.value; dirty(); }
         if (t.dataset && t.dataset.cn === 'deck') { cs().deck = t.value; cs().idx = 0; save(); render(); }
         if (t.dataset && t.dataset.cnsel) { CN.sel[t.dataset.cnsel] = t.checked; paintPres(); }
+        if (t.id === 'cn-avcat') { AV.cat = Number(t.value); avSide(); }
         if (t.id === 'cn-cat') { CN.cat = Number(t.value); fillPick(); }
         if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0], 512); card().av = { id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-file' && t.files && t.files[0]) { try { const id = await readUpload(t.files[0]); card().bg = { k: 'up', id }; save(); paintEdit(); paintList(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
