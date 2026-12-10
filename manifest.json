@@ -1464,8 +1464,19 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a01b86a8243af26f379c1b90b384bd660459c0cbb7a3aa19e272355dc2d0cf01",
-        "size": 38477262
+        "sha256": "6b3f056fad745b196b5a4f2b85b5c370bf9952f00290e8179a6ab87465c97b4c",
+        "size": 38481451,
+        "version": "1.7.59",
+        "changelog": [
+          {
+            "version": "1.7.59",
+            "date": "2026-12-10",
+            "items": [
+              "Fix: home stat cards (Evasion/Move/Strength/Dexterity) no longer crush or hide the Base SP number when the window is small.",
+              "The window remembers its size and no longer opens wider than your screen."
+            ]
+          }
+        ]
       }
     },
     "dm": {
@@ -1630,8 +1641,18 @@
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "b4dc3296f962dd26fbd08fb6ba7cb81beccf6564f0e39dee88775f1f5cd2c836",
-        "size": 22247694
+        "sha256": "9c7186b5708a06ed85203279a06dd34ec6f49ecf173291b0415bd26bcce82b75",
+        "size": 22251931,
+        "version": "1.4.2",
+        "changelog": [
+          {
+            "version": "1.4.2",
+            "date": "2026-12-10",
+            "items": [
+              "The window remembers its size and no longer opens wider than your screen."
+            ]
+          }
+        ]
       }
     },
     "launcher": {
@@ -1731,8 +1752,18 @@
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "a1d7693bc24cfe397ef51ff8cbdac2c2ef042362047bf7b328d0803fb1577add",
-        "size": 21497183
+        "sha256": "7b9b86781a9dabb880579935ae988b1ed845c1e3123b861575bc0ebe4043fa61",
+        "size": 16432557,
+        "version": "1.2.2",
+        "changelog": [
+          {
+            "version": "1.2.2",
+            "date": "2026-12-10",
+            "items": [
+              "Mac and Windows can now update independently."
+            ]
+          }
+        ]
       }
     }
   }

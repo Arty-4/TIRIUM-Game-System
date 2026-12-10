@@ -14,6 +14,8 @@ ap = argparse.ArgumentParser(); ap.add_argument('src')
 ap.add_argument('--sheet-version', default=None); ap.add_argument('--dm-version', default=None); ap.add_argument('--launcher-version', default=None)  # omitted = keep the version already in manifest.json
 ap.add_argument('--sheet-notes', default='Tirium character sheet.'); ap.add_argument('--dm-notes', default='GM command dashboard.'); ap.add_argument('--launcher-notes', default='TIRIUM launcher.')
 for k in ('sheet','dm','launcher'): ap.add_argument('--%s-log' % k, action='append', default=[], help='one changelog line (repeat the flag for more lines)')
+for k in ('sheet','dm','launcher'):  # Mac-only releases: own version + changelog, so Mac and Windows update independently
+    ap.add_argument('--mac-%s-version' % k, default=None); ap.add_argument('--mac-%s-log' % k, action='append', default=[])
 a = ap.parse_args()
 _old = json.load(open('manifest.json')) if os.path.exists('manifest.json') else {'apps': {}}
 for _k in ('sheet', 'dm', 'launcher'):
@@ -27,6 +29,13 @@ for k, ver in (('sheet', a.sheet_version), ('dm', a.dm_version), ('launcher', a.
         CL[k] = [e for e in CL.get(k, []) if e['version'] != ver]
         CL[k].insert(0, {'version': ver, 'date': datetime.date.today().isoformat(), 'items': items})
         CL[k].sort(key=lambda e: [int(x) for x in e['version'].split('.')], reverse=True)
+for k in ('sheet', 'dm', 'launcher'):
+    ver, items = getattr(a, 'mac_%s_version' % k), getattr(a, 'mac_%s_log' % k)
+    if ver and items:
+        key = k + '-mac'
+        CL[key] = [e for e in CL.get(key, []) if e['version'] != ver]
+        CL[key].insert(0, {'version': ver, 'date': datetime.date.today().isoformat(), 'items': items})
+        CL[key].sort(key=lambda e: [int(x) for x in e['version'].split('.')], reverse=True)
 json.dump(CL, open('changelog.json', 'w'), indent=2)
 APPS = {
  'sheet': ('Tirium Character Sheet', a.sheet_version, a.sheet_notes, 'TIRIUM Character Sheet.exe', 'TIRIUM Character Sheet-Mac.zip'),
@@ -54,5 +63,9 @@ for k, (nm, ver, notes, w, m) in APPS.items():
     elif k in old['apps'] and 'windows' in old['apps'][k]: e['windows'] = old['apps'][k]['windows']
     if os.path.exists(ms): e['mac'] = put(ms, 'mac', m)
     elif k in old['apps'] and 'mac' in old['apps'][k]: e['mac'] = old['apps'][k]['mac']
+    if 'mac' in e:
+        mv = getattr(a, 'mac_%s_version' % k) or (old['apps'].get(k, {}).get('mac', {}) or {}).get('version')
+        if mv:
+            e['mac']['version'] = mv; e['mac']['changelog'] = CL.get(k + '-mac', [])
     man['apps'][k] = e
 json.dump(man, open('manifest.json', 'w'), indent=2); print(json.dumps(man, indent=2))

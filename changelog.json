@@ -1674,5 +1674,33 @@
         "Setting to minimize or close the launcher after launching an app"
       ]
     }
+  ],
+  "sheet-mac": [
+    {
+      "version": "1.7.59",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: home stat cards (Evasion/Move/Strength/Dexterity) no longer crush or hide the Base SP number when the window is small.",
+        "The window remembers its size and no longer opens wider than your screen."
+      ]
+    }
+  ],
+  "dm-mac": [
+    {
+      "version": "1.4.2",
+      "date": "2026-12-10",
+      "items": [
+        "The window remembers its size and no longer opens wider than your screen."
+      ]
+    }
+  ],
+  "launcher-mac": [
+    {
+      "version": "1.2.2",
+      "date": "2026-12-10",
+      "items": [
+        "Mac and Windows can now update independently."
+      ]
+    }
   ]
 }

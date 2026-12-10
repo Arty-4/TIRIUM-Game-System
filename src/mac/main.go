@@ -291,7 +291,25 @@ func run(c appCfg, started *bool) (err error) {
 	trace("window created")
 	defer w.Destroy()
 	w.SetTitle(c.title)
-	w.SetSize(1500, 950, webview.HintNone)
+	ww, wh := 1500, 950
+	if bs, e := os.ReadFile(filepath.Join(supportDir(c.dataName), "window.json")); e == nil {
+		var sz struct{ W, H float64 }
+		if json.Unmarshal(bs, &sz) == nil && sz.W >= 600 && sz.H >= 400 && sz.W < 8000 && sz.H < 6000 {
+			ww, wh = int(sz.W), int(sz.H)
+		}
+	}
+	w.SetSize(ww, wh, webview.HintNone)
+	w.Bind("__saveSize", func(sw, sh float64) {
+		if sw < 600 || sh < 400 {
+			return
+		}
+		bs, _ := json.Marshal(map[string]float64{"W": sw, "H": sh})
+		_ = os.MkdirAll(supportDir(c.dataName), 0755)
+		_ = os.WriteFile(filepath.Join(supportDir(c.dataName), "window.json"), bs, 0644)
+	})
+	w.Bind("__fitSize", func(sw, sh float64) {
+		w.Dispatch(func() { w.SetSize(int(sw), int(sh), webview.HintNone) })
+	})
 	w.Bind("__setTitle", func(t string) {
 		if strings.TrimSpace(t) != "" {
 			w.Dispatch(func() { w.SetTitle(t) }) // window changes must happen on the main thread
@@ -417,6 +435,12 @@ func run(c appCfg, started *bool) (err error) {
 	dj, _ := json.Marshal(dir)
 	mine := `function(k){return typeof k==='string'&&k.toLowerCase().indexOf(` + strconv.Quote(c.keyPrefix) + `)===0;}`
 	w.Init(titleJS)
+	w.Init(`(function(){try{
+var t=null;
+var fit=function(){try{var sw=screen.availWidth,sh=screen.availHeight;if(sw>0&&sh>0&&(window.innerWidth>sw||window.innerHeight>sh)){window.__fitSize(Math.min(window.innerWidth,Math.floor(sw*0.96)),Math.min(window.innerHeight,Math.floor(sh*0.9)));return true;}}catch(e){}return false;};
+window.addEventListener('load',function(){setTimeout(fit,300);});
+window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(fit())return;try{window.__saveSize(window.innerWidth,window.innerHeight);}catch(e){}},700);});
+}catch(e){}})();`)
 	w.Init(`(function(){try{
 var D=` + string(disk) + `, ls=window.localStorage;
 var mine=` + mine + `;

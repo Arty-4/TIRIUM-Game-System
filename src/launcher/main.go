@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.2.1"
+const launcherVersion = "1.2.2"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -44,6 +44,9 @@ type fileRef struct {
 	Parts  []string `json:"parts"`
 	SHA256 string   `json:"sha256"`
 	Size   int64    `json:"size"`
+	// optional per-platform release info: lets the Mac and Windows builds update independently
+	Version   string    `json:"version"`
+	Changelog []clEntry `json:"changelog"`
 }
 type clEntry struct {
 	Version string   `json:"version"`
@@ -238,6 +241,17 @@ func fetchManifestAt(base string) (*manifest, int, error) {
 	var m manifest
 	if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
 		return nil, 200, fmt.Errorf("manifest.json is not valid.")
+	}
+	for _, a := range m.Apps {
+		if a == nil {
+			continue
+		}
+		if r := ref(a); r != nil && r.Version != "" {
+			a.Version = r.Version
+			if len(r.Changelog) > 0 {
+				a.Changelog = r.Changelog
+			}
+		}
 	}
 	return &m, 200, nil
 }
