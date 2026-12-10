@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.55",
+      "date": "2026-12-09",
+      "items": [
+        "Bonus Point Library: 267 numeric traits; library buttons in wizard, level-up, and skill creator"
+      ]
+    },
+    {
       "version": "1.7.54",
       "date": "2026-12-09",
       "items": [
