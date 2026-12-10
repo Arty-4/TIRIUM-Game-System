@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.61",
+      "version": "1.8.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.8.0",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic cards: the DM can put full-screen title cards on your screen (double-click or Esc to close one)"
+          ]
+        },
         {
           "version": "1.7.61",
           "date": "2026-12-10",
@@ -1469,8 +1476,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "1ed6bda5eab5807ec09689ecca7ae49cf9a1474d9e6c7d5db3ae1346d68e7b95",
-        "size": 50713600
+        "sha256": "6fd0ddb87b8ea93302959a0c0c83a118603c79a55394b81b5c86de6b380a94e2",
+        "size": 50737152
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1478,10 +1485,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6dda354c37fbcbbff0f40bce98934243f224d1f2da88421919c29b60318cfa12",
-        "size": 38486593,
-        "version": "1.7.61",
+        "sha256": "b0544b0b1c7c1be6f2c0ec07d7e8f501df48c83b39d4de1d1004ec110f2e7048",
+        "size": 38493740,
+        "version": "1.8.0",
         "changelog": [
+          {
+            "version": "1.8.0",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic cards: the DM can put full-screen title cards on your screen (double-click or Esc to close one)"
+            ]
+          },
           {
             "version": "1.7.61",
             "date": "2026-12-10",
@@ -1509,9 +1523,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-10",
+          "items": [
+            "New Cinematics view: 10 card styles, picture library with previews, upload your own pictures, slideshows with auto-advance, pick which players see them"
+          ]
+        },
         {
           "version": "1.4.1",
           "date": "2026-12-10",
@@ -1664,15 +1685,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "6ffcddd2dd822afcab60e134054d96f1f3955ea95a0ee7aa928b529be508c0d6",
-        "size": 31950336
+        "sha256": "4842841e3615c37e110a3c934c76cde0befd493c6e32ff11c41be24de821a9e1",
+        "size": 35123200
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "9c7186b5708a06ed85203279a06dd34ec6f49ecf173291b0415bd26bcce82b75",
-        "size": 22251931,
-        "version": "1.4.2",
+        "sha256": "ec98a7be60a6a15ad3c5a887393fc769f53fbc9042ef99c446a0899b76a97b8e",
+        "size": 24559473,
+        "version": "1.5.0",
         "changelog": [
+          {
+            "version": "1.5.0",
+            "date": "2026-12-10",
+            "items": [
+              "New Cinematics view: 10 card styles, picture library with previews, upload your own pictures, slideshows with auto-advance, pick which players see them"
+            ]
+          },
           {
             "version": "1.4.2",
             "date": "2026-12-10",

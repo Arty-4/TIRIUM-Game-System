@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards: the DM can put full-screen title cards on your screen (double-click or Esc to close one)"
+      ]
+    },
+    {
       "version": "1.7.61",
       "date": "2026-12-10",
       "items": [
@@ -1458,6 +1465,13 @@
   ],
   "dm": [
     {
+      "version": "1.5.0",
+      "date": "2026-12-10",
+      "items": [
+        "New Cinematics view: 10 card styles, picture library with previews, upload your own pictures, slideshows with auto-advance, pick which players see them"
+      ]
+    },
+    {
       "version": "1.4.1",
       "date": "2026-12-10",
       "items": [
@@ -1691,6 +1705,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards: the DM can put full-screen title cards on your screen (double-click or Esc to close one)"
+      ]
+    },
+    {
       "version": "1.7.61",
       "date": "2026-12-10",
       "items": [
@@ -1714,6 +1735,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-10",
+      "items": [
+        "New Cinematics view: 10 card styles, picture library with previews, upload your own pictures, slideshows with auto-advance, pick which players see them"
+      ]
+    },
     {
       "version": "1.4.2",
       "date": "2026-12-10",
