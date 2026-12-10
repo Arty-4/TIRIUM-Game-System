@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.52",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: adding or spending cash no longer redraws the window. A spare note slides up from behind the button bar when you add and slides back down behind it when you spend."
+      ]
+    },
+    {
       "version": "1.7.51",
       "date": "2026-12-09",
       "items": [

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.51",
+      "version": "1.7.52",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.52",
+          "date": "2026-12-09",
+          "items": [
+            "Wallet: adding or spending cash no longer redraws the window. A spare note slides up from behind the button bar when you add and slides back down behind it when you spend."
+          ]
+        },
         {
           "version": "1.7.51",
           "date": "2026-12-09",
@@ -1405,8 +1412,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "32141cd3acb134268542e22857c5ef0d53a27ce570fa36bebbbd263c6e46761d",
-        "size": 50594816
+        "sha256": "a66db0968c3d5f42b12791e904084b71f24dff4cda05d40af773e2c059c218ee",
+        "size": 50597888
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1414,8 +1421,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "cc6d1dbbd14d30cf3a3c8aa9c3e777e0b71134f1649aada1c907bfcb973197b4",
-        "size": 33073280
+        "sha256": "5206e12dbc772a48a5bc045cc3e8b1573234bd9198c3e6a7f79daa3ff9122178",
+        "size": 33073315
       }
     },
     "dm": {
