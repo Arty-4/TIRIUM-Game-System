@@ -1313,8 +1313,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0c890ba8312f3266f868e01bf664ada5c9c06ed6bc9f53e78c4529fd6eb2f5b7",
-        "size": 50576896
+        "sha256": "4ccbf553c166b9558bee255734cc15099f79fce8fd23b60b5ad61102fc6ce966",
+        "size": 50577408
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1322,7 +1322,7 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "995381a88242e00f89a2a05fd99d3b5dbb09789ef6b825b07e83800d75123f5e",
+        "sha256": "eb8948d94eae6b05de9a48ad5c1afc96824ce913892fcb544d41329779cde7b0",
         "size": 33068376
       }
     },
