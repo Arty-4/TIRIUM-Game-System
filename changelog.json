@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.7.41",
+      "date": "2026-12-09",
+      "items": [
+        "New live party view support: while your phone is linked to the DM, your sheet reports your health (limbs, injuries, posture, evasion, armor, move) so the DM can see the party live.",
+        "The DM can apply damage to you (random location or a chosen limb) and treat you from the DM Dashboard. Hits run through your own sheet's rules (armor, penetration, injuries, pain), exactly like typing them in VITALS // DMG INPUT, and show up in your event log."
+      ]
+    },
+    {
       "version": "1.7.40",
       "date": "2026-12-09",
       "items": [
@@ -1315,6 +1323,14 @@
     }
   ],
   "dm": [
+    {
+      "version": "1.4.0",
+      "date": "2026-12-09",
+      "items": [
+        "New Party tab: live view of every linked player's health on the body map, with posture, evasion, armor and move. Hit a limb or a random location (single or multi-hit, several players at once), treat injuries, restore HP or do a full medical reset, and see what each sheet reported back.",
+        "Intel tab: four new tools: Spot report (SALUTE), ID / access pass, Cargo manifest and Coded message (Caesar, Atbash or Vigenere, with an optional solution line for you)."
+      ]
+    },
     {
       "version": "1.3.2",
       "date": "2026-12-08",

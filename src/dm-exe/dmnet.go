@@ -24,6 +24,9 @@ type hubPeer struct {
 	Name string `json:"name"`
 	Last int64  `json:"last"`
 	IP   string `json:"ip"`
+	// Latest health snapshot a sheet pushed (live party view) and when it arrived.
+	Status   json.RawMessage `json:"status,omitempty"`
+	StatusTs int64           `json:"statusTs,omitempty"`
 }
 type hubItem struct {
 	Seq  int             `json:"seq"`
@@ -157,6 +160,34 @@ func startHub(name string) error {
 		hub.Lock()
 		hub.seq++
 		hub.inbox = append(hub.inbox, hubReply{Seq: len(hub.inbox) + 1, Cid: cid, Name: nm, Ts: time.Now().UnixMilli(), Body: b})
+		hub.Unlock()
+		w.Write([]byte(`{"ok":true}`))
+	})
+	mux.HandleFunc("/status", func(w http.ResponseWriter, r *http.Request) {
+		cors(w)
+		if r.Method == "OPTIONS" {
+			w.WriteHeader(204)
+			return
+		}
+		cid := strings.TrimSpace(r.URL.Query().Get("cid"))
+		b, _ := io.ReadAll(io.LimitReader(r.Body, 256<<10))
+		if cid == "" || len(cid) > 80 || !json.Valid(b) {
+			w.WriteHeader(400)
+			return
+		}
+		h, _, _ := net.SplitHostPort(r.RemoteAddr)
+		hub.Lock()
+		p := hub.peers[cid]
+		if p == nil {
+			p = &hubPeer{Cid: cid}
+			hub.peers[cid] = p
+		}
+		if n := r.URL.Query().Get("name"); n != "" && len(n) <= 80 {
+			p.Name = n
+		}
+		p.IP = h
+		p.Status = json.RawMessage(b)
+		p.StatusTs = time.Now().UnixMilli()
 		hub.Unlock()
 		w.Write([]byte(`{"ok":true}`))
 	})
