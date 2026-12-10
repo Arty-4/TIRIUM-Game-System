@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.46",
+      "date": "2026-12-09",
+      "items": [
+        "Phone zoom removed. Messages pictures open full screen in the phone and can be zoomed (mouse wheel, + / \u2212 buttons, double-click, pinch) and dragged to pan."
+      ]
+    },
+    {
       "version": "1.7.45",
       "date": "2026-12-09",
       "items": [

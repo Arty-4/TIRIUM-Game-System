@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.45",
+      "version": "1.7.46",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.46",
+          "date": "2026-12-09",
+          "items": [
+            "Phone zoom removed. Messages pictures open full screen in the phone and can be zoomed (mouse wheel, + / \u2212 buttons, double-click, pinch) and dragged to pan."
+          ]
+        },
         {
           "version": "1.7.45",
           "date": "2026-12-09",
@@ -1363,8 +1370,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a187c3c2c9ecace4abaa495c7b3b2fd5bea8a22f81040eb2cd06a74556c0cd07",
-        "size": 50588160
+        "sha256": "bcc117be1627f3aa01666a942d7fbc8941f498b9b33a05055d1784b4f31f9397",
+        "size": 50589696
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1372,8 +1379,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ceadcfb61786729568edeb152d460eaa0ab9a5b301b65ae770f2271576157826",
-        "size": 33070892
+        "sha256": "4a8f6c4333e3422e5df81ba27ca1c3e60e6d0ea35cd8f7b2356880fec9ca5435",
+        "size": 33072152
       }
     },
     "dm": {
