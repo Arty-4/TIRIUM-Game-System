@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.3",
+      "version": "1.9.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.4",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+          ]
+        },
         {
           "version": "1.9.3",
           "date": "2026-12-10",
@@ -1518,8 +1525,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "1cd22e4caa7bb8cfc455a6dbb6ce0fbd57321d7ba3a91e5d675c856866cae160",
-        "size": 50745344
+        "sha256": "fbd41a7167bf694f773d7abf45f307de8702c920ffaf663d60f939f6a0bcf332",
+        "size": 50747392
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1527,10 +1534,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e8e99f1b85a8caeda55d66ef3b1ca04bae9e70b7bb2e4c7b396495cce1d1c256",
-        "size": 38496247,
-        "version": "1.9.3",
+        "sha256": "821bb9753a947a962a7eb8eb4b65748600ff33b5d8c0d3b69bd1f190b9aa3b14",
+        "size": 38496935,
+        "version": "1.9.4",
         "changelog": [
+          {
+            "version": "1.9.4",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+            ]
+          },
           {
             "version": "1.9.3",
             "date": "2026-12-10",
@@ -1607,9 +1621,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.6.4",
+      "version": "1.6.5",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.6.5",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+          ]
+        },
         {
           "version": "1.6.4",
           "date": "2026-12-10",
@@ -1818,15 +1839,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "aefad21cd945a7a9c6b740debecf0bb2725d36a6273e5c6716d3fcbee9107751",
+        "sha256": "9487c994f93bc58f1b82356b56235d27944216d3afd9a485f799186cea5b5878",
         "size": 35147776
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "a65fa51aa8048f0381cffe835a88160c9ff9279b9bb8bd9a1bb224d7c61d75f5",
-        "size": 24565393,
-        "version": "1.6.4",
+        "sha256": "7570c623d25801d94c0b5f1e7d5c7eeb85a062bc2fa59231190110b7b571d285",
+        "size": 24565419,
+        "version": "1.6.5",
         "changelog": [
+          {
+            "version": "1.6.5",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+            ]
+          },
           {
             "version": "1.6.4",
             "date": "2026-12-10",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
       "version": "1.9.3",
       "date": "2026-12-10",
       "items": [
@@ -1507,6 +1514,13 @@
   ],
   "dm": [
     {
+      "version": "1.6.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
       "version": "1.6.4",
       "date": "2026-12-10",
       "items": [
@@ -1796,6 +1810,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
       "version": "1.9.3",
       "date": "2026-12-10",
       "items": [
@@ -1868,6 +1889,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.6.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
     {
       "version": "1.6.4",
       "date": "2026-12-10",
