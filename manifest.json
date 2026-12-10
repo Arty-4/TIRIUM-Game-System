@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.49",
+      "version": "1.7.50",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.50",
+          "date": "2026-12-09",
+          "items": [
+            "Wallet: the cash buttons now appear only when a bill is pulled up (box fades in, then the buttons slide out from it). Switching Cash/Cards no longer redraws the window; the tab highlight just fades. Wallet size is fixed."
+          ]
+        },
         {
           "version": "1.7.49",
           "date": "2026-12-09",
@@ -1391,8 +1398,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0fe808f87cb0db9d83e2cf08029b4bed53e286dfeac95b4c7e02f6f7e03c9d39",
-        "size": 50593792
+        "sha256": "488b8ddc16906e89c95601372208430a5daa45c2f515eb072b1c92edf10f6d57",
+        "size": 50595328
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1400,8 +1407,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3f986959c9d290d8fcf77c2c5f9aef4c9f8a2df48ccfc7f2f34e0138eb267dd8",
-        "size": 33073028
+        "sha256": "7323bc642a539a109185ad99cef240cd55d82c2d26a770c634bffcd8030d815b",
+        "size": 33073298
       }
     },
     "dm": {

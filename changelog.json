@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.50",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: the cash buttons now appear only when a bill is pulled up (box fades in, then the buttons slide out from it). Switching Cash/Cards no longer redraws the window; the tab highlight just fades. Wallet size is fixed."
+      ]
+    },
+    {
       "version": "1.7.49",
       "date": "2026-12-09",
       "items": [
