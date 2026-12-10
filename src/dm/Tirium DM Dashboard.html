@@ -4025,10 +4025,10 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.dialogue .ch.l{left:5%}.tcn.dialogue .ch.r{right:5%}.tcn.dialogue .ch.c{left:50%;margin-left:-0%}.tcn.dialogue .ch.c img{transform:translateX(-50%)}.tcn.dialogue .ch.fl img{transform:scaleX(-1)}.tcn.dialogue .ch.c.fl img{transform:translateX(-50%) scaleX(-1)}' +
     '.tcn.dialogue .ch img{transition:filter .5s ease}.tcn.dialogue .ch.off img{filter:brightness(.42) saturate(.7) drop-shadow(0 0 2.2cqw rgba(0,0,0,.55))}' +
     '.tcn.dialogue.run .ch{animation:tcnchin .7s .25s ease forwards}@keyframes tcnchin{from{opacity:0;margin-bottom:-2.4cqw}to{opacity:1;margin-bottom:0}}' +
-    '.tcn.dialogue .box{position:absolute;bottom:5%;z-index:6;background:rgba(8,12,15,.86);border:1px solid #31404a;border-top:.3cqw solid var(--tac);padding:2.6cqw 2.4cqw 1.8cqw;min-height:13cqw;opacity:0}.tcn.dialogue.run .box{animation:tcnfin .5s .45s forwards}' +
-    '.tcn.dialogue .nm{position:absolute;top:-1.9cqw;background:var(--tac);color:#14110a;font-weight:800;font-size:1.7cqw;letter-spacing:.16em;text-transform:uppercase;padding:.5cqw 1.6cqw}' +
-    '.tcn.dialogue .rl{position:absolute;top:-1.5cqw;font-size:1.1cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--tac2);text-shadow:0 1px 6px #000}' +
-    '.tcn.dialogue .tx{font-family:Georgia,serif;font-size:2.25cqw;line-height:1.55;color:#f1ece0;min-height:3.1em}' +
+    '.tcn.dialogue .dbox{position:absolute;bottom:5%;z-index:6;background:rgba(8,12,15,.86);border:1px solid #31404a;border-top:.3cqw solid var(--tac);padding:2.6cqw 2.4cqw 1.8cqw;min-height:13cqw;opacity:0}.tcn.dialogue.run .dbox{animation:tcnfin .5s .45s forwards}' +
+    '.tcn.dialogue .dnm{position:absolute;top:-1.9cqw;background:var(--tac);color:#14110a;font-weight:800;font-size:1.7cqw;letter-spacing:.16em;text-transform:uppercase;padding:.5cqw 1.6cqw}' +
+    '.tcn.dialogue .drl{position:absolute;top:-1.5cqw;font-size:1.1cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--tac2);text-shadow:0 1px 6px #000}' +
+    '.tcn.dialogue .dtx{font-family:Georgia,serif;font-size:2.25cqw;line-height:1.55;color:#f1ece0;min-height:3.1em}' +
     /* objective */
     '.tcn.objective .vig{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%)}' +
     '.tcn.objective .pan{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:56%;border-left:.4cqw solid var(--tac);padding:.4cqw 0 .4cqw 2.4cqw;z-index:6}' +
@@ -4171,8 +4171,8 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
                 if (two) { sd = sd === 'r' ? 'r' : 'l'; bx = 'left:9%;right:9%'; nmSide = spk === 2 ? 'right:1.6cqw' : 'left:1.6cqw'; }
                 else { bx = sd === 'l' ? 'left:31%;right:6%' : sd === 'r' ? 'left:6%;right:31%' : 'left:9%;right:9%'; nmSide = 'left:1.6cqw'; }
                 var one = function (src, side, fl, on) { return src ? '<div class="ch ' + side + (fl ? ' fl' : '') + (two && !on ? ' off' : '') + '"><img src="' + src.replace(/"/g, '%22') + '" alt=""></div>' : ''; };
-                h += '<div class="L vig"></div>' + one(chs, sd, card.flip, spk === 1) + (two ? one(chs2, sd === 'l' ? 'r' : 'l', card.flip2, spk === 2) : '') + '<div class="box" style="' + bx + '">' + (c.title ? '<div class="nm" style="' + nmSide + '">' + esc(c.title) + '</div>' : '') + (c.sub ? '<div class="rl" style="' + (nmSide.indexOf('right') === 0 ? 'left:1.6cqw' : 'right:1.6cqw') + '">' + esc(c.sub) + '</div>' : '') + '<div class="tx"></div></div>';
-                after = function () { typeInto(timers, stage.querySelector('.tx'), c.text, 30, 1000); }; break;
+                h += '<div class="L vig"></div>' + one(chs, sd, card.flip, spk === 1) + (two ? one(chs2, sd === 'l' ? 'r' : 'l', card.flip2, spk === 2) : '') + '<div class="dbox" style="' + bx + '">' + (c.title ? '<div class="dnm" style="' + nmSide + '">' + esc(c.title) + '</div>' : '') + (c.sub ? '<div class="drl" style="' + (nmSide.indexOf('right') === 0 ? 'left:1.6cqw' : 'right:1.6cqw') + '">' + esc(c.sub) + '</div>' : '') + '<div class="dtx"></div></div>';
+                after = function () { typeInto(timers, stage.querySelector('.dtx'), c.text, 30, 1000); }; break;
             case 'narration':
                 h += '<div class="L vig"></div><div class="wrap"><div class="tag">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div><div class="nar"></div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.nar'), c.text, 36, 1100); }; break;

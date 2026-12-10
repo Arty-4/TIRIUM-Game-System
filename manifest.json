@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.6",
+      "version": "1.9.7",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.7",
+          "date": "2026-12-10",
+          "items": [
+            "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+          ]
+        },
         {
           "version": "1.9.6",
           "date": "2026-12-10",
@@ -1539,7 +1546,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "7a639c1ec2a3870be32ae1675f0d7702f690e742c60d9418b9463f86d3150867",
+        "sha256": "ee8f9de1ad1a80c6bc17c538f606601988d5f9ba7c55e7e96d77d17dd2656a54",
         "size": 50750976
       },
       "mac": {
@@ -1548,10 +1555,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a048572eb186657c8b28009512b53140573f38372c41be203008f61d2b681362",
-        "size": 38498083,
-        "version": "1.9.6",
+        "sha256": "0b1a7195447d3287dcfbeb538e0b3a8f1269cb84e602458c0832bbfe96b6d2e5",
+        "size": 38498087,
+        "version": "1.9.7",
         "changelog": [
+          {
+            "version": "1.9.7",
+            "date": "2026-12-10",
+            "items": [
+              "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+            ]
+          },
           {
             "version": "1.9.6",
             "date": "2026-12-10",
@@ -1649,9 +1663,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.7.3",
+      "version": "1.7.4",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.7.4",
+          "date": "2026-12-10",
+          "items": [
+            "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+          ]
+        },
         {
           "version": "1.7.3",
           "date": "2026-12-10",
@@ -1902,15 +1923,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "d60ee85f793d06838e3032aac4fc312ff57d0e6c4d270936d374f13d07d89b95",
+        "sha256": "003535a36a7646c6c73bcc777a5eb001488be3ad2bae29098995674211883a5c",
         "size": 35158016
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "eab0fb02d74a53d87674e36dcc5040c1aa8fc02faabe1b824868f9ebd87280f3",
-        "size": 24568598,
-        "version": "1.7.3",
+        "sha256": "e3a8afc702986677b20e68565b3ba973861810b978693f20596d687ee97d14da",
+        "size": 24568601,
+        "version": "1.7.4",
         "changelog": [
+          {
+            "version": "1.7.4",
+            "date": "2026-12-10",
+            "items": [
+              "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+            ]
+          },
           {
             "version": "1.7.3",
             "date": "2026-12-10",

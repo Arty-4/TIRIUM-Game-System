@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.7",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
       "version": "1.9.6",
       "date": "2026-12-10",
       "items": [
@@ -1528,6 +1535,13 @@
   ],
   "dm": [
     {
+      "version": "1.7.4",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
       "version": "1.7.3",
       "date": "2026-12-10",
       "items": [
@@ -1859,6 +1873,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.7",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
       "version": "1.9.6",
       "date": "2026-12-10",
       "items": [
@@ -1952,6 +1973,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.7.4",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
     {
       "version": "1.7.3",
       "date": "2026-12-10",
