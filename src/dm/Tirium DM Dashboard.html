@@ -3994,14 +3994,14 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.cinematic .vig{background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.72) 100%)}' +
     '.tcn.cinematic .mid{position:absolute;left:4%;right:4%;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;z-index:6;text-align:center}' +
     '.tcn.cinematic .ttl{white-space:nowrap;font-family:Georgia,"Times New Roman",serif;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:#f3efe6;text-shadow:0 2px 24px #000;opacity:0}' +
-    '.tcn.cinematic .sub{font-size:1.5cqw;letter-spacing:.34em;text-transform:uppercase;color:#d6b370;text-shadow:0 1px 10px #000;opacity:0;text-align:center}' +
+    '.tcn.cinematic .sub{font-size:1.5cqw;letter-spacing:.34em;text-transform:uppercase;color:var(--tac2);text-shadow:0 1px 10px #000;opacity:0;text-align:center}' +
     '.tcn.cinematic.run .ttl{animation:tcnfin 2.2s 1.5s ease forwards}.tcn.cinematic.run .sub{animation:tcnfin 2s 2.7s ease forwards}' +
     /* terminal */
     '.tcn.terminal .scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}' +
-    '.tcn.terminal .br{position:absolute;width:6cqw;height:6cqw;border:.25cqw solid #4fd1c5;opacity:0;z-index:5}' +
+    '.tcn.terminal .br{position:absolute;width:6cqw;height:6cqw;border:.25cqw solid var(--tac);opacity:0;z-index:5}' +
     '.tcn.terminal .br.a{left:5%;top:7%;border-right:0;border-bottom:0}.tcn.terminal .br.b{right:5%;top:7%;border-left:0;border-bottom:0}.tcn.terminal .br.c{left:5%;bottom:7%;border-right:0;border-top:0}.tcn.terminal .br.d{right:5%;bottom:7%;border-left:0;border-top:0}' +
     '.tcn.terminal.run .br{animation:tcnop .5s .3s forwards}' +
-    '.tcn.terminal .hud{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);color:#4fd1c5;z-index:6}' +
+    '.tcn.terminal .hud{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);color:var(--tac);z-index:6}' +
     '.tcn.terminal .k{font-size:1.25cqw;letter-spacing:.3em;opacity:0}.tcn.terminal.run .k{animation:tcnop .4s .8s forwards}' +
     '.tcn.terminal .ttl{font-size:4.6cqw;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e9fffc;margin:.3em 0;min-height:1.2em;text-shadow:0 0 18px rgba(79,209,197,.5);overflow-wrap:anywhere}' +
     '.tcn.terminal .row{display:flex;gap:2.4cqw;font-size:1.3cqw;letter-spacing:.2em;color:#9fb6bd;opacity:0;flex-wrap:wrap}.tcn.terminal.run .row{animation:tcnop .5s 3s forwards}' +
@@ -4009,7 +4009,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     /* narration */
     '.tcn.narration .vig{background:linear-gradient(rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.93) 100%)}' +
     '.tcn.narration .wrap{position:absolute;left:10%;right:10%;bottom:8%;z-index:6}' +
-    '.tcn.narration .tag{font-size:1.15cqw;letter-spacing:.34em;text-transform:uppercase;color:#d6b370;margin-bottom:1.2cqw;opacity:0}.tcn.narration.run .tag{animation:tcnop 1s .6s forwards}' +
+    '.tcn.narration .tag{font-size:1.15cqw;letter-spacing:.34em;text-transform:uppercase;color:var(--tac2);margin-bottom:1.2cqw;opacity:0}.tcn.narration.run .tag{animation:tcnop 1s .6s forwards}' +
     '.tcn.narration .nar{font-family:Georgia,serif;font-size:2.3cqw;line-height:1.55;color:#f1ece0;text-shadow:0 2px 12px #000;min-height:4.6em}' +
     /* title drop */
     '.tcn.titledrop .big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Impact,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;color:#f4f4f1;text-align:center;opacity:0;z-index:6}' +
@@ -4023,25 +4023,25 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.dialogue .ch.l{left:5%}.tcn.dialogue .ch.r{right:5%}.tcn.dialogue .ch.c{left:50%;margin-left:-0%}.tcn.dialogue .ch.c img{transform:translateX(-50%)}.tcn.dialogue .ch.fl img{transform:scaleX(-1)}.tcn.dialogue .ch.c.fl img{transform:translateX(-50%) scaleX(-1)}' +
     '.tcn.dialogue .ch img{transition:filter .5s ease}.tcn.dialogue .ch.off img{filter:brightness(.42) saturate(.7) drop-shadow(0 0 2.2cqw rgba(0,0,0,.55))}' +
     '.tcn.dialogue.run .ch{animation:tcnchin .7s .25s ease forwards}@keyframes tcnchin{from{opacity:0;margin-bottom:-2.4cqw}to{opacity:1;margin-bottom:0}}' +
-    '.tcn.dialogue .box{position:absolute;bottom:5%;z-index:6;background:rgba(8,12,15,.86);border:1px solid #31404a;border-top:.3cqw solid #e0a82e;padding:2.6cqw 2.4cqw 1.8cqw;min-height:13cqw;opacity:0}.tcn.dialogue.run .box{animation:tcnfin .5s .45s forwards}' +
-    '.tcn.dialogue .nm{position:absolute;top:-1.9cqw;background:#e0a82e;color:#14110a;font-weight:800;font-size:1.7cqw;letter-spacing:.16em;text-transform:uppercase;padding:.5cqw 1.6cqw}' +
-    '.tcn.dialogue .rl{position:absolute;top:-1.5cqw;font-size:1.1cqw;letter-spacing:.24em;text-transform:uppercase;color:#d6b370;text-shadow:0 1px 6px #000}' +
+    '.tcn.dialogue .box{position:absolute;bottom:5%;z-index:6;background:rgba(8,12,15,.86);border:1px solid #31404a;border-top:.3cqw solid var(--tac);padding:2.6cqw 2.4cqw 1.8cqw;min-height:13cqw;opacity:0}.tcn.dialogue.run .box{animation:tcnfin .5s .45s forwards}' +
+    '.tcn.dialogue .nm{position:absolute;top:-1.9cqw;background:var(--tac);color:#14110a;font-weight:800;font-size:1.7cqw;letter-spacing:.16em;text-transform:uppercase;padding:.5cqw 1.6cqw}' +
+    '.tcn.dialogue .rl{position:absolute;top:-1.5cqw;font-size:1.1cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--tac2);text-shadow:0 1px 6px #000}' +
     '.tcn.dialogue .tx{font-family:Georgia,serif;font-size:2.25cqw;line-height:1.55;color:#f1ece0;min-height:3.1em}' +
     /* objective */
     '.tcn.objective .vig{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%)}' +
-    '.tcn.objective .pan{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:56%;border-left:.4cqw solid #e0a82e;padding:.4cqw 0 .4cqw 2.4cqw;z-index:6}' +
-    '.tcn.objective .tag{font-size:1.4cqw;letter-spacing:.34em;text-transform:uppercase;color:#e0a82e;opacity:0}.tcn.objective.run .tag{animation:tcnfin .8s .5s forwards}' +
+    '.tcn.objective .pan{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:56%;border-left:.4cqw solid var(--tac);padding:.4cqw 0 .4cqw 2.4cqw;z-index:6}' +
+    '.tcn.objective .tag{font-size:1.4cqw;letter-spacing:.34em;text-transform:uppercase;color:var(--tac);opacity:0}.tcn.objective.run .tag{animation:tcnfin .8s .5s forwards}' +
     '.tcn.objective .ttl{font-size:4cqw;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:.5cqw 0 1.4cqw;opacity:0;line-height:1.05;overflow-wrap:anywhere}.tcn.objective.run .ttl{animation:tcnfin .9s 1.1s forwards}' +
-    '.tcn.objective ul{list-style:none;margin:0;padding:0}.tcn.objective li{font-size:1.8cqw;letter-spacing:.06em;line-height:1.5;color:#d8dde0;opacity:0;margin:.3cqw 0}.tcn.objective li:before{content:"\\25B8";color:#e0a82e;margin-right:.9cqw}' +
+    '.tcn.objective ul{list-style:none;margin:0;padding:0}.tcn.objective li{font-size:1.8cqw;letter-spacing:.06em;line-height:1.5;color:#d8dde0;opacity:0;margin:.3cqw 0}.tcn.objective li:before{content:"\\25B8";color:var(--tac);margin-right:.9cqw}' +
     '.tcn.objective .sub{margin-top:1.6cqw;font-size:1.3cqw;letter-spacing:.25em;color:#8fa0aa;text-transform:uppercase;opacity:0}.tcn.objective.run .sub{animation:tcnop .8s 3.6s forwards}' +
     /* time skip */
     '.tcn.timeskip .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;z-index:6;text-align:center}' +
     '.tcn.timeskip .ln{display:flex;align-items:center;gap:2.6cqw;width:78%}.tcn.timeskip .ln i{flex:1;height:1px;background:#f4f1ea;transform:scaleX(0)}.tcn.timeskip.run .ln i{animation:tcnsx 1.4s .4s ease forwards}.tcn.timeskip .ln i:first-child{transform-origin:right}.tcn.timeskip .ln i:last-child{transform-origin:left}@keyframes tcnsx{to{transform:scaleX(1)}}' +
     '.tcn.timeskip .ttl{font-family:Georgia,serif;font-size:4cqw;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;opacity:0}.tcn.timeskip.run .ttl{animation:tcnfin 1.6s 1s forwards}' +
-    '.tcn.timeskip .sub{font-size:1.5cqw;letter-spacing:.34em;text-transform:uppercase;color:#d6b370;opacity:0}.tcn.timeskip.run .sub{animation:tcnfin 1.4s 2.2s forwards}' +
+    '.tcn.timeskip .sub{font-size:1.5cqw;letter-spacing:.34em;text-transform:uppercase;color:var(--tac2);opacity:0}.tcn.timeskip.run .sub{animation:tcnfin 1.4s 2.2s forwards}' +
     /* comms */
     '.tcn.comms .vig{background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 55%)}' +
-    '.tcn.comms{--ac:#4fd1c5}.tcn.comms .pan{position:absolute;left:6%;bottom:9%;width:62%;z-index:6;background:rgba(8,12,15,.82);border:1px solid #31404a;border-left:.4cqw solid var(--ac);padding:1.6cqw 2cqw;opacity:0;display:flex;gap:2cqw;align-items:flex-start}.tcn.comms.run .pan{animation:tcnfin .5s .4s forwards}' +
+    '.tcn.comms{--ac:var(--tac)}.tcn.comms .pan{position:absolute;left:6%;bottom:9%;width:62%;z-index:6;background:rgba(8,12,15,.82);border:1px solid #31404a;border-left:.4cqw solid var(--ac);padding:1.6cqw 2cqw;opacity:0;display:flex;gap:2cqw;align-items:flex-start}.tcn.comms.run .pan{animation:tcnfin .5s .4s forwards}' +
     '.tcn.comms .av{flex:none;width:9cqw;height:9cqw;background:#000 center/cover no-repeat;border:1px solid var(--ac);box-shadow:0 0 1.4cqw -.2cqw var(--ac)}.tcn.comms .cb{flex:1;min-width:0}' +
     '.tcn.comms .hd{display:flex;align-items:center;gap:1.4cqw;font-size:1.25cqw;letter-spacing:.22em;color:var(--ac);text-transform:uppercase;flex-wrap:wrap}' +
     '.tcn.comms .hd b{font-size:1.9cqw;color:#fff;letter-spacing:.14em}.tcn.comms .hd em{font-style:normal;color:#8fa0aa}' +
@@ -4056,14 +4056,14 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn.alert .sub{font-size:1.8cqw;letter-spacing:.2em;color:#f1d7d2;opacity:0;text-transform:uppercase}.tcn.alert.run .sub{animation:tcnop .6s 1.6s forwards}' +
     /* chapter */
     '.tcn.chapter .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;z-index:6;text-align:center;padding:0 6%}' +
-    '.tcn.chapter .no{font-size:1.9cqw;letter-spacing:.7em;padding-left:.7em;text-transform:uppercase;color:#d6b370;opacity:0}.tcn.chapter.run .no{animation:tcnfin 1.4s .6s forwards}' +
+    '.tcn.chapter .no{font-size:1.9cqw;letter-spacing:.7em;padding-left:.7em;text-transform:uppercase;color:var(--tac2);opacity:0}.tcn.chapter.run .no{animation:tcnfin 1.4s .6s forwards}' +
     '.tcn.chapter .ttl{font-family:Georgia,serif;font-size:6.4cqw;font-weight:400;letter-spacing:.08em;text-transform:uppercase;opacity:0;line-height:1.05;overflow-wrap:anywhere}.tcn.chapter.run .ttl{animation:tcnfin 1.8s 1.4s forwards}' +
-    '.tcn.chapter .rule{width:0;height:1px;background:#d6b370}.tcn.chapter.run .rule{animation:tcnrw 1.4s 2.3s ease forwards}@keyframes tcnrw{to{width:22%}}' +
+    '.tcn.chapter .rule{width:0;height:1px;background:var(--tac2)}.tcn.chapter.run .rule{animation:tcnrw 1.4s 2.3s ease forwards}@keyframes tcnrw{to{width:22%}}' +
     '.tcn.chapter .sub{font-size:1.5cqw;letter-spacing:.3em;text-transform:uppercase;color:#b8c0c4;opacity:0}.tcn.chapter.run .sub{animation:tcnfin 1.4s 3s forwards}' +
     /* quote on black */
     '.tcn.quote .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;z-index:6;text-align:center;padding:0 14%}' +
     '.tcn.quote .q{font-family:Georgia,serif;font-style:italic;font-size:3.1cqw;line-height:1.5;color:#f1ece0;opacity:0}.tcn.quote.run .q{animation:tcnfin 2.4s .8s forwards}' +
-    '.tcn.quote .by{font-size:1.4cqw;letter-spacing:.34em;text-transform:uppercase;color:#d6b370;opacity:0}.tcn.quote.run .by{animation:tcnfin 1.6s 2.8s forwards}' +
+    '.tcn.quote .by{font-size:1.4cqw;letter-spacing:.34em;text-transform:uppercase;color:var(--tac2);opacity:0}.tcn.quote.run .by{animation:tcnfin 1.6s 2.8s forwards}' +
     '.tcn .fadeout{background:#000;opacity:0;z-index:20}';
 
     var STYLES = [
@@ -4085,6 +4085,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     var styleOf = function (k) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i].k === k) return STYLES[i]; return STYLES[0]; };
     function injectCss() { if (document.getElementById('tcn-css')) return; var s = document.createElement('style'); s.id = 'tcn-css'; s.textContent = CSS; document.head.appendChild(s); }
 
+    function themeAccent() { try { var v = getComputedStyle(document.documentElement).getPropertyValue('--theme-primary').trim(); if (v) return v; } catch (e) { } return '#e0a82e'; }
     function chResolve(ch) {
         if (!ch) return ''; if (ch.k === 'up') return ch.data || '';
         if (ch.k === 'lib') { var L = window.__PORT_LIB || [], i; for (i = 0; i < L.length; i++) if (L[i].id === ch.id) return L[i].src; }
@@ -4132,6 +4133,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         var timers = [], st = styleOf(card.style), z = ZOOM[card.zoom || 'slow'] || ZOOM.slow;
         var stage = document.createElement('div');
         stage.className = 'tcn ' + st.k + (z[0] ? '' : ' nozoom');
+        var ac = o.accent || themeAccent(); stage.style.setProperty('--tac', ac); stage.style.setProperty('--tac2', 'color-mix(in srgb,' + ac + ' 72%,#fff)');
         stage.style.setProperty('--zd', (z[0] || 1) + 's'); stage.style.setProperty('--ze', z[1]);
         var bgSrc = o.bgSrc || '', dim = card.dim == null ? st.dim : card.dim;
         var bars = card.bars === 'on' || ((card.bars == null || card.bars === 'auto') && st.bars === 'on');
@@ -4163,7 +4165,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             case 'timeskip':
                 h += '<div class="mid"><div class="ln"><i></i><div class="ttl" data-fit=".5">' + esc(c.title) + '</div><i></i></div><div class="sub">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div></div>'; break;
             case 'comms':
-                var avs = o.avSrc || (c.av && c.av.data) || '', th = THEMES[c.theme] || THEMES.teal;
+                var avs = o.avSrc || (c.av && c.av.data) || '', th = THEMES[c.theme] || 'var(--tac)';
                 h += '<div class="L vig"></div><div class="pan" style="--ac:' + th + '">' + (avs ? '<div class="av" style="background-image:url(&quot;' + avs.replace(/"/g, '%22') + '&quot;)"></div>' : '') + '<div class="cb"><div class="hd"><b>' + esc(c.title.toUpperCase()) + '</b><em>' + esc(c.sub) + '</em><em>' + esc(c.time) + '</em><span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="msg"></div></div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.msg'), c.text, 34, 1000); }; break;
             case 'alert':
@@ -4272,7 +4274,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const o = { style: c.style, title: c.title, sub: c.sub, time: c.time, text: c.text, tag: c.tag, dim: c.dim, zoom: c.zoom, bars: c.bars };
         if ((c.tpn || '').trim() || (c.tpc || '').trim()) { const m = String(c.tpc || '').match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/); o.tp = { name: (c.tpn || '').trim() }; if (m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180) { o.tp.lat = +m[1]; o.tp.lon = +m[2]; } }
         if (c.style === 'dialogue') { o.side = c.side || 'left'; o.flip = !!c.flip; o.flip2 = !!c.flip2; o.spk = c.spk === 2 ? 2 : 1; if (c.ch2 && c.ch2.k === 'lib') o.ch2 = { k: 'lib', id: c.ch2.id }; else if (c.ch2 && c.ch2.k === 'up') o.ch2 = { k: 'up', data: await chUp(c, 'ch2') }; if (c.ch && c.ch.k === 'lib') o.ch = { k: 'lib', id: c.ch.id }; else if (c.ch && c.ch.k === 'up') o.ch = { k: 'up', data: await chUp(c) }; }
-        if (c.style === 'comms') { o.theme = c.theme || 'teal'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
+        if (c.style === 'comms') { o.theme = c.theme && c.theme !== 'auto' ? c.theme : 'auto'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
         if (c.bg && c.bg.k === 'lib') o.bg = { k: 'lib', id: c.bg.id };
         else if (c.bg && c.bg.k === 'up') o.bg = { k: 'up', data: await bgOf(c) };
         return o;
@@ -4329,7 +4331,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="muted small" style="margin-bottom:10px">' + esc(st.d) + '</div>' +
             Object.keys(f).map(k => inp(k, f[k], k === 'text' ? 3 : 0)).join('') +
             (c.style === 'dialogue' ? '<div class="muted small" style="margin-bottom:4px">Character</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div id="cn-chthumb" style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch && c.ch.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib">Operator library</button><button class="btn" data-cnb="upch">Upload cutout (PNG)</button>' + (c.ch ? '<button class="btn" data-cnb="noch">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].map(z => '<button class="btn sm' + ((c.side || 'left') === z[0] ? ' pri' : '') + '" data-cnb="side" data-k="' + z[0] + '">' + z[1] + '</button>').join('') + '<label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip" ' + (c.flip ? 'checked' : '') + ' style="width:auto">Mirror</label></div></div><input type="file" id="cn-chfile" accept="image/png,image/webp,image/*" style="display:none"></div>' + '<div class="muted small" style="margin-bottom:4px">Second character (optional, shown on the opposite side)</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch2 && c.ch2.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch2.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib2">Operator library</button><button class="btn" data-cnb="upch2">Upload cutout (PNG)</button>' + (c.ch2 ? '<button class="btn" data-cnb="noch2">Remove</button>' : '') + '</div>' + (c.ch2 ? '<div class="row" style="gap:6px"><span class="muted small">Who is speaking:</span><button class="btn sm' + (c.spk !== 2 ? ' pri' : '') + '" data-cnb="spk" data-k="1">First</button><button class="btn sm' + (c.spk === 2 ? ' pri' : '') + '" data-cnb="spk" data-k="2">Second</button><label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip2" ' + (c.flip2 ? 'checked' : '') + ' style="width:auto">Mirror second</label></div>' : '') + '</div><input type="file" id="cn-chfile2" accept="image/png,image/webp,image/*" style="display:none"></div>' : '') +
-            (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="avlib">Operator library</button><button class="btn" data-cnb="upav">Upload your own</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + ((c.theme || 'teal') === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
+            (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="avlib">Operator library</button><button class="btn" data-cnb="upav">Upload your own</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + (c.theme === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
             '<div class="muted small" style="margin-bottom:4px">Move players when this card shows (optional)</div><div class="row" style="gap:10px;margin-bottom:10px;align-items:end"><label style="flex:1"><div class="muted small">Place name (as saved in their Locations tab)</div><input data-cnf="tpn" value="' + esc(c.tpn || '') + '" placeholder="e.g. Safehouse" style="width:100%"></label><label style="flex:1"><div class="muted small">Or map coordinates: latitude, longitude</div><input data-cnf="tpc" value="' + esc(c.tpc || '') + '" placeholder="e.g. 30.2672, -97.7431" style="width:100%"></label></div>' +
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
             '<div class="row" style="gap:12px;align-items:end">' +

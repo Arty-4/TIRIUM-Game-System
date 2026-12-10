@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
       "version": "1.9.2",
       "date": "2026-12-10",
       "items": [
@@ -1500,6 +1507,13 @@
   ],
   "dm": [
     {
+      "version": "1.6.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
       "version": "1.6.3",
       "date": "2026-12-10",
       "items": [
@@ -1782,6 +1796,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
       "version": "1.9.2",
       "date": "2026-12-10",
       "items": [
@@ -1847,6 +1868,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.6.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
     {
       "version": "1.6.3",
       "date": "2026-12-10",
