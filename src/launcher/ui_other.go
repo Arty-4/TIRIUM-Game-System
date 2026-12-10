@@ -97,7 +97,7 @@ func watchBlankTabs(prof, keep string, stop <-chan struct{}) {
 	}
 }
 
-func runUI(url string, done <-chan struct{}) {
+func runUIBrowser(url string, done <-chan struct{}) {
 	h, _ := os.UserHomeDir()
 	prof := filepath.Join(dataDir(), "profile")
 	_ = os.RemoveAll(prof) // launcher-only browser data, wiped on every start
@@ -121,7 +121,7 @@ func runUI(url string, done <-chan struct{}) {
 	<-done
 }
 
-func minimizeUI() {
+func minimizeBrowser() {
 	if runtime.GOOS != "darwin" {
 		return
 	}
@@ -130,11 +130,10 @@ func minimizeUI() {
 	}
 }
 
-func runHandbookWindow(url string) {}
 
 // openHandbookWindow opens the handbook in its own app-style window (Chrome-family --app window on
 // a Mac), not a browser tab.
-func openHandbookWindow(url string) error {
+func openHandbookBrowser(url string) error {
 	if runtime.GOOS == "darwin" {
 		h, _ := os.UserHomeDir()
 		prof := filepath.Join(dataDir(), "profile-hb")

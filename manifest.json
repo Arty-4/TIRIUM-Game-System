@@ -1766,10 +1766,17 @@
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "7b9b86781a9dabb880579935ae988b1ed845c1e3123b861575bc0ebe4043fa61",
-        "size": 16432557,
-        "version": "1.2.2",
+        "sha256": "1c776baeacdc2c09a3dd08b560d6c1a063f73fe2beb2eb8726230ddd923d9143",
+        "size": 16727475,
+        "version": "1.2.3",
         "changelog": [
+          {
+            "version": "1.2.3",
+            "date": "2026-12-10",
+            "items": [
+              "The launcher is now a standalone Mac app (its own window, no Chrome needed). It remembers its window size, and falls back to a browser window if the native one can't start."
+            ]
+          },
           {
             "version": "1.2.2",
             "date": "2026-12-10",

@@ -1710,6 +1710,13 @@
   ],
   "launcher-mac": [
     {
+      "version": "1.2.3",
+      "date": "2026-12-10",
+      "items": [
+        "The launcher is now a standalone Mac app (its own window, no Chrome needed). It remembers its window size, and falls back to a browser window if the native one can't start."
+      ]
+    },
+    {
       "version": "1.2.2",
       "date": "2026-12-10",
       "items": [
