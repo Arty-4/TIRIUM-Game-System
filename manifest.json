@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.33",
+      "version": "1.7.34",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.34",
+          "date": "2026-12-09",
+          "items": [
+            "Wallet redesign: cash is now a fan of notes (one per currency, in a fixed order) you slide across, pull out and spend; cards are printed as real ID, bank, key, membership and press cards in a fan that enlarges under the mouse, edited right on the card. Add any currency with a search; old saved cards are kept. Colours follow your theme. Worn watches now open as just the watch, draggable, with a small close button that scales with the watch."
+          ]
+        },
         {
           "version": "1.7.33",
           "date": "2026-12-09",
@@ -1278,8 +1285,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "29b160178bda612ebd03a1e5b2934626f6906f9f46bd8cb26db8b4c371406903",
-        "size": 50542592
+        "sha256": "ddb2d396337e44623efa5cd8d6df6f1611d7d72c6d5ca83311a9181290264d47",
+        "size": 50575872
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1287,8 +1294,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "cd793f63dfa9a6639b91ae9cb0a9205eb62a86d52fbdb982992671248aa86d96",
-        "size": 33058190
+        "sha256": "a326182f3d47c88cf4f898203c1d4bd1c2bac0c4fd7b220a3ae07e96aff76e05",
+        "size": 33067233
       }
     },
     "dm": {

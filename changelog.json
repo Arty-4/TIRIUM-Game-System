@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.34",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet redesign: cash is now a fan of notes (one per currency, in a fixed order) you slide across, pull out and spend; cards are printed as real ID, bank, key, membership and press cards in a fan that enlarges under the mouse, edited right on the card. Add any currency with a search; old saved cards are kept. Colours follow your theme. Worn watches now open as just the watch, draggable, with a small close button that scales with the watch."
+      ]
+    },
+    {
       "version": "1.7.33",
       "date": "2026-12-09",
       "items": [
