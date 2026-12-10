@@ -4168,12 +4168,21 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         injectCss(); if (scr.root) return scr.root;
         var r = document.createElement('div'); r.id = 'tcn-screen';
         r.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;pointer-events:none;transition:opacity .7s ease';
-        r.addEventListener('dblclick', function () { hide(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scr.cur) hide(); });
+        r.addEventListener('dblclick', function () { if (!scr.deck) hide(); });
+        r.addEventListener('click', function () { if (scr.deck) step(1); });
+        document.addEventListener('keydown', function (e) {
+            if (!scr.cur) return;
+            if (e.key === 'Escape') { hide(); return; }
+            if (!scr.deck) return;
+            if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); step(1); }
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+        }, true);
         window.addEventListener('resize', function () { if (scr.cur) scr.cur.refit(); });
         document.body.appendChild(r); scr.root = r; return r;
     }
-    function show(card, bgSrc) {
+    function show(card, bgSrc, keepDeck, quiet) {
+        if (!quiet && card && card.tp && G.TiriumCine && G.TiriumCine.onTeleport) { try { G.TiriumCine.onTeleport(card.tp, card); } catch (e) { } }
+        if (!keepDeck) { scr.deck = null; hideHint(); }
         var r = ensureRoot(), old = scr.cur;
         var next = render(r, card, { bgSrc: bgSrc });
         next.el.style.opacity = 0; next.el.style.transition = 'opacity .8s ease'; void next.el.offsetWidth; next.el.style.opacity = 1;
@@ -4182,10 +4191,27 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         scr.cur = next;
     }
     function hide() {
+        scr.deck = null; hideHint();
         var r = scr.root; if (!r || !scr.cur) return; var c = scr.cur; scr.cur = null;
         r.style.opacity = 0; r.style.pointerEvents = 'none'; setTimeout(function () { c.stop(); }, 800);
     }
-    G.TiriumCine = { STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES };
+    function hideHint() { if (scr.hint) { scr.hint.remove(); scr.hint = null; } }
+    function hint() {
+        var d = scr.deck; if (!d) return; var r = ensureRoot();
+        if (!scr.hint) { var h = document.createElement('div'); h.style.cssText = 'position:absolute;right:2.2%;bottom:2.6%;z-index:50;font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);text-shadow:0 1px 6px #000;pointer-events:none'; r.appendChild(h); scr.hint = h; }
+        scr.hint.textContent = (d.i + 1) + ' / ' + d.items.length + '   ·   click or space to continue';
+    }
+    function step(n) {
+        var d = scr.deck; if (!d) return; var i = d.i + n;
+        if (i >= d.items.length) { hide(); return; } if (i < 0) return;
+        d.i = i; show(d.items[i].card, d.items[i].src, true, n < 0); hint();
+    }
+    /* items: [{card, src}] - the player clicks, presses space or arrow keys to move through them; Esc closes */
+    function showDeck(items, start) {
+        if (!items || !items.length) return; scr.deck = { items: items, i: Math.max(0, Math.min(items.length - 1, start || 0)) };
+        show(items[scr.deck.i].card, items[scr.deck.i].src, true); hint();
+    }
+    G.TiriumCine = { showDeck: showDeck, STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES };
 })(window);
 
 </script>
@@ -4219,6 +4245,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     async function avOf(c) { if (!c.av || !c.av.id) return ''; if (!CN.up[c.av.id]) CN.up[c.av.id] = await idbGet('up_' + c.av.id); return CN.up[c.av.id] || ''; }
     async function wire(c) { // what players get: library pictures go by id (their sheets have them), uploads go as data
         const o = { style: c.style, title: c.title, sub: c.sub, time: c.time, text: c.text, tag: c.tag, dim: c.dim, zoom: c.zoom, bars: c.bars };
+        if ((c.tpn || '').trim() || (c.tpc || '').trim()) { const m = String(c.tpc || '').match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/); o.tp = { name: (c.tpn || '').trim() }; if (m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180) { o.tp.lat = +m[1]; o.tp.lon = +m[2]; } }
         if (c.style === 'comms') { o.theme = c.theme || 'teal'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
         if (c.bg && c.bg.k === 'lib') o.bg = { k: 'lib', id: c.bg.id };
         else if (c.bg && c.bg.k === 'up') o.bg = { k: 'up', data: await bgOf(c) };
@@ -4236,6 +4263,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const tg = targets(); if (!tg.length) { say('No players are online. Tick the players you want, or wait for them to link.'); return; }
         clearTimeout(CN.run.timer); CN.run = { deck: d.id, idx: i, timer: null };
         cs().idx = i; save();
+        if (d.self) {
+            const cards = []; for (const x of d.cards) cards.push(await wire(x));
+            const ok2 = await push({ id: 'cn' + uid(), type: 'cine', op: 'deck', ts: Date.now(), start: i, cards }, tg);
+            say(ok2 ? 'Sent the slideshow to ' + tg.length + ' player' + (tg.length === 1 ? '' : 's') + '. They click or press space to move on.' : 'Could not reach the hub.'); paintList(); return;
+        }
         const ok = await push({ id: 'cn' + uid(), type: 'cine', op: 'show', ts: Date.now(), card: await wire(c) }, tg);
         say(ok ? 'Showing card ' + (i + 1) + ' of ' + d.cards.length + ' to ' + tg.length + ' player' + (tg.length === 1 ? '' : 's') + '.' : 'Could not reach the hub.');
         if (ok && CN.auto && c.dur > 0 && i < d.cards.length - 1) CN.run.timer = setTimeout(() => { if (CN.run.deck === d.id && CN.run.idx === i) showCard(i + 1); }, c.dur * 1000);
@@ -4257,7 +4289,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const el = document.getElementById('cn-list'); if (!el) return; const d = deck(), cur = cs().idx;
         el.innerHTML = d.cards.map((c, i) => {
             const st = ST().find(s => s.k === c.style) || ST()[0], t = c.title || c.text || c.sub || '(empty)', live = CN.run.deck === d.id && CN.run.idx === i;
-            return '<div data-cnb="pick" data-i="' + i + '" style="display:flex;align-items:center;gap:6px;padding:6px 6px;margin-bottom:4px;border:1px solid ' + (i === cur ? 'var(--theme-border)' : 'var(--border-color)') + ';background:' + (i === cur ? 'var(--theme-bg-soft)' : 'transparent') + ';cursor:pointer"><b style="width:18px;color:' + (live ? '#4ade80' : '#94a3b8') + '">' + (live ? '&#9654;' : (i + 1)) + '</b><span style="flex:1;min-width:0"><span style="display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(t) + '</span><span class="muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.08em">' + esc(st.n) + (c.dur > 0 ? ' · ' + c.dur + 's' : '') + '</span></span>' +
+            return '<div data-cnb="pick" data-i="' + i + '" style="display:flex;align-items:center;gap:6px;padding:6px 6px;margin-bottom:4px;border:1px solid ' + (i === cur ? 'var(--theme-border)' : 'var(--border-color)') + ';background:' + (i === cur ? 'var(--theme-bg-soft)' : 'transparent') + ';cursor:pointer"><b style="width:18px;color:' + (live ? '#4ade80' : '#94a3b8') + '">' + (live ? '&#9654;' : (i + 1)) + '</b><span style="flex:1;min-width:0"><span style="display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(t) + '</span><span class="muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.08em">' + esc(st.n) + (c.dur > 0 ? ' · ' + c.dur + 's' : '') + ((c.tpn || c.tpc) ? ' · &#10148; moves' : '') + '</span></span>' +
                 '<span style="display:flex;flex-direction:column;gap:2px"><button class="btn sm" data-cnb="up" data-i="' + i + '" style="padding:0 5px">&#9650;</button><button class="btn sm" data-cnb="dn" data-i="' + i + '" style="padding:0 5px">&#9660;</button></span><span style="display:flex;flex-direction:column;gap:2px"><button class="btn sm" data-cnb="dup" data-i="' + i + '" style="padding:0 5px" title="Duplicate">&#10064;</button><button class="btn sm danger" data-cnb="del" data-i="' + i + '" style="padding:0 5px" title="Delete">&#10005;</button></span></div>';
         }).join('');
     }
@@ -4271,6 +4303,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="muted small" style="margin-bottom:10px">' + esc(st.d) + '</div>' +
             Object.keys(f).map(k => inp(k, f[k], k === 'text' ? 3 : 0)).join('') +
             (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="upav">Choose portrait</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + ((c.theme || 'teal') === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
+            '<div class="muted small" style="margin-bottom:4px">Move players when this card shows (optional)</div><div class="row" style="gap:10px;margin-bottom:10px;align-items:end"><label style="flex:1"><div class="muted small">Place name (as saved in their Locations tab)</div><input data-cnf="tpn" value="' + esc(c.tpn || '') + '" placeholder="e.g. Safehouse" style="width:100%"></label><label style="flex:1"><div class="muted small">Or map coordinates: latitude, longitude</div><input data-cnf="tpc" value="' + esc(c.tpc || '') + '" placeholder="e.g. 30.2672, -97.7431" style="width:100%"></label></div>' +
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
             '<div class="row" style="gap:12px;align-items:end">' +
             '<label><div class="muted small">Darken picture (' + (c.dim == null ? st.dim : c.dim) + '%)</div><input type="range" min="0" max="95" value="' + (c.dim == null ? st.dim : c.dim) + '" data-cnf="dim" style="width:140px"></label>' +
@@ -4290,6 +4323,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="row" style="gap:6px;margin-bottom:6px"><button class="btn sm" data-cnb="selon">Online</button><button class="btn sm" data-cnb="selall">All</button><button class="btn sm" data-cnb="selno">None</button></div>' +
             (ids.length ? ids.map(c => { const r = M.roster[c], on = mgOnline((MG.peers || []).find(x => x.cid === c)); return '<label style="display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px solid var(--border-color);cursor:pointer"><input type="checkbox" data-cnsel="' + esc(c) + '"' + (CN.sel[c] ? ' checked' : '') + ' style="width:auto"><span style="width:9px;height:9px;border-radius:50%;background:' + (on ? '#4ade80' : '#475569') + '"></span><span style="flex:1;overflow:hidden;text-overflow:ellipsis">' + esc(r.name || c) + '</span></label>'; }).join('') : '<div class="muted small">No players have linked yet.</div>') +
             '<div style="margin-top:12px;display:grid;gap:6px"><button class="btn pri" data-cnb="playdeck">&#9654; Play slideshow from card 1</button><button class="btn" data-cnb="showone">Show this card only</button><div class="row" style="gap:6px"><button class="btn" data-cnb="prev" style="flex:1">&#9664; Back</button><button class="btn" data-cnb="next" style="flex:1">Next &#9654;</button></div><button class="btn danger" data-cnb="stop">&#9632; End and clear screens</button></div>' +
+            '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-cnb="self" ' + (d.self ? 'checked' : '') + ' style="width:auto"><span class="small">Players click through on their own (click, space or arrow keys)</span></label>' +
             '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-cnb="auto" ' + (CN.auto ? 'checked' : '') + ' style="width:auto"><span class="muted small">Move on by itself when a card has a time set</span></label>' +
             '<div id="cn-status" class="small" style="margin-top:10px;color:#cbd5e1;min-height:1.4em"></div><div class="muted" style="font-size:11px;margin-top:6px">Players can double-click or press Esc on their screen to close a card. Music is yours to play.</div>';
     }
@@ -4318,6 +4352,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     document.addEventListener('click', async e => {
         const el = e.target.closest && e.target.closest('[data-cnb]'); if (!el) return; const a = el.dataset.cnb, d = deck(), cx = cs(), i = Number(el.dataset.i);
         if (a === 'auto') { CN.auto = el.checked; return; }
+        if (a === 'self') { d.self = el.checked; save(); return; }
         e.stopPropagation();
         if (a === 'pick') { cx.idx = i; save(); paintList(); paintEdit(); return; }
         if (a === 'add') { const c = newCard(document.getElementById('cn-addst').value); d.cards.splice(cx.idx + 1, 0, c); cx.idx = Math.min(d.cards.length - 1, cx.idx + 1); save(); cnPaint(); return; }

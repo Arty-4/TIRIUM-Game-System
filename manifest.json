@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.8.2",
+      "version": "1.9.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.0",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+          ]
+        },
         {
           "version": "1.8.2",
           "date": "2026-12-10",
@@ -1490,8 +1497,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e9b616eaafc106ca0587cdce7753907d03075f5db218a83682cfcef678cfb2a6",
-        "size": 50737664
+        "sha256": "8a0cb394cdafa3528e960557ad836b85609a0bd4c34658bbfa0c8c1c476208e6",
+        "size": 50741760
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1499,10 +1506,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7210db8dbb4e23c265f9226d67079eb9a8f97d80b63809db6d993ac60c9f6794",
-        "size": 38494064,
-        "version": "1.8.2",
+        "sha256": "12bdeb81ca54baea5e476d098f9c71b3fc184913e85f0d64bd790c1f16f83573",
+        "size": 38495160,
+        "version": "1.9.0",
         "changelog": [
+          {
+            "version": "1.9.0",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+            ]
+          },
           {
             "version": "1.8.2",
             "date": "2026-12-10",
@@ -1551,9 +1565,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.6.0",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+          ]
+        },
         {
           "version": "1.5.2",
           "date": "2026-12-10",
@@ -1727,15 +1748,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "2fd5902875955a2a5228bb490a7bd6499cc1ded884333ed3d2d183a42794bdd8",
-        "size": 35125760
+        "sha256": "eea9de026b3bea6dabf0aac839511d574bbe1c0b7d2265a9db4e7d21302fddd7",
+        "size": 35129344
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "6041dd78c8a25ecfaa348bc3d174e13766124a59f45046c7a70862186be43777",
-        "size": 24560168,
-        "version": "1.5.2",
+        "sha256": "e674be4c28ac46df0ae0e3b2cb912d6daa04d1e6600acc648b4809ef0118cbce",
+        "size": 24561216,
+        "version": "1.6.0",
         "changelog": [
+          {
+            "version": "1.6.0",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+            ]
+          },
           {
             "version": "1.5.2",
             "date": "2026-12-10",

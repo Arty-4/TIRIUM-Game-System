@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
       "version": "1.8.2",
       "date": "2026-12-10",
       "items": [
@@ -1479,6 +1486,13 @@
   ],
   "dm": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
       "version": "1.5.2",
       "date": "2026-12-10",
       "items": [
@@ -1733,6 +1747,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
       "version": "1.8.2",
       "date": "2026-12-10",
       "items": [
@@ -1777,6 +1798,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
     {
       "version": "1.5.2",
       "date": "2026-12-10",
