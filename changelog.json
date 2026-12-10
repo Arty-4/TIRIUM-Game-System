@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.54",
+      "date": "2026-12-09",
+      "items": [
+        "Special Action Library: removed 40 near-duplicate actions (now 515)"
+      ]
+    },
+    {
       "version": "1.7.53",
       "date": "2026-12-09",
       "items": [
