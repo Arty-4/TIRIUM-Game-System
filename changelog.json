@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.43",
+      "date": "2026-12-09",
+      "items": [
+        "Messages: tap a picture in a conversation to view it full screen inside the phone (Close button or tap to return)."
+      ]
+    },
+    {
       "version": "1.7.42",
       "date": "2026-12-09",
       "items": [

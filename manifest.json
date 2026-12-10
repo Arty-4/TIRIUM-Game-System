@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.7.42",
+      "version": "1.7.43",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.7.43",
+          "date": "2026-12-09",
+          "items": [
+            "Messages: tap a picture in a conversation to view it full screen inside the phone (Close button or tap to return)."
+          ]
+        },
         {
           "version": "1.7.42",
           "date": "2026-12-09",
@@ -1342,8 +1349,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "6f9c8df251abbd48e7af80ba16b5b312ebd9544c83c3fc2a20d8f34894c9b00e",
-        "size": 50584576
+        "sha256": "775a1ee10a2423041ebbc63507095babad67adb17ece7c3873cf092ff73928c8",
+        "size": 50585088
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1351,8 +1358,8 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "7db94c66db5c3f02eec58006c22d315d38cc3d98342d0de85c4bca86f66c70c9",
-        "size": 33070109
+        "sha256": "3e82bcf278842449772be71a919e543dd5b3bb2f341e643d2faa818fc2e42165",
+        "size": 33070278
       }
     },
     "dm": {
