@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.7.48",
+      "date": "2026-12-09",
+      "items": [
+        "Fix: dragging an ammo pile (or throwable) from a pouch into a container could merge it into a matching stack in a different location instead of the container you dropped on. Stacks now only merge within the same container."
+      ]
+    },
+    {
       "version": "1.7.47",
       "date": "2026-12-09",
       "items": [
