@@ -4079,10 +4079,25 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         { k: 'quote', n: 'Quote on black', d: 'A line of text on near-black, for a quiet beat or a quote.', f: { text: 'Text', sub: 'Who said it' }, bars: 'off', dim: 88 }
     ,{ k: 'dialogue', n: 'Dialogue', d: 'A character cutout over the background with a name plate and typed lines, like a visual novel.', f: { title: 'Speaker name', sub: 'Role or note', text: 'Line' }, bars: 'off', dim: 28 }
     ];
+    var FONTS = [
+        { k: 'auto', n: 'Style default', s: '' },
+        { k: 'serif', n: 'Serif (Georgia)', s: 'Georgia,"Times New Roman",serif' },
+        { k: 'book', n: 'Book (Palatino)', s: '"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' },
+        { k: 'sans', n: 'Clean sans', s: '"Segoe UI",Helvetica,Arial,sans-serif' },
+        { k: 'bold', n: 'Bold display (Impact)', s: 'Impact,"Arial Black","Arial Narrow Bold",sans-serif' },
+        { k: 'narrow', n: 'Condensed', s: '"Arial Narrow","Helvetica Neue Condensed","Roboto Condensed",Arial,sans-serif' },
+        { k: 'type', n: 'Typewriter', s: '"Courier New",Courier,monospace' },
+        { k: 'mono', n: 'Terminal mono', s: 'Consolas,Menlo,"SF Mono","Lucida Console",monospace' },
+        { k: 'stencil', n: 'Stencil', s: 'Stencil,"Stencil Std","Arial Black",sans-serif' },
+        { k: 'script', n: 'Script', s: '"Segoe Script","Brush Script MT","Snell Roundhand",cursive' },
+        { k: 'hand', n: 'Handwriting', s: '"Bradley Hand","Segoe Print","Comic Sans MS",cursive' }
+    ];
+    function fontStack(k) { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].k === k) return FONTS[i].s; return ''; }
     var THEMES = { teal: '#4fd1c5', amber: '#e0a82e', red: '#ef4444', green: '#4ade80', blue: '#60a5fa', violet: '#a78bfa', white: '#e5e7eb' };
     var ZOOM = { off: [0, 1], slow: [11, 1.1], med: [8, 1.18], strong: [6, 1.32] };
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var styleOf = function (k) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i].k === k) return STYLES[i]; return STYLES[0]; };
+    CSS += '.tcn.hasfont,.tcn.hasfont *{font-family:var(--tf)!important}';
     function injectCss() { if (document.getElementById('tcn-css')) return; var s = document.createElement('style'); s.id = 'tcn-css'; s.textContent = CSS; document.head.appendChild(s); }
 
     function themeAccent() { try { var v = getComputedStyle(document.documentElement).getPropertyValue('--theme-primary').trim(); if (v) return v; } catch (e) { } return '#e0a82e'; }
@@ -4105,7 +4120,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     function fitBlock(stage, host, title) {
         var W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
         var fixed = Array.isArray(title), words = (fixed ? title.map(function (x) { return String(x).toUpperCase(); }) : String(title).toUpperCase().split(/\s+/).filter(Boolean)); if (!words.length) return;
-        var meas = document.createElement('div'); meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:900 100px Impact,"Arial Black",sans-serif;letter-spacing:.04em;left:0;top:0'; stage.appendChild(meas);
+        var meas = document.createElement('div'); meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:900 100px ' + (stage.style.getPropertyValue('--tf') || 'Impact,"Arial Black",sans-serif') + ';letter-spacing:.04em;left:0;top:0'; stage.appendChild(meas);
         var wOf = function (t) { meas.textContent = t; return meas.getBoundingClientRect().width || 1; };
         var best = null, n, i, j;
         var splits = function (k) { // all ways to cut words into k consecutive lines (k<=4)
@@ -4133,6 +4148,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         var timers = [], st = styleOf(card.style), z = ZOOM[card.zoom || 'slow'] || ZOOM.slow;
         var stage = document.createElement('div');
         stage.className = 'tcn ' + st.k + (z[0] ? '' : ' nozoom');
+        var fst = fontStack(card.font); if (fst) { stage.classList.add('hasfont'); stage.style.setProperty('--tf', fst); }
         var ac = o.accent || themeAccent(); stage.style.setProperty('--tac', ac); stage.style.setProperty('--tac2', 'color-mix(in srgb,' + ac + ' 72%,#fff)');
         stage.style.setProperty('--zd', (z[0] || 1) + 's'); stage.style.setProperty('--ze', z[1]);
         var bgSrc = o.bgSrc || '', dim = card.dim == null ? st.dim : card.dim;
@@ -4237,7 +4253,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (!items || !items.length) return; scr.deck = { items: items, i: Math.max(0, Math.min(items.length - 1, start || 0)) };
         show(items[scr.deck.i].card, items[scr.deck.i].src, true); hint();
     }
-    G.TiriumCine = { showDeck: showDeck, STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES };
+    G.TiriumCine = { showDeck: showDeck, STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES, FONTS: FONTS };
 })(window);
 
 </script>
@@ -4271,7 +4287,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     async function avOf(c) { if (!c.av || !c.av.id) return ''; if (!CN.up[c.av.id]) CN.up[c.av.id] = await idbGet('up_' + c.av.id); return CN.up[c.av.id] || ''; }
     async function chUp(c, key) { const h = c[key || 'ch']; if (!h || h.k !== 'up') return ''; if (!CN.up[h.id]) CN.up[h.id] = await idbGet('up_' + h.id); return CN.up[h.id] || ''; }
     async function wire(c) { // what players get: library pictures go by id (their sheets have them), uploads go as data
-        const o = { style: c.style, title: c.title, sub: c.sub, time: c.time, text: c.text, tag: c.tag, dim: c.dim, zoom: c.zoom, bars: c.bars };
+        const o = { style: c.style, title: c.title, sub: c.sub, time: c.time, text: c.text, tag: c.tag, dim: c.dim, zoom: c.zoom, bars: c.bars, font: c.font || 'auto' };
         if ((c.tpn || '').trim() || (c.tpc || '').trim()) { const m = String(c.tpc || '').match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/); o.tp = { name: (c.tpn || '').trim() }; if (m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180) { o.tp.lat = +m[1]; o.tp.lon = +m[2]; } }
         if (c.style === 'dialogue') { o.side = c.side || 'left'; o.flip = !!c.flip; o.flip2 = !!c.flip2; o.spk = c.spk === 2 ? 2 : 1; if (c.ch2 && c.ch2.k === 'lib') o.ch2 = { k: 'lib', id: c.ch2.id }; else if (c.ch2 && c.ch2.k === 'up') o.ch2 = { k: 'up', data: await chUp(c, 'ch2') }; if (c.ch && c.ch.k === 'lib') o.ch = { k: 'lib', id: c.ch.id }; else if (c.ch && c.ch.k === 'up') o.ch = { k: 'up', data: await chUp(c) }; }
         if (c.style === 'comms') { o.theme = c.theme && c.theme !== 'auto' ? c.theme : 'auto'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
@@ -4336,6 +4352,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
             '<div class="row" style="gap:12px;align-items:end">' +
             '<label><div class="muted small">Darken picture (' + (c.dim == null ? st.dim : c.dim) + '%)</div><input type="range" min="0" max="95" value="' + (c.dim == null ? st.dim : c.dim) + '" data-cnf="dim" style="width:140px"></label>' +
+            '<label><div class="muted small">Font</div><select data-cnf="font">' + T().FONTS.map(f => '<option value="' + f.k + '"' + ((c.font || 'auto') === f.k ? ' selected' : '') + (f.s ? ' style="font-family:' + f.s.replace(/"/g, "'") + '"' : '') + '>' + f.n + '</option>').join('') + '</select></label>' +
             '<label><div class="muted small">Slow zoom</div><select data-cnf="zoom">' + [['off', 'Off'], ['slow', 'Slow'], ['med', 'Medium'], ['strong', 'Strong']].map(z => '<option value="' + z[0] + '"' + (c.zoom === z[0] ? ' selected' : '') + '>' + z[1] + '</option>').join('') + '</select></label>' +
             '<label><div class="muted small">Letterbox bars</div><select data-cnf="bars">' + [['auto', 'Auto (style default)'], ['on', 'On'], ['off', 'Off']].map(z => '<option value="' + z[0] + '"' + ((c.bars || 'auto') === z[0] ? ' selected' : '') + '>' + z[1] + '</option>').join('') + '</select></label>' +
             '<label><div class="muted small">Move on after (seconds, 0 = wait for me)</div><input type="number" min="0" max="600" data-cnf="dur" value="' + (c.dur || 0) + '" style="width:90px"></label></div>';

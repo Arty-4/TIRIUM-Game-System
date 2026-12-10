@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.4",
+      "version": "1.9.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.5",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+          ]
+        },
         {
           "version": "1.9.4",
           "date": "2026-12-10",
@@ -1525,8 +1532,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "fbd41a7167bf694f773d7abf45f307de8702c920ffaf663d60f939f6a0bcf332",
-        "size": 50747392
+        "sha256": "fe9d8b842ad951a99e4a32d68f6c6106392a9fc22e72aac72f6e6610f3297387",
+        "size": 50748928
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1534,10 +1541,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "821bb9753a947a962a7eb8eb4b65748600ff33b5d8c0d3b69bd1f190b9aa3b14",
-        "size": 38496935,
-        "version": "1.9.4",
+        "sha256": "c10f519203668da9dd0c0f58f636fec04636376638efc4790905463806cf70bf",
+        "size": 38497455,
+        "version": "1.9.5",
         "changelog": [
+          {
+            "version": "1.9.5",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+            ]
+          },
           {
             "version": "1.9.4",
             "date": "2026-12-10",
@@ -1621,9 +1635,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.6.5",
+      "version": "1.6.6",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.6.6",
+          "date": "2026-12-10",
+          "items": [
+            "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+          ]
+        },
         {
           "version": "1.6.5",
           "date": "2026-12-10",
@@ -1839,15 +1860,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "9487c994f93bc58f1b82356b56235d27944216d3afd9a485f799186cea5b5878",
-        "size": 35147776
+        "sha256": "627d21a0134d1c32cd04b5980bc7447b2d43cc0f6a87d06b2e29ca5661b22cea",
+        "size": 35149312
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "7570c623d25801d94c0b5f1e7d5c7eeb85a062bc2fa59231190110b7b571d285",
-        "size": 24565419,
-        "version": "1.6.5",
+        "sha256": "16680d61c130a72cc5d8fdd387277fcc2a752b39e64f7b15d80fa2c5ecd95846",
+        "size": 24566010,
+        "version": "1.6.6",
         "changelog": [
+          {
+            "version": "1.6.6",
+            "date": "2026-12-10",
+            "items": [
+              "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+            ]
+          },
           {
             "version": "1.6.5",
             "date": "2026-12-10",

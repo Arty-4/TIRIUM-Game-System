@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
       "version": "1.9.4",
       "date": "2026-12-10",
       "items": [
@@ -1514,6 +1521,13 @@
   ],
   "dm": [
     {
+      "version": "1.6.6",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
       "version": "1.6.5",
       "date": "2026-12-10",
       "items": [
@@ -1810,6 +1824,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
       "version": "1.9.4",
       "date": "2026-12-10",
       "items": [
@@ -1889,6 +1910,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.6.6",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
     {
       "version": "1.6.5",
       "date": "2026-12-10",
