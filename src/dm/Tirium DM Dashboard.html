@@ -2333,10 +2333,10 @@ const TM = (function () {
             map.getContainer().addEventListener('contextmenu', ev => { if (!ev.target.closest('.leaflet-control,.tme-sr')) ev.preventDefault(); });
             map.getContainer().addEventListener('pointerdown', ev => { // right-button drag pans the map whatever tool is active
                 if (ev.button !== 2 || ev.target.closest('.leaflet-control,.tme-sr')) return;
-                ev.preventDefault(); const c = map.getContainer(); let lx = ev.clientX, ly = ev.clientY;
+                ev.preventDefault(); const c = map.getContainer(); let lx = ev.clientX, ly = ev.clientY; const sx = ev.clientX, sy = ev.clientY, st = Date.now(); let moved = false;
                 try { c.setPointerCapture(ev.pointerId); } catch (e) { }
-                const mv = e => { map.panBy([lx - e.clientX, ly - e.clientY], { animate: false }); lx = e.clientX; ly = e.clientY; };
-                const up = e => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); try { c.releasePointerCapture(e.pointerId); } catch (x) { } };
+                const mv = e => { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 5) moved = true; map.panBy([lx - e.clientX, ly - e.clientY], { animate: false }); lx = e.clientX; ly = e.clientY; };
+                const up = e => { if (!moved && Date.now() - st < 700 && o.ctx) { try { o.ctx(map.mouseEventToLatLng(e), e.clientX, e.clientY); } catch (x) { console.error(x); } } c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); try { c.releasePointerCapture(e.pointerId); } catch (x) { } };
                 c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
             });
             const sr = document.createElement('div'); sr.className = 'tme-sr'; sr.innerHTML = '<input type="text" placeholder="Search place…"><button class="tme-b">Go</button>'; R('map').appendChild(sr); L.DomEvent.disableClickPropagation(sr);
@@ -2400,7 +2400,6 @@ function render() {
         '<button class="btn pri" data-act="gen">+ Generate Squad</button><button class="btn" data-act="unitdlg">+ Vehicle / Emplacement</button>' +
         '<button class="btn' + (V.view === 'map' ? ' pri' : '') + '" data-act="map" title="Place NATO markers and drawings, export a mission map for players">Mission Map</button>' +
         '<button class="btn" data-act="facdlg">Factions</button><button class="btn' + (V.view === 'msg' ? ' pri' : '') + '" data-act="msgview" title="Message players and wire them money">Messages</button><button class="btn' + (V.view === 'cine' ? ' pri' : '') + '" data-act="cineview" title="Full-screen cards and slideshows for players">Cinematics</button><button class="btn' + (V.view === 'sq' ? ' pri' : '') + '" data-act="sqview" title="Player squads: approve squad moves">Player squads' + (function () { try { let n = 0; const T = (S.msgr && S.msgr.tm) || {}; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); return n ? ' (' + n + ')' : ''; } catch (e) { return ''; } })() + '</button><button class="btn' + (V.view === 'party' ? ' pri' : '') + '" data-act="party" title="Live health of every linked player: apply damage and treatment">Party</button><button class="btn' + (V.view === 'intel' ? ' pri' : '') + '" data-act="intel" title="Generate mock news reports and other intel for players">Intel</button><span class="grow"></span>' +
-        '<button class="btn" data-act="nextround" title="Medical ticks for everyone and fires burn">Round ' + S.round + ' &#9654; Next</button>' +
         '<button class="btn" data-act="tokdlg" title="Export squad tokens as PNG">Tokens</button><button class="btn" data-act="log">Log</button><button class="btn" data-act="export">Export</button><button class="btn" data-act="import">Import</button>';
     if (V.ed) { try { V.ed.destroy(); } catch (e) { } V.ed = null; }
     $('main#app, #app').classList.toggle('wide', V.view === 'map');
@@ -2408,9 +2407,21 @@ function render() {
     if (V.modal) { $('#modal').classList.remove('hidden'); } else { $('#modal').classList.add('hidden'); }
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
 }
+/* right-click the mission map: teleport connected players to that spot */
+function dmTpMenu(ll, x, y) {
+    document.querySelectorAll('.dm-tpm').forEach(e => e.remove()); const M = mgS(), on = (MG.peers || []).filter(p => mgOnline(p));
+    const m = document.createElement('div'); m.className = 'dm-tpm'; m.style.cssText = 'position:fixed;z-index:99999;min-width:200px;background:#14181c;border:1px solid #3a4652;border-radius:6px;box-shadow:0 8px 24px #000a;padding:4px;font:13px system-ui,sans-serif;color:#e6e8ea';
+    const lab = ll.lat.toFixed(5) + ', ' + ll.lng.toFixed(5), btn = (t, f, dim) => '<button style="display:block;width:100%;text-align:left;background:none;border:0;color:' + (dim ? '#8b949c' : '#e6e8ea') + ';padding:6px 10px;cursor:pointer;font:inherit;border-radius:4px" ' + (f ? 'data-tp="' + f + '"' : 'disabled') + '>' + t + '</button>';
+    m.innerHTML = '<div style="padding:5px 10px;color:#8b949c;font-size:11px">Teleport to ' + lab + '</div>' + (on.length ? on.map(p => btn(esc(p.name || p.cid), esc(p.cid))).join('') + (on.length > 1 ? '<div style="border-top:1px solid #2b3035;margin:3px 0"></div>' + btn('Everyone connected (' + on.length + ')', '*') : '') : btn('No players connected', '', true));
+    document.body.appendChild(m); const w = m.offsetWidth, h = m.offsetHeight; m.style.left = Math.max(4, Math.min(x, innerWidth - w - 4)) + 'px'; m.style.top = Math.max(4, Math.min(y, innerHeight - h - 4)) + 'px';
+    const kill = () => { m.remove(); document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', esc_, true); };
+    const away = e => { if (!m.contains(e.target)) kill(); }, esc_ = e => { if (e.key === 'Escape') kill(); };
+    setTimeout(() => { document.addEventListener('pointerdown', away, true); document.addEventListener('keydown', esc_, true); }, 0);
+    m.onclick = e => { const b = e.target.closest('[data-tp]'); if (!b) return; const to = b.dataset.tp === '*' ? on.map(p => p.cid) : [b.dataset.tp]; to.forEach(c => mgSendTo(c, { id: mgXid(), type: 'tpgo', ts: Date.now(), lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) })); kill(); toast && toast('Teleported ' + to.map(c => (M.roster[c] || {}).name || c).join(', ') + '.'); };
+}
 function mountMission() {
     if (!S.mission) S.mission = { title: '', notes: '', center: null, ao: null, items: [] };
-    V.ed = TM.editor($('#tm-host'), { doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, ao: d.ao, items: d.items }; save(); } });
+    V.ed = TM.editor($('#tm-host'), { ctx: dmTpMenu, doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, ao: d.ao, items: d.items }; save(); } });
 }
 function menuView() {
     const q = (V.filter || '').toLowerCase(), list = S.squads.filter(s => !q || (s.name + ' ' + (s.typeName || '') + ' ' + (s.faction || '')).toLowerCase().includes(q));

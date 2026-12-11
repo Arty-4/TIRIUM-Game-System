@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.10.3",
+      "date": "2026-12-10",
+      "items": [
+        "Players can be teleported by the GM from the DM Dashboard mission map."
+      ]
+    },
+    {
       "version": "1.10.2",
       "date": "2026-12-10",
       "items": [
@@ -1563,6 +1570,13 @@
   ],
   "dm": [
     {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Right-click the Mission map to teleport connected players. Removed the round advance button."
+      ]
+    },
+    {
       "version": "1.8.1",
       "date": "2026-12-10",
       "items": [
@@ -1922,6 +1936,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.10.3",
+      "date": "2026-12-10",
+      "items": [
+        "Players can be teleported by the GM from the DM Dashboard mission map."
+      ]
+    },
+    {
       "version": "1.10.2",
       "date": "2026-12-10",
       "items": [
@@ -2050,6 +2071,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Right-click the Mission map to teleport connected players. Removed the round advance button."
+      ]
+    },
     {
       "version": "1.8.1",
       "date": "2026-12-10",

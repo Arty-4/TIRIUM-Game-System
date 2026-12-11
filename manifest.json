@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.10.2",
+      "version": "1.10.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.10.3",
+          "date": "2026-12-10",
+          "items": [
+            "Players can be teleported by the GM from the DM Dashboard mission map."
+          ]
+        },
         {
           "version": "1.10.2",
           "date": "2026-12-10",
@@ -1574,7 +1581,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "16c34a9f97bab24c1c470dff55b4f90acd9f80c4c6548b426b46f796df1b29f4",
+        "sha256": "e59547e00c4c6ba73c12fc5b1307ca435fca003cba89abffebc0e39f58832047",
         "size": 50797056
       },
       "mac": {
@@ -1583,10 +1590,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "f693c3f4c29b4eef42d54d66249155164de06072b3559942ab33c1439dfb3d1c",
-        "size": 38510673,
-        "version": "1.10.2",
+        "sha256": "16084b3fde61711302d02fe4e7e2e14737a26fe2d752f9c605603c3c6051b919",
+        "size": 38510752,
+        "version": "1.10.3",
         "changelog": [
+          {
+            "version": "1.10.3",
+            "date": "2026-12-10",
+            "items": [
+              "Players can be teleported by the GM from the DM Dashboard mission map."
+            ]
+          },
           {
             "version": "1.10.2",
             "date": "2026-12-10",
@@ -1719,9 +1733,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.8.2",
+          "date": "2026-12-10",
+          "items": [
+            "Right-click the Mission map to teleport connected players. Removed the round advance button."
+          ]
+        },
         {
           "version": "1.8.1",
           "date": "2026-12-10",
@@ -2000,15 +2021,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "b4ff7c6b73881160fffaaa15640cb69d203482f086b522e174a6d89de88bb801",
-        "size": 35176960
+        "sha256": "0f0fa1b80d2190ecb160baef8fc343c2a632bc02b9e6902061c27f8bc71d5d35",
+        "size": 35179520
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "5d0db9d528d240cf3cc6bc514018b5eb7252ece116257577957d8f0de7a05e88",
-        "size": 24574714,
-        "version": "1.8.1",
+        "sha256": "341da1cb30da8c0819332412a70e388b66e7ffbce2fc8be444d1472c4b6a353c",
+        "size": 24575534,
+        "version": "1.8.2",
         "changelog": [
+          {
+            "version": "1.8.2",
+            "date": "2026-12-10",
+            "items": [
+              "Right-click the Mission map to teleport connected players. Removed the round advance button."
+            ]
+          },
           {
             "version": "1.8.1",
             "date": "2026-12-10",
