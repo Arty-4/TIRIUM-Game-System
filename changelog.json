@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.12.2",
+      "date": "2026-12-11",
+      "items": [
+        "Devices lying in a room, drawer or stash (like a tablet) now open with a left click and have Open in the right-click menu. Tablet names like Rugged Tablet are recognized."
+      ]
+    },
+    {
       "version": "1.12.1",
       "date": "2026-12-11",
       "items": [
@@ -2019,6 +2026,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.12.2",
+      "date": "2026-12-11",
+      "items": [
+        "Devices lying in a room, drawer or stash (like a tablet) now open with a left click and have Open in the right-click menu. Tablet names like Rugged Tablet are recognized."
+      ]
+    },
     {
       "version": "1.12.1",
       "date": "2026-12-11",

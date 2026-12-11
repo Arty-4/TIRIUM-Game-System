@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.12.1",
+      "version": "1.12.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.12.2",
+          "date": "2026-12-11",
+          "items": [
+            "Devices lying in a room, drawer or stash (like a tablet) now open with a left click and have Open in the right-click menu. Tablet names like Rugged Tablet are recognized."
+          ]
+        },
         {
           "version": "1.12.1",
           "date": "2026-12-11",
@@ -1623,8 +1630,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a4b8e81c4704fcaa4f2c4b3dffaa7d08383bba1055eb94a861623ce9754e5cd2",
-        "size": 50892800
+        "sha256": "618abfae8dbb0c671b2119f067efef9163536e1eae0a5eb8900f9c43fc3c26e9",
+        "size": 50893824
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1632,10 +1639,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "8f1f7cfcb7750d30da75c42aca4bbd5a95ad66fc0b2a65ed291e6a0c49b6aca5",
-        "size": 38571348,
-        "version": "1.12.1",
+        "sha256": "663bd47cddc97bd2c538df9f468ab7d616e31726031c01491ff5cdc0d49228f6",
+        "size": 38571507,
+        "version": "1.12.2",
         "changelog": [
+          {
+            "version": "1.12.2",
+            "date": "2026-12-11",
+            "items": [
+              "Devices lying in a room, drawer or stash (like a tablet) now open with a left click and have Open in the right-click menu. Tablet names like Rugged Tablet are recognized."
+            ]
+          },
           {
             "version": "1.12.1",
             "date": "2026-12-11",
