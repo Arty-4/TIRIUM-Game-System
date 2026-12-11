@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.7",
+      "version": "1.9.9",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.9.9",
+          "date": "2026-12-10",
+          "items": [
+            "Squads in the Mission Planner (ATAK): create and join squads, fireteams with their own leaders, leader handoff, disband. Squad leaders draw a route on the map and request a move; the GM approves, cuts it short or denies it. Approved moves cost time, food and water like a Traverse."
+          ]
+        },
         {
           "version": "1.9.7",
           "date": "2026-12-10",
@@ -1546,8 +1553,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "ee8f9de1ad1a80c6bc17c538f606601988d5f9ba7c55e7e96d77d17dd2656a54",
-        "size": 50750976
+        "sha256": "c5711d9f0e3dcb45bf863f49f2b66850de0c58068cf81daec2eecf8a8aaaab94",
+        "size": 50768896
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1555,10 +1562,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0b1a7195447d3287dcfbeb538e0b3a8f1269cb84e602458c0832bbfe96b6d2e5",
-        "size": 38498087,
-        "version": "1.9.7",
+        "sha256": "32ff3e44501ed5f0351d95df500fdca729c117a97d73cd700ecccdf936172226",
+        "size": 38503622,
+        "version": "1.9.9",
         "changelog": [
+          {
+            "version": "1.9.9",
+            "date": "2026-12-10",
+            "items": [
+              "Squads in the Mission Planner (ATAK): create and join squads, fireteams with their own leaders, leader handoff, disband. Squad leaders draw a route on the map and request a move; the GM approves, cuts it short or denies it. Approved moves cost time, food and water like a Traverse."
+            ]
+          },
           {
             "version": "1.9.7",
             "date": "2026-12-10",
@@ -1663,9 +1677,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.7.4",
+      "version": "1.7.6",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.7.6",
+          "date": "2026-12-10",
+          "items": [
+            "Player squads view: see squad routes on a real map and approve, cut off or deny moves."
+          ]
+        },
         {
           "version": "1.7.4",
           "date": "2026-12-10",
@@ -1923,15 +1944,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "003535a36a7646c6c73bcc777a5eb001488be3ad2bae29098995674211883a5c",
-        "size": 35158016
+        "sha256": "c8f0b342edef2b1ca4264186d32f021209e6f359664b85a6fba061a1358c2a04",
+        "size": 35173376
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "e3a8afc702986677b20e68565b3ba973861810b978693f20596d687ee97d14da",
-        "size": 24568601,
-        "version": "1.7.4",
+        "sha256": "7ffde2ec54330ef7e63d90194f00d600f12196ed2720a92c6020bb5f0585a460",
+        "size": 24573245,
+        "version": "1.7.6",
         "changelog": [
+          {
+            "version": "1.7.6",
+            "date": "2026-12-10",
+            "items": [
+              "Player squads view: see squad routes on a real map and approve, cut off or deny moves."
+            ]
+          },
           {
             "version": "1.7.4",
             "date": "2026-12-10",

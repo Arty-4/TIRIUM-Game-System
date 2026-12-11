@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.9.9",
+      "date": "2026-12-10",
+      "items": [
+        "Squads in the Mission Planner (ATAK): create and join squads, fireteams with their own leaders, leader handoff, disband. Squad leaders draw a route on the map and request a move; the GM approves, cuts it short or denies it. Approved moves cost time, food and water like a Traverse."
+      ]
+    },
+    {
       "version": "1.9.7",
       "date": "2026-12-10",
       "items": [
@@ -1535,6 +1542,13 @@
   ],
   "dm": [
     {
+      "version": "1.7.6",
+      "date": "2026-12-10",
+      "items": [
+        "Player squads view: see squad routes on a real map and approve, cut off or deny moves."
+      ]
+    },
+    {
       "version": "1.7.4",
       "date": "2026-12-10",
       "items": [
@@ -1873,6 +1887,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.9.9",
+      "date": "2026-12-10",
+      "items": [
+        "Squads in the Mission Planner (ATAK): create and join squads, fireteams with their own leaders, leader handoff, disband. Squad leaders draw a route on the map and request a move; the GM approves, cuts it short or denies it. Approved moves cost time, food and water like a Traverse."
+      ]
+    },
+    {
       "version": "1.9.7",
       "date": "2026-12-10",
       "items": [
@@ -1973,6 +1994,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.7.6",
+      "date": "2026-12-10",
+      "items": [
+        "Player squads view: see squad routes on a real map and approve, cut off or deny moves."
+      ]
+    },
     {
       "version": "1.7.4",
       "date": "2026-12-10",
