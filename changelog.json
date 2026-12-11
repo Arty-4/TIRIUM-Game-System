@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.10.4",
+      "date": "2026-12-10",
+      "items": [
+        "In a squad, ATAK shows only the NATO symbol instead of the blue arrow."
+      ]
+    },
+    {
       "version": "1.10.3",
       "date": "2026-12-10",
       "items": [
@@ -1570,6 +1577,13 @@
   ],
   "dm": [
     {
+      "version": "1.8.3",
+      "date": "2026-12-10",
+      "items": [
+        "Teleporting players also moves their squad token."
+      ]
+    },
+    {
       "version": "1.8.2",
       "date": "2026-12-10",
       "items": [
@@ -1936,6 +1950,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.10.4",
+      "date": "2026-12-10",
+      "items": [
+        "In a squad, ATAK shows only the NATO symbol instead of the blue arrow."
+      ]
+    },
+    {
       "version": "1.10.3",
       "date": "2026-12-10",
       "items": [
@@ -2071,6 +2092,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.8.3",
+      "date": "2026-12-10",
+      "items": [
+        "Teleporting players also moves their squad token."
+      ]
+    },
     {
       "version": "1.8.2",
       "date": "2026-12-10",

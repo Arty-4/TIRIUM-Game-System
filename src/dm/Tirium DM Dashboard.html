@@ -2408,6 +2408,21 @@ function render() {
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
 }
 /* right-click the mission map: teleport connected players to that spot */
+/* squad tokens travel with their people: when everyone who follows a token is teleported, the token goes too */
+function dmTpSquads(cids, lat, lon) {
+    const T = mgS().tm || {}, now = Date.now();
+    Object.keys(T).forEach(k => {
+        const R = T[k], ops = []; (R.doc.items || []).forEach(it => {
+            if (!it.tk) return; const fol = R.members.filter(m => it.tk === '*' ? !R.sq.teams[m] : R.sq.teams[m] === it.tk);
+            if (!fol.length || !fol.every(m => cids.indexOf(m) >= 0)) return;
+            it.lat = lat; it.lon = lon; it.ap = [lat, lon]; it.u = Math.max(now, (it.u || 0) + 1); ops.push({ id: it.id, it, u: it.u });
+            (R.moves || []).filter(m => m.tok === it.id).forEach(m => mgSendTo(m.by, { id: mgXid(), type: 'tmres', ts: Date.now(), room: R.id, tok: it.id, status: 'deny' }));
+            R.moves = (R.moves || []).filter(m => m.tok !== it.id);
+        });
+        if (ops.length) { mgTmRel(R, ops, null, '', true); R.ts = now; }
+    });
+    save(); try { mgSqBadge(); } catch (e) { }
+}
 function dmTpMenu(ll, x, y) {
     document.querySelectorAll('.dm-tpm').forEach(e => e.remove()); const M = mgS(), on = (MG.peers || []).filter(p => mgOnline(p));
     const m = document.createElement('div'); m.className = 'dm-tpm'; m.style.cssText = 'position:fixed;z-index:99999;min-width:200px;background:#14181c;border:1px solid #3a4652;border-radius:6px;box-shadow:0 8px 24px #000a;padding:4px;font:13px system-ui,sans-serif;color:#e6e8ea';
@@ -2417,7 +2432,7 @@ function dmTpMenu(ll, x, y) {
     const kill = () => { m.remove(); document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', esc_, true); };
     const away = e => { if (!m.contains(e.target)) kill(); }, esc_ = e => { if (e.key === 'Escape') kill(); };
     setTimeout(() => { document.addEventListener('pointerdown', away, true); document.addEventListener('keydown', esc_, true); }, 0);
-    m.onclick = e => { const b = e.target.closest('[data-tp]'); if (!b) return; const to = b.dataset.tp === '*' ? on.map(p => p.cid) : [b.dataset.tp]; to.forEach(c => mgSendTo(c, { id: mgXid(), type: 'tpgo', ts: Date.now(), lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) })); kill(); toast && toast('Teleported ' + to.map(c => (M.roster[c] || {}).name || c).join(', ') + '.'); };
+    m.onclick = e => { const b = e.target.closest('[data-tp]'); if (!b) return; const to = b.dataset.tp === '*' ? on.map(p => p.cid) : [b.dataset.tp]; to.forEach(c => mgSendTo(c, { id: mgXid(), type: 'tpgo', ts: Date.now(), lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) })); try { dmTpSquads(to, +ll.lat.toFixed(6), +ll.lng.toFixed(6)); } catch (e) { console.error(e); } kill(); toast && toast('Teleported ' + to.map(c => (M.roster[c] || {}).name || c).join(', ') + '.'); };
 }
 function mountMission() {
     if (!S.mission) S.mission = { title: '', notes: '', center: null, ao: null, items: [] };

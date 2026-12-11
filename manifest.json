@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.10.3",
+      "version": "1.10.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.10.4",
+          "date": "2026-12-10",
+          "items": [
+            "In a squad, ATAK shows only the NATO symbol instead of the blue arrow."
+          ]
+        },
         {
           "version": "1.10.3",
           "date": "2026-12-10",
@@ -1581,7 +1588,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e59547e00c4c6ba73c12fc5b1307ca435fca003cba89abffebc0e39f58832047",
+        "sha256": "050f32b0151c9e320900e6a3a3309b3d05eff8e11d56332e85891ce3bfc9af9e",
         "size": 50797056
       },
       "mac": {
@@ -1590,10 +1597,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "16084b3fde61711302d02fe4e7e2e14737a26fe2d752f9c605603c3c6051b919",
-        "size": 38510752,
-        "version": "1.10.3",
+        "sha256": "2aca1cdf8bf57bc938c10da4b6d8d18afdd29311fbb824cef31d58433f89e4ab",
+        "size": 38510765,
+        "version": "1.10.4",
         "changelog": [
+          {
+            "version": "1.10.4",
+            "date": "2026-12-10",
+            "items": [
+              "In a squad, ATAK shows only the NATO symbol instead of the blue arrow."
+            ]
+          },
           {
             "version": "1.10.3",
             "date": "2026-12-10",
@@ -1733,9 +1747,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.8.2",
+      "version": "1.8.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.8.3",
+          "date": "2026-12-10",
+          "items": [
+            "Teleporting players also moves their squad token."
+          ]
+        },
         {
           "version": "1.8.2",
           "date": "2026-12-10",
@@ -2021,15 +2042,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "0f0fa1b80d2190ecb160baef8fc343c2a632bc02b9e6902061c27f8bc71d5d35",
-        "size": 35179520
+        "sha256": "39a6aad9184a760aa5c27aa503cb245965b1daf982527454ad2487014adb6e77",
+        "size": 35180544
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "341da1cb30da8c0819332412a70e388b66e7ffbce2fc8be444d1472c4b6a353c",
-        "size": 24575534,
-        "version": "1.8.2",
+        "sha256": "4cc2c869fe0b164ea329d23a308e337ad4b45c40b30caf0e455d66e19534fcae",
+        "size": 24575925,
+        "version": "1.8.3",
         "changelog": [
+          {
+            "version": "1.8.3",
+            "date": "2026-12-10",
+            "items": [
+              "Teleporting players also moves their squad token."
+            ]
+          },
           {
             "version": "1.8.2",
             "date": "2026-12-10",
