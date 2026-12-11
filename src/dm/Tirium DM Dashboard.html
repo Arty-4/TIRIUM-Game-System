@@ -2111,7 +2111,7 @@ const TM = (function () {
     function render(group, items, opts) {
         opts = opts || {}; css(); group.clearLayers(); const IA = opts.noint ? { interactive: false } : {};
         (items || []).forEach(it => {
-            let lay = null;
+            let lay = null; const n0 = group.getLayers().length;
             if (it.k === 'mk') {
                 lay = L.marker([it.lat, it.lon], { icon: mkIcon(it, it.px || 44), draggable: !!opts.drag, keyboard: false, interactive: !opts.noint, zIndexOffset: it.aff === 'P' ? 200 : 100 }); group.addLayer(lay);
                 if (opts.drag) lay.on('dragend', () => { const p = lay.getLatLng(); it.lat = +p.lat.toFixed(6); it.lon = +p.lng.toFixed(6); if (opts.moved) opts.moved(it); });
@@ -2135,9 +2135,11 @@ const TM = (function () {
                 if (lay) { group.addLayer(lay); if (it.lb) { const c = lay.getBounds().getCenter(); group.addLayer(L.marker(c, { icon: L.divIcon({ className: 'tm-ic', html: `<div class="tm-tx" style="color:#fff;transform:translate(-50%,-50%)">${esc(it.lb)}</div>`, iconSize: [10, 10], iconAnchor: [0, 0] }), interactive: false, keyboard: false })); } }
             }
             if (lay && opts.click) lay.on('click', ev => { if (ev.originalEvent) L.DomEvent.stopPropagation(ev); opts.click(it, lay, ev.latlng); });
+            if (it.hid || it.off) group.getLayers().slice(n0).forEach(l => { try { if (l.setOpacity) l.setOpacity(it.off ? .5 : .4); else if (l.setStyle) l.setStyle({ opacity: .4, fillOpacity: .07 }); if (it.off && l.getElement) { const el = l.getElement(); if (el) el.style.filter = 'grayscale(1)'; } } catch (e) { } }); /* GM-only items look faded */
         });
     }
-    function clean(it) {
+    function clean(it) { const c = cleanBase(it); if (c && it && it.hid) c.hid = 1; return c; } /* hid = only the GM sees it */
+    function cleanBase(it) {
         if (!it || typeof it !== 'object') return null; const n = x => Number(x), ok = (a, b) => isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180, str = (s, m) => String(s == null ? '' : s).slice(0, m || 80), col = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '';
         const id = str(it.id, 24) || uid();
         if (it.k === 'mk') { if (!ok(n(it.lat), n(it.lon))) return null; return { id, k: 'mk', aff: (AFF[it.aff] || it.aff === 'P') ? it.aff : 'U', t: str(it.t, 10) || 'pos', sz: SIZES[it.sz] != null ? it.sz : '', lat: n(it.lat), lon: n(it.lon), lb: str(it.lb, 40), nt: str(it.nt, 400), st: ['plan', 'dead'].indexOf(it.st) >= 0 ? it.st : '', px: Math.max(28, Math.min(80, n(it.px) || 44)) }; }
@@ -2166,7 +2168,7 @@ const TM = (function () {
         group.addLayer(L.rectangle([[ao.s, ao.w], [ao.n, ao.e]], { color: '#f59e0b', weight: 3, fill: false, dashArray: '10 6', interactive: false }));
         group.addLayer(L.marker([ao.n, ao.w], { icon: L.divIcon({ className: 'tm-ic', html: '<div class="tm-tx" style="color:#fbbf24;transform:translate(4px,4px);white-space:nowrap">AO' + (label ? ' · ' + esc(label) : '') + '</div>', iconSize: [10, 10], iconAnchor: [0, 0] }), interactive: false, keyboard: false }));
     }
-    function encode(doc) { const j = JSON.stringify({ app: 'TIRMAP', v: 1, title: doc.title || '', notes: doc.notes || '', center: doc.center || null, ao: cleanAo(doc.ao), items: doc.items || [] }); return 'TIRMAP1:' + btoa(unescape(encodeURIComponent(j))); }
+    function encode(doc) { const j = JSON.stringify({ app: 'TIRMAP', v: 1, title: doc.title || '', notes: doc.notes || '', center: doc.center || null, ao: cleanAo(doc.ao), items: (doc.items || []).filter(x => !x.hid) }); return 'TIRMAP1:' + btoa(unescape(encodeURIComponent(j))); }
     function decode(txt) {
         try {
             let s = String(txt || '').trim(); const i = s.indexOf('TIRMAP1:'); let j;
@@ -2211,10 +2213,11 @@ const TM = (function () {
         host.innerHTML = '<div class="tme"><div class="tme-bar" data-r="bar"></div><div class="tme-pal" data-r="pal"></div><div class="tme-map" data-r="map"></div><div class="tme-foot" data-r="foot"></div></div>';
         const root = host.firstChild, R = n => root.querySelector('[data-r=' + n + ']');
         const TOOLS = [['ao', '▭ AO'], ['sel', '☝ Select'], ['mk', '◆ Marker'], ['mv', '➤ Move arrow'], ['ln', '〰 Route'], ['fh', '✎ Draw'], ['ar', '⬠ Area'], ['ci', '◯ Circle'], ['tx', 'T Text'], ['er', '✖ Erase']];
+        let NH = false; const nhClean = o => { const c = clean(o); if (c && NH) c.hid = 1; return c; }; /* NH: new items start as GM-only */
         const snap = () => { undo.push(JSON.stringify(D.items)); if (undo.length > 60) undo.shift(); };
         const changed = () => { draw(); foot(); if (o.onChange) { try { o.onChange(D); } catch (e) { } } };
         function setCenter() { if (map) { const c = map.getCenter(); D.center = { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom() }; } }
-        function bar() { R('bar').innerHTML = TOOLS.map(t => `<button class="tme-b${tool === t[0] ? ' on' : ''}" data-tool="${t[0]}"${(!D.ao && t[0] !== 'ao') ? ' disabled style="opacity:.4;cursor:not-allowed"' : ''}>${t[1]}</button>`).join('') + '<button class="tme-b" data-a="undo">↶ Undo</button>'; }
+        function bar() { R('bar').innerHTML = TOOLS.map(t => `<button class="tme-b${tool === t[0] ? ' on' : ''}" data-tool="${t[0]}"${(!D.ao && t[0] !== 'ao') ? ' disabled style="opacity:.4;cursor:not-allowed"' : ''}>${t[1]}</button>`).join('') + '<button class="tme-b" data-a="undo">↶ Undo</button>' + '<button class="tme-b' + (NH ? ' on' : '') + '" data-a="nh" title="Who sees the things you place next. Faded items are GM-only.">New: ' + (NH ? '🙈 Only me' : '👁 Players') + '</button>'; }
         const sw = cur => COLS.map(c => `<button class="tme-sw${(cur || P.c) === c ? ' on' : ''}" data-col="${c}" style="background:${c}"></button>`).join('');
         function unitOpts(aff, cur) { const src = aff === 'P' ? POINTS : UNITS; return Object.keys(src).map(k => `<option value="${k}"${cur === k ? ' selected' : ''}>${esc(src[k])}</option>`).join(''); }
         function mkFields(src, tgt) {
@@ -2236,13 +2239,13 @@ const TM = (function () {
             else if (it) {
                 h = `<span class="tme-lab">Selected: ${esc(it.k === 'mk' ? tag(it) : ({ tx: 'Text', ln: 'Route', fh: 'Drawing', mv: 'Move arrow', ar: 'Area' })[it.k] || it.k)}</span>`;
                 if (it.k === 'mk') h += mkFields(it); else { if (it.c) h += sw(it.c); if (it.lb != null || it.k === 'tx') h += `<input type="text" data-ef="${it.k === 'tx' ? 'tx' : 'lb'}" maxlength="120" value="${esc(it.k === 'tx' ? it.tx : it.lb)}" style="width:150px" placeholder="Label">`; }
-                h += '<button class="tme-b dn" data-a="del">Delete</button>';
+                h += '<button class="tme-b' + (it.hid ? ' on' : '') + '" data-a="vis" title="Faded items are never sent to players">' + (it.hid ? '🙈 Only me' : '👁 Players') + '</button><button class="tme-b dn" data-a="del">Delete</button>';
             } else h = '<span class="tme-hint">Pick a tool, or click a marker to edit it. Drag markers to move them.</span>';
             el.innerHTML = h + ((draft && (tool === 'ln' || tool === 'ar')) ? '<button class="tme-b on" data-a="fin">Finish</button><button class="tme-b" data-a="cnc">Cancel</button>' : '');
         }
         function foot() {
             const n = D.items.length, imp = D.items.filter(x => x.s).length;
-            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="lay">🗺 ${TILES[tIdx][0]}</button><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button>${o.onPrint ? '<button class="tme-b" data-a="prt" title="Save this map area as a printed paper map in your Paper Map folder">🖨 Print to paper map</button>' : ''}${o.me ? '<button class="tme-b" data-a="loc">📍 My position</button>' : ''}<button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
+            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="lay">🗺 ${TILES[tIdx][0]}</button><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button>${o.onPush ? '<button class="tme-b on" data-a="push" title="Send the AO and every visible marker to players\' ATAK. GM-only items are never sent.">📡 Push to players</button>' : ''}${o.onPrint ? '<button class="tme-b" data-a="prt" title="Save this map area as a printed paper map in your Paper Map folder">🖨 Print to paper map</button>' : ''}${o.me ? '<button class="tme-b" data-a="loc">📍 My position</button>' : ''}<button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
         }
         function draw() {
             if (!grp) return;
@@ -2271,8 +2274,8 @@ const TM = (function () {
         }
         function fin1() {
             if (!draft || !draft.length) return;
-            if (tool === 'ln' && draft.length >= 2) { snap(); D.items.push(clean({ k: 'ln', pts: draft, c: P.c, d: P.d, ar: P.ar, lb: P.lb })); }
-            else if (tool === 'ar' && draft.length >= 3) { snap(); D.items.push(clean({ k: 'ar', sh: 'p', pts: draft, c: P.c, d: P.d, lb: P.lb })); }
+            if (tool === 'ln' && draft.length >= 2) { snap(); D.items.push(nhClean({ k: 'ln', pts: draft, c: P.c, d: P.d, ar: P.ar, lb: P.lb })); }
+            else if (tool === 'ar' && draft.length >= 3) { snap(); D.items.push(nhClean({ k: 'ar', sh: 'p', pts: draft, c: P.c, d: P.d, lb: P.lb })); }
             cancel(); changed();
         }
         function cancel() { draft = null; if (drLayer) { map.removeLayer(drLayer); drLayer = null; } pal(); }
@@ -2297,9 +2300,9 @@ const TM = (function () {
                 let b = map.mouseEventToLatLng(e);
                 if (tool === 'ao') { const ao = cleanAo({ n: Math.max(a.lat, b.lat), s: Math.min(a.lat, b.lat), e: Math.max(a.lng, b.lng), w: Math.min(a.lng, b.lng) }); if (!ao) { pal(); const h = R('pal'); h.insertAdjacentHTML('beforeend', '<span style="color:#fca5a5;margin-left:8px">That box is too small or too large (max about 6° across). Try again.</span>'); return; } snap(); D.ao = ao; D.items = D.items.filter(x => itemIn(ao, x)); applyAo(true); bar(); changed(); setTool('sel'); return; }
                 if (D.ao) { b = L.latLng(Math.max(D.ao.s, Math.min(D.ao.n, b.lat)), Math.max(D.ao.w, Math.min(D.ao.e, b.lng))); pts.forEach(q => { q[0] = Math.max(D.ao.s, Math.min(D.ao.n, q[0])); q[1] = Math.max(D.ao.w, Math.min(D.ao.e, q[1])); }); }
-                if (tool === 'fh' && pts.length > 1) { snap(); D.items.push(clean({ k: 'fh', pts: pts.map(p => [+p[0].toFixed(6), +p[1].toFixed(6)]), c: col, w: P.w })); changed(); }
-                else if (tool === 'mv' && pts.length > 1 && map.latLngToContainerPoint(b).distanceTo(map.latLngToContainerPoint(a)) > 12) { snap(); D.items.push(clean({ k: 'mv', pts: [[a.lat, a.lng], [b.lat, b.lng]], c: col, w: P.w, d: P.d, lb: P.lb })); changed(); }
-                else if (tool === 'ci' && a.distanceTo(b) > 3) { snap(); D.items.push(clean({ k: 'ar', sh: 'c', lat: a.lat, lon: a.lng, r: a.distanceTo(b), c: col, d: P.d, lb: P.lb })); changed(); }
+                if (tool === 'fh' && pts.length > 1) { snap(); D.items.push(nhClean({ k: 'fh', pts: pts.map(p => [+p[0].toFixed(6), +p[1].toFixed(6)]), c: col, w: P.w })); changed(); }
+                else if (tool === 'mv' && pts.length > 1 && map.latLngToContainerPoint(b).distanceTo(map.latLngToContainerPoint(a)) > 12) { snap(); D.items.push(nhClean({ k: 'mv', pts: [[a.lat, a.lng], [b.lat, b.lng]], c: col, w: P.w, d: P.d, lb: P.lb })); changed(); }
+                else if (tool === 'ci' && a.distanceTo(b) > 3) { snap(); D.items.push(nhClean({ k: 'ar', sh: 'c', lat: a.lat, lon: a.lng, r: a.distanceTo(b), c: col, d: P.d, lb: P.lb })); changed(); }
             };
             c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
         }
@@ -2313,8 +2316,8 @@ const TM = (function () {
         function onClick(e) {
             const ll = e.latlng, p = [+ll.lat.toFixed(6), +ll.lng.toFixed(6)];
             if (tool !== 'sel' && tool !== 'er' && !inAo(D.ao, p[0], p[1])) { const h = R('pal'); if (!h.querySelector('[data-oob]')) h.insertAdjacentHTML('beforeend', '<span data-oob style="color:#fca5a5;margin-left:8px">Outside the AO.</span>'); setTimeout(() => { const o = h.querySelector('[data-oob]'); if (o) o.remove(); }, 1500); return; }
-            if (tool === 'mk') { snap(); const it = clean({ k: 'mk', aff: P.aff, t: P.t, sz: P.sz, st: P.st, lb: P.lb, lat: p[0], lon: p[1] }); D.items.push(it); changed(); }
-            else if (tool === 'tx') { if (!P.lb.trim()) { pal(); return; } snap(); D.items.push(clean({ k: 'tx', lat: p[0], lon: p[1], tx: P.lb, c: P.c === '#111111' ? '#ffffff' : P.c })); changed(); }
+            if (tool === 'mk') { snap(); const it = nhClean({ k: 'mk', aff: P.aff, t: P.t, sz: P.sz, st: P.st, lb: P.lb, lat: p[0], lon: p[1] }); D.items.push(it); changed(); }
+            else if (tool === 'tx') { if (!P.lb.trim()) { pal(); return; } snap(); D.items.push(nhClean({ k: 'tx', lat: p[0], lon: p[1], tx: P.lb, c: P.c === '#111111' ? '#ffffff' : P.c })); changed(); }
             else if (tool === 'ln' || tool === 'ar') { draft = draft || []; draft.push(p); if (drLayer) map.removeLayer(drLayer); drLayer = (tool === 'ar' && draft.length > 2 ? L.polygon : L.polyline)(draft, { color: P.c, weight: 3, dashArray: '6 6', interactive: false }).addTo(map); pal(); }
             else if (tool === 'sel') { sel = null; pal(); }
         }
@@ -2353,6 +2356,9 @@ const TM = (function () {
             const a = b.dataset.a; if (!a) return;
             if (a === 'undo') { if (undo.length) { D.items = JSON.parse(undo.pop()); sel = null; changed(); pal(); } }
             else if (a === 'del') { if (tg) { snap(); D.items = D.items.filter(x => x !== tg); sel = null; changed(); pal(); } }
+            else if (a === 'vis') { if (tg) { snap(); if (tg.hid) delete tg.hid; else tg.hid = 1; changed(); pal(); } }
+            else if (a === 'nh') { NH = !NH; bar(); }
+            else if (a === 'push') { if (o.onPush) { setCenter(); o.onPush(D, b); } }
             else if (a === 'aoreset') { snap(); D.ao = null; applyAo(); bar(); setTool('ao'); changed(); } else if (a === 'fin') fin1(); else if (a === 'cnc') cancel();
             else if (a === 'lay') { layer((tIdx + 1) % TILES.length); foot(); }
             else if (a === 'prt') { api.getDoc(); o.onPrint(api.getDoc(), map ? map.getBounds() : null); } else if (a === 'loc') locate(true); else if (a === 'exp') exportDlg(); else if (a === 'imp') importDlg(); else if (a === 'clr') clearDlg();
@@ -2411,10 +2417,13 @@ function render() {
 /* right-click the mission map: teleport connected players to that spot */
 /* squad tokens travel with their people: teleporting anyone who follows a token moves the token (and so the rest of its squad) too */
 /* player squads on the DM's own maps: every squad token and the recon markers the players place */
-function dmSquadItems() { const out = [], T = mgS().tm || {}; Object.keys(T).forEach(k => { const R = T[k]; (R.doc.items || []).forEach(it => { if (it.k === 'mk' && (it.tk || it.rc)) out.push(it.tk ? Object.assign({}, it, { lb: (R.sq.name || 'Squad') + (it.tk === '*' ? '' : ' ' + it.tk) }) : it); }); }); return out; }
+function dmPlayerItems() {
+    const out = [], pp = MG.pp || {}; Object.keys(pp).forEach(c => { const p = pp[c], pe = (MG.peers || []).find(x => x.cid === c), nm = (pe && pe.name) || ((mgS().roster || {})[c] || {}).name || c, on = !!pe && mgOnline(pe); out.push({ id: 'pp-' + c, k: 'mk', aff: 'F', t: 'inf', sz: '', st: 'plan', lat: p.lat, lon: p.lon, lb: nm + (on ? '' : ' (offline)'), px: 30, off: on ? 0 : 1, pl: 1 }); }); return out;
+}
+function dmSquadItems() { const out = [], T = mgS().tm || {}; Object.keys(T).forEach(k => { const R = T[k]; if (k.indexOf('solo-') === 0 && (MG.pp || {})[k.slice(5)]) return; (R.doc.items || []).forEach(it => { if (it.k === 'mk' && (it.tk || it.rc)) out.push(it.tk ? Object.assign({}, it, { lb: (R.sq.name || 'Squad') + (it.tk === '*' || it.tk === 'me' ? '' : ' ' + it.tk) }) : it); }); }); return out.concat(dmPlayerItems()); }
 function dmSquadOverlay() {
     [V.view === 'map' && V.ed ? V.ed : null, V.view === 'tpmap' ? V.tp : null].forEach(h => {
-        if (!h || !h.map || !window.L) return; const map = h.map, its = dmSquadItems(), sig = JSON.stringify(its.map(i => [i.id, i.lat, i.lon, i.lb, i.t, i.aff]));
+        if (!h || !h.map || !window.L) return; const map = h.map, its = dmSquadItems(), sig = JSON.stringify(its.map(i => [i.id, i.lat, i.lon, i.lb, i.t, i.aff, i.off]));
         if (!h.__ovl || h.__ovlMap !== map) {
             if (h.__ovl) { try { h.__ovl.remove(); } catch (e) { } } h.__ovl = L.layerGroup().addTo(map); h.__ovlMap = map; h.__sig = '';
             if (h !== V.tp) { const bt = document.createElement('button'); bt.className = 'tme-b'; bt.textContent = 'Find squads'; bt.style.cssText = 'position:absolute;right:10px;top:50px;z-index:1000'; bt.onclick = ev => { ev.stopPropagation(); dmFindSquads(map); }; map.getContainer().appendChild(bt); L.DomEvent.disableClickPropagation(bt); ['pointerdown', 'pointerup', 'contextmenu'].forEach(n => bt.addEventListener(n, e => e.stopPropagation())); }
@@ -2465,9 +2474,38 @@ function dmTpMenu(ll, x, y) {
     setTimeout(() => { document.addEventListener('pointerdown', away, true); document.addEventListener('keydown', esc_, true); }, 0);
     m.onclick = e => { const b = e.target.closest('[data-tp]'); if (!b) return; const to = b.dataset.tp === '*' ? on.map(p => p.cid) : [b.dataset.tp]; to.forEach(c => mgSendTo(c, { id: mgXid(), type: 'tpgo', ts: Date.now(), lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) })); try { dmTpSquads(to, +ll.lat.toFixed(6), +ll.lng.toFixed(6)); } catch (e) { console.error(e); } kill(); toast && toast('Teleported ' + to.map(c => (M.roster[c] || {}).name || c).join(', ') + '.'); };
 }
+/* push the mission package (AO + every player-visible marker) into players' ATAK. GM-only items are filtered out here, so they never leave this computer */
+function dmPkgBody(D, clear) {
+    const its = clear ? [] : (D.items || []).filter(x => !x.hid).map(x => { const o = Object.assign({}, x); delete o.hid; delete o.s; return o; });
+    return { id: mgXid(), type: 'tmpkg', ts: Date.now(), clear: clear ? 1 : 0, title: clear ? '' : String(D.title || '').slice(0, 80), ao: clear ? null : (D.ao || null), center: clear ? null : (D.center || null), items: its };
+}
+/* live sync: while ON, the GM's map edits flow to the chosen players; every player always sees where the others are (offline ones greyed) */
+const PKGLIVE = { on: false, to: '*', sent: {} };
+const dmPkgSig = b => JSON.stringify([b.title, b.ao, b.center, b.items]);
+function dmLiveTick() {
+    const on = (MG.peers || []).filter(p => mgOnline(p));
+    const list = Object.keys(MG.pp || {}).map(c => { const p = MG.pp[c], pe = (MG.peers || []).find(x => x.cid === c); return { c, n: (pe && pe.name) || ((mgS().roster || {})[c] || {}).name || 'Player', lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), on: !!pe && mgOnline(pe) ? 1 : 0 }; }), ls = JSON.stringify(list);
+    MG.ppSent = MG.ppSent || {}; on.forEach(p => { if (list.length && MG.ppSent[p.cid] !== ls) { MG.ppSent[p.cid] = ls; mgSendTo(p.cid, { id: mgXid(), type: 'tmpeers', ts: Date.now(), list }); } });
+    (MG.peers || []).forEach(p => { if (!mgOnline(p)) { delete MG.ppSent[p.cid]; delete PKGLIVE.sent[p.cid]; } });
+    const bt = document.querySelector('[data-a="push"]'); if (bt) { const t = PKGLIVE.on ? '📡 LIVE' : '📡 Push to players'; if (bt.textContent !== t) bt.textContent = t; bt.style.outline = PKGLIVE.on ? '2px solid #22c55e' : ''; }
+    if (!PKGLIVE.on || !S.mission) return;
+    const body = dmPkgBody(S.mission, false), sig = dmPkgSig(body), to = PKGLIVE.to === '*' ? on : on.filter(p => p.cid === PKGLIVE.to);
+    to.forEach(p => { if (PKGLIVE.sent[p.cid] !== sig) { PKGLIVE.sent[p.cid] = sig; mgSendTo(p.cid, Object.assign(body, { id: mgXid(), live: 1 })); } });
+}
+function dmPkgMenu(D, btn) {
+    document.querySelectorAll('.dm-tpm').forEach(e => e.remove()); const M = mgS(), on = (MG.peers || []).filter(p => mgOnline(p)), hid = (D.items || []).filter(x => x.hid).length, vis = (D.items || []).length - hid;
+    const m = document.createElement('div'); m.className = 'dm-tpm'; m.style.cssText = 'position:fixed;z-index:99999;min-width:230px;background:#14181c;border:1px solid #3a4652;border-radius:6px;box-shadow:0 8px 24px #000a;padding:4px;font:13px system-ui,sans-serif;color:#e6e8ea';
+    const b = (t, f, dim) => '<button style="display:block;width:100%;text-align:left;background:none;border:0;color:' + (dim ? '#8b949c' : '#e6e8ea') + ';padding:6px 10px;cursor:pointer;font:inherit;border-radius:4px" ' + (f ? 'data-pk="' + f + '"' : 'disabled') + '>' + t + '</button>';
+    m.innerHTML = '<div style="padding:5px 10px;color:#8b949c;font-size:11px">Push ' + vis + ' marker' + (vis === 1 ? '' : 's') + (D.ao ? ' + AO' : '') + ' to ATAK' + (hid ? ' (' + hid + ' GM-only kept back)' : '') + '</div>' + b(PKGLIVE.on ? '🟢 Live sync: ON (click to stop)' : '⚪ Live sync: OFF (click to start)', 'L') + '<div style="border-top:1px solid #2b3035;margin:3px 0"></div>' + (on.length ? on.map(p => b(esc(p.name || p.cid), esc(p.cid))).join('') + (on.length > 1 ? '<div style="border-top:1px solid #2b3035;margin:3px 0"></div>' + b('Everyone connected (' + on.length + ')', '*') : '') + '<div style="border-top:1px solid #2b3035;margin:3px 0"></div>' + b('Clear the package for everyone', '!', 1) : b('No players connected', '', 1));
+    document.body.appendChild(m); const r = btn && btn.getBoundingClientRect ? btn.getBoundingClientRect() : { left: 200, bottom: 200 }, w = m.offsetWidth, h = m.offsetHeight; m.style.left = Math.max(4, Math.min(r.left, innerWidth - w - 4)) + 'px'; m.style.top = Math.max(4, Math.min(r.bottom - h - 40, innerHeight - h - 4)) + 'px';
+    const kill = () => { m.remove(); document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', esc_, true); };
+    const away = e => { if (!m.contains(e.target)) kill(); }, esc_ = e => { if (e.key === 'Escape') kill(); };
+    setTimeout(() => { document.addEventListener('pointerdown', away, true); document.addEventListener('keydown', esc_, true); }, 0);
+    m.onclick = e => { const x = e.target.closest('[data-pk]'); if (!x) return; const f = x.dataset.pk, clear = f === '!'; if (f === 'L') { PKGLIVE.on = !PKGLIVE.on; if (PKGLIVE.on) { PKGLIVE.sent = {}; } kill(); toast(PKGLIVE.on ? 'Live sync ON: your map changes reach ' + (PKGLIVE.to === '*' ? 'everyone connected' : ((M.roster[PKGLIVE.to] || {}).name || PKGLIVE.to)) + '. Pick who to push to first if you want someone specific.' : 'Live sync off.'); try { dmLiveTick(); } catch (e2) { } return; } const to = (f === '*' || clear) ? on.map(p => p.cid) : [f]; if (clear) { PKGLIVE.on = false; PKGLIVE.sent = {}; } else { PKGLIVE.to = f; PKGLIVE.sent = {}; } to.forEach(c => { const bd = Object.assign(dmPkgBody(D, clear), { id: mgXid() }); if (!clear) PKGLIVE.sent[c] = dmPkgSig(bd); mgSendTo(c, bd); }); kill(); toast((clear ? 'Cleared the package for ' : 'Mission package sent to ') + to.map(c => (M.roster[c] || {}).name || c).join(', ') + '.'); };
+}
 function mountMission() {
     if (!S.mission) S.mission = { title: '', notes: '', center: null, ao: null, items: [] };
-    V.ed = TM.editor($('#tm-host'), { ctx: dmTpMenu, doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, ao: d.ao, items: d.items }; save(); } });
+    V.ed = TM.editor($('#tm-host'), { ctx: dmTpMenu, onPush: dmPkgMenu, doc: S.mission, onChange: d => { S.mission = { title: d.title, notes: d.notes, center: d.center, ao: d.ao, items: d.items }; save(); } });
 }
 function menuView() {
     const q = (V.filter || '').toLowerCase(), list = S.squads.filter(s => !q || (s.name + ' ' + (s.typeName || '') + ' ' + (s.faction || '')).toLowerCase().includes(q));
@@ -3567,6 +3605,7 @@ async function mgTick() {
         (j.inbox || []).forEach(r => {
             const b = r.body || {}, p = M.roster[r.cid] || (M.roster[r.cid] = { name: r.name || r.cid });
             if (b.type === 'ack') { const k = String(b.ref).split('.'), h = M.hist.find(x => x.id === k[0]); if (h) { h.st = h.st || {}; h.st[r.cid] = 'applied'; h.bal = h.bal || {}; h.bal[r.cid] = b.balance; } }
+            else if (b.type === 'tmpos') { const la = Number(b.lat), lo = Number(b.lon); if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) { MG.pp = MG.pp || {}; const o = MG.pp[r.cid]; if (!o || o.lat !== la || o.lon !== lo) ch = true; MG.pp[r.cid] = { lat: la, lon: lo, ts: Date.now() }; } }
             else if (b.type === 'dmxres') { try { ptRes(r, b); } catch (e) { } }
             else if (b.type === 'reg' || b.type === 'p2p' || b.type === 'p2pread') { mgRoute(r, b); if (b.type === 'reg') { try { mgSqCast(r.cid); } catch (e) { } } }
             else if (b.type === 'tmroom' || b.type === 'tmop' || b.type === 'tmleave' || b.type === 'tmdisband' || b.type === 'tmmove' || b.type === 'tmclock') mgTm(r, b);
@@ -3578,6 +3617,7 @@ async function mgTick() {
         if (MG.first) { MG.first = false; mgResend(); }
         if (ch) { save(); mgPaint(); mgBadge(); }
         try { dmSquadOverlay(); } catch (e) { }
+        try { dmLiveTick(); } catch (e) { console.error(e); }
     } catch (e) { if (MG.up) { MG.up = false; mgPaint(); } }
     finally { MG.busy = false; }
 }
@@ -3698,7 +3738,7 @@ function mgCheckConflicts() {
 
 /* ===== Player squads: shared Mission Planner rooms, with DM approval of squad moves ===== */
 const SQ_E = x => String(x == null ? '' : x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-function mgSqList() { const T = mgS().tm || {}; return Object.keys(T).map(k => { const R = T[k]; return { id: R.id, name: R.sq.name, lead: R.sq.lead, leadName: R.names[R.sq.lead] || '', n: R.members.length, cc: R.sq.cc || '', members: R.members.slice() }; }); }
+function mgSqList() { const T = mgS().tm || {}; return Object.keys(T).filter(k => !T[k].sq.solo).map(k => { const R = T[k]; return { id: R.id, name: R.sq.name, lead: R.sq.lead, leadName: R.names[R.sq.lead] || '', n: R.members.length, cc: R.sq.cc || '', members: R.members.slice() }; }); }
 function mgSqCast(only) { const M = mgS(), list = mgSqList(); (only ? [only] : Object.keys(M.dir)).forEach(c => mgSendTo(c, { id: mgXid(), type: 'sqlist', ts: Date.now(), list })); }
 function mgSqBadge() { try { const T = mgS().tm || {}; let n = 0; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); const b = document.querySelector('[data-act="sqview"]'); if (b) b.textContent = 'Player squads' + (n ? ' (' + n + ')' : ''); if (V.view === 'sq') { $('#app').innerHTML = sqShell(); } } catch (e) { } }
 function mgTmRel(R, ops, meta, except, snap) { R.members.forEach(m => { if (m !== except) mgSendTo(m, { id: mgXid(), type: 'tmop', ts: Date.now(), room: R.id, from: 'GM', snap: snap ? 1 : 0, ops, meta: meta || null }); }); }
@@ -3732,6 +3772,12 @@ function mgTm(r, b) {
             mgTmRel(R, [], { sq: R.sq }, c, true); if (R.clock) { const k = R.clock; mgSendTo(c, { id: mgXid(), type: 'tmclock', ts: Date.now(), room, min: k.mode === 'run' ? Math.round(k.min + (Date.now() - k.at) / 60000) : k.min, date: k.date, mode: k.mode }); } mgSqCast(); save(); mgSqBadge();
         }
         return;
+    }
+    if (b.type === 'tmmove' && room === 'solo-' + c) { /* a player outside any squad moves as a one-person squad, so the GM approves it like any other move */
+        const q = Array.isArray(b.path) && b.path[0], tk = b.tokIt || {};
+        if (!T[room]) T[room] = { id: room, members: [c], names: { [c]: nm }, sq: { name: nm + ' (solo)', lead: c, teams: {}, tl: {}, names: { [c]: nm }, cc: '', solo: 1 }, doc: { title: '', notes: '', center: null, ao: null, items: [] }, moves: [], ts: Date.now() };
+        const S0 = T[room], ok = isFinite(+q[0]) && isFinite(+q[1]), at = ok ? [+q[0], +q[1]] : [+tk.lat, +tk.lon]; let ti = S0.doc.items.find(x => x.id === 'solo-me');
+        if (isFinite(at[0]) && isFinite(at[1])) { if (!ti) { ti = { id: 'solo-me', k: 'mk', aff: 'F', t: 'inf', sz: '', st: 'plan', lb: String(tk.lb || nm).slice(0, 40), tk: 'me', px: 34 }; S0.doc.items.push(ti); } ti.lat = at[0]; ti.lon = at[1]; ti.ap = [at[0], at[1]]; ti.lb = String(tk.lb || nm).slice(0, 40); }
     }
     const R = T[room]; if (!R || R.members.indexOf(c) < 0) return;
     if (b.type === 'tmleave') { mgTmLeave(R, c); return; }

@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.12.3",
+      "version": "1.13.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.13.0",
+          "date": "2026-12-11",
+          "items": [
+            "ATAK: your marker is now a small dashed NATO symbol when you're solo, and solo players move with the same route-and-approve system as squads",
+            "ATAK: range rings toggle button",
+            "ATAK: GM mission packages (AO + markers) appear on your map and stay live-synced while the GM has Live on",
+            "ATAK: other players show on your map (greyed out when offline)"
+          ]
+        },
         {
           "version": "1.12.3",
           "date": "2026-12-11",
@@ -1637,8 +1647,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "4304be322880d012bcbf26e14fe900a05115560bec98dc753aad03a12df75517",
-        "size": 50894336
+        "sha256": "2ec660e747608c1abf1ccf179669a86948cac0805b44ef7f1799ac1ebb545ac3",
+        "size": 50900992
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1646,10 +1656,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "24c19b0e5f9bc5e9376acb5f40f436efa297fbf36defd7e2fc6ea1a57546ac55",
-        "size": 38571535,
-        "version": "1.12.3",
+        "sha256": "247403c076c3767e0eed9e328658ed08e1ba4b6de132b0ad0a69d81288e91773",
+        "size": 38572368,
+        "version": "1.13.0",
         "changelog": [
+          {
+            "version": "1.13.0",
+            "date": "2026-12-11",
+            "items": [
+              "ATAK solo marker, range rings, mission packages, live player positions"
+            ]
+          },
           {
             "version": "1.12.3",
             "date": "2026-12-11",
@@ -1852,9 +1869,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.10.0",
+      "version": "1.11.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.11.0",
+          "date": "2026-12-11",
+          "items": [
+            "Mission Map: hide markers from players (dimmed for you), or reveal them",
+            "Mission Map: Push to players with a Live sync mode that streams your edits",
+            "Mission Map: see every player live; offline players grey out"
+          ]
+        },
         {
           "version": "1.10.0",
           "date": "2026-12-11",
@@ -2182,15 +2208,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "7d6ef82b97f481e7c8372d89e178694d6f83acc1133de3862765d9eaa4e6b7f2",
-        "size": 35189760
+        "sha256": "d5fbe114681fdb34cc21415e78a25b831197f716bdd4446806a0c9fc9f60ce7a",
+        "size": 35198464
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "bbbd9835dfb61867818a43bcb2ea3fa4a3f71610b9f73b19a138d17573265cdb",
-        "size": 24576631,
-        "version": "1.10.0",
+        "sha256": "4467f87f67f14403c00ae1694625c24b4ec07ff27d75b2882226c3502b620827",
+        "size": 24578755,
+        "version": "1.11.0",
         "changelog": [
+          {
+            "version": "1.11.0",
+            "date": "2026-12-11",
+            "items": [
+              "Hidden markers, mission package push with Live sync, live player positions"
+            ]
+          },
           {
             "version": "1.10.0",
             "date": "2026-12-11",

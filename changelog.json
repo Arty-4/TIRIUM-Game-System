@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.13.0",
+      "date": "2026-12-11",
+      "items": [
+        "ATAK: your marker is now a small dashed NATO symbol when you're solo, and solo players move with the same route-and-approve system as squads",
+        "ATAK: range rings toggle button",
+        "ATAK: GM mission packages (AO + markers) appear on your map and stay live-synced while the GM has Live on",
+        "ATAK: other players show on your map (greyed out when offline)"
+      ]
+    },
+    {
       "version": "1.12.3",
       "date": "2026-12-11",
       "items": [
@@ -1626,6 +1636,15 @@
   ],
   "dm": [
     {
+      "version": "1.11.0",
+      "date": "2026-12-11",
+      "items": [
+        "Mission Map: hide markers from players (dimmed for you), or reveal them",
+        "Mission Map: Push to players with a Live sync mode that streams your edits",
+        "Mission Map: see every player live; offline players grey out"
+      ]
+    },
+    {
       "version": "1.10.0",
       "date": "2026-12-11",
       "items": [
@@ -2034,6 +2053,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.13.0",
+      "date": "2026-12-11",
+      "items": [
+        "ATAK solo marker, range rings, mission packages, live player positions"
+      ]
+    },
+    {
       "version": "1.12.3",
       "date": "2026-12-11",
       "items": [
@@ -2232,6 +2258,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.11.0",
+      "date": "2026-12-11",
+      "items": [
+        "Hidden markers, mission package push with Live sync, live player positions"
+      ]
+    },
     {
       "version": "1.10.0",
       "date": "2026-12-11",
