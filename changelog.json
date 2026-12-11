@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.12.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: electrical interference. The GM can make every electronic device (phones, tablets, laptops, GPS units, watches, detectors, radios) glitch with static, tearing and colour splitting, up to an EMP pulse that blacks them out. Paper maps are unaffected."
+      ]
+    },
+    {
       "version": "1.11.2",
       "date": "2026-12-10",
       "items": [
@@ -1598,6 +1605,13 @@
   ],
   "dm": [
     {
+      "version": "1.10.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: Interference panel in Cinematics (presets, level, duration, fade-in, EMP pulse, Clear) sent to the ticked players."
+      ]
+    },
+    {
       "version": "1.9.3",
       "date": "2026-12-10",
       "items": [
@@ -1999,6 +2013,20 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.12.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: electrical interference on all devices, plus the full-screen crash fix."
+      ]
+    },
+    {
+      "version": "1.11.3",
+      "date": "2026-12-11",
+      "items": [
+        "Fix: the Mac app no longer crashes and drops into a Chrome window when you use macOS full screen."
+      ]
+    },
+    {
       "version": "1.11.2",
       "date": "2026-12-10",
       "items": [
@@ -2162,6 +2190,20 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.10.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: Interference panel, plus the full-screen crash fix."
+      ]
+    },
+    {
+      "version": "1.9.4",
+      "date": "2026-12-11",
+      "items": [
+        "Fix: the Mac app no longer crashes and drops into a Chrome window when you use macOS full screen."
+      ]
+    },
     {
       "version": "1.9.3",
       "date": "2026-12-10",

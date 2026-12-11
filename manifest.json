@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.11.2",
+      "version": "1.12.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.12.0",
+          "date": "2026-12-11",
+          "items": [
+            "New: electrical interference. The GM can make every electronic device (phones, tablets, laptops, GPS units, watches, detectors, radios) glitch with static, tearing and colour splitting, up to an EMP pulse that blacks them out. Paper maps are unaffected."
+          ]
+        },
         {
           "version": "1.11.2",
           "date": "2026-12-10",
@@ -1618,10 +1625,24 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e4f73ff280b76a5b3fe4b2b4f906687798c674e30d31098ac949aabc72dcb806",
-        "size": 38512171,
-        "version": "1.11.2",
+        "sha256": "6b38b4672444b88966b8e086652ff2358c87287316b77ae203821e838f1f1b03",
+        "size": 38516035,
+        "version": "1.12.0",
         "changelog": [
+          {
+            "version": "1.12.0",
+            "date": "2026-12-11",
+            "items": [
+              "New: electrical interference on all devices, plus the full-screen crash fix."
+            ]
+          },
+          {
+            "version": "1.11.3",
+            "date": "2026-12-11",
+            "items": [
+              "Fix: the Mac app no longer crashes and drops into a Chrome window when you use macOS full screen."
+            ]
+          },
           {
             "version": "1.11.2",
             "date": "2026-12-10",
@@ -1789,9 +1810,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.9.3",
+      "version": "1.10.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.10.0",
+          "date": "2026-12-11",
+          "items": [
+            "New: Interference panel in Cinematics (presets, level, duration, fade-in, EMP pulse, Clear) sent to the ticked players."
+          ]
+        },
         {
           "version": "1.9.3",
           "date": "2026-12-10",
@@ -2112,15 +2140,29 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "88dbafc6187bc372ddc64318badaca52637f22a28c40dd5f6907217700b5b7b2",
-        "size": 35186176
+        "sha256": "7d6ef82b97f481e7c8372d89e178694d6f83acc1133de3862765d9eaa4e6b7f2",
+        "size": 35189760
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "16028e0cff362a48b13938ef1e0770b0d9f056c4156d7c24b77f0aa98ce62a20",
-        "size": 24577700,
-        "version": "1.9.3",
+        "sha256": "bbbd9835dfb61867818a43bcb2ea3fa4a3f71610b9f73b19a138d17573265cdb",
+        "size": 24576631,
+        "version": "1.10.0",
         "changelog": [
+          {
+            "version": "1.10.0",
+            "date": "2026-12-11",
+            "items": [
+              "New: Interference panel, plus the full-screen crash fix."
+            ]
+          },
+          {
+            "version": "1.9.4",
+            "date": "2026-12-11",
+            "items": [
+              "Fix: the Mac app no longer crashes and drops into a Chrome window when you use macOS full screen."
+            ]
+          },
           {
             "version": "1.9.3",
             "date": "2026-12-10",

@@ -4474,7 +4474,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
 <script>
 /* ===== Cinematics: full-screen cards and slideshows pushed to players' sheets ===== */
 (function () {
-    const CN = { sel: {}, up: {}, pick: null, q: '', cat: -1, run: { deck: '', idx: -1, timer: null }, auto: true, dbp: null, tm: null };
+    const CN = { emp: { l: 60, d: 30, r: 2, dead: 6 }, sel: {}, up: {}, pick: null, q: '', cat: -1, run: { deck: '', idx: -1, timer: null }, auto: true, dbp: null, tm: null };
     const T = () => window.TiriumCine, ST = () => T().STYLES;
     /* uploaded pictures live in IndexedDB (too big for the saved campaign) */
     function idb() { return CN.dbp || (CN.dbp = new Promise((res, rej) => { try { const r = indexedDB.open('tirium_dm_cine', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } })); }
@@ -4577,6 +4577,25 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const w = document.getElementById('cn-prev'); if (!w) return; if (prevH) { prevH.stop(); prevH = null; } w.innerHTML = '';
         const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c), avSrc: await avOf(c), chSrc: c.style === 'dialogue' ? await chUp(c) : '', ch2Src: c.style === 'dialogue' ? await chUp(c, 'ch2') : '' });
     }
+
+    function empPanel() {
+        const e = CN.emp, o = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
+        return '<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border-color)"><div class="pt-lab" style="margin-bottom:4px">Interference // devices glitch</div>' +
+            '<div class="muted" style="font-size:11px;margin-bottom:6px">Phones, watches, tablets, GPS units and detectors fail on the players\' screens. Paper maps are fine.</div>' +
+            '<div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap"><button class="btn sm" data-cnb="emppre" data-v="25">Flicker</button><button class="btn sm" data-cnb="emppre" data-v="50">Static</button><button class="btn sm" data-cnb="emppre" data-v="75">Heavy</button><button class="btn sm" data-cnb="emppre" data-v="95">Storm</button></div>' +
+            '<div class="row" style="gap:8px;align-items:center;margin-bottom:6px"><span class="pt-lab" style="width:44px">Level</span><input type="range" min="0" max="100" value="' + e.l + '" data-cne="l" style="flex:1"><b id="cn-elv" style="width:28px;text-align:right">' + e.l + '</b></div>' +
+            '<div class="row" style="gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span class="pt-lab" style="width:44px">For</span><select data-cne="d" style="width:auto">' + [[15, '15 s'], [30, '30 s'], [60, '1 min'], [180, '3 min'], [600, '10 min'], [0, 'Until cleared']].map(x => o(x[0], x[1], e.d)).join('') + '</select><span class="pt-lab">Fade in</span><select data-cne="r" style="width:auto">' + [[0, 'Instant'], [2, '2 s'], [6, '6 s'], [15, '15 s']].map(x => o(x[0], x[1], e.r)).join('') + '</select></div>' +
+            '<div class="row" style="gap:6px;margin-bottom:8px"><button class="btn pri" data-cnb="empgo" style="flex:1">Start / update</button><button class="btn danger" data-cnb="empoff">Clear</button></div>' +
+            '<div class="row" style="gap:6px;align-items:center"><button class="btn" data-cnb="emppulse" title="White flash, every device goes dead, then reboots into the level above">&#9889; EMP pulse</button><span class="pt-lab">dead for</span><input type="number" min="1" max="60" value="' + e.dead + '" data-cne="dead" style="width:56px"><span class="muted small">s</span></div></div>';
+    }
+    async function empSend(kind) {
+        const tg = targets(); if (!tg.length) { say('No players are online. Tick the players you want, or wait for them to link.'); return; }
+        const e = CN.emp, off = kind === 'off';
+        const body = { id: 'em' + uid(), type: 'emp', ts: Date.now(), lvl: off ? 0 : e.l, dur: off ? 0 : e.d, ramp: off ? 1 : e.r, pulse: kind === 'pulse', dead: e.dead };
+        const ok = await push(body, tg);
+        say(ok ? (off ? 'Interference cleared on ' : kind === 'pulse' ? 'EMP pulse sent to ' : 'Interference at ' + e.l + '% sent to ') + tg.length + ' player' + (tg.length === 1 ? '' : 's') + '.' : 'Could not reach the hub.');
+    }
+    document.addEventListener('input', ev => { const t = ev.target; if (!t || !t.dataset || t.dataset.cne == null) return; CN.emp[t.dataset.cne] = Number(t.value); if (t.dataset.cne === 'l') { const b = document.getElementById('cn-elv'); if (b) b.textContent = t.value; } });
     function paintPres() {
         const el = document.getElementById('cn-pres'); if (!el) return; const M = mgS(), ids = Object.keys(M.roster).sort((a, b) => ((M.roster[b].seen || 0) - (M.roster[a].seen || 0))), d = deck(), n = Object.keys(CN.sel).filter(k => CN.sel[k]).length;
         el.innerHTML = '<div class="muted small" style="margin-bottom:6px">' + (n ? n + ' player' + (n === 1 ? '' : 's') + ' ticked.' : 'Nobody ticked, so everyone online gets it.') + '</div>' +
@@ -4585,7 +4604,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             '<div style="margin-top:12px;display:grid;gap:6px"><button class="btn pri" data-cnb="playdeck">&#9654; Play slideshow from card 1</button><button class="btn" data-cnb="showone">Show this card only</button><div class="row" style="gap:6px"><button class="btn" data-cnb="prev" style="flex:1">&#9664; Back</button><button class="btn" data-cnb="next" style="flex:1">Next &#9654;</button></div><button class="btn danger" data-cnb="stop">&#9632; End and clear screens</button></div>' +
             '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-cnb="self" ' + (d.self ? 'checked' : '') + ' style="width:auto"><span class="small">Players click through on their own (click, space or arrow keys)</span></label>' +
             '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-cnb="auto" ' + (CN.auto ? 'checked' : '') + ' style="width:auto"><span class="muted small">Move on by itself when a card has a time set</span></label>' +
-            '<div id="cn-status" class="small" style="margin-top:10px;color:#cbd5e1;min-height:1.4em"></div><div class="muted" style="font-size:11px;margin-top:6px">Players can double-click or press Esc on their screen to close a card. Music is yours to play.</div>';
+            empPanel() + '<div id="cn-status" class="small" style="margin-top:10px;color:#cbd5e1;min-height:1.4em"></div><div class="muted" style="font-size:11px;margin-top:6px">Players can double-click or press Esc on their screen to close a card. Music is yours to play.</div>';
     }
     window.cnPaint = function () { paintList(); paintEdit(); paintPres(); };
     /* ---- picture picker ---- */
@@ -4767,6 +4786,10 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'newdeck') { const n = { id: uid(), name: 'Scene ' + (cx.decks.length + 1), cards: [newCard('cinematic')] }; cx.decks.push(n); cx.deck = n.id; cx.idx = 0; save(); render(); return; }
         if (a === 'rendeck') { const nm = window.prompt ? window.prompt('Name for this slideshow', d.name) : null; if (nm && nm.trim()) { d.name = nm.trim().slice(0, 40); save(); render(); } return; }
         if (a === 'deldeck') { if (cx.decks.length > 1 && (!window.confirm || window.confirm('Delete the slideshow "' + d.name + '"?'))) { cx.decks = cx.decks.filter(x => x.id !== d.id); cx.deck = cx.decks[0].id; cx.idx = 0; save(); render(); } return; }
+        if (a === 'emppre') { CN.emp.l = Number(el.dataset.v); paintPres(); empSend('go'); return; }
+        if (a === 'empgo') { empSend('go'); return; }
+        if (a === 'empoff') { empSend('off'); return; }
+        if (a === 'emppulse') { empSend('pulse'); return; }
         if (a === 'selon') { CN.sel = {}; online().forEach(c => { CN.sel[c] = true; }); paintPres(); return; }
         if (a === 'selall') { CN.sel = {}; Object.keys(mgS().roster).forEach(c => { CN.sel[c] = true; }); paintPres(); return; }
         if (a === 'selno') { CN.sel = {}; paintPres(); return; }

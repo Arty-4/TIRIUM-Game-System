@@ -308,7 +308,12 @@ func run(c appCfg, started *bool) (err error) {
 		_ = os.WriteFile(filepath.Join(supportDir(c.dataName), "window.json"), bs, 0644)
 	})
 	w.Bind("__fitSize", func(sw, sh float64) {
-		w.Dispatch(func() { w.SetSize(int(sw), int(sh), webview.HintNone) })
+		w.Dispatch(func() {
+			if winFullScreen() { // resizing a full-screen window makes macOS abort the app
+				return
+			}
+			w.SetSize(int(sw), int(sh), webview.HintNone)
+		})
 	})
 	w.Bind("__setTitle", func(t string) {
 		if strings.TrimSpace(t) != "" {

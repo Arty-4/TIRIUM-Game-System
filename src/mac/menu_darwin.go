@@ -7,6 +7,32 @@ import (
 	"github.com/ebitengine/purego/objc"
 )
 
+// winFullScreen reports whether the app's window is in macOS full-screen mode. AppKit aborts the whole
+// app when a full-screen window has its style mask changed, and resizing a window from code does exactly that.
+// Must be called on the main thread (inside w.Dispatch).
+func winFullScreen() (fs bool) {
+	defer func() {
+		if recover() != nil {
+			fs = false
+		}
+	}()
+	sel := objc.RegisterName
+	app := objc.ID(objc.GetClass("NSApplication")).Send(sel("sharedApplication"))
+	win := app.Send(sel("keyWindow"))
+	if win == 0 {
+		win = app.Send(sel("mainWindow"))
+	}
+	if win == 0 {
+		if arr := app.Send(sel("windows")); arr != 0 && arr.Send(sel("count")) > 0 {
+			win = arr.Send(sel("objectAtIndex:"), uintptr(0))
+		}
+	}
+	if win == 0 {
+		return false
+	}
+	return uint64(win.Send(sel("styleMask")))&(1<<14) != 0 // NSWindowStyleMaskFullScreen
+}
+
 // The bare WebKit window has no menu bar, so Cmd+C, Cmd+V, Cmd+A, Cmd+Q and the rest would do nothing.
 // This builds the standard App, Edit and Window menus. Anything that goes wrong here is ignored:
 // the app still opens, it just keeps the bare window.
