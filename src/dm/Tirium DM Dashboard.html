@@ -3674,7 +3674,7 @@ function mgCheckConflicts() {
 
 /* ===== Player squads: shared Mission Planner rooms, with DM approval of squad moves ===== */
 const SQ_E = x => String(x == null ? '' : x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-function mgSqList() { const T = mgS().tm || {}; return Object.keys(T).map(k => { const R = T[k]; return { id: R.id, name: R.sq.name, lead: R.sq.lead, leadName: R.names[R.sq.lead] || '', n: R.members.length, cc: R.sq.cc || '' }; }); }
+function mgSqList() { const T = mgS().tm || {}; return Object.keys(T).map(k => { const R = T[k]; return { id: R.id, name: R.sq.name, lead: R.sq.lead, leadName: R.names[R.sq.lead] || '', n: R.members.length, cc: R.sq.cc || '', members: R.members.slice() }; }); }
 function mgSqCast(only) { const M = mgS(), list = mgSqList(); (only ? [only] : Object.keys(M.dir)).forEach(c => mgSendTo(c, { id: mgXid(), type: 'sqlist', ts: Date.now(), list })); }
 function mgSqBadge() { try { const T = mgS().tm || {}; let n = 0; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); const b = document.querySelector('[data-act="sqview"]'); if (b) b.textContent = 'Player squads' + (n ? ' (' + n + ')' : ''); if (V.view === 'sq') { $('#app').innerHTML = sqShell(); } } catch (e) { } }
 function mgTmRel(R, ops, meta, except, snap) { R.members.forEach(m => { if (m !== except) mgSendTo(m, { id: mgXid(), type: 'tmop', ts: Date.now(), room: R.id, from: 'GM', snap: snap ? 1 : 0, ops, meta: meta || null }); }); }
@@ -3694,7 +3694,9 @@ function mgTm(r, b) {
     const M = mgS(), c = r.cid, nm = (M.dir[c] && M.dir[c].name) || r.name || (M.roster[c] || {}).name || c, T = M.tm = M.tm || {};
     if (M.blocked[c] || M.cf[c]) return; const room = String(b.room || '').slice(0, 40); if (!room) return;
     if (b.type === 'tmroom') {
-        if (b.join && T[room] && T[room].sq.cc && b.cc && T[room].sq.cc !== String(b.cc)) { mgSendTo(c, { id: mgXid(), type: 'tmend', ts: Date.now(), room, why: 'country' }); return; }
+        if (b.join && T[room] && b.cc) { const Rj = T[room], isMem = Rj.members.indexOf(c) >= 0, cc = String(b.cc).slice(0, 4);
+            if (isMem) { if (Rj.sq.lead === c && Rj.sq.cc !== cc) { Rj.sq.cc = cc; mgSqCast(); save(); } } /* members are never turned away; the squad's country follows its leader */
+            else if (Rj.sq.cc && Rj.sq.cc !== cc) { mgSendTo(c, { id: mgXid(), type: 'tmend', ts: Date.now(), room, why: 'country' }); return; } }
         Object.keys(T).forEach(k => { if (k !== room && T[k].members.indexOf(c) >= 0) mgTmLeave(T[k], c); });
         if (b.create) {
             if (T[room]) return; const doc = (b.doc && typeof b.doc === 'object') ? b.doc : { title: '', notes: '', center: null, ao: null, items: [] }; doc.items = Array.isArray(doc.items) ? doc.items : [];

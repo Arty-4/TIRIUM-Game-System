@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.11.1",
+      "date": "2026-12-10",
+      "items": [
+        "Squad members are never kicked by the country check; Rejoin button for your own squad."
+      ]
+    },
+    {
       "version": "1.11.0",
       "date": "2026-12-10",
       "items": [
@@ -1584,6 +1591,13 @@
   ],
   "dm": [
     {
+      "version": "1.9.2",
+      "date": "2026-12-10",
+      "items": [
+        "Squad country follows its leader; existing members can always rejoin."
+      ]
+    },
+    {
       "version": "1.9.1",
       "date": "2026-12-10",
       "items": [
@@ -1971,6 +1985,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.11.1",
+      "date": "2026-12-10",
+      "items": [
+        "Squad members are never kicked by the country check; Rejoin button for your own squad."
+      ]
+    },
+    {
       "version": "1.11.0",
       "date": "2026-12-10",
       "items": [
@@ -2120,6 +2141,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.9.2",
+      "date": "2026-12-10",
+      "items": [
+        "Squad country follows its leader; existing members can always rejoin."
+      ]
+    },
     {
       "version": "1.9.1",
       "date": "2026-12-10",

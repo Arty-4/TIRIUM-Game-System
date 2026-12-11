@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.11.1",
+          "date": "2026-12-10",
+          "items": [
+            "Squad members are never kicked by the country check; Rejoin button for your own squad."
+          ]
+        },
         {
           "version": "1.11.0",
           "date": "2026-12-10",
@@ -1595,7 +1602,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "90e1770fed475ae2c6970fc7d1e2eae74eb358bab5b27778a4aa5c0366113f20",
+        "sha256": "e4ca847ef0f70a0fc7168e0bf7ad0017ec030fdee3a8f29b74fc917a916aa215",
         "size": 50803200
       },
       "mac": {
@@ -1604,10 +1611,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "00b6e742f74470ca57f97cc5fc225169f426408e3f28919623314141d58b53f5",
-        "size": 38512149,
-        "version": "1.11.0",
+        "sha256": "edb9404f027c2f62f4648504e689df2ba41fefc72c8bdb7b8ebacda401e62b38",
+        "size": 38512170,
+        "version": "1.11.1",
         "changelog": [
+          {
+            "version": "1.11.1",
+            "date": "2026-12-10",
+            "items": [
+              "Squad members are never kicked by the country check; Rejoin button for your own squad."
+            ]
+          },
           {
             "version": "1.11.0",
             "date": "2026-12-10",
@@ -1761,9 +1775,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.9.2",
+          "date": "2026-12-10",
+          "items": [
+            "Squad country follows its leader; existing members can always rejoin."
+          ]
+        },
         {
           "version": "1.9.1",
           "date": "2026-12-10",
@@ -2070,15 +2091,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "b11cb1595b6e1b7b58d08af887e7c1168bbe5cecfc44eae71249cd5f08739139",
-        "size": 35182592
+        "sha256": "508105f764705766162f04a62f701204b591573b598f465a9c50a0115eb15fe2",
+        "size": 35183104
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "d768e7865a35918589fa6fe3cc1385dd7ab9a44c495b57d88443112368af63d3",
-        "size": 24576875,
-        "version": "1.9.1",
+        "sha256": "407eb9fb28b0a887b45a10903edf2d8cb7c038f42079d6327a17227a4263f7e0",
+        "size": 24576989,
+        "version": "1.9.2",
         "changelog": [
+          {
+            "version": "1.9.2",
+            "date": "2026-12-10",
+            "items": [
+              "Squad country follows its leader; existing members can always rejoin."
+            ]
+          },
           {
             "version": "1.9.1",
             "date": "2026-12-10",
