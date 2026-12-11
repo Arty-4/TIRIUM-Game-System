@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.10.1",
+      "version": "1.10.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.10.2",
+          "date": "2026-12-10",
+          "items": [
+            "ATAK map resizes when you rotate the phone; the X closes the open app first, then powers the phone off."
+          ]
+        },
         {
           "version": "1.10.1",
           "date": "2026-12-10",
@@ -1567,8 +1574,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "706ce2e82983854df1d54315826c29dae0bb78e316dd97a19075e492d559be9e",
-        "size": 50796544
+        "sha256": "16c34a9f97bab24c1c470dff55b4f90acd9f80c4c6548b426b46f796df1b29f4",
+        "size": 50797056
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1576,10 +1583,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c2806f2e046c66781ce8e6103611daeaa34277d63c9861f86d95ad1fa0c36166",
-        "size": 38510607,
-        "version": "1.10.1",
+        "sha256": "f693c3f4c29b4eef42d54d66249155164de06072b3559942ab33c1439dfb3d1c",
+        "size": 38510673,
+        "version": "1.10.2",
         "changelog": [
+          {
+            "version": "1.10.2",
+            "date": "2026-12-10",
+            "items": [
+              "ATAK map resizes when you rotate the phone; the X closes the open app first, then powers the phone off."
+            ]
+          },
           {
             "version": "1.10.1",
             "date": "2026-12-10",

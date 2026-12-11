@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.10.2",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK map resizes when you rotate the phone; the X closes the open app first, then powers the phone off."
+      ]
+    },
+    {
       "version": "1.10.1",
       "date": "2026-12-10",
       "items": [
@@ -1914,6 +1921,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.10.2",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK map resizes when you rotate the phone; the X closes the open app first, then powers the phone off."
+      ]
+    },
     {
       "version": "1.10.1",
       "date": "2026-12-10",
