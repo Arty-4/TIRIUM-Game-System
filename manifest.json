@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.10.0",
+      "version": "1.10.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.10.1",
+          "date": "2026-12-10",
+          "items": [
+            "ATAK: stays put when the phone refreshes, Maps remembers your view, new home/squad/profile pages with callsign and role, real-app look, AO button and collapsible legend that jumps to markers, pending routes stay drawn."
+          ]
+        },
         {
           "version": "1.10.0",
           "date": "2026-12-10",
@@ -1560,8 +1567,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "4e96d612f5d2dd1b041a2005f5e1badc392a6c017904a54fa4f42d1901bc6a92",
-        "size": 50781696
+        "sha256": "706ce2e82983854df1d54315826c29dae0bb78e316dd97a19075e492d559be9e",
+        "size": 50796544
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1569,10 +1576,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "41314057c1f53757fe59b11dc3bb8c1fb791dbadad1f655990da9720d4231bb6",
-        "size": 38506964,
-        "version": "1.10.0",
+        "sha256": "c2806f2e046c66781ce8e6103611daeaa34277d63c9861f86d95ad1fa0c36166",
+        "size": 38510607,
+        "version": "1.10.1",
         "changelog": [
+          {
+            "version": "1.10.1",
+            "date": "2026-12-10",
+            "items": [
+              "ATAK: stays put when the phone refreshes, Maps remembers your view, new home/squad/profile pages with callsign and role, real-app look, AO button and collapsible legend that jumps to markers, pending routes stay drawn."
+            ]
+          },
           {
             "version": "1.10.0",
             "date": "2026-12-10",
@@ -1691,9 +1705,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.8.1",
+          "date": "2026-12-10",
+          "items": [
+            "Squad callsigns and roles from ATAK profiles."
+          ]
+        },
         {
           "version": "1.8.0",
           "date": "2026-12-10",
@@ -1965,15 +1986,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "5b983c72c0728383c6e87029057da3aa1498d6c660e53cfbe15ee1c465cf8eca",
-        "size": 35176448
+        "sha256": "b4ff7c6b73881160fffaaa15640cb69d203482f086b522e174a6d89de88bb801",
+        "size": 35176960
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "73ff3f5580133dbd8c89da3fa9dec059d3b08b51c7e1b8d04e745f04cfde9945",
-        "size": 24574567,
-        "version": "1.8.0",
+        "sha256": "5d0db9d528d240cf3cc6bc514018b5eb7252ece116257577957d8f0de7a05e88",
+        "size": 24574714,
+        "version": "1.8.1",
         "changelog": [
+          {
+            "version": "1.8.1",
+            "date": "2026-12-10",
+            "items": [
+              "Squad callsigns and roles from ATAK profiles."
+            ]
+          },
           {
             "version": "1.8.0",
             "date": "2026-12-10",
