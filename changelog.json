@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.12.1",
+      "date": "2026-12-11",
+      "items": [
+        "Tablets now use the rugged tablet case (with its cable), and the interference effect fits its screen."
+      ]
+    },
+    {
       "version": "1.12.0",
       "date": "2026-12-11",
       "items": [
@@ -2012,6 +2019,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.12.1",
+      "date": "2026-12-11",
+      "items": [
+        "Tablets now use the rugged tablet case (with its cable), and the interference effect fits its screen."
+      ]
+    },
     {
       "version": "1.12.0",
       "date": "2026-12-11",

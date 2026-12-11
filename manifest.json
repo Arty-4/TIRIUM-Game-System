@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.12.0",
+      "version": "1.12.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.12.1",
+          "date": "2026-12-11",
+          "items": [
+            "Tablets now use the rugged tablet case (with its cable), and the interference effect fits its screen."
+          ]
+        },
         {
           "version": "1.12.0",
           "date": "2026-12-11",
@@ -1616,8 +1623,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a5a9b03895190af6f40e99d8efd54d481e76fbd00e62e700d1b9421b1dde7e7d",
-        "size": 50803200
+        "sha256": "a4b8e81c4704fcaa4f2c4b3dffaa7d08383bba1055eb94a861623ce9754e5cd2",
+        "size": 50892800
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1625,10 +1632,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6b38b4672444b88966b8e086652ff2358c87287316b77ae203821e838f1f1b03",
-        "size": 38516035,
-        "version": "1.12.0",
+        "sha256": "8f1f7cfcb7750d30da75c42aca4bbd5a95ad66fc0b2a65ed291e6a0c49b6aca5",
+        "size": 38571348,
+        "version": "1.12.1",
         "changelog": [
+          {
+            "version": "1.12.1",
+            "date": "2026-12-11",
+            "items": [
+              "Tablets now use the rugged tablet case (with its cable), and the interference effect fits its screen."
+            ]
+          },
           {
             "version": "1.12.0",
             "date": "2026-12-11",
