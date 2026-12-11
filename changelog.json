@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.10.0",
+      "date": "2026-12-10",
+      "items": [
+        "New ATAK app: squad operations map with the leader's plan, right-click recon markers, fireteam tokens, node-by-node routes the GM approves. Squad time follows the leader."
+      ]
+    },
+    {
       "version": "1.9.9",
       "date": "2026-12-10",
       "items": [
@@ -1542,6 +1549,13 @@
   ],
   "dm": [
     {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK squads: per-leg terrain editing on routes, country check, squad clock."
+      ]
+    },
+    {
       "version": "1.7.6",
       "date": "2026-12-10",
       "items": [
@@ -1887,6 +1901,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.10.0",
+      "date": "2026-12-10",
+      "items": [
+        "New ATAK app: squad operations map with the leader's plan, right-click recon markers, fireteam tokens, node-by-node routes the GM approves. Squad time follows the leader."
+      ]
+    },
+    {
       "version": "1.9.9",
       "date": "2026-12-10",
       "items": [
@@ -1994,6 +2015,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK squads: per-leg terrain editing on routes, country check, squad clock."
+      ]
+    },
     {
       "version": "1.7.6",
       "date": "2026-12-10",

@@ -3511,7 +3511,7 @@ async function mgTick() {
             if (b.type === 'ack') { const k = String(b.ref).split('.'), h = M.hist.find(x => x.id === k[0]); if (h) { h.st = h.st || {}; h.st[r.cid] = 'applied'; h.bal = h.bal || {}; h.bal[r.cid] = b.balance; } }
             else if (b.type === 'dmxres') { try { ptRes(r, b); } catch (e) { } }
             else if (b.type === 'reg' || b.type === 'p2p' || b.type === 'p2pread') { mgRoute(r, b); if (b.type === 'reg') { try { mgSqCast(r.cid); } catch (e) { } } }
-            else if (b.type === 'tmroom' || b.type === 'tmop' || b.type === 'tmleave' || b.type === 'tmdisband' || b.type === 'tmmove') mgTm(r, b);
+            else if (b.type === 'tmroom' || b.type === 'tmop' || b.type === 'tmleave' || b.type === 'tmdisband' || b.type === 'tmmove' || b.type === 'tmclock') mgTm(r, b);
             else if (b.type === 'msg') { (M.threads[r.cid] = M.threads[r.cid] || []).push({ id: b.id || '', ts: r.ts, dir: 'in', body: b.body || '', thread: b.thread || '', rcpt: false }); if (M.threads[r.cid].length > 200) M.threads[r.cid].shift(); M.unread[r.cid] = (M.unread[r.cid] || 0) + 1; }
             ch = true;
         });
@@ -3639,7 +3639,7 @@ function mgCheckConflicts() {
 
 /* ===== Player squads: shared Mission Planner rooms, with DM approval of squad moves ===== */
 const SQ_E = x => String(x == null ? '' : x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-function mgSqList() { const T = mgS().tm || {}; return Object.keys(T).map(k => { const R = T[k]; return { id: R.id, name: R.sq.name, lead: R.sq.lead, leadName: R.names[R.sq.lead] || '', n: R.members.length }; }); }
+function mgSqList() { const T = mgS().tm || {}; return Object.keys(T).map(k => { const R = T[k]; return { id: R.id, name: R.sq.name, lead: R.sq.lead, leadName: R.names[R.sq.lead] || '', n: R.members.length, cc: R.sq.cc || '' }; }); }
 function mgSqCast(only) { const M = mgS(), list = mgSqList(); (only ? [only] : Object.keys(M.dir)).forEach(c => mgSendTo(c, { id: mgXid(), type: 'sqlist', ts: Date.now(), list })); }
 function mgSqBadge() { try { const T = mgS().tm || {}; let n = 0; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); const b = document.querySelector('[data-act="sqview"]'); if (b) b.textContent = 'Player squads' + (n ? ' (' + n + ')' : ''); if (V.view === 'sq') { $('#app').innerHTML = sqShell(); } } catch (e) { } }
 function mgTmRel(R, ops, meta, except, snap) { R.members.forEach(m => { if (m !== except) mgSendTo(m, { id: mgXid(), type: 'tmop', ts: Date.now(), room: R.id, from: 'GM', snap: snap ? 1 : 0, ops, meta: meta || null }); }); }
@@ -3658,30 +3658,33 @@ function mgTm(r, b) {
     const M = mgS(), c = r.cid, nm = (M.dir[c] && M.dir[c].name) || r.name || (M.roster[c] || {}).name || c, T = M.tm = M.tm || {};
     if (M.blocked[c] || M.cf[c]) return; const room = String(b.room || '').slice(0, 40); if (!room) return;
     if (b.type === 'tmroom') {
+        if (b.join && T[room] && T[room].sq.cc && b.cc && T[room].sq.cc !== String(b.cc)) { mgSendTo(c, { id: mgXid(), type: 'tmend', ts: Date.now(), room, why: 'country' }); return; }
         Object.keys(T).forEach(k => { if (k !== room && T[k].members.indexOf(c) >= 0) mgTmLeave(T[k], c); });
         if (b.create) {
             if (T[room]) return; const doc = (b.doc && typeof b.doc === 'object') ? b.doc : { title: '', notes: '', center: null, ao: null, items: [] }; doc.items = Array.isArray(doc.items) ? doc.items : [];
-            T[room] = { id: room, members: [c], names: { [c]: nm }, sq: { name: String((b.sq && b.sq.name) || doc.title || 'Squad').slice(0, 40), lead: c, teams: {}, tl: {}, names: { [c]: nm } }, doc, moves: [], ts: Date.now() }; mgSqCast(); save(); mgSqBadge(); return;
+            T[room] = { id: room, members: [c], names: { [c]: nm }, sq: { name: String((b.sq && b.sq.name) || doc.title || 'Squad').slice(0, 40), lead: c, teams: {}, tl: {}, names: { [c]: nm }, cc: String((b.sq && b.sq.cc) || '').slice(0, 4) }, doc, moves: [], ts: Date.now() }; mgSqCast(); save(); mgSqBadge(); return;
         }
         if (b.join) {
             const R = T[room]; if (!R) return; if (R.members.indexOf(c) < 0) R.members.push(c); R.names[c] = nm; R.sq.names = R.names; const d = R.doc;
             mgSendTo(c, { id: mgXid(), type: 'tmop', ts: Date.now(), room, from: 'GM', snap: 1, ops: (d.items || []).map(it => ({ id: it.id, it, u: it.u || 0 })), meta: { title: d.title || '', center: d.center || null, ao: d.ao || null, sq: R.sq } });
-            mgTmRel(R, [], { sq: R.sq }, c, true); mgSqCast(); save(); mgSqBadge();
+            mgTmRel(R, [], { sq: R.sq }, c, true); if (R.clock) { const k = R.clock; mgSendTo(c, { id: mgXid(), type: 'tmclock', ts: Date.now(), room, min: k.mode === 'run' ? Math.round(k.min + (Date.now() - k.at) / 60000) : k.min, date: k.date, mode: k.mode }); } mgSqCast(); save(); mgSqBadge();
         }
         return;
     }
     const R = T[room]; if (!R || R.members.indexOf(c) < 0) return;
     if (b.type === 'tmleave') { mgTmLeave(R, c); return; }
+    if (b.type === 'tmclock') { if (R.sq.lead !== c) return; R.clock = { min: +b.min, date: String(b.date || ''), mode: b.mode === 'frozen' ? 'frozen' : 'run', at: Date.now() }; R.members.forEach(m => { if (m !== c) mgSendTo(m, { id: mgXid(), type: 'tmclock', ts: Date.now(), room, min: R.clock.min, date: R.clock.date, mode: R.clock.mode }); }); save(); return; }
     if (b.type === 'tmdisband') { if (R.sq.lead !== c) return; R.members.forEach(m => mgSendTo(m, { id: mgXid(), type: 'tmend', ts: Date.now(), room, why: 'disband' })); delete T[room]; mgSqCast(); save(); mgSqBadge(); return; }
     const d = R.doc;
     if (b.type === 'tmmove') {
         const it = d.items.find(x => x.id === b.tok); if (!mgTmCan(R, c, it)) return; const ok = a => Array.isArray(a) && isFinite(a[0]) && isFinite(a[1]); const path = (Array.isArray(b.path) ? b.path : []).filter(ok).slice(0, 200).map(q => [+q[0], +q[1]]); if (path.length < 2) return;
-        R.moves = (R.moves || []).filter(m => m.tok !== b.tok); R.moves.push({ id: mgXid(), tok: b.tok, tk: it.tk, path, terrain: String(b.terrain || 'open').slice(0, 12), pace: String(b.pace || 'normal').slice(0, 12), by: c, byName: nm, label: it.lb || 'Token', ts: Date.now() }); save(); mgSqBadge(); return;
+        R.moves = (R.moves || []).filter(m => m.tok !== b.tok); const seg = path.slice(1).map((_, i) => { const q = (Array.isArray(b.seg) ? b.seg[i] : null) || {}; return { t: String(q.t || 'open').slice(0, 12), p: String(q.p || 'normal').slice(0, 12) }; }); R.moves.push({ id: mgXid(), tok: b.tok, tk: it.tk, path, seg, by: c, byName: nm, label: it.lb || 'Token', ts: Date.now() }); save(); mgSqBadge(); return;
     }
     if (b.type !== 'tmop') return;
     const good = [], bad = [];
     (b.ops || []).forEach(op => {
-        const ex = d.items.find(x => x.id === op.id), isTok = !!((ex && ex.tk) || (op.it && op.it.tk));
+        const ex = d.items.find(x => x.id === op.id), isTok = !!((ex && ex.tk) || (op.it && op.it.tk)), isPl = !!((ex && ex.pl) || (op.it && op.it.pl));
+        if (isPl && R.sq.lead !== c) { bad.push(op.id); return; }
         if (isTok) { const ok = ex ? mgTmCan(R, c, ex) && (!op.it || (op.it.tk === ex.tk && !op.del)) || (op.del && R.sq.lead === c) : (R.sq.lead === c && !op.del && op.it && op.it.tk); if (!ok) { bad.push(op.id); return; } }
         good.push(op);
     });
@@ -3689,11 +3692,13 @@ function mgTm(r, b) {
     if (bad.length) mgSendTo(c, { id: mgXid(), type: 'tmop', ts: Date.now(), room, from: 'GM', snap: 1, ops: bad.map(id => { const ex = d.items.find(x => x.id === id); return ex ? { id, it: ex, u: Math.max(Date.now(), (ex.u || 0) + 1) } : { id, del: 1, u: Date.now() + 1 }; }), meta: null });
     let meta = b.meta ? Object.assign({}, b.meta) : null;
     if (meta && meta.sq) { if (R.sq.lead === c) { mgTmSqClean(R, meta.sq); meta.sq = R.sq; } else delete meta.sq; }
-    if (meta && meta.title != null) d.title = meta.title;
+    if (meta && R.sq.lead !== c) { delete meta.title; delete meta.ao; delete meta.center; }
+    if (meta && meta.title != null) d.title = meta.title; if (meta && meta.ao !== undefined) d.ao = meta.ao; if (meta && meta.center !== undefined) d.center = meta.center;
     if (good.length || (meta && Object.keys(meta).length)) mgTmRel(R, good, meta, c, false);
     R.ts = Date.now(); save();
 }
 function sqLen(path) { let t = 0; for (let i = 1; i < path.length; i++) t += sqDist(path[i - 1], path[i]); return t; }
+function sqLegs(path, seg, p) { const legs = [], want = sqLen(path) * p; let acc = 0; for (let i = 1; i < path.length && acc < want - 0.5; i++) { const d = sqDist(path[i - 1], path[i]), use = Math.min(d, want - acc); acc += use; const q = (seg && seg[i - 1]) || {}; legs.push({ mi: use / 1609.34, terrain: q.t || 'open', pace: q.p || 'normal' }); } return legs; }
 function sqPart(path, p) { const pts = [], tot = sqLen(path), want = tot * p; let acc = 0; for (let i = 1; i < path.length; i++) { const seg = sqDist(path[i - 1], path[i]); if (acc + seg <= want) { pts.push(path[i]); acc += seg; } else break; } pts.push(sqAlong(path, p)); return pts; }
 function sqAlong(path, p) { const tot = sqLen(path); if (p <= 0 || tot === 0) return path[0].slice(); if (p >= 1) return path[path.length - 1].slice(); let want = tot * p; for (let i = 1; i < path.length; i++) { const seg = sqDist(path[i - 1], path[i]); if (want <= seg || i === path.length - 1) { const f = seg ? want / seg : 0; return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * f, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * f]; } want -= seg; } return path[path.length - 1].slice(); }
 function mgTmDecide(room, id, mode, pct) {
@@ -3703,13 +3708,21 @@ function mgTmDecide(room, id, mode, pct) {
     R.doc.items = R.doc.items.filter(x => { if (x.k === 'ln' && x.tg === mv.tok) { ops.push({ id: x.id, del: 1, u: Math.max(now, (x.u || 0) + 1) }); return false; } return true; });
     if (it) { it.lat = at[0]; it.lon = at[1]; it.ap = [at[0], at[1]]; it.u = Math.max(now, (it.u || 0) + 1); ops.push({ id: it.id, it, u: it.u }); }
     mgTmRel(R, ops, null, '', true);
-    if (st !== 'deny') R.members.forEach(m => { if (mv.tk === '*' || R.sq.teams[m] === mv.tk) mgSendTo(m, { id: mgXid(), type: 'tmgo', ts: Date.now(), room, tk: mv.tk, lat: at[0], lon: at[1], status: st, mi: sqLen(mv.path.slice(0, 1).concat(sqPart(mv.path, p))) / 1609.34, terrain: mv.terrain, pace: mv.pace }); });
+    if (st !== 'deny') R.members.forEach(m => { mgSendTo(m, { id: mgXid(), type: 'tmgo', ts: Date.now(), room, tk: mv.tk, lat: at[0], lon: at[1], status: st, legs: sqLegs(mv.path, mv.seg, p) }); });
     mgSendTo(mv.by, { id: mgXid(), type: 'tmres', ts: Date.now(), room, tok: mv.tok, status: st });
     R.moves = R.moves.filter(x => x.id !== id); save(); mgSqBadge();
 }
 function sqDist(a, b) { const t = x => x * Math.PI / 180, dl = t(b[0] - a[0]), dn = t(b[1] - a[1]), h = Math.sin(dl / 2) ** 2 + Math.cos(t(a[0])) * Math.cos(t(b[0])) * Math.sin(dn / 2) ** 2; return 12742000 * Math.asin(Math.sqrt(h)); }
 function sqFmt(m) { return m >= 1000 ? (m / 1000).toFixed(m >= 10000 ? 0 : 1) + ' km' : Math.round(m) + ' m'; }
 const SQ_MAPS = {};
+const SQ_TC = { road: '#9ca3af', urban: '#cbd5e1', trail: '#c08457', open: '#facc15', forest: '#22c55e', hills: '#fb923c', swamp: '#2dd4bf', mountain: '#f87171' };
+const SQ_TERR = [['road', 'Road / paved'], ['urban', 'Urban streets'], ['trail', 'Trail'], ['open', 'Open country'], ['forest', 'Forest / dense brush'], ['hills', 'Hills / broken ground'], ['swamp', 'Swamp / deep snow'], ['mountain', 'Mountain / climbing']], SQ_PACE = [['stealth', 'Cautious'], ['normal', 'Normal'], ['hurried', 'Hurried'], ['forced', 'Forced march']];
+function sqNodePop(m, i, ln, nd, map) {
+    const sg = m.seg[i] || (m.seg[i] = { t: 'open', p: 'normal' }), w = document.createElement('div'); w.style.cssText = 'font:12px sans-serif;color:#111';
+    w.innerHTML = '<b>Leg ' + (i + 1) + '</b><br><select data-t>' + SQ_TERR.map(t => '<option value="' + t[0] + '"' + (t[0] === sg.t ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select><br><select data-p>' + SQ_PACE.map(t => '<option value="' + t[0] + '"' + (t[0] === sg.p ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select><br><button data-ok>OK</button>';
+    w.querySelector('[data-ok]').onclick = () => { sg.t = w.querySelector('[data-t]').value; sg.p = w.querySelector('[data-p]').value; const c = SQ_TC[sg.t] || '#fff'; ln.setStyle({ color: c }); nd.setStyle({ fillColor: c }); map.closePopup(); save(); };
+    L.popup().setLatLng(m.path[i + 1]).setContent(w).openOn(map);
+}
 function sqLeaflet(cb) {
     if (window.L && window.L.map) return cb(); if (!document.getElementById('tm-lf-css')) { const l = document.createElement('link'); l.id = 'tm-lf-css'; l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; document.head.appendChild(l); }
     let sc = document.getElementById('tm-lf-js'); if (!sc) { sc = document.createElement('script'); sc.id = 'tm-lf-js'; sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'; document.head.appendChild(sc); }
@@ -3719,10 +3732,10 @@ function sqMapInit(R) {
     (R.moves || []).forEach(m => {
         const el = document.getElementById('sqmap_' + m.id); if (!el) return; sqLeaflet(() => {
             if (SQ_MAPS[m.id]) { try { SQ_MAPS[m.id].map.remove(); } catch (e) { } } const map = L.map(el, { zoomControl: true, attributionControl: false }); L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(map);
-            const full = L.polyline(m.path, { color: '#e2e8f0', weight: 4, dashArray: '8 6', opacity: .9 }).addTo(map), part = L.polyline([m.path[0]], { color: '#22c55e', weight: 6 }).addTo(map);
+            const full = L.polyline(m.path, { color: '#e2e8f0', weight: 2, dashArray: '8 6', opacity: .6 }).addTo(map); SQ_MAPS[m.id] = { legs: [] }; m.path.slice(1).forEach((q, i) => { const sg = m.seg[i] || {}, col = SQ_TC[sg.t] || '#fff', ln = L.polyline([m.path[i], q], { color: col, weight: 8, opacity: .55 }).addTo(map), nd = L.circleMarker(q, { radius: 9, color: '#111', weight: 2, fillColor: col, fillOpacity: 1 }).addTo(map); nd.on('click', () => sqNodePop(m, i, ln, nd, map)); }); const part = L.polyline([m.path[0]], { color: '#22c55e', weight: 6 }).addTo(map);
             L.circleMarker(m.path[0], { radius: 7, color: '#111', weight: 2, fillColor: '#94a3b8', fillOpacity: 1 }).addTo(map).bindTooltip('Start', { permanent: true, direction: 'top' });
             L.circleMarker(m.path[m.path.length - 1], { radius: 6, color: '#111', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(map).bindTooltip('Destination', { permanent: true, direction: 'top' });
-            const mk = L.circleMarker(m.path[0], { radius: 9, color: '#111', weight: 2, fillColor: '#22c55e', fillOpacity: 1 }).addTo(map); SQ_MAPS[m.id] = { map, part, mk, path: m.path };
+            const mk = L.circleMarker(m.path[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#0ea5e9', fillOpacity: 1 }).addTo(map); SQ_MAPS[m.id] = { map, part, mk, path: m.path };
             map.fitBounds(full.getBounds().pad(.25)); setTimeout(() => { map.invalidateSize(); map.fitBounds(full.getBounds().pad(.25)); const s = document.getElementById('sqp_' + m.id); if (s) sqSlide(s, m.id); }, 60);
         });
     });
@@ -3742,7 +3755,7 @@ function sqShell() {
         const mvs = R.moves || [];
         if (!mvs.length) h += '<div class="muted small" style="margin-top:8px">No move requests.</div>';
         mvs.forEach(m => {
-            h += '<div style="margin-top:10px;border:1px solid #475569;border-radius:8px;padding:8px"><b>' + SQ_E(m.label) + '</b> <span class="muted small">(' + (m.tk === '*' ? 'whole squad' : SQ_E(m.tk)) + ') · asked by ' + SQ_E(m.byName) + ' · route ' + sqFmt(sqLen(m.path)) + ' · ' + SQ_E(m.terrain) + ' terrain, ' + SQ_E(m.pace) + ' pace</span>' +
+            h += '<div style="margin-top:10px;border:1px solid #475569;border-radius:8px;padding:8px"><b>' + SQ_E(m.label) + '</b> <span class="muted small">(' + (m.tk === '*' ? 'whole squad' : SQ_E(m.tk)) + ') · asked by ' + SQ_E(m.byName) + ' · route ' + sqFmt(sqLen(m.path)) + ' · ' + (m.path.length - 1) + ' leg' + (m.path.length === 2 ? '' : 's') + ' · click a node on the map to change its terrain or pace</span>' +
                 '<div id="sqmap_' + m.id + '" style="height:300px;border-radius:6px;margin:6px 0;background:#0b1220"></div>' +
                 '<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><input type="range" min="0" max="100" value="100" id="sqp_' + m.id + '" style="flex:1;min-width:140px" oninput="sqSlide(this,\'' + m.id + '\')"> <span id="sqt_' + m.id + '" class="small" style="min-width:150px"></span></div>' +
                 '<div class="row" style="gap:6px;margin-top:6px"><button class="btn pri" data-act="sqok" data-r="' + SQ_E(R.id) + '" data-m="' + m.id + '">Approve all</button><button class="btn" data-act="sqcut" data-r="' + SQ_E(R.id) + '" data-m="' + m.id + '">Cut off at slider</button><button class="btn" data-act="sqno" data-r="' + SQ_E(R.id) + '" data-m="' + m.id + '">Deny</button></div></div>';

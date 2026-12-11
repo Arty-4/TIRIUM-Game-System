@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.9.9",
+      "version": "1.10.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.10.0",
+          "date": "2026-12-10",
+          "items": [
+            "New ATAK app: squad operations map with the leader's plan, right-click recon markers, fireteam tokens, node-by-node routes the GM approves. Squad time follows the leader."
+          ]
+        },
         {
           "version": "1.9.9",
           "date": "2026-12-10",
@@ -1553,8 +1560,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "c5711d9f0e3dcb45bf863f49f2b66850de0c58068cf81daec2eecf8a8aaaab94",
-        "size": 50768896
+        "sha256": "4e96d612f5d2dd1b041a2005f5e1badc392a6c017904a54fa4f42d1901bc6a92",
+        "size": 50781696
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1562,10 +1569,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "32ff3e44501ed5f0351d95df500fdca729c117a97d73cd700ecccdf936172226",
-        "size": 38503622,
-        "version": "1.9.9",
+        "sha256": "41314057c1f53757fe59b11dc3bb8c1fb791dbadad1f655990da9720d4231bb6",
+        "size": 38506964,
+        "version": "1.10.0",
         "changelog": [
+          {
+            "version": "1.10.0",
+            "date": "2026-12-10",
+            "items": [
+              "New ATAK app: squad operations map with the leader's plan, right-click recon markers, fireteam tokens, node-by-node routes the GM approves. Squad time follows the leader."
+            ]
+          },
           {
             "version": "1.9.9",
             "date": "2026-12-10",
@@ -1677,9 +1691,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.7.6",
+      "version": "1.8.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.8.0",
+          "date": "2026-12-10",
+          "items": [
+            "ATAK squads: per-leg terrain editing on routes, country check, squad clock."
+          ]
+        },
         {
           "version": "1.7.6",
           "date": "2026-12-10",
@@ -1944,15 +1965,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "c8f0b342edef2b1ca4264186d32f021209e6f359664b85a6fba061a1358c2a04",
-        "size": 35173376
+        "sha256": "5b983c72c0728383c6e87029057da3aa1498d6c660e53cfbe15ee1c465cf8eca",
+        "size": 35176448
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "7ffde2ec54330ef7e63d90194f00d600f12196ed2720a92c6020bb5f0585a460",
-        "size": 24573245,
-        "version": "1.7.6",
+        "sha256": "73ff3f5580133dbd8c89da3fa9dec059d3b08b51c7e1b8d04e745f04cfde9945",
+        "size": 24574567,
+        "version": "1.8.0",
         "changelog": [
+          {
+            "version": "1.8.0",
+            "date": "2026-12-10",
+            "items": [
+              "ATAK squads: per-leg terrain editing on routes, country check, squad clock."
+            ]
+          },
           {
             "version": "1.7.6",
             "date": "2026-12-10",
