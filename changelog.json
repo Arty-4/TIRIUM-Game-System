@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.11.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK markers resync after a reload, tokens slide along approved routes, squad members stand on their token, and devices have a corner grip to resize."
+      ]
+    },
+    {
       "version": "1.10.4",
       "date": "2026-12-10",
       "items": [
@@ -1577,6 +1584,13 @@
   ],
   "dm": [
     {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Squad tokens slide along routes, teleporting a squad member moves their token, and lost squads are cleaned up."
+      ]
+    },
+    {
       "version": "1.8.3",
       "date": "2026-12-10",
       "items": [
@@ -1950,6 +1964,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.11.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK markers resync after a reload, tokens slide along approved routes, squad members stand on their token, and devices have a corner grip to resize."
+      ]
+    },
+    {
       "version": "1.10.4",
       "date": "2026-12-10",
       "items": [
@@ -2092,6 +2113,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Squad tokens slide along routes, teleporting a squad member moves their token, and lost squads are cleaned up."
+      ]
+    },
     {
       "version": "1.8.3",
       "date": "2026-12-10",

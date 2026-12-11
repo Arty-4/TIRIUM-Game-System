@@ -2408,13 +2408,13 @@ function render() {
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
 }
 /* right-click the mission map: teleport connected players to that spot */
-/* squad tokens travel with their people: when everyone who follows a token is teleported, the token goes too */
+/* squad tokens travel with their people: teleporting anyone who follows a token moves the token (and so the rest of its squad) too */
 function dmTpSquads(cids, lat, lon) {
     const T = mgS().tm || {}, now = Date.now();
     Object.keys(T).forEach(k => {
         const R = T[k], ops = []; (R.doc.items || []).forEach(it => {
             if (!it.tk) return; const fol = R.members.filter(m => it.tk === '*' ? !R.sq.teams[m] : R.sq.teams[m] === it.tk);
-            if (!fol.length || !fol.every(m => cids.indexOf(m) >= 0)) return;
+            if (!fol.some(m => cids.indexOf(m) >= 0)) return;
             it.lat = lat; it.lon = lon; it.ap = [lat, lon]; it.u = Math.max(now, (it.u || 0) + 1); ops.push({ id: it.id, it, u: it.u });
             (R.moves || []).filter(m => m.tok === it.id).forEach(m => mgSendTo(m.by, { id: mgXid(), type: 'tmres', ts: Date.now(), room: R.id, tok: it.id, status: 'deny' }));
             R.moves = (R.moves || []).filter(m => m.tok !== it.id);
@@ -3692,7 +3692,7 @@ function mgTm(r, b) {
             T[room] = { id: room, members: [c], names: { [c]: nm }, sq: { name: String((b.sq && b.sq.name) || doc.title || 'Squad').slice(0, 40), lead: c, teams: {}, tl: {}, names: { [c]: nm }, cc: String((b.sq && b.sq.cc) || '').slice(0, 4) }, doc, moves: [], ts: Date.now() }; mgTmMe(T[room], c, b.me); mgSqCast(); save(); mgSqBadge(); return;
         }
         if (b.join) {
-            const R = T[room]; if (!R) return; if (R.members.indexOf(c) < 0) R.members.push(c); R.names[c] = nm; R.sq.names = R.names; mgTmMe(R, c, b.me); const d = R.doc;
+            const R = T[room]; if (!R) { mgSendTo(c, { id: mgXid(), type: 'tmend', ts: Date.now(), room, why: 'gone' }); return; } if (R.members.indexOf(c) < 0) R.members.push(c); R.names[c] = nm; R.sq.names = R.names; mgTmMe(R, c, b.me); const d = R.doc;
             mgSendTo(c, { id: mgXid(), type: 'tmop', ts: Date.now(), room, from: 'GM', snap: 1, ops: (d.items || []).map(it => ({ id: it.id, it, u: it.u || 0 })), meta: { title: d.title || '', center: d.center || null, ao: d.ao || null, sq: R.sq } });
             mgTmRel(R, [], { sq: R.sq }, c, true); if (R.clock) { const k = R.clock; mgSendTo(c, { id: mgXid(), type: 'tmclock', ts: Date.now(), room, min: k.mode === 'run' ? Math.round(k.min + (Date.now() - k.at) / 60000) : k.min, date: k.date, mode: k.mode }); } mgSqCast(); save(); mgSqBadge();
         }
@@ -3726,7 +3726,7 @@ function mgTm(r, b) {
     R.ts = Date.now(); save();
 }
 function sqLen(path) { let t = 0; for (let i = 1; i < path.length; i++) t += sqDist(path[i - 1], path[i]); return t; }
-function sqLegs(path, seg, p) { const legs = [], want = sqLen(path) * p; let acc = 0; for (let i = 1; i < path.length && acc < want - 0.5; i++) { const d = sqDist(path[i - 1], path[i]), use = Math.min(d, want - acc); acc += use; const q = (seg && seg[i - 1]) || {}; legs.push({ mi: use / 1609.34, terrain: q.t || 'open', pace: q.p || 'normal' }); } return legs; }
+function sqLegs(path, seg, p) { const legs = [], want = sqLen(path) * p; let acc = 0; for (let i = 1; i < path.length && acc < want - 0.5; i++) { const d = sqDist(path[i - 1], path[i]), use = Math.min(d, want - acc); acc += use; const q = (seg && seg[i - 1]) || {}, A = path[i - 1], B = path[i], f = d > 0 ? use / d : 1; legs.push({ mi: use / 1609.34, terrain: q.t || 'open', pace: q.p || 'normal', a: [A[0], A[1]], b: [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f] }); } return legs; }
 function sqPart(path, p) { const pts = [], tot = sqLen(path), want = tot * p; let acc = 0; for (let i = 1; i < path.length; i++) { const seg = sqDist(path[i - 1], path[i]); if (acc + seg <= want) { pts.push(path[i]); acc += seg; } else break; } pts.push(sqAlong(path, p)); return pts; }
 function sqAlong(path, p) { const tot = sqLen(path); if (p <= 0 || tot === 0) return path[0].slice(); if (p >= 1) return path[path.length - 1].slice(); let want = tot * p; for (let i = 1; i < path.length; i++) { const seg = sqDist(path[i - 1], path[i]); if (want <= seg || i === path.length - 1) { const f = seg ? want / seg : 0; return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * f, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * f]; } want -= seg; } return path[path.length - 1].slice(); }
 function mgTmDecide(room, id, mode, pct) {
@@ -3735,8 +3735,8 @@ function mgTmDecide(room, id, mode, pct) {
     const at = sqAlong(mv.path, st === 'deny' ? 0 : p), ops = [], now = Date.now();
     R.doc.items = R.doc.items.filter(x => { if (x.k === 'ln' && x.tg === mv.tok) { ops.push({ id: x.id, del: 1, u: Math.max(now, (x.u || 0) + 1) }); return false; } return true; });
     if (it) { it.lat = at[0]; it.lon = at[1]; it.ap = [at[0], at[1]]; it.u = Math.max(now, (it.u || 0) + 1); ops.push({ id: it.id, it, u: it.u }); }
+    if (st !== 'deny') R.members.forEach(m => { mgSendTo(m, { id: mgXid(), type: 'tmgo', ts: Date.now(), room, tok: mv.tok, tk: mv.tk, lat: at[0], lon: at[1], status: st, legs: sqLegs(mv.path, mv.seg, p) }); });
     mgTmRel(R, ops, null, '', true);
-    if (st !== 'deny') R.members.forEach(m => { mgSendTo(m, { id: mgXid(), type: 'tmgo', ts: Date.now(), room, tk: mv.tk, lat: at[0], lon: at[1], status: st, legs: sqLegs(mv.path, mv.seg, p) }); });
     mgSendTo(mv.by, { id: mgXid(), type: 'tmres', ts: Date.now(), room, tok: mv.tok, status: st });
     R.moves = R.moves.filter(x => x.id !== id); save(); mgSqBadge();
 }
