@@ -2409,6 +2409,14 @@ function render() {
 }
 /* right-click the mission map: teleport connected players to that spot */
 /* squad tokens travel with their people: teleporting anyone who follows a token moves the token (and so the rest of its squad) too */
+/* player squads on the DM's own maps: every squad token and the recon markers the players place */
+function dmSquadItems() { const out = [], T = mgS().tm || {}; Object.keys(T).forEach(k => { const R = T[k]; (R.doc.items || []).forEach(it => { if (it.k === 'mk' && (it.tk || it.rc)) out.push(it.tk ? Object.assign({}, it, { lb: (R.sq.name || 'Squad') + (it.tk === '*' ? '' : ' ' + it.tk) }) : it); }); }); return out; }
+function dmSquadOverlay() {
+    if (V.view !== 'map' || !V.ed || !V.ed.map || !window.L) return; const map = V.ed.map, its = dmSquadItems(), sig = JSON.stringify(its.map(i => [i.id, i.lat, i.lon, i.lb, i.t, i.aff]));
+    if (!V.ed.__ovl || V.ed.__ovlMap !== map) { if (V.ed.__ovl) { try { V.ed.__ovl.remove(); } catch (e) { } } V.ed.__ovl = L.layerGroup().addTo(map); V.ed.__ovlMap = map; V.ed.__sig = '';
+        const bt = document.createElement('button'); bt.className = 'tme-b'; bt.textContent = 'Find squads'; bt.style.cssText = 'position:absolute;right:10px;top:50px;z-index:1000'; bt.onclick = ev => { ev.stopPropagation(); const pts = dmSquadItems().map(i => [i.lat, i.lon]); if (!pts.length) { toast('No player squads on the map yet.'); return; } if (pts.length === 1) map.setView(pts[0], Math.max(map.getZoom(), 14)); else map.fitBounds(L.latLngBounds(pts).pad(.3), { maxZoom: 15 }); }; map.getContainer().appendChild(bt); L.DomEvent.disableClickPropagation(bt); ['pointerdown', 'pointerup', 'contextmenu'].forEach(n => bt.addEventListener(n, e => e.stopPropagation())); }
+    if (V.ed.__sig === sig) return; V.ed.__sig = sig; TM.render(V.ed.__ovl, its, { noint: true });
+}
 function dmTpSquads(cids, lat, lon) {
     const T = mgS().tm || {}, now = Date.now();
     Object.keys(T).forEach(k => {
@@ -3545,6 +3553,7 @@ async function mgTick() {
         try { if (V.view === 'party') ptPaint(); } catch (e) { }
         if (MG.first) { MG.first = false; mgResend(); }
         if (ch) { save(); mgPaint(); mgBadge(); }
+        try { dmSquadOverlay(); } catch (e) { }
     } catch (e) { if (MG.up) { MG.up = false; mgPaint(); } }
     finally { MG.busy = false; }
 }
@@ -3761,6 +3770,7 @@ function sqMapInit(R) {
         const el = document.getElementById('sqmap_' + m.id); if (!el) return; sqLeaflet(() => {
             if (SQ_MAPS[m.id]) { try { SQ_MAPS[m.id].map.remove(); } catch (e) { } } const map = L.map(el, { zoomControl: true, attributionControl: false }); L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(map);
             const full = L.polyline(m.path, { color: '#e2e8f0', weight: 2, dashArray: '8 6', opacity: .6 }).addTo(map); SQ_MAPS[m.id] = { legs: [] }; m.path.slice(1).forEach((q, i) => { const sg = m.seg[i] || {}, col = SQ_TC[sg.t] || '#fff', ln = L.polyline([m.path[i], q], { color: col, weight: 8, opacity: .55 }).addTo(map), nd = L.circleMarker(q, { radius: 9, color: '#111', weight: 2, fillColor: col, fillOpacity: 1 }).addTo(map); nd.on('click', () => sqNodePop(m, i, ln, nd, map)); }); const part = L.polyline([m.path[0]], { color: '#22c55e', weight: 6 }).addTo(map);
+            try { TM.render(L.layerGroup().addTo(map), (R.doc.items || []).filter(it => it.k === 'mk' && (it.tk || it.rc)), { noint: true }); } catch (e) { }
             L.circleMarker(m.path[0], { radius: 7, color: '#111', weight: 2, fillColor: '#94a3b8', fillOpacity: 1 }).addTo(map).bindTooltip('Start', { permanent: true, direction: 'top' });
             L.circleMarker(m.path[m.path.length - 1], { radius: 6, color: '#111', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(map).bindTooltip('Destination', { permanent: true, direction: 'top' });
             const mk = L.circleMarker(m.path[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#0ea5e9', fillOpacity: 1 }).addTo(map); SQ_MAPS[m.id] = { map, part, mk, path: m.path };

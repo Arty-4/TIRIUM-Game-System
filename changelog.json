@@ -1584,6 +1584,13 @@
   ],
   "dm": [
     {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "items": [
+        "Player squad tokens and recon markers now show on the DM Mission map (Find squads button) and in route review."
+      ]
+    },
+    {
       "version": "1.9.0",
       "date": "2026-12-10",
       "items": [
@@ -2113,6 +2120,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "items": [
+        "Player squad tokens and recon markers now show on the DM Mission map (Find squads button) and in route review."
+      ]
+    },
     {
       "version": "1.9.0",
       "date": "2026-12-10",

@@ -1761,9 +1761,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.9.0",
+      "version": "1.9.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.9.1",
+          "date": "2026-12-10",
+          "items": [
+            "Player squad tokens and recon markers now show on the DM Mission map (Find squads button) and in route review."
+          ]
+        },
         {
           "version": "1.9.0",
           "date": "2026-12-10",
@@ -2063,15 +2070,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "29109f622c5875c0707df8b32a5adc6a12b7415e24b9201ee6b9ffc6258b96e5",
-        "size": 35181056
+        "sha256": "b11cb1595b6e1b7b58d08af887e7c1168bbe5cecfc44eae71249cd5f08739139",
+        "size": 35182592
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "7d9c7b14e4c6dd10b949843fc986f025c92f7000b54a54059dac5b39c7640ede",
-        "size": 24576006,
-        "version": "1.9.0",
+        "sha256": "d768e7865a35918589fa6fe3cc1385dd7ab9a44c495b57d88443112368af63d3",
+        "size": 24576875,
+        "version": "1.9.1",
         "changelog": [
+          {
+            "version": "1.9.1",
+            "date": "2026-12-10",
+            "items": [
+              "Player squad tokens and recon markers now show on the DM Mission map (Find squads button) and in route review."
+            ]
+          },
           {
             "version": "1.9.0",
             "date": "2026-12-10",
