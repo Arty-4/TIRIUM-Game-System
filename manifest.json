@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.11.1",
+      "version": "1.11.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.11.2",
+          "date": "2026-12-10",
+          "items": [
+            "Removed the Walk to and enter button on locations."
+          ]
+        },
         {
           "version": "1.11.1",
           "date": "2026-12-10",
@@ -1602,7 +1609,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e4ca847ef0f70a0fc7168e0bf7ad0017ec030fdee3a8f29b74fc917a916aa215",
+        "sha256": "a5a9b03895190af6f40e99d8efd54d481e76fbd00e62e700d1b9421b1dde7e7d",
         "size": 50803200
       },
       "mac": {
@@ -1611,10 +1618,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "edb9404f027c2f62f4648504e689df2ba41fefc72c8bdb7b8ebacda401e62b38",
-        "size": 38512170,
-        "version": "1.11.1",
+        "sha256": "e4f73ff280b76a5b3fe4b2b4f906687798c674e30d31098ac949aabc72dcb806",
+        "size": 38512171,
+        "version": "1.11.2",
         "changelog": [
+          {
+            "version": "1.11.2",
+            "date": "2026-12-10",
+            "items": [
+              "Removed the Walk to and enter button on locations."
+            ]
+          },
           {
             "version": "1.11.1",
             "date": "2026-12-10",
@@ -1775,9 +1789,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.9.3",
+          "date": "2026-12-10",
+          "items": [
+            "New Map tab: click anywhere to teleport players, with squad tokens shown."
+          ]
+        },
         {
           "version": "1.9.2",
           "date": "2026-12-10",
@@ -2091,15 +2112,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "508105f764705766162f04a62f701204b591573b598f465a9c50a0115eb15fe2",
-        "size": 35183104
+        "sha256": "88dbafc6187bc372ddc64318badaca52637f22a28c40dd5f6907217700b5b7b2",
+        "size": 35186176
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "407eb9fb28b0a887b45a10903edf2d8cb7c038f42079d6327a17227a4263f7e0",
-        "size": 24576989,
-        "version": "1.9.2",
+        "sha256": "16028e0cff362a48b13938ef1e0770b0d9f056c4156d7c24b77f0aa98ce62a20",
+        "size": 24577700,
+        "version": "1.9.3",
         "changelog": [
+          {
+            "version": "1.9.3",
+            "date": "2026-12-10",
+            "items": [
+              "New Map tab: click anywhere to teleport players, with squad tokens shown."
+            ]
+          },
           {
             "version": "1.9.2",
             "date": "2026-12-10",

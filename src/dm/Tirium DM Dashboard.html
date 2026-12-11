@@ -2398,12 +2398,13 @@ function render() {
     $('#top').innerHTML = '<span class="brand">TIRIUM DM</span>' +
         '<button class="btn' + (V.view === 'menu' ? ' pri' : '') + '" data-act="menu">Squads (' + S.squads.length + ')</button>' +
         '<button class="btn pri" data-act="gen">+ Generate Squad</button><button class="btn" data-act="unitdlg">+ Vehicle / Emplacement</button>' +
-        '<button class="btn' + (V.view === 'map' ? ' pri' : '') + '" data-act="map" title="Place NATO markers and drawings, export a mission map for players">Mission Map</button>' +
+        '<button class="btn' + (V.view === 'map' ? ' pri' : '') + '" data-act="map" title="Place NATO markers and drawings, export a mission map for players">Mission Map</button>' + '<button class="btn' + (V.view === 'tpmap' ? ' pri' : '') + '" data-act="tpmap" title="Click the map to teleport players anywhere">Map</button>' +
         '<button class="btn" data-act="facdlg">Factions</button><button class="btn' + (V.view === 'msg' ? ' pri' : '') + '" data-act="msgview" title="Message players and wire them money">Messages</button><button class="btn' + (V.view === 'cine' ? ' pri' : '') + '" data-act="cineview" title="Full-screen cards and slideshows for players">Cinematics</button><button class="btn' + (V.view === 'sq' ? ' pri' : '') + '" data-act="sqview" title="Player squads: approve squad moves">Player squads' + (function () { try { let n = 0; const T = (S.msgr && S.msgr.tm) || {}; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); return n ? ' (' + n + ')' : ''; } catch (e) { return ''; } })() + '</button><button class="btn' + (V.view === 'party' ? ' pri' : '') + '" data-act="party" title="Live health of every linked player: apply damage and treatment">Party</button><button class="btn' + (V.view === 'intel' ? ' pri' : '') + '" data-act="intel" title="Generate mock news reports and other intel for players">Intel</button><span class="grow"></span>' +
         '<button class="btn" data-act="tokdlg" title="Export squad tokens as PNG">Tokens</button><button class="btn" data-act="log">Log</button><button class="btn" data-act="export">Export</button><button class="btn" data-act="import">Import</button>';
     if (V.ed) { try { V.ed.destroy(); } catch (e) { } V.ed = null; }
-    $('main#app, #app').classList.toggle('wide', V.view === 'map');
-    if (V.view === 'map') { $('#app').innerHTML = '<div id="tm-host"></div>'; mountMission(); } else if (V.view === 'intel') { $('#app').innerHTML = intelView(); mountIntel(); } else if (V.view === 'party') { $('#app').innerHTML = ptShell(); ptPaint(true); } else if (V.view === 'cine') { $('#app').innerHTML = cnShell(); cnPaint(); } else if (V.view === 'sq') { $('#app').innerHTML = sqShell(); } else if (V.view === 'msg') { $('#app').innerHTML = mgShell(); mgPaint(true); try { mgBadge(); } catch (e) { } } else $('#app').innerHTML = V.view === 'squad' && curSq() ? (curSq().kind === 'unit' ? unitView(curSq()) : squadView(curSq())) : menuView();
+    $('main#app, #app').classList.toggle('wide', V.view === 'map' || V.view === 'tpmap');
+    if (V.tp) { try { V.tp.map.remove(); } catch (e) { } V.tp = null; }
+    if (V.view === 'map') { $('#app').innerHTML = '<div id="tm-host"></div>'; mountMission(); } else if (V.view === 'tpmap') { $('#app').innerHTML = '<div id="tp-host"></div>'; mountTpMap(); } else if (V.view === 'intel') { $('#app').innerHTML = intelView(); mountIntel(); } else if (V.view === 'party') { $('#app').innerHTML = ptShell(); ptPaint(true); } else if (V.view === 'cine') { $('#app').innerHTML = cnShell(); cnPaint(); } else if (V.view === 'sq') { $('#app').innerHTML = sqShell(); } else if (V.view === 'msg') { $('#app').innerHTML = mgShell(); mgPaint(true); try { mgBadge(); } catch (e) { } } else $('#app').innerHTML = V.view === 'squad' && curSq() ? (curSq().kind === 'unit' ? unitView(curSq()) : squadView(curSq())) : menuView();
     if (V.modal) { $('#modal').classList.remove('hidden'); } else { $('#modal').classList.add('hidden'); }
     const c = $('.cmd'); if (c) c.style.top = ($('#top').offsetHeight + (parseInt(getComputedStyle($('#top')).top) || 0)) + 'px';
 }
@@ -2412,10 +2413,32 @@ function render() {
 /* player squads on the DM's own maps: every squad token and the recon markers the players place */
 function dmSquadItems() { const out = [], T = mgS().tm || {}; Object.keys(T).forEach(k => { const R = T[k]; (R.doc.items || []).forEach(it => { if (it.k === 'mk' && (it.tk || it.rc)) out.push(it.tk ? Object.assign({}, it, { lb: (R.sq.name || 'Squad') + (it.tk === '*' ? '' : ' ' + it.tk) }) : it); }); }); return out; }
 function dmSquadOverlay() {
-    if (V.view !== 'map' || !V.ed || !V.ed.map || !window.L) return; const map = V.ed.map, its = dmSquadItems(), sig = JSON.stringify(its.map(i => [i.id, i.lat, i.lon, i.lb, i.t, i.aff]));
-    if (!V.ed.__ovl || V.ed.__ovlMap !== map) { if (V.ed.__ovl) { try { V.ed.__ovl.remove(); } catch (e) { } } V.ed.__ovl = L.layerGroup().addTo(map); V.ed.__ovlMap = map; V.ed.__sig = '';
-        const bt = document.createElement('button'); bt.className = 'tme-b'; bt.textContent = 'Find squads'; bt.style.cssText = 'position:absolute;right:10px;top:50px;z-index:1000'; bt.onclick = ev => { ev.stopPropagation(); const pts = dmSquadItems().map(i => [i.lat, i.lon]); if (!pts.length) { toast('No player squads on the map yet.'); return; } if (pts.length === 1) map.setView(pts[0], Math.max(map.getZoom(), 14)); else map.fitBounds(L.latLngBounds(pts).pad(.3), { maxZoom: 15 }); }; map.getContainer().appendChild(bt); L.DomEvent.disableClickPropagation(bt); ['pointerdown', 'pointerup', 'contextmenu'].forEach(n => bt.addEventListener(n, e => e.stopPropagation())); }
-    if (V.ed.__sig === sig) return; V.ed.__sig = sig; TM.render(V.ed.__ovl, its, { noint: true });
+    [V.view === 'map' && V.ed ? V.ed : null, V.view === 'tpmap' ? V.tp : null].forEach(h => {
+        if (!h || !h.map || !window.L) return; const map = h.map, its = dmSquadItems(), sig = JSON.stringify(its.map(i => [i.id, i.lat, i.lon, i.lb, i.t, i.aff]));
+        if (!h.__ovl || h.__ovlMap !== map) {
+            if (h.__ovl) { try { h.__ovl.remove(); } catch (e) { } } h.__ovl = L.layerGroup().addTo(map); h.__ovlMap = map; h.__sig = '';
+            if (h !== V.tp) { const bt = document.createElement('button'); bt.className = 'tme-b'; bt.textContent = 'Find squads'; bt.style.cssText = 'position:absolute;right:10px;top:50px;z-index:1000'; bt.onclick = ev => { ev.stopPropagation(); dmFindSquads(map); }; map.getContainer().appendChild(bt); L.DomEvent.disableClickPropagation(bt); ['pointerdown', 'pointerup', 'contextmenu'].forEach(n => bt.addEventListener(n, e => e.stopPropagation())); }
+        }
+        if (h.__sig === sig) return; h.__sig = sig; TM.render(h.__ovl, its, { noint: true });
+    });
+}
+function dmFindSquads(map) { const pts = dmSquadItems().map(i => [i.lat, i.lon]); if (!pts.length) { toast('No player squads on the map yet.'); return; } if (pts.length === 1) map.setView(pts[0], Math.max(map.getZoom(), 14)); else map.fitBounds(L.latLngBounds(pts).pad(.3), { maxZoom: 15 }); }
+/* the plain Map tab: click anywhere to teleport connected players */
+function mountTpMap() {
+    const host = $('#tp-host'); if (!host) return;
+    host.innerHTML = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px"><b>Teleport map</b><span class="muted small" style="flex:1;min-width:200px">Click or right-click anywhere, then pick who goes there.</span><input id="tp-q" type="text" placeholder="Search place or lat, lon" style="min-width:220px"><button class="btn" id="tp-go">Go</button><button class="btn" id="tp-sat">Satellite</button><button class="btn" id="tp-fs">Find squads</button></div><div id="tp-map" style="height:calc(100vh - 170px);min-height:320px;border:1px solid var(--line,#2b3035);border-radius:6px"></div>';
+    sqLeaflet(() => {
+        const el = $('#tp-map'); if (!el || V.view !== 'tpmap') return; const map = L.map(el, { zoomControl: true, attributionControl: false, worldCopyJump: true }).setView([30, 0], 2);
+        const T = ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}']; let ti = 0, tl = L.tileLayer(T[0], { maxZoom: 19 }).addTo(map);
+        V.tp = { map };
+        const menu = e => { if (e.originalEvent) e.originalEvent.preventDefault(); let ll = e.latlng.wrap(); dmTpMenu(ll, e.originalEvent.clientX, e.originalEvent.clientY); };
+        map.on('click', menu); map.on('contextmenu', menu);
+        $('#tp-sat').onclick = () => { ti = 1 - ti; map.removeLayer(tl); tl = L.tileLayer(T[ti], { maxZoom: 19 }).addTo(map); tl.bringToBack(); $('#tp-sat').textContent = ti ? 'Topo' : 'Satellite'; };
+        $('#tp-fs').onclick = () => dmFindSquads(map);
+        const go = () => { const v = $('#tp-q').value.trim(); if (!v) return; const m = v.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/); if (m) { map.setView([+m[1], +m[2]], 13); return; } fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (j && j[0]) map.setView([+j[0].lat, +j[0].lon], 12); else toast('Place not found.'); }).catch(() => toast('Search needs an internet connection.')); };
+        $('#tp-go').onclick = go; $('#tp-q').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+        setTimeout(() => { try { map.invalidateSize(); dmSquadOverlay(); } catch (e) { } }, 80);
+    });
 }
 function dmTpSquads(cids, lat, lon) {
     const T = mgS().tm || {}, now = Date.now();
@@ -3432,6 +3455,7 @@ const ACT = {
     ifexp() { const c = document.getElementById('nwc'); if (!c) return; const t = intelTool(); c.toBlob(b => { tokSave(b, 'intel_' + t.id + '.png'); toast('Exported.'); }, 'image/png'); },
     menu() { V.view = 'menu'; S.cur = null; render(); },
     map() { V.view = 'map'; S.cur = null; render(); },
+    tpmap() { V.view = 'tpmap'; S.cur = null; render(); },
     tokdlg(el) { tokOpen(el.dataset.id); }, tokgo() { tokGo(); }, tokbase(el) { tokBase(el.dataset.side); }, tokreset(el) { delete (S.tokBase || {})[el.dataset.side]; save(); tokDialog(); },
     gen() { genDialog(); }, dogen() { doGen(); }, closemodal() { closeModal(); },
     open(el) { S.cur = el.dataset.id; V.view = 'squad'; const sq = curSq(); V.sel = sq.members ? (sq.members.find(m => !isOut(m)) || sq.members[0] || {}).id : null; V.result = null; render(); },

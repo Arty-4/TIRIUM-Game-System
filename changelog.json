@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.11.2",
+      "date": "2026-12-10",
+      "items": [
+        "Removed the Walk to and enter button on locations."
+      ]
+    },
+    {
       "version": "1.11.1",
       "date": "2026-12-10",
       "items": [
@@ -1591,6 +1598,13 @@
   ],
   "dm": [
     {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "New Map tab: click anywhere to teleport players, with squad tokens shown."
+      ]
+    },
+    {
       "version": "1.9.2",
       "date": "2026-12-10",
       "items": [
@@ -1985,6 +1999,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.11.2",
+      "date": "2026-12-10",
+      "items": [
+        "Removed the Walk to and enter button on locations."
+      ]
+    },
+    {
       "version": "1.11.1",
       "date": "2026-12-10",
       "items": [
@@ -2141,6 +2162,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "New Map tab: click anywhere to teleport players, with squad tokens shown."
+      ]
+    },
     {
       "version": "1.9.2",
       "date": "2026-12-10",
