@@ -1656,10 +1656,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "247403c076c3767e0eed9e328658ed08e1ba4b6de132b0ad0a69d81288e91773",
-        "size": 38572368,
-        "version": "1.13.0",
+        "sha256": "d6e434b628f62f7a096255ff2f1c2b590463ebafb74968f9cf9223c5c0ed01ca",
+        "size": 38573829,
+        "version": "1.13.1",
         "changelog": [
+          {
+            "version": "1.13.1",
+            "date": "2026-12-11",
+            "items": [
+              "Fixed the background image stutter/jumping when scrolling in the Mac app"
+            ]
+          },
           {
             "version": "1.13.0",
             "date": "2026-12-11",

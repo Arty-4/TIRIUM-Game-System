@@ -2053,6 +2053,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.13.1",
+      "date": "2026-12-11",
+      "items": [
+        "Fixed the background image stutter/jumping when scrolling in the Mac app"
+      ]
+    },
+    {
       "version": "1.13.0",
       "date": "2026-12-11",
       "items": [
