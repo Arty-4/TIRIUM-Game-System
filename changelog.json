@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.12.3",
+      "date": "2026-12-11",
+      "items": [
+        "Tablet: drag it by its case, opens smaller so it can be enlarged, and uses the phone's lock screen (unit logo), open and power-off animations. The Handheld GPS can be dragged by its case too."
+      ]
+    },
+    {
       "version": "1.12.2",
       "date": "2026-12-11",
       "items": [
@@ -2026,6 +2033,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.12.3",
+      "date": "2026-12-11",
+      "items": [
+        "Tablet: drag it by its case, opens smaller so it can be enlarged, and uses the phone's lock screen (unit logo), open and power-off animations. The Handheld GPS can be dragged by its case too."
+      ]
+    },
     {
       "version": "1.12.2",
       "date": "2026-12-11",

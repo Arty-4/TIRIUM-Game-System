@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.12.2",
+      "version": "1.12.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.12.3",
+          "date": "2026-12-11",
+          "items": [
+            "Tablet: drag it by its case, opens smaller so it can be enlarged, and uses the phone's lock screen (unit logo), open and power-off animations. The Handheld GPS can be dragged by its case too."
+          ]
+        },
         {
           "version": "1.12.2",
           "date": "2026-12-11",
@@ -1630,8 +1637,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "618abfae8dbb0c671b2119f067efef9163536e1eae0a5eb8900f9c43fc3c26e9",
-        "size": 50893824
+        "sha256": "4304be322880d012bcbf26e14fe900a05115560bec98dc753aad03a12df75517",
+        "size": 50894336
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1639,10 +1646,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "663bd47cddc97bd2c538df9f468ab7d616e31726031c01491ff5cdc0d49228f6",
-        "size": 38571507,
-        "version": "1.12.2",
+        "sha256": "24c19b0e5f9bc5e9376acb5f40f436efa297fbf36defd7e2fc6ea1a57546ac55",
+        "size": 38571535,
+        "version": "1.12.3",
         "changelog": [
+          {
+            "version": "1.12.3",
+            "date": "2026-12-11",
+            "items": [
+              "Tablet: drag it by its case, opens smaller so it can be enlarged, and uses the phone's lock screen (unit logo), open and power-off animations. The Handheld GPS can be dragged by its case too."
+            ]
+          },
           {
             "version": "1.12.2",
             "date": "2026-12-11",
