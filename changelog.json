@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.14.1",
+      "date": "2026-12-12",
+      "items": [
+        "Connection fix: failed connections now show an Enter address button, the sheet searches the wider network for the DM automatically, and the Connection page has a Search the whole network button."
+      ]
+    },
+    {
       "version": "1.14.0",
       "date": "2026-12-12",
       "items": [
@@ -2063,6 +2070,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.14.1",
+      "date": "2026-12-12",
+      "items": [
+        "Connection fix: failed connections now show an Enter address button, the sheet searches the wider network for the DM automatically, and the Connection page has a Search the whole network button."
+      ]
+    },
     {
       "version": "1.14.0",
       "date": "2026-12-12",

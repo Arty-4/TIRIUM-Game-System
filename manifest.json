@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.14.0",
+      "version": "1.14.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.14.1",
+          "date": "2026-12-12",
+          "items": [
+            "Connection fix: failed connections now show an Enter address button, the sheet searches the wider network for the DM automatically, and the Connection page has a Search the whole network button."
+          ]
+        },
         {
           "version": "1.14.0",
           "date": "2026-12-12",
@@ -1658,8 +1665,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "48a063aad6430580b781680770a4aa2b6d8d9ea43af97998debc29ed847fcfab",
-        "size": 50973184
+        "sha256": "f094d357688dd5f2b3e6b04284392d480eadb7733ac3ae3dbe0f457eb25ab473",
+        "size": 50976768
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1667,10 +1674,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "375df13c07974a733699633e4e58dff5ced431fb679d1457eef2153a1a01cdb9",
-        "size": 38606421,
-        "version": "1.14.0",
+        "sha256": "55c7f7d7ce6b4c05973b2689338419170149b8a828556ef74a264c1a4ebf53ff",
+        "size": 38607367,
+        "version": "1.14.1",
         "changelog": [
+          {
+            "version": "1.14.1",
+            "date": "2026-12-12",
+            "items": [
+              "Connection fix: failed connections now show an Enter address button, the sheet searches the wider network for the DM automatically, and the Connection page has a Search the whole network button."
+            ]
+          },
           {
             "version": "1.14.0",
             "date": "2026-12-12",
