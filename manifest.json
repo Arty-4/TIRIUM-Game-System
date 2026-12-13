@@ -1,11 +1,22 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.14.0",
+          "date": "2026-12-12",
+          "items": [
+            "Tablet: the round key is now a real Home button, and every hardware key has a press animation",
+            "Tablet: F1-F6 soft key labels along the bottom of the screen (Fn for a second bank), mouse key opens a context menu, brightness keys dim the screen",
+            "ATAK on the tablet: marker wheel on F1 and a support request panel with a radio readout",
+            "New tablet apps: Reports (support request, contact, casualty evac, sitrep) and Intel Board (free-form document builder)",
+            "Maps on every device go dark at night (follows the character clock) and the tablet's key legends backlight"
+          ]
+        },
         {
           "version": "1.13.0",
           "date": "2026-12-11",
@@ -1647,8 +1658,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "2ec660e747608c1abf1ccf179669a86948cac0805b44ef7f1799ac1ebb545ac3",
-        "size": 50900992
+        "sha256": "48a063aad6430580b781680770a4aa2b6d8d9ea43af97998debc29ed847fcfab",
+        "size": 50973184
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1656,10 +1667,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d6e434b628f62f7a096255ff2f1c2b590463ebafb74968f9cf9223c5c0ed01ca",
-        "size": 38573829,
-        "version": "1.13.1",
+        "sha256": "375df13c07974a733699633e4e58dff5ced431fb679d1457eef2153a1a01cdb9",
+        "size": 38606421,
+        "version": "1.14.0",
         "changelog": [
+          {
+            "version": "1.14.0",
+            "date": "2026-12-12",
+            "items": [
+              "Tablet home button, F-key labels, context key, Reports and Intel Board apps, night-mode maps and backlit key legends"
+            ]
+          },
           {
             "version": "1.13.1",
             "date": "2026-12-11",

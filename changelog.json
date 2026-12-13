@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.14.0",
+      "date": "2026-12-12",
+      "items": [
+        "Tablet: the round key is now a real Home button, and every hardware key has a press animation",
+        "Tablet: F1-F6 soft key labels along the bottom of the screen (Fn for a second bank), mouse key opens a context menu, brightness keys dim the screen",
+        "ATAK on the tablet: marker wheel on F1 and a support request panel with a radio readout",
+        "New tablet apps: Reports (support request, contact, casualty evac, sitrep) and Intel Board (free-form document builder)",
+        "Maps on every device go dark at night (follows the character clock) and the tablet's key legends backlight"
+      ]
+    },
+    {
       "version": "1.13.0",
       "date": "2026-12-11",
       "items": [
@@ -2052,6 +2063,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.14.0",
+      "date": "2026-12-12",
+      "items": [
+        "Tablet home button, F-key labels, context key, Reports and Intel Board apps, night-mode maps and backlit key legends"
+      ]
+    },
     {
       "version": "1.13.1",
       "date": "2026-12-11",
