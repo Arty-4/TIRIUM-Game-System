@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.15.1",
+      "version": "1.16.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.16.0",
+          "date": "2026-12-13",
+          "items": [
+            "Open Harbour replaces Rhodes Island: new name, new black-and-white lighthouse patch, and rewritten lore (the Beacon, the camp clinic sign, and androids aboard).",
+            "Every mention of T-Dolls now says Androids, in the sheet and the Field Handbook."
+          ]
+        },
         {
           "version": "1.15.1",
           "date": "2026-12-13",
@@ -1693,8 +1701,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "1dc5b4fa045a4788c806a911f3ba2b95e4c0ad3d1329fa5945a999a0296a8283",
-        "size": 51004416
+        "sha256": "f146d6215aa5528db23880fb020d2cb7c7353a37824550b50c63872a3c7b285f",
+        "size": 51052544
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1702,10 +1710,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "38c75b9402012a1ed170795158c84594b0fe490c401951816eb86f8d2c85186c",
-        "size": 38613391,
-        "version": "1.15.1",
+        "sha256": "5306eabd61f832e85cf59b107a0e7a5d261a5e153248da49d9f70f537b3b3948",
+        "size": 38649673,
+        "version": "1.16.0",
         "changelog": [
+          {
+            "version": "1.16.0",
+            "date": "2026-12-13",
+            "items": [
+              "Open Harbour replaces Rhodes Island: new name, new black-and-white lighthouse patch, and rewritten lore (the Beacon, the camp clinic sign, and androids aboard).",
+              "Every mention of T-Dolls now says Androids, in the sheet and the Field Handbook."
+            ]
+          },
           {
             "version": "1.15.1",
             "date": "2026-12-13",
