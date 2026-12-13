@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.14.3",
+      "date": "2026-12-13",
+      "items": [
+        "Vehicles: new vehicles now start where you actually are, not at your home. Pick them from a new catalogue window. Teleport a vehicle from its More menu (to where you are, to a place, or to coordinates). Vehicles show on your maps as NATO symbols (not the mission planner). Your home screen location now follows you when your squad moves you. Backpack: items keep their real size when you move them into a pack (a rifle is a rifle). Connecting: the sheet now finds the DM automatically on startup. It can also search the whole network, and you can type the DM's address if needed. Every phone gets its own number. The Windows window now fits small screens."
+      ]
+    },
+    {
       "version": "1.14.2",
       "date": "2026-12-12",
       "items": [
@@ -1661,6 +1668,13 @@
   ],
   "dm": [
     {
+      "version": "1.11.2",
+      "date": "2026-12-13",
+      "items": [
+        "DM Dashboard: the Players list now updates live as people connect and disconnect. New Test connection button. The player list keeps working if something goes wrong reading the hub."
+      ]
+    },
+    {
       "version": "1.11.1",
       "date": "2026-12-12",
       "items": [
@@ -2085,6 +2099,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.14.3",
+      "date": "2026-12-13",
+      "items": [
+        "Vehicles: new vehicles now start where you actually are, not at your home. Pick them from a new catalogue window. Teleport a vehicle from its More menu (to where you are, to a place, or to coordinates). Vehicles show on your maps as NATO symbols (not the mission planner). Your home screen location now follows you when your squad moves you. Backpack: items keep their real size when you move them into a pack (a rifle is a rifle). Connecting: the sheet now finds the DM automatically on startup. It can also search the whole network, and you can type the DM's address if needed. Every phone gets its own number. The Windows window now fits small screens."
+      ]
+    },
+    {
       "version": "1.14.2",
       "date": "2026-12-12",
       "items": [
@@ -2318,6 +2339,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.11.2",
+      "date": "2026-12-13",
+      "items": [
+        "DM Dashboard: the Players list now updates live as people connect and disconnect. New Test connection button. The player list keeps working if something goes wrong reading the hub."
+      ]
+    },
     {
       "version": "1.11.1",
       "date": "2026-12-12",

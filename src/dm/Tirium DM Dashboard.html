@@ -3602,6 +3602,7 @@ async function mgTick() {
         /* The hub starts counting from zero again after a restart. Start reading from the beginning and re-send anything still queued. */
         if (j.inboxN < M.inboxN || j.delivN < M.delivN) { M.inboxN = 0; M.delivN = 0; MG.first = true; save(); return; }
         const wasUp = MG.up; got = true; MG.err = ''; MG.up = true; MG.now = j.now; MG.peers = (j.peers || []).filter(p => String(p.cid).indexOf('dmprobe-') !== 0); MG.pending = j.pending || {}; MG.ips = j.ips || []; let ch = !wasUp;
+        { const sig = MG.peers.map(p => p.cid + (mgOnline(p) ? '1' : '0')).join('|'); if (sig !== MG.presSig) { MG.presSig = sig; ch = true; } } /* repaint when someone comes online or goes offline */
         MG.peers.forEach(p => { const r = M.roster[p.cid] || (M.roster[p.cid] = {}); if (r.name !== p.name || !r.seen) { r.name = p.name; ch = true; } r.seen = p.last; });
         (j.deliv || []).forEach(d => { const k = String(d.id).split('.'); const h = M.hist.find(x => x.id === k[0]); if (h && h.st && h.st[d.cid] === 'queued') { h.st[d.cid] = 'delivered'; ch = true; } });
         (j.inbox || []).forEach(r => { try {

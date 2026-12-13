@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.14.2",
+      "version": "1.14.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.14.3",
+          "date": "2026-12-13",
+          "items": [
+            "Vehicles: new vehicles now start where you actually are, not at your home. Pick them from a new catalogue window. Teleport a vehicle from its More menu (to where you are, to a place, or to coordinates). Vehicles show on your maps as NATO symbols (not the mission planner). Your home screen location now follows you when your squad moves you. Backpack: items keep their real size when you move them into a pack (a rifle is a rifle). Connecting: the sheet now finds the DM automatically on startup. It can also search the whole network, and you can type the DM's address if needed. Every phone gets its own number. The Windows window now fits small screens."
+          ]
+        },
         {
           "version": "1.14.2",
           "date": "2026-12-12",
@@ -1672,8 +1679,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a002fb2c4f5e5ff1feb1b4d33c22525709d2e66ea9a8c6b7c4cd5d80a3ee7c27",
-        "size": 50981376
+        "sha256": "f007f800ce379c5db8e62ba5e486555bf9739a8095d97676e024295233a245a5",
+        "size": 50998784
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1681,10 +1688,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "56112a78aef309be827286bc91dc197a8253873c7d0cfbdc06bc82e9bde3fd00",
-        "size": 38607732,
-        "version": "1.14.2",
+        "sha256": "18e07127c9b0cca2838520888be048ff3fc30e16fd11f0b6b440e1d1230d777c",
+        "size": 38611657,
+        "version": "1.14.3",
         "changelog": [
+          {
+            "version": "1.14.3",
+            "date": "2026-12-13",
+            "items": [
+              "Vehicles: new vehicles now start where you actually are, not at your home. Pick them from a new catalogue window. Teleport a vehicle from its More menu (to where you are, to a place, or to coordinates). Vehicles show on your maps as NATO symbols (not the mission planner). Your home screen location now follows you when your squad moves you. Backpack: items keep their real size when you move them into a pack (a rifle is a rifle). Connecting: the sheet now finds the DM automatically on startup. It can also search the whole network, and you can type the DM's address if needed. Every phone gets its own number. The Windows window now fits small screens."
+            ]
+          },
           {
             "version": "1.14.2",
             "date": "2026-12-12",
@@ -1922,9 +1936,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.11.1",
+      "version": "1.11.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.11.2",
+          "date": "2026-12-13",
+          "items": [
+            "DM Dashboard: the Players list now updates live as people connect and disconnect. New Test connection button. The player list keeps working if something goes wrong reading the hub."
+          ]
+        },
         {
           "version": "1.11.1",
           "date": "2026-12-12",
@@ -2268,15 +2289,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "56b592749c6165a2b6a8deac307ac4b968904dfccb3f42aedc77b719048566d7",
+        "sha256": "c0439d678d1268c26108925a2e46d506a5c5ed6c9a881d44c615df1728827344",
         "size": 35203584
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "417a6cfbc28c454955010f55177ad19539fa2902517174623e3c6ad8159d0fc5",
-        "size": 24580582,
-        "version": "1.11.1",
+        "sha256": "ac1ba49b4e685fb033d197b9626c671583428951b677c5cb7ae748d1422de749",
+        "size": 24580766,
+        "version": "1.11.2",
         "changelog": [
+          {
+            "version": "1.11.2",
+            "date": "2026-12-13",
+            "items": [
+              "DM Dashboard: the Players list now updates live as people connect and disconnect. New Test connection button. The player list keeps working if something goes wrong reading the hub."
+            ]
+          },
           {
             "version": "1.11.1",
             "date": "2026-12-12",
