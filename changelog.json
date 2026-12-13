@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.15.0",
+      "date": "2026-12-13",
+      "items": [
+        "InterShip now texts you when you order something, and again when it is out for delivery. The GM can send you gifts: they arrive in InterShip with a note saying who they are from, or go straight into your storage. Gifted vehicles show up under Locations & Vehicles."
+      ]
+    },
+    {
       "version": "1.14.3",
       "date": "2026-12-13",
       "items": [
@@ -1668,6 +1675,13 @@
   ],
   "dm": [
     {
+      "version": "1.12.0",
+      "date": "2026-12-13",
+      "items": [
+        "The whole DM Dashboard has a new look and layout. Four tabs (Operations, Maps, Players, Tools) with sub-tabs, a live status bar showing the hub, players online, squads and waiting routes, and a new Windows title bar. New Gifts & Loot panel: give players items and vehicles with a From note, either as an InterShip delivery or straight into their storage."
+      ]
+    },
+    {
       "version": "1.11.2",
       "date": "2026-12-13",
       "items": [
@@ -2099,6 +2113,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.15.0",
+      "date": "2026-12-13",
+      "items": [
+        "InterShip now texts you when you order something, and again when it is out for delivery. The GM can send you gifts: they arrive in InterShip with a note saying who they are from, or go straight into your storage. Gifted vehicles show up under Locations & Vehicles."
+      ]
+    },
+    {
       "version": "1.14.3",
       "date": "2026-12-13",
       "items": [
@@ -2339,6 +2360,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.12.0",
+      "date": "2026-12-13",
+      "items": [
+        "The whole DM Dashboard has a new look and layout. Four tabs (Operations, Maps, Players, Tools) with sub-tabs, a live status bar showing the hub, players online, squads and waiting routes, and a new Windows title bar. New Gifts & Loot panel: give players items and vehicles with a From note, either as an InterShip delivery or straight into their storage."
+      ]
+    },
     {
       "version": "1.11.2",
       "date": "2026-12-13",

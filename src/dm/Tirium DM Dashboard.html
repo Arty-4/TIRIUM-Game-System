@@ -86,6 +86,41 @@ table{width:100%;border-collapse:collapse}td,th{padding:5px 7px;border-bottom:1p
 .lb{text-align:center;font:10px 'JetBrains Mono',monospace;background:#0a0e11;border:1px solid var(--border-color);padding:3px 0;line-height:1.2}.lb b{display:block;font-size:12px}
 code{font-family:'JetBrains Mono',monospace;background:#0b0e11;padding:0 4px;border:1px solid var(--border-color);font-size:11px}
 .statrow{display:flex;gap:18px;flex-wrap:wrap;font:11.5px 'JetBrains Mono',monospace;color:var(--text-muted)}.statrow b{color:#f1f5f9}
+
+/* ===== Endfield dark skin ===== */
+:root{--sheet-bg:#0a0b0c;--cell-bg:#141517;--cell-alt:#1a1c1f;--cell-input:#0b0c0d;--header-bg:#0e0f11;--border-color:#27292d;--border-bright:#3b3e43;--text-main:#ecebe6;--text-muted:#8b8e93;--theme-primary:#ffe600;--theme-bg-soft:rgba(255,230,0,.10);--theme-border:rgba(255,230,0,.55);--accent-amber:#ffe600;--accent-red:#ff4a3d}
+body{background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:32px 32px}
+::-webkit-scrollbar-track{background:#08090a}::-webkit-scrollbar-thumb{background:#3b3e43;border-radius:0}
+#top{display:block;padding:0;background:#0e0f11;border-bottom:1px solid #3b3e43}
+.dmtabs{display:flex;gap:4px;align-items:flex-end;padding:8px 14px 0;background:linear-gradient(180deg,#141517,#0e0f11)}
+#top .brand{font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.22em;color:#ecebe6;margin:0 18px 8px 0;text-transform:uppercase;white-space:nowrap}#top .brand i{font-style:normal;color:var(--theme-primary)}
+.dmtab{background:#17181b;border:none;box-shadow:inset 0 0 0 1px #3b3e43;color:#b4b6ba;font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:9px 22px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.dmtab:hover{background:#202226;color:#fff}.dmtab.on{background:var(--theme-primary);color:#000;box-shadow:none}
+body:has(#exe-titlebar) #top .brand{display:none}
+.dmstrip{display:flex;gap:20px;flex-wrap:wrap;padding:6px 14px;background:#08090a;border-top:1px solid #27292d;border-bottom:1px solid #27292d;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#8b8e93}
+.dmstrip b{color:var(--theme-primary)}.dmstrip b.g{color:#3ddc97}.dmstrip b.r{color:#ff4a3d}.dmstrip em{font-style:normal;color:#b4b6ba;margin-left:4px}
+.dmsubs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#0e0f11}
+.dmsub{background:#17181b;border:none;box-shadow:inset 0 0 0 1px #3b3e43;color:#b4b6ba;font:600 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;padding:5px 14px;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.dmsub:hover{color:#fff;background:#202226}.dmsub.on{background:transparent;color:var(--theme-primary);box-shadow:inset 0 0 0 1px var(--theme-primary)}.dmsub.add{color:var(--theme-primary)}
+.btn{background:#1b1c1f;border:none;color:var(--text-main);padding:7px 14px 7px 15px;position:relative;letter-spacing:.07em;border-radius:0;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);box-shadow:inset 0 0 0 1px #3b3e43}
+.btn::before{content:"";position:absolute;left:0;top:7px;bottom:0;width:2px;background:#5a5d62}
+.btn:hover{background:#2a2c30;color:#fff;border:none}.btn:hover::before{background:var(--theme-primary)}
+.btn.pri,.btn.on{background:var(--theme-primary);color:#000;box-shadow:none;font-weight:700;border:none}.btn.pri::before,.btn.on::before{background:#000;opacity:.5}.btn.pri:hover,.btn.on:hover{background:#fff;color:#000}
+.btn.amber{background:#1b1c1f;color:var(--theme-primary);box-shadow:inset 0 0 0 1px var(--theme-primary)}.btn.amber:hover{background:var(--theme-primary);color:#000}
+.btn.danger,.btn.fire{background:rgba(255,74,61,.1);color:#ff4a3d;box-shadow:inset 0 0 0 1px rgba(255,74,61,.6);border:none}.btn.danger:hover,.btn.fire:hover{background:#ff4a3d;color:#000}
+.btn.fire{font-family:'Chakra Petch',sans-serif}
+input,select,textarea{background:#0b0c0d;border:1px solid #3b3e43;border-bottom:2px solid #55585d;border-radius:0}input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--theme-primary)}
+.panel{position:relative;background:linear-gradient(180deg,#17181b,#121315);border:1px solid #27292d;border-radius:0;box-shadow:none}
+.panel::before{content:"";position:absolute;left:0;top:-1px;width:34px;height:3px;background:var(--theme-primary);z-index:2}
+.panel>h4{background:#0e0f11;border-bottom:1px solid #27292d;color:#ecebe6;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.14em}
+.panel>h4::before{content:"// ";color:var(--theme-primary)}
+.card{border-radius:0;border:1px solid #27292d;border-top:1px solid #27292d;border-left:3px solid var(--theme-primary);background:#111214}.card:hover{background:#1a1c1f}
+.chip{border-radius:0}
+#modal .box{border-radius:0;border:1px solid #3b3e43;border-top:3px solid var(--theme-primary);background:#121315}
+#modal .box>h2{font-family:'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cmd{background:#0e0f11;border-radius:0}
+.tab.on,.tab.active{border-color:var(--theme-primary)}
+table th{color:#8b8e93}
 </style></head>
 <body>
 <header id="top" class="sticky"></header>
@@ -2400,13 +2435,32 @@ const sel = (k, opts, d, extra) => '<select data-f="' + k + '" ' + (extra || '')
 const hpCls = h => h > .6 ? 'ok' : h > .25 ? 'hurt' : 'crit';
 const BANDS = RANGE_BANDS.map((b, i) => [b, b]);
 
+
+/* ===== Top navigation: four tabs with sub-tabs and a live status strip ===== */
+const DM_NAV = [
+    ['OPERATIONS', 'menu', [['menu', 'Squads'], ['gen', '+ Generate Squad'], ['unitdlg', '+ Vehicle / Emplacement'], ['facdlg', 'Factions'], ['tokdlg', 'Tokens']]],
+    ['MAPS', 'map', [['map', 'Mission Map'], ['tpmap', 'Teleport Map'], ['sqview', 'Player Squads']]],
+    ['PLAYERS', 'party', [['party', 'Party'], ['msgview', 'Messages'], ['lootdlg', 'Gifts & Loot'], ['cineview', 'Cinematics']]],
+    ['TOOLS', 'intel', [['intel', 'Intel'], ['log', 'Log'], ['export', 'Export'], ['import', 'Import']]]
+];
+const DM_VIEW = { menu: 'menu', squad: 'menu', map: 'map', tpmap: 'tpmap', sq: 'sqview', party: 'party', msg: 'msgview', cine: 'cineview', intel: 'intel' };
+function dmMoves() { try { let n = 0; const T = (S.msgr && S.msgr.tm) || {}; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); return n; } catch (e) { return 0; } }
+function dmTopHtml() {
+    const cur = DM_VIEW[V.view] || 'menu', gi = Math.max(0, DM_NAV.findIndex(g => g[2].some(x => x[0] === cur))), g = DM_NAV[gi], mv = dmMoves();
+    const tabs = DM_NAV.map((t, i) => '<button class="dmtab' + (i === gi ? ' on' : '') + '" data-act="' + t[1] + '">' + t[0] + '</button>').join('');
+    const subs = g[2].map(x => { let l = x[1]; if (x[0] === 'menu') l += ' (' + S.squads.length + ')'; if (x[0] === 'sqview' && mv) l += ' (' + mv + ')'; return '<button class="dmsub' + (x[0] === cur ? ' on' : '') + (x[1].charAt(0) === '+' ? ' add' : '') + '" data-act="' + x[0] + '">' + l + '</button>'; }).join('');
+    return '<div class="dmtabs"><span class="brand">TIRIUM <i>//</i> DM</span>' + tabs + '</div><div id="dm-strip" class="dmstrip"></div><div class="dmsubs">' + subs + '</div>';
+}
+function dmStrip() {
+    const e = document.getElementById('dm-strip'); if (!e) return;
+    let on = 0, all = 0, MGx = null; try { MGx = MG; } catch (x) { return; } try { all = (MG.peers || []).length; on = (MG.peers || []).filter(p => mgOnline(p)).length; } catch (x) { }
+    const ip = (MG.ips && MG.ips[0]) ? MG.ips[0] + ':' + (MG.port || 47300) : '';
+    const mv = dmMoves();
+    e.innerHTML = '<span>HUB: <b class="' + (MG.up ? 'g' : 'r') + '">' + (MG.up ? 'ONLINE' : 'OFFLINE') + '</b>' + (ip ? ' <em>' + ip + '</em>' : '') + '</span><span>PLAYERS: <b>' + on + ' / ' + all + '</b></span><span>ENEMY SQUADS: <b>' + S.squads.length + '</b></span><span>ROUTES WAITING: <b class="' + (mv ? 'r' : '') + '">' + mv + '</b></span>';
+}
+setInterval(() => { try { dmStrip(); } catch (e) { } }, 2000);
 function render() {
-    $('#top').innerHTML = '<span class="brand">TIRIUM DM</span>' +
-        '<button class="btn' + (V.view === 'menu' ? ' pri' : '') + '" data-act="menu">Squads (' + S.squads.length + ')</button>' +
-        '<button class="btn pri" data-act="gen">+ Generate Squad</button><button class="btn" data-act="unitdlg">+ Vehicle / Emplacement</button>' +
-        '<button class="btn' + (V.view === 'map' ? ' pri' : '') + '" data-act="map" title="Place NATO markers and drawings, export a mission map for players">Mission Map</button>' + '<button class="btn' + (V.view === 'tpmap' ? ' pri' : '') + '" data-act="tpmap" title="Click the map to teleport players anywhere">Map</button>' +
-        '<button class="btn" data-act="facdlg">Factions</button><button class="btn' + (V.view === 'msg' ? ' pri' : '') + '" data-act="msgview" title="Message players and wire them money">Messages</button><button class="btn' + (V.view === 'cine' ? ' pri' : '') + '" data-act="cineview" title="Full-screen cards and slideshows for players">Cinematics</button><button class="btn' + (V.view === 'sq' ? ' pri' : '') + '" data-act="sqview" title="Player squads: approve squad moves">Player squads' + (function () { try { let n = 0; const T = (S.msgr && S.msgr.tm) || {}; Object.keys(T).forEach(k => { n += (T[k].moves || []).length; }); return n ? ' (' + n + ')' : ''; } catch (e) { return ''; } })() + '</button><button class="btn' + (V.view === 'party' ? ' pri' : '') + '" data-act="party" title="Live health of every linked player: apply damage and treatment">Party</button><button class="btn' + (V.view === 'intel' ? ' pri' : '') + '" data-act="intel" title="Generate mock news reports and other intel for players">Intel</button><span class="grow"></span>' +
-        '<button class="btn" data-act="tokdlg" title="Export squad tokens as PNG">Tokens</button><button class="btn" data-act="log">Log</button><button class="btn" data-act="export">Export</button><button class="btn" data-act="import">Import</button>';
+    $('#top').innerHTML = dmTopHtml(); dmStrip();
     if (V.ed) { try { V.ed.destroy(); } catch (e) { } V.ed = null; }
     $('main#app, #app').classList.toggle('wide', V.view === 'map' || V.view === 'tpmap');
     if (V.tp) { try { V.tp.map.remove(); } catch (e) { } V.tp = null; }
@@ -2819,6 +2873,7 @@ function lootItemOpts(cat) {
 }
 function lootDialog() {
     const L = V.loot || (V.loot = { items: [], out: '' });
+    if (document.querySelector('[data-gto]')) { L.to = {}; document.querySelectorAll('[data-gto]').forEach(c => { if (c.checked) L.to[c.dataset.gto] = 1; }); }
     const sq = curSq(), m = sq && sq.members ? sq.members.find(x => x.id === V.sel) : null;
     let h = '<h2>Loot code</h2><div class="small muted" style="margin-bottom:8px">Build a code, send it to a player, and they paste it into their sheet (Inventory, Loot button). Weapons keep their loaded rounds. Attachments are only carried when a player shares from their own sheet.</div>';
     if (m && !m.infected) {
@@ -2832,10 +2887,24 @@ function lootDialog() {
     else h += '<label class="f">Item' + sel('lt_item', lootItemOpts(cat), '') + '</label>';
     h += '<label class="f">Quantity' + inp('lt_q', 1, 'number', 'min="1" max="999"') + '</label></div><div class="row end" style="margin-top:6px"><button class="btn sm" data-act="ltadd">Add to loot</button></div></div>';
     h += '<div class="panel plain"><div class="small muted mono" style="margin-bottom:4px">IN THIS LOOT (' + L.items.length + ')</div>' + (L.items.length ? L.items.map((x, i) => '<div class="row" style="justify-content:space-between"><span>' + esc(x.lbl) + (x.spec.q > 1 ? ' x' + x.spec.q : '') + '</span><button class="btn sm" data-act="ltdel" data-i="' + i + '">Remove</button></div>').join('') : '<span class="muted small">Nothing yet.</span>') + '</div>';
+    h += giftSendPanel();
     if (L.out) h += '<textarea id="lt-out" readonly rows="4" style="width:100%;margin-top:8px;font-size:11px" class="mono">' + esc(L.out) + '</textarea>';
     h += '<div class="row end" style="margin-top:12px"><button class="btn" data-act="closemodal">Close</button>' + (L.items.length ? '<button class="btn" data-act="ltclear">Clear</button><button class="btn pri" data-act="ltmake">Make code</button>' : '') + (L.out ? '<button class="btn pri" data-act="ltcopy">Copy code</button>' : '') + '</div>';
     modal(h);
 }
+const GIFT_VEH = [["Zastava Yugo 45", "Cars"], ["Volkswagen Beetle (classic)", "Cars"], ["Volkswagen Golf", "Cars"], ["Škoda Octavia", "Cars"], ["Toyota Corolla", "Cars"], ["Honda Civic", "Cars"], ["BMW 3 Series", "Cars"], ["Mercedes-Benz E-Class", "Cars"], ["Ford Crown Victoria", "Cars"], ["Lada Niva 4x4", "SUVs and Pickups"], ["Dacia Duster", "SUVs and Pickups"], ["Jeep Wrangler", "SUVs and Pickups"], ["Land Rover Defender 110", "SUVs and Pickups"], ["Nissan Patrol (Y61)", "SUVs and Pickups"], ["Toyota Land Cruiser 70", "SUVs and Pickups"], ["Toyota Land Cruiser 200", "SUVs and Pickups"], ["Chevrolet Suburban", "SUVs and Pickups"], ["UAZ-469", "SUVs and Pickups"], ["Toyota Hilux", "SUVs and Pickups"], ["Mitsubishi L200", "SUVs and Pickups"], ["Ford F-150", "SUVs and Pickups"], ["Chevrolet Silverado 2500", "SUVs and Pickups"], ["Volkswagen Type 2 Bus", "Vans, Buses and RVs"], ["Ford Transit (cargo van)", "Vans, Buses and RVs"], ["Mercedes-Benz Sprinter (cargo)", "Vans, Buses and RVs"], ["Mercedes-Benz Sprinter (passenger)", "Vans, Buses and RVs"], ["Winnebago Class C RV", "Vans, Buses and RVs"], ["School Bus", "Vans, Buses and RVs"], ["City Bus", "Vans, Buses and RVs"], ["Honda CRF250L", "Motorcycles and ATVs"], ["Kawasaki KLR650", "Motorcycles and ATVs"], ["Harley-Davidson Road King", "Motorcycles and ATVs"], ["Ural Gear-Up (sidecar)", "Motorcycles and ATVs"], ["Polaris MRZR (light tactical)", "Motorcycles and ATVs"], ["HMMWV (Humvee)", "Military Wheeled"], ["JLTV", "Military Wheeled"], ["M-ATV (MRAP)", "Military Wheeled"], ["MaxxPro MRAP", "Military Wheeled"], ["Land Rover Wolf", "Military Wheeled"], ["Mercedes-Benz G-Wagon (military)", "Military Wheeled"], ["GAZ Tigr", "Military Wheeled"], ["Iveco LMV Lynx", "Military Wheeled"], ["M35A2 2.5-ton Truck", "Military Wheeled"], ["M1083 FMTV 5-ton Truck", "Military Wheeled"], ["Ural-4320 Truck", "Military Wheeled"], ["KamAZ-5350 Truck", "Military Wheeled"], ["M113 APC", "Armored Fighting Vehicles"], ["LAV-25", "Armored Fighting Vehicles"], ["LAV III (Canadian)", "Armored Fighting Vehicles"], ["M1126 Stryker", "Armored Fighting Vehicles"], ["M2A3 Bradley", "Armored Fighting Vehicles"], ["Warrior (British)", "Armored Fighting Vehicles"], ["CV90", "Armored Fighting Vehicles"], ["BMP-2", "Armored Fighting Vehicles"], ["BTR-80", "Armored Fighting Vehicles"], ["BTR-82A", "Armored Fighting Vehicles"], ["BTR-4 (Ukrainian)", "Armored Fighting Vehicles"], ["M1A2 Abrams", "Tanks"], ["Leopard 2A6", "Tanks"], ["Challenger 2", "Tanks"], ["T-72B3", "Tanks"], ["T-90M", "Tanks"], ["Combat Rubber Raiding Craft", "Boats"], ["Zodiac Hurricane RHIB (7 m)", "Boats"], ["Fishing Boat (small trawler)", "Boats"], ["Sailboat (40 ft)", "Boats"], ["Cabin Cruiser (38 ft)", "Boats"], ["MH-6 Little Bird", "Helicopters"], ["Robinson R44", "Helicopters"], ["Airbus AS350 Squirrel", "Helicopters"], ["Bell 407", "Helicopters"], ["AH-64 Apache", "Helicopters"], ["Mi-24 Hind", "Helicopters"], ["UH-60 Black Hawk", "Helicopters"], ["Mi-8 Hip", "Helicopters"], ["CH-47F Chinook", "Helicopters"], ["Piper PA-28 Cherokee", "Planes"], ["Cessna 172 Skyhawk", "Planes"], ["Antonov An-2", "Planes"], ["Cessna 208 Caravan", "Planes"], ["Pilatus PC-12", "Planes"], ["Beechcraft King Air 350", "Planes"], ["DHC-6 Twin Otter", "Planes"], ["Learjet 45", "Planes"], ["C-130 Hercules", "Planes"], ["F-16C Fighting Falcon", "Combat Jets"], ["F/A-18E Super Hornet", "Combat Jets"], ["F-15E Strike Eagle", "Combat Jets"], ["F-35A Lightning II", "Combat Jets"], ["Su-35S Flanker-E", "Combat Jets"], ["MiG-29 Fulcrum", "Combat Jets"], ["Eurofighter Typhoon", "Combat Jets"], ["Dassault Rafale", "Combat Jets"], ["A-10C Thunderbolt II", "Combat Jets"], ["Su-25 Frogfoot", "Combat Jets"], ["AC-130J Ghostrider", "Combat Jets"], ["B-52H Stratofortress", "Combat Jets"], ["B-1B Lancer", "Combat Jets"], ["Tu-22M3 Backfire", "Combat Jets"]];
+function giftSendPanel() {
+    const L = V.loot, on = (MG.peers || []).filter(p => mgOnline(p)), gs = [...new Set(GIFT_VEH.map(x => x[1]))];
+    L.veh = L.veh || []; L.to = L.to || {};
+    const vg = fv('gv_g', gs[0]);
+    let h = '<div class="panel plain" style="margin-top:8px"><div class="small muted mono" style="margin-bottom:4px">ADD A VEHICLE</div><div class="row">' + sel('gv_g', gs.map(g => [g, g]), gs[0], 'data-redo="loot"') + sel('gv_n', GIFT_VEH.filter(x => x[1] === vg).map(x => [x[0], x[0]]), '') + '<button class="btn sm" data-act="gvadd">Add</button></div>' + (L.veh.length ? L.veh.map((v, i) => '<div class="row" style="justify-content:space-between"><span>' + esc(v) + '</span><button class="btn sm" data-act="gvdel" data-i="' + i + '">Remove</button></div>').join('') : '') + '</div>';
+    h += '<div class="panel plain" style="margin-top:8px"><div class="small muted mono" style="margin-bottom:4px">GIVE TO PLAYERS</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><label class="f">From (shown on the package)' + inp('gf_from', 'The GM', 'text', '') + '</label><label class="f">Memo (optional)' + inp('gf_memo', '', 'text', 'placeholder="Found in the crate you searched..."') + '</label></div>';
+    h += '<label class="f" style="margin-top:6px">How it arrives' + sel('gf_mode', [['parcel', 'InterShip delivery (the player gets a text and collects it)'], ['direct', 'Straight into their storage (like they picked it up)']], 'parcel', 'data-redo="loot"') + '</label>';
+    h += '<div class="row" style="margin-top:6px;flex-wrap:wrap">' + (on.length ? on.map(p => '<label class="small" style="margin-right:10px"><input type="checkbox" data-gto="' + esc(p.cid) + '"' + (L.to[p.cid] ? ' checked' : '') + '> ' + esc(p.name || p.cid) + '</label>').join('') : '<span class="muted small">No players are connected.</span>') + '</div>';
+    h += '<div class="row end" style="margin-top:8px"><button class="btn pri" data-act="gsend"' + ((L.items.length || L.veh.length) ? '' : ' disabled') + '>Send to selected players</button></div></div>';
+    return h;
+}
+function giftSave() { const L = V.loot; L.from = fv('gf_from', 'The GM'); L.memo = fv('gf_memo', ''); L.mode = fv('gf_mode', 'parcel'); L.to = {}; document.querySelectorAll('[data-gto]').forEach(c => { if (c.checked) L.to[c.dataset.gto] = 1; }); }
 function lootEncodeDM(o) { const j = JSON.stringify(o), b = new TextEncoder().encode(j); let t = ''; b.forEach(x => { t += String.fromCharCode(x); }); return 'TIRLOOT1:' + btoa(t); }
 function loadoutDialog() {
     const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m || m.infected) return;
@@ -3504,6 +3573,11 @@ const ACT = {
         else if (c === 'custom') { const n = String(fv('lt_name', '')).trim(); if (!n) { toast('Type a name first.'); return; } spec = { c: 'custom', kind: 'other', n: n, q: q }; lbl = n; }
         else { const n = fv('lt_item', '') || (lootItemOpts(c)[0] || [''])[0]; if (!n) return; spec = { c: c, n: n, q: q }; lbl = n; }
         V.loot.items.push({ lbl: lbl, spec: spec }); V.loot.out = ''; lootDialog(); },
+    gvadd() { giftSave(); const se = document.querySelector('[data-f=gv_n]'), n = se ? se.value : ''; if (!n) return; V.loot.veh.push(n); lootDialog(); },
+    gvdel(el) { giftSave(); V.loot.veh.splice(+el.dataset.i, 1); lootDialog(); },
+    gsend() { giftSave(); const L = V.loot, to = Object.keys(L.to); if (!to.length) { toast('Tick at least one player.'); return; } if (!L.items.length && !L.veh.length) return;
+        const specs = L.items.map(x => x.spec), direct = L.mode === 'direct'; to.forEach(c => mgSendTo(c, { id: mgXid(), type: 'gift', ts: Date.now(), from: String(L.from || 'The GM').slice(0, 60), memo: String(L.memo || '').slice(0, 500), direct, items: specs, vehicles: L.veh.slice() }));
+        toast('Sent to ' + to.length + ' player' + (to.length === 1 ? '' : 's') + (direct ? ' (straight to storage).' : ' (InterShip delivery).')); L.items = []; L.veh = []; L.out = ''; L.to = {}; lootDialog(); },
     ltdel(el) { V.loot.items.splice(+el.dataset.i, 1); V.loot.out = ''; lootDialog(); },
     ltclear() { V.loot.items = []; V.loot.out = ''; lootDialog(); },
     ltmake() { V.loot.out = lootEncodeDM({ v: 1, from: 'GM', items: V.loot.items.map(x => x.spec) }); lootDialog(); },
@@ -3601,7 +3675,7 @@ async function mgTick() {
         const j = await mgGet('/dm/state?inbox=' + M.inboxN + '&deliv=' + M.delivN);
         /* The hub starts counting from zero again after a restart. Start reading from the beginning and re-send anything still queued. */
         if (j.inboxN < M.inboxN || j.delivN < M.delivN) { M.inboxN = 0; M.delivN = 0; MG.first = true; save(); return; }
-        const wasUp = MG.up; got = true; MG.err = ''; MG.up = true; MG.now = j.now; MG.peers = (j.peers || []).filter(p => String(p.cid).indexOf('dmprobe-') !== 0); MG.pending = j.pending || {}; MG.ips = j.ips || []; let ch = !wasUp;
+        const wasUp = MG.up; got = true; MG.err = ''; MG.up = true; MG.now = j.now; MG.peers = (j.peers || []).filter(p => String(p.cid).indexOf('dmprobe-') !== 0); MG.pending = j.pending || {}; MG.ips = j.ips || []; MG.port = j.port || 47300; MG.ips = j.ips || []; let ch = !wasUp;
         { const sig = MG.peers.map(p => p.cid + (mgOnline(p) ? '1' : '0')).join('|'); if (sig !== MG.presSig) { MG.presSig = sig; ch = true; } } /* repaint when someone comes online or goes offline */
         MG.peers.forEach(p => { const r = M.roster[p.cid] || (M.roster[p.cid] = {}); if (r.name !== p.name || !r.seen) { r.name = p.name; ch = true; } r.seen = p.last; });
         (j.deliv || []).forEach(d => { const k = String(d.id).split('.'); const h = M.hist.find(x => x.id === k[0]); if (h && h.st && h.st[d.cid] === 'queued') { h.st[d.cid] = 'delivered'; ch = true; } });

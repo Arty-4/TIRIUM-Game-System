@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.14.3",
+      "version": "1.15.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.15.0",
+          "date": "2026-12-13",
+          "items": [
+            "InterShip now texts you when you order something, and again when it is out for delivery. The GM can send you gifts: they arrive in InterShip with a note saying who they are from, or go straight into your storage. Gifted vehicles show up under Locations & Vehicles."
+          ]
+        },
         {
           "version": "1.14.3",
           "date": "2026-12-13",
@@ -1679,8 +1686,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f007f800ce379c5db8e62ba5e486555bf9739a8095d97676e024295233a245a5",
-        "size": 50998784
+        "sha256": "93d2052972c447beaf9a832395745b9c5a07e7f0f2f37507aaebccd2a6e9da9d",
+        "size": 51003392
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1688,10 +1695,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "18e07127c9b0cca2838520888be048ff3fc30e16fd11f0b6b440e1d1230d777c",
-        "size": 38611657,
-        "version": "1.14.3",
+        "sha256": "2e4436787a1d017cb9d5d734947e01405bbe4dfbbe428bc324f55c7f98860f62",
+        "size": 38613122,
+        "version": "1.15.0",
         "changelog": [
+          {
+            "version": "1.15.0",
+            "date": "2026-12-13",
+            "items": [
+              "InterShip now texts you when you order something, and again when it is out for delivery. The GM can send you gifts: they arrive in InterShip with a note saying who they are from, or go straight into your storage. Gifted vehicles show up under Locations & Vehicles."
+            ]
+          },
           {
             "version": "1.14.3",
             "date": "2026-12-13",
@@ -1936,9 +1950,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.11.2",
+      "version": "1.12.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.12.0",
+          "date": "2026-12-13",
+          "items": [
+            "The whole DM Dashboard has a new look and layout. Four tabs (Operations, Maps, Players, Tools) with sub-tabs, a live status bar showing the hub, players online, squads and waiting routes, and a new Windows title bar. New Gifts & Loot panel: give players items and vehicles with a From note, either as an InterShip delivery or straight into their storage."
+          ]
+        },
         {
           "version": "1.11.2",
           "date": "2026-12-13",
@@ -2289,15 +2310,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "c0439d678d1268c26108925a2e46d506a5c5ed6c9a881d44c615df1728827344",
-        "size": 35203584
+        "sha256": "0151d7386ae96f3c729ad4e430441b974c449439f31b91ccb2989dbdf8e205a0",
+        "size": 35233792
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "ac1ba49b4e685fb033d197b9626c671583428951b677c5cb7ae748d1422de749",
-        "size": 24580766,
-        "version": "1.11.2",
+        "sha256": "4ef8cceeab7f924a166fe8a8dd083d131d8cb81c2d81064a212e62acfe02d0b9",
+        "size": 24584601,
+        "version": "1.12.0",
         "changelog": [
+          {
+            "version": "1.12.0",
+            "date": "2026-12-13",
+            "items": [
+              "The whole DM Dashboard has a new look and layout. Four tabs (Operations, Maps, Players, Tools) with sub-tabs, a live status bar showing the hub, players online, squads and waiting routes, and a new Windows title bar. New Gifts & Loot panel: give players items and vehicles with a From note, either as an InterShip delivery or straight into their storage."
+            ]
+          },
           {
             "version": "1.11.2",
             "date": "2026-12-13",

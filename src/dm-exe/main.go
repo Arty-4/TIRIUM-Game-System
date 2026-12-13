@@ -37,6 +37,7 @@ func main() {
 	w.Bind("__saveAs", func(name, b64 string) string { return saveAsDialog(uintptr(w.Window()), name, b64) })
 	go func() { _ = startHub(dmHostName()) }()
 	w.Init(titleJS)
+	installFrame(w)
 	w.Navigate("file:///" + filepath.ToSlash(p))
 	w.Run()
 }
