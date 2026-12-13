@@ -1950,9 +1950,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.12.0",
+      "version": "1.12.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.12.1",
+          "date": "2026-12-13",
+          "items": [
+            "Fixed: deleting a squad, unit, faction or slideshow did nothing on Mac. It now asks 'Are you sure?' inside the dashboard, and you can delete your last squad to leave the Squads menu empty."
+          ]
+        },
         {
           "version": "1.12.0",
           "date": "2026-12-13",
@@ -2310,15 +2317,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "0151d7386ae96f3c729ad4e430441b974c449439f31b91ccb2989dbdf8e205a0",
-        "size": 35233792
+        "sha256": "23f7bef3b8130f4a15689cb120d5e876a221615b3d28fb71c2d1456a4bfb141c",
+        "size": 35234816
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "4ef8cceeab7f924a166fe8a8dd083d131d8cb81c2d81064a212e62acfe02d0b9",
-        "size": 24584601,
-        "version": "1.12.0",
+        "sha256": "5c6c13d562431d32af3dc02c4514903a60c035bbec2f30ab4125e6f5f3e72564",
+        "size": 24584789,
+        "version": "1.12.1",
         "changelog": [
+          {
+            "version": "1.12.1",
+            "date": "2026-12-13",
+            "items": [
+              "Fixed: deleting a squad, unit, faction or slideshow did nothing on Mac. It now asks 'Are you sure?' inside the dashboard, and you can delete your last squad to leave the Squads menu empty."
+            ]
+          },
           {
             "version": "1.12.0",
             "date": "2026-12-13",

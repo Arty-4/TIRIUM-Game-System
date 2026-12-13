@@ -2582,6 +2582,8 @@ function menuView() {
     return h;
 }
 function modal(html) { const i = html.indexOf('</h2>'); if (i >= 0) html = html.slice(0, i + 5) + '<div class="mb">' + html.slice(i + 5) + '</div>'; V.modal = html; $('#modal').innerHTML = '<div class="box">' + html + '</div>'; $('#modal').classList.remove('hidden'); }
+/* in-page confirm: the Mac app window silently answers "no" to the browser's own confirm() box */
+function dmConfirm(msg, yes, back) { window.__cf = { yes, back }; modal('<h2>Are you sure?</h2><p>' + esc(msg) + '</p><div class="row end" style="margin-top:12px"><button class="btn" data-act="cfno">Cancel</button><button class="btn danger" data-act="cfyes">Delete</button></div>'); }
 function closeModal() { V.modal = null; render(); }
 
 /* ---------- Generate squad ---------- */
@@ -3610,7 +3612,9 @@ const ACT = {
     tickall() { const sq = curSq(); let n = 0; sq.members.forEach(m => { if (!isOut(m)) { if (tickSoldier(m)) n++; } }); logLine(sq.name + ': medical tick (' + n + ' changed).'); save(); render(); toast('Medical tick done. ' + n + ' changed.'); },
     healsol() { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (m) { healSoldier(m); V.result = null; save(); render(); } },
     delsol(el) { const sq = curSq(); sq.members = sq.members.filter(x => x.id !== el.dataset.id); V.sel = sq.members[0] && sq.members[0].id; save(); render(); },
-    delsq() { if (!confirm('Delete this ' + (curSq().kind === 'unit' ? 'unit' : 'squad') + '?')) return; S.squads = S.squads.filter(s => s.id !== S.cur); S.cur = null; V.view = 'menu'; save(); render(); },
+    delsq() { const id = S.cur; dmConfirm('Delete this ' + (curSq().kind === 'unit' ? 'unit' : 'squad') + '?', () => { S.squads = S.squads.filter(s => s.id !== id); S.cur = null; V.view = 'menu'; V.modal = null; save(); render(); }); },
+    cfyes() { const c = window.__cf; window.__cf = null; if (c) c.yes(); },
+    cfno() { const c = window.__cf; window.__cf = null; if (c && c.back) c.back(); else closeModal(); },
     addmember() { const sq = curSq(), fac = facById(sq.faction); if (!fac) return; const types = fac.infected ? INFECTED_TYPES : SQUAD_TYPES, ty = types[sq.type] || Object.values(types)[0]; const m = genSoldier(fac, ty.order[sq.members.length] || (fac.infected ? 'shambler' : 'rifleman'), sq.skill); sq.members.push(m); V.sel = m.id; save(); render(); },
     firedlg() { fireDialog(); }, dofire(el) { const sq = curSq(), m = sq.members.find(x => x.id === V.sel); if (!m) return; if (fv('fslot', 'pri') === 'nade' && !(el && el.dataset.slot === 'claw')) { V.result = null; nadeDialog(); return; } const o = fireOpts(); if (el && el.dataset.slot === 'claw') o.slot = 'claw'; const res = solFire(m, o); V.result = { kind: 'fire', who: m.name, res }; logLine(sq.name + ' / ' + m.name + ' fires: ' + res.text + (res.enter.length ? ' [' + res.enter.join(', ') + ']' : ''), 'fire'); save(); render(); fireDialog(); },
     nadedlg(el) { if (el && el.dataset && el.dataset.n) V.f.nsel = el.dataset.n; V.result = null; nadeDialog(); },
@@ -3640,7 +3644,7 @@ const ACT = {
     savecustomunit() { const d = customDefFromForm(); S.customUnits.push(d); V.f.u_tab = 'lib'; V.f.u_pick = d.id; save(); toast('Saved template: ' + d.name); unitDialog(); },
     addcustomunit() { const d = customDefFromForm(); S.customUnits.push(d); V.f.u_pick = d.id; save(); ACT.addunit(); },
     facdlg() { facDialog(); }, fecopy() { feCopy(); }, savefac() { saveFaction(); },
-    delfac(el) { if (confirm('Delete this faction? Squads already generated keep working.')) { S.customFactions = S.customFactions.filter(f => f.id !== el.dataset.id); save(); facDialog(); } },
+    delfac(el) { const id = el.dataset.id; dmConfirm('Delete this faction? Squads already generated keep working.', () => { S.customFactions = S.customFactions.filter(f => f.id !== id); save(); facDialog(); }, () => facDialog()); },
     editfac(el) { const f = S.customFactions.find(x => x.id === el.dataset.id); if (!f) return; V.f.fe_id = f.id; V.f.fe_base = f.id; feCopy(); V.f.fe_id = f.id; V.f.fe_name = f.name; V.f.fe_nade = f.nade; facDialog(); },
     log() { logDialog(); }, clearlog() { S.log = []; save(); logDialog(); }, export() { doExport(); }, import() { doImport(); },
     nextround() { const n = nextRound(); render(); toast('Round ' + S.round + (n.length ? ': ' + n.length + ' change(s), see the log' : '')); }
@@ -4938,7 +4942,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'impdeck') { document.getElementById('cn-impfile').click(); return; }
         if (a === 'newdeck') { const n = { id: uid(), name: 'Scene ' + (cx.decks.length + 1), cards: [newCard('cinematic')] }; cx.decks.push(n); cx.deck = n.id; cx.idx = 0; save(); render(); return; }
         if (a === 'rendeck') { const nm = window.prompt ? window.prompt('Name for this slideshow', d.name) : null; if (nm && nm.trim()) { d.name = nm.trim().slice(0, 40); save(); render(); } return; }
-        if (a === 'deldeck') { if (cx.decks.length > 1 && (!window.confirm || window.confirm('Delete the slideshow "' + d.name + '"?'))) { cx.decks = cx.decks.filter(x => x.id !== d.id); cx.deck = cx.decks[0].id; cx.idx = 0; save(); render(); } return; }
+        if (a === 'deldeck') { if (cx.decks.length > 1) { const did = d.id; dmConfirm('Delete the slideshow "' + d.name + '"?', () => { cx.decks = cx.decks.filter(x => x.id !== did); cx.deck = cx.decks[0].id; cx.idx = 0; V.modal = null; save(); render(); }); } return; }
         if (a === 'emppre') { CN.emp.l = Number(el.dataset.v); paintPres(); empSend('go'); return; }
         if (a === 'empgo') { empSend('go'); return; }
         if (a === 'empoff') { empSend('off'); return; }
