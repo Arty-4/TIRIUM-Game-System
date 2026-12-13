@@ -1964,9 +1964,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.12.3",
+      "version": "1.12.4",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.12.4",
+          "date": "2026-12-13",
+          "items": [
+            "New NPC profiles tab under Messages: build a catalogue of the people you text as, with a name or number and a picture for each. Edit pictures there instead of in the chat. Starting a new text thread now picks from your NPC profiles."
+          ]
+        },
         {
           "version": "1.12.3",
           "date": "2026-12-13",
@@ -2345,15 +2352,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "d114cf6df6cd70a4a5d53a3467e86780de2a351cb1d258edd18263a1f57b90a3",
-        "size": 35299840
+        "sha256": "9d89f7f3909501024b39b732ecfb5c4b9cb3c3e6294f130a5757587fea8e9ab9",
+        "size": 35303936
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "950a3b9194334bfe06c0fe6aa9e967d16d4a1d61347b6da65073fe1b699df2f1",
-        "size": 24605975,
-        "version": "1.12.3",
+        "sha256": "28ee6e19d5974100fa00cc94321af022060ed465dcdfcf1f6a3208ca4443f217",
+        "size": 24606996,
+        "version": "1.12.4",
         "changelog": [
+          {
+            "version": "1.12.4",
+            "date": "2026-12-13",
+            "items": [
+              "New NPC profiles tab under Messages: build a catalogue of the people you text as, with a name or number and a picture for each. Edit pictures there instead of in the chat. Starting a new text thread now picks from your NPC profiles."
+            ]
+          },
           {
             "version": "1.12.3",
             "date": "2026-12-13",

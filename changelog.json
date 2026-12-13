@@ -1682,6 +1682,13 @@
   ],
   "dm": [
     {
+      "version": "1.12.4",
+      "date": "2026-12-13",
+      "items": [
+        "New NPC profiles tab under Messages: build a catalogue of the people you text as, with a name or number and a picture for each. Edit pictures there instead of in the chat. Starting a new text thread now picks from your NPC profiles."
+      ]
+    },
+    {
       "version": "1.12.3",
       "date": "2026-12-13",
       "items": [
@@ -2395,6 +2402,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.12.4",
+      "date": "2026-12-13",
+      "items": [
+        "New NPC profiles tab under Messages: build a catalogue of the people you text as, with a name or number and a picture for each. Edit pictures there instead of in the chat. Starting a new text thread now picks from your NPC profiles."
+      ]
+    },
     {
       "version": "1.12.3",
       "date": "2026-12-13",
