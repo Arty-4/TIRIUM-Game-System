@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.16.1",
+      "date": "2026-12-13",
+      "items": [
+        "Open Harbour is now a straight rebrand of Rhodes Island: the original lore is back, with new radio callsigns.",
+        "Undertow is now the older relief group that Open Harbour grew out of."
+      ]
+    },
+    {
       "version": "1.16.0",
       "date": "2026-12-13",
       "items": [
@@ -2155,6 +2163,14 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.16.1",
+      "date": "2026-12-13",
+      "items": [
+        "Open Harbour is now a straight rebrand of Rhodes Island: the original lore is back, with new radio callsigns.",
+        "Undertow is now the older relief group that Open Harbour grew out of."
+      ]
+    },
     {
       "version": "1.16.0",
       "date": "2026-12-13",

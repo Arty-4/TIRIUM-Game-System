@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.16.0",
+      "version": "1.16.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.16.1",
+          "date": "2026-12-13",
+          "items": [
+            "Open Harbour is now a straight rebrand of Rhodes Island: the original lore is back, with new radio callsigns.",
+            "Undertow is now the older relief group that Open Harbour grew out of."
+          ]
+        },
         {
           "version": "1.16.0",
           "date": "2026-12-13",
@@ -1701,8 +1709,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f146d6215aa5528db23880fb020d2cb7c7353a37824550b50c63872a3c7b285f",
-        "size": 51052544
+        "sha256": "fb9f9abcdb64be854de2b54a0fe45f966a5a3bd1fd9eca902857035c9b7db6e0",
+        "size": 51051008
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1710,10 +1718,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5306eabd61f832e85cf59b107a0e7a5d261a5e153248da49d9f70f537b3b3948",
-        "size": 38649673,
-        "version": "1.16.0",
+        "sha256": "3d4b51505d6f0310bff1c78b47e570efa7966f73831d83a3fc8631c69b18bc94",
+        "size": 38650322,
+        "version": "1.16.1",
         "changelog": [
+          {
+            "version": "1.16.1",
+            "date": "2026-12-13",
+            "items": [
+              "Open Harbour is now a straight rebrand of Rhodes Island: the original lore is back, with new radio callsigns.",
+              "Undertow is now the older relief group that Open Harbour grew out of."
+            ]
+          },
           {
             "version": "1.16.0",
             "date": "2026-12-13",
