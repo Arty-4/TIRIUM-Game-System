@@ -1950,9 +1950,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.12.1",
+      "version": "1.12.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.12.2",
+          "date": "2026-12-13",
+          "items": [
+            "Messages now work like a phone: pick a player, then pick a text thread for each NPC, read what the player said and answer right there (Enter sends). Start a new thread with any NPC from the New text thread button. Fixed: the Push to players button on the Mission Map was off the bottom of the screen."
+          ]
+        },
         {
           "version": "1.12.1",
           "date": "2026-12-13",
@@ -2317,15 +2324,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "23f7bef3b8130f4a15689cb120d5e876a221615b3d28fb71c2d1456a4bfb141c",
-        "size": 35234816
+        "sha256": "f34c740928aa8e3535ac36d5b671ca4c4c7f49d2851f1fa2aa8c63f8e25dc56e",
+        "size": 35247104
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "5c6c13d562431d32af3dc02c4514903a60c035bbec2f30ab4125e6f5f3e72564",
-        "size": 24584789,
-        "version": "1.12.1",
+        "sha256": "0652b4052f8d3d959b81d41133c4bb31e043da19f85d156aae95619ed9afd358",
+        "size": 24588066,
+        "version": "1.12.2",
         "changelog": [
+          {
+            "version": "1.12.2",
+            "date": "2026-12-13",
+            "items": [
+              "Messages now work like a phone: pick a player, then pick a text thread for each NPC, read what the player said and answer right there (Enter sends). Start a new thread with any NPC from the New text thread button. Fixed: the Push to players button on the Mission Map was off the bottom of the screen."
+            ]
+          },
           {
             "version": "1.12.1",
             "date": "2026-12-13",

@@ -1675,6 +1675,13 @@
   ],
   "dm": [
     {
+      "version": "1.12.2",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now work like a phone: pick a player, then pick a text thread for each NPC, read what the player said and answer right there (Enter sends). Start a new thread with any NPC from the New text thread button. Fixed: the Push to players button on the Mission Map was off the bottom of the screen."
+      ]
+    },
+    {
       "version": "1.12.1",
       "date": "2026-12-13",
       "items": [
@@ -2367,6 +2374,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.12.2",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now work like a phone: pick a player, then pick a text thread for each NPC, read what the player said and answer right there (Enter sends). Start a new thread with any NPC from the New text thread button. Fixed: the Push to players button on the Mission Map was off the bottom of the screen."
+      ]
+    },
     {
       "version": "1.12.1",
       "date": "2026-12-13",
