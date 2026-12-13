@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.15.0",
+      "version": "1.15.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.15.1",
+          "date": "2026-12-13",
+          "items": [
+            "Your portrait is now shared with the GM's message screen, so the GM sees your picture when texting you."
+          ]
+        },
         {
           "version": "1.15.0",
           "date": "2026-12-13",
@@ -1686,8 +1693,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "93d2052972c447beaf9a832395745b9c5a07e7f0f2f37507aaebccd2a6e9da9d",
-        "size": 51003392
+        "sha256": "1dc5b4fa045a4788c806a911f3ba2b95e4c0ad3d1329fa5945a999a0296a8283",
+        "size": 51004416
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1695,10 +1702,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2e4436787a1d017cb9d5d734947e01405bbe4dfbbe428bc324f55c7f98860f62",
-        "size": 38613122,
-        "version": "1.15.0",
+        "sha256": "38c75b9402012a1ed170795158c84594b0fe490c401951816eb86f8d2c85186c",
+        "size": 38613391,
+        "version": "1.15.1",
         "changelog": [
+          {
+            "version": "1.15.1",
+            "date": "2026-12-13",
+            "items": [
+              "Your portrait is now shared with the GM's message screen, so the GM sees your picture when texting you."
+            ]
+          },
           {
             "version": "1.15.0",
             "date": "2026-12-13",
@@ -1950,9 +1964,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.12.2",
+      "version": "1.12.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.12.3",
+          "date": "2026-12-13",
+          "items": [
+            "Messages now look like the phone Messenger: each NPC thread has a picture, and you can see the player's portrait and your NPC's picture. Click your NPC's picture to change it. The gift item picker now uses the sheet's full catalogue (about 1,900 items) with a search box."
+          ]
+        },
         {
           "version": "1.12.2",
           "date": "2026-12-13",
@@ -2324,15 +2345,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "f34c740928aa8e3535ac36d5b671ca4c4c7f49d2851f1fa2aa8c63f8e25dc56e",
-        "size": 35247104
+        "sha256": "d114cf6df6cd70a4a5d53a3467e86780de2a351cb1d258edd18263a1f57b90a3",
+        "size": 35299840
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "0652b4052f8d3d959b81d41133c4bb31e043da19f85d156aae95619ed9afd358",
-        "size": 24588066,
-        "version": "1.12.2",
+        "sha256": "950a3b9194334bfe06c0fe6aa9e967d16d4a1d61347b6da65073fe1b699df2f1",
+        "size": 24605975,
+        "version": "1.12.3",
         "changelog": [
+          {
+            "version": "1.12.3",
+            "date": "2026-12-13",
+            "items": [
+              "Messages now look like the phone Messenger: each NPC thread has a picture, and you can see the player's portrait and your NPC's picture. Click your NPC's picture to change it. The gift item picker now uses the sheet's full catalogue (about 1,900 items) with a search box."
+            ]
+          },
           {
             "version": "1.12.2",
             "date": "2026-12-13",

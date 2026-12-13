@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.15.1",
+      "date": "2026-12-13",
+      "items": [
+        "Your portrait is now shared with the GM's message screen, so the GM sees your picture when texting you."
+      ]
+    },
+    {
       "version": "1.15.0",
       "date": "2026-12-13",
       "items": [
@@ -1675,6 +1682,13 @@
   ],
   "dm": [
     {
+      "version": "1.12.3",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now look like the phone Messenger: each NPC thread has a picture, and you can see the player's portrait and your NPC's picture. Click your NPC's picture to change it. The gift item picker now uses the sheet's full catalogue (about 1,900 items) with a search box."
+      ]
+    },
+    {
       "version": "1.12.2",
       "date": "2026-12-13",
       "items": [
@@ -2127,6 +2141,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.15.1",
+      "date": "2026-12-13",
+      "items": [
+        "Your portrait is now shared with the GM's message screen, so the GM sees your picture when texting you."
+      ]
+    },
+    {
       "version": "1.15.0",
       "date": "2026-12-13",
       "items": [
@@ -2374,6 +2395,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.12.3",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now look like the phone Messenger: each NPC thread has a picture, and you can see the player's portrait and your NPC's picture. Click your NPC's picture to change it. The gift item picker now uses the sheet's full catalogue (about 1,900 items) with a search box."
+      ]
+    },
     {
       "version": "1.12.2",
       "date": "2026-12-13",
