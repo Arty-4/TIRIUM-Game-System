@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.14.1",
+      "version": "1.14.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.14.2",
+          "date": "2026-12-12",
+          "items": [
+            "Network fixes: sheets now heal themselves when the DM restarts or goes quiet, failed connections offer Enter address and a wide network search, every phone gets its own number, and the window now fits small screens."
+          ]
+        },
         {
           "version": "1.14.1",
           "date": "2026-12-12",
@@ -1665,8 +1672,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "f094d357688dd5f2b3e6b04284392d480eadb7733ac3ae3dbe0f457eb25ab473",
-        "size": 50976768
+        "sha256": "a002fb2c4f5e5ff1feb1b4d33c22525709d2e66ea9a8c6b7c4cd5d80a3ee7c27",
+        "size": 50981376
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1674,10 +1681,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "55c7f7d7ce6b4c05973b2689338419170149b8a828556ef74a264c1a4ebf53ff",
-        "size": 38607367,
-        "version": "1.14.1",
+        "sha256": "56112a78aef309be827286bc91dc197a8253873c7d0cfbdc06bc82e9bde3fd00",
+        "size": 38607732,
+        "version": "1.14.2",
         "changelog": [
+          {
+            "version": "1.14.2",
+            "date": "2026-12-12",
+            "items": [
+              "Network fixes: sheets now heal themselves when the DM restarts or goes quiet, failed connections offer Enter address and a wide network search, every phone gets its own number, and the window now fits small screens."
+            ]
+          },
           {
             "version": "1.14.1",
             "date": "2026-12-12",
@@ -1908,9 +1922,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.11.1",
+          "date": "2026-12-12",
+          "items": [
+            "Network fixes: new Test connection button, the player list and sending keep working if something goes wrong reading the hub, and a restarted hub is picked up automatically."
+          ]
+        },
         {
           "version": "1.11.0",
           "date": "2026-12-11",
@@ -2247,15 +2268,22 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "d5fbe114681fdb34cc21415e78a25b831197f716bdd4446806a0c9fc9f60ce7a",
-        "size": 35198464
+        "sha256": "56b592749c6165a2b6a8deac307ac4b968904dfccb3f42aedc77b719048566d7",
+        "size": 35203584
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "4467f87f67f14403c00ae1694625c24b4ec07ff27d75b2882226c3502b620827",
-        "size": 24578755,
-        "version": "1.11.0",
+        "sha256": "417a6cfbc28c454955010f55177ad19539fa2902517174623e3c6ad8159d0fc5",
+        "size": 24580582,
+        "version": "1.11.1",
         "changelog": [
+          {
+            "version": "1.11.1",
+            "date": "2026-12-12",
+            "items": [
+              "Network fixes: new Test connection button, the player list and sending keep working if something goes wrong reading the hub, and a restarted hub is picked up automatically."
+            ]
+          },
           {
             "version": "1.11.0",
             "date": "2026-12-11",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.14.2",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: sheets now heal themselves when the DM restarts or goes quiet, failed connections offer Enter address and a wide network search, every phone gets its own number, and the window now fits small screens."
+      ]
+    },
+    {
       "version": "1.14.1",
       "date": "2026-12-12",
       "items": [
@@ -1654,6 +1661,13 @@
   ],
   "dm": [
     {
+      "version": "1.11.1",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: new Test connection button, the player list and sending keep working if something goes wrong reading the hub, and a restarted hub is picked up automatically."
+      ]
+    },
+    {
       "version": "1.11.0",
       "date": "2026-12-11",
       "items": [
@@ -2071,6 +2085,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.14.2",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: sheets now heal themselves when the DM restarts or goes quiet, failed connections offer Enter address and a wide network search, every phone gets its own number, and the window now fits small screens."
+      ]
+    },
+    {
       "version": "1.14.1",
       "date": "2026-12-12",
       "items": [
@@ -2297,6 +2318,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.11.1",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: new Test connection button, the player list and sending keep working if something goes wrong reading the hub, and a restarted hub is picked up automatically."
+      ]
+    },
     {
       "version": "1.11.0",
       "date": "2026-12-11",
