@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.17.0",
+      "version": "1.18.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.18.0",
+          "date": "2026-12-13",
+          "items": [
+            "New faction: UNDERTOW, a secretive paramilitary special forces group, now has its own unit page and logo. Its details are mostly unknown.",
+            "Open Harbour's history now credits Undertow agents with helping found the company, and the relief group it grew from is called Harbour Light again.",
+            "Dr. Obi is now simply called The Doctor.",
+            "Fixed the F1-F12 key bar not showing on the tablet home screen. It now only goes dark when the tablet is powered off."
+          ]
+        },
         {
           "version": "1.17.0",
           "date": "2026-12-13",
@@ -1722,8 +1732,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "ef92980e54c657dd0ab01272aea682ed990d4fdbadb54bcaca4ad3f2319a2b2a",
-        "size": 51073536
+        "sha256": "ec0c6cd03885fc269b5d2f33e849660a8063740c2fd69dde2d6f60efab9fb23c",
+        "size": 51209216
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1731,10 +1741,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "bf50613b4d431d36ea8be5235f4baa5a7dae3424b01acaf1d9a90134e57654ad",
-        "size": 38656249,
-        "version": "1.17.0",
+        "sha256": "0eb020778d6739875ace8a3cf510326b8c603b97fce60984960a370470866deb",
+        "size": 38757785,
+        "version": "1.18.0",
         "changelog": [
+          {
+            "version": "1.18.0",
+            "date": "2026-12-13",
+            "items": [
+              "New faction: UNDERTOW, a secretive paramilitary special forces group, now has its own unit page and logo. Its details are mostly unknown.",
+              "Open Harbour's history now credits Undertow agents with helping found the company, and the relief group it grew from is called Harbour Light again.",
+              "Dr. Obi is now simply called The Doctor.",
+              "Fixed the F1-F12 key bar not showing on the tablet home screen. It now only goes dark when the tablet is powered off."
+            ]
+          },
           {
             "version": "1.17.0",
             "date": "2026-12-13",

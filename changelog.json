@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.18.0",
+      "date": "2026-12-13",
+      "items": [
+        "New faction: UNDERTOW, a secretive paramilitary special forces group, now has its own unit page and logo. Its details are mostly unknown.",
+        "Open Harbour's history now credits Undertow agents with helping found the company, and the relief group it grew from is called Harbour Light again.",
+        "Dr. Obi is now simply called The Doctor.",
+        "Fixed the F1-F12 key bar not showing on the tablet home screen. It now only goes dark when the tablet is powered off."
+      ]
+    },
+    {
       "version": "1.17.0",
       "date": "2026-12-13",
       "items": [
@@ -2184,6 +2194,16 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.18.0",
+      "date": "2026-12-13",
+      "items": [
+        "New faction: UNDERTOW, a secretive paramilitary special forces group, now has its own unit page and logo. Its details are mostly unknown.",
+        "Open Harbour's history now credits Undertow agents with helping found the company, and the relief group it grew from is called Harbour Light again.",
+        "Dr. Obi is now simply called The Doctor.",
+        "Fixed the F1-F12 key bar not showing on the tablet home screen. It now only goes dark when the tablet is powered off."
+      ]
+    },
     {
       "version": "1.17.0",
       "date": "2026-12-13",
