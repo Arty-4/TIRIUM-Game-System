@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.19.2",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: medical items, supplies and throwables dragged from an open container onto a pouch or pocket now show where they will go too (green if it fits, red if not) and land in exactly that cell. Items that match one already in the pouch stack onto it."
+      ]
+    },
+    {
       "version": "1.19.1",
       "date": "2026-12-13",
       "items": [
@@ -2226,6 +2233,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.19.2",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: medical items, supplies and throwables dragged from an open container onto a pouch or pocket now show where they will go too (green if it fits, red if not) and land in exactly that cell. Items that match one already in the pouch stack onto it."
+      ]
+    },
     {
       "version": "1.19.1",
       "date": "2026-12-13",

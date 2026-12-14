@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.19.1",
+      "version": "1.19.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.19.2",
+          "date": "2026-12-13",
+          "items": [
+            "Inventory: medical items, supplies and throwables dragged from an open container onto a pouch or pocket now show where they will go too (green if it fits, red if not) and land in exactly that cell. Items that match one already in the pouch stack onto it."
+          ]
+        },
         {
           "version": "1.19.1",
           "date": "2026-12-13",
@@ -1764,8 +1771,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d3fec5a7ee482c2d9e6bb0d4bd63ef23d7a2da1a5a3c3b3b31ac6b0bb9b6dd58",
-        "size": 51225088
+        "sha256": "423f1a6f7965549bb8df31d9b5aa4dfb325dc5f1be9a96b416cc77836b59871b",
+        "size": 51225600
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1773,10 +1780,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d60b03a2b99e3ad3bdfa8a0ac1ba91dbb196ae56783beb8897cf3f1b8900c089",
-        "size": 38762828,
-        "version": "1.19.1",
+        "sha256": "ef4e1ff56fa817a8464e8cf28bb3e21b4ac26be232a387fe782565aca75722d1",
+        "size": 38762786,
+        "version": "1.19.2",
         "changelog": [
+          {
+            "version": "1.19.2",
+            "date": "2026-12-13",
+            "items": [
+              "Inventory: medical items, supplies and throwables dragged from an open container onto a pouch or pocket now show where they will go too (green if it fits, red if not) and land in exactly that cell. Items that match one already in the pouch stack onto it."
+            ]
+          },
           {
             "version": "1.19.1",
             "date": "2026-12-13",
