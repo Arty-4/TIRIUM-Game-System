@@ -2192,9 +2192,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.16.1",
+      "version": "1.17.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.17.0",
+          "date": "2026-12-14",
+          "items": [
+            "The enemy faction list now includes 18 more default units: Night Nine, Regnum, Neptune, Konni, Zmey, Rossiya Aerospace, Renegades, Victory or Death XIII, Sphinx-78, Morskaya Pekhota, Gargoyle, Balkan Dragons, Cherepa, Black Movement, MoI Crisis Troop, PMC Elite Group, Ekolog Institute and Blackfly Associates.",
+            "Squad cards and squad headers show the faction's logo when it has one (Helix Group and Sable Team included). Regular militaries keep their flags.",
+            "Riot Police / Gendarmerie moved into the Police group."
+          ]
+        },
         {
           "version": "1.16.1",
           "date": "2026-12-14",
@@ -2624,15 +2633,28 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "173d7abb4251ce654faca9a4a393d708c6d161bcd2a094c874cb63593ed8c211",
-        "size": 35431936
+        "sha256": "d0cb4f8fed7d5fd1ccef6ab0b0b0ba1986136d35d5ed8a3b3ee6e7ca865eb7ce",
+        "size": 36071424
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "af68faf1609723dfbe792d87206dc40d91849bf49edde2957a15bbefbf6d48c6",
-        "size": 24690180,
-        "version": "1.16.1",
+        "parts": [
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
+        ],
+        "sha256": "748dac8f17f79f96ef1bda286ee839e46ad6c26dcaf71c13788cedd1c50be0d0",
+        "size": 25172950,
+        "version": "1.17.0",
         "changelog": [
+          {
+            "version": "1.17.0",
+            "date": "2026-12-14",
+            "items": [
+              "The enemy faction list now includes 18 more default units: Night Nine, Regnum, Neptune, Konni, Zmey, Rossiya Aerospace, Renegades, Victory or Death XIII, Sphinx-78, Morskaya Pekhota, Gargoyle, Balkan Dragons, Cherepa, Black Movement, MoI Crisis Troop, PMC Elite Group, Ekolog Institute and Blackfly Associates.",
+              "Squad cards and squad headers show the faction's logo when it has one (Helix Group and Sable Team included). Regular militaries keep their flags.",
+              "Riot Police / Gendarmerie moved into the Police group."
+            ]
+          },
           {
             "version": "1.16.1",
             "date": "2026-12-14",

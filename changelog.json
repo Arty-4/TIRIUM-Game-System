@@ -1796,6 +1796,15 @@
   ],
   "dm": [
     {
+      "version": "1.17.0",
+      "date": "2026-12-14",
+      "items": [
+        "The enemy faction list now includes 18 more default units: Night Nine, Regnum, Neptune, Konni, Zmey, Rossiya Aerospace, Renegades, Victory or Death XIII, Sphinx-78, Morskaya Pekhota, Gargoyle, Balkan Dragons, Cherepa, Black Movement, MoI Crisis Troop, PMC Elite Group, Ekolog Institute and Blackfly Associates.",
+        "Squad cards and squad headers show the faction's logo when it has one (Helix Group and Sable Team included). Regular militaries keep their flags.",
+        "Riot Police / Gendarmerie moved into the Police group."
+      ]
+    },
+    {
       "version": "1.16.1",
       "date": "2026-12-14",
       "items": [
@@ -2674,6 +2683,15 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.17.0",
+      "date": "2026-12-14",
+      "items": [
+        "The enemy faction list now includes 18 more default units: Night Nine, Regnum, Neptune, Konni, Zmey, Rossiya Aerospace, Renegades, Victory or Death XIII, Sphinx-78, Morskaya Pekhota, Gargoyle, Balkan Dragons, Cherepa, Black Movement, MoI Crisis Troop, PMC Elite Group, Ekolog Institute and Blackfly Associates.",
+        "Squad cards and squad headers show the faction's logo when it has one (Helix Group and Sable Team included). Regular militaries keep their flags.",
+        "Riot Police / Gendarmerie moved into the Police group."
+      ]
+    },
     {
       "version": "1.16.1",
       "date": "2026-12-14",
