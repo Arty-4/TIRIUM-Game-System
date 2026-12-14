@@ -1796,6 +1796,13 @@
   ],
   "dm": [
     {
+      "version": "1.16.1",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now show their faction's logo next to the faction name. Helix Group and Sable Team have theirs built in, and you can upload one for any other faction."
+      ]
+    },
+    {
       "version": "1.16.0",
       "date": "2026-12-14",
       "items": [
@@ -2667,6 +2674,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.16.1",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now show their faction's logo next to the faction name. Helix Group and Sable Team have theirs built in, and you can upload one for any other faction."
+      ]
+    },
     {
       "version": "1.16.0",
       "date": "2026-12-14",
