@@ -1796,6 +1796,13 @@
   ],
   "dm": [
     {
+      "version": "1.17.2",
+      "date": "2026-12-14",
+      "items": [
+        "The faction list when generating a squad, and the Copy from list on the Factions page, now show each unit's logo next to its name."
+      ]
+    },
+    {
       "version": "1.17.1",
       "date": "2026-12-14",
       "items": [
@@ -2690,6 +2697,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.17.2",
+      "date": "2026-12-14",
+      "items": [
+        "The faction list when generating a squad, and the Copy from list on the Factions page, now show each unit's logo next to its name."
+      ]
+    },
     {
       "version": "1.17.1",
       "date": "2026-12-14",

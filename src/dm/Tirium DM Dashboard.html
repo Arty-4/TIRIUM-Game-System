@@ -18,6 +18,14 @@
 .npcdrag{opacity:.4}
 .npcov{box-shadow:0 -3px 0 #3ddc84}
 .npcovb{box-shadow:0 3px 0 #3ddc84}
+
+.fpick{position:relative;display:block}
+.fpick-btn{display:flex;align-items:center;gap:8px;width:100%;background:#0e0f11;border:1px solid #3a3c41;color:inherit;padding:7px 10px;cursor:pointer;font:inherit}
+.fpick-panel{display:none;position:fixed;z-index:100000;background:#121315;border:1px solid #3a3c41;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.fpick.open .fpick-panel{display:block}
+.fpick-g{padding:6px 10px;font:700 10px 'Chakra Petch',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8e8e93;background:#17181b;position:sticky;top:0}
+.fpick-it{display:flex;align-items:center;gap:9px;padding:5px 10px;cursor:pointer}
+.fpick-it:hover{background:#1f2125}.fpick-it.on{background:#26292e}
 </style><style>:root{--sheet-bg:#0f1215;--cell-bg:#161a1e;--cell-alt:#1c2127;--cell-input:#111418;--header-bg:#232a31;--border-color:#2e3740;--border-bright:#43505c;--accent-green:#10b981;--accent-amber:#f59e0b;--accent-red:#ef4444;--accent-cyan:#06b6d4;--text-main:#e2e8f0;--text-muted:#94a3b8;--theme-primary:#10b981;--theme-bg-soft:rgba(16,185,129,.14);--theme-border:rgba(16,185,129,.45);
 --ok:#34d399;--hurt:#fbbf24;--crit:#fb923c;--dead:#f87171}
 *{box-sizing:border-box}
@@ -2758,9 +2766,22 @@ function dmConfirm(msg, yes, back) { window.__cf = { yes, back }; modal('<h2>Are
 function closeModal() { V.modal = null; render(); }
 
 /* ---------- Generate squad ---------- */
+function facIcon(f, px) { const l = facLogoOf(f.id); return l ? '<img src="' + l + '" alt="" style="height:' + px + 'px;width:' + (px * 1.6) + 'px;object-fit:contain;flex:none">' : '<span style="display:inline-block;width:' + (px * 1.6) + 'px;text-align:center;flex:none;font-size:' + Math.round(px * .8) + 'px;line-height:1">' + esc(f.flag || '') + '</span>'; }
+function facPick(key, cur, facs, redo) {
+    const sel = facs.find(f => f.id === cur) || facs[0];
+    const sopts = GROUP_ORDER.map(g => { const fs = facs.filter(f => f.group === g); return fs.length ? '<optgroup label="' + g + '">' + fs.map(f => opt(f.id, f.flag + ' ' + f.name, cur)).join('') + '</optgroup>' : ''; }).join('');
+    const panel = GROUP_ORDER.map(g => { const fs = facs.filter(f => f.group === g); return fs.length ? '<div class="fpick-g">' + esc(g) + '</div>' + fs.map(f => '<div class="fpick-it' + (f.id === cur ? ' on' : '') + '" data-v="' + esc(f.id) + '">' + facIcon(f, 22) + '<span>' + esc(f.name) + '</span></div>').join('') : ''; }).join('');
+    return '<span class="fpick"><select data-f="' + key + '"' + (redo === '' ? '' : ' data-redo="gen"') + ' style="display:none">' + sopts + '</select><button type="button" class="fpick-btn">' + facIcon(sel, 22) + '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left">' + esc(sel.name) + '</span><span>&#9662;</span></button><div class="fpick-panel">' + panel + '</div></span>';
+}
+document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.fpick-btn'), it = e.target.closest && e.target.closest('.fpick-it');
+    document.querySelectorAll('.fpick.open').forEach(x => { if (!b || x !== b.parentNode) x.classList.remove('open'); });
+    if (b) { e.preventDefault(); const w = b.parentNode, pn = w.querySelector('.fpick-panel'); w.classList.toggle('open'); if (w.classList.contains('open')) { const r = b.getBoundingClientRect(); pn.style.left = r.left + 'px'; pn.style.width = Math.max(r.width, 280) + 'px'; const below = window.innerHeight - r.bottom - 12; if (below > 220) { pn.style.top = r.bottom + 'px'; pn.style.bottom = 'auto'; pn.style.maxHeight = below + 'px'; } else { pn.style.bottom = (window.innerHeight - r.top) + 'px'; pn.style.top = 'auto'; pn.style.maxHeight = (r.top - 12) + 'px'; } const on = pn.querySelector('.on'); if (on) on.scrollIntoView({ block: 'center' }); } return; }
+    if (it) { const w = it.closest('.fpick'), s = w.querySelector('select'); w.classList.remove('open'); s.value = it.dataset.v; s.dispatchEvent(new Event('change', { bubbles: true })); }
+});
 function genDialog() {
     const facs = allFactions(); let h = '<h2>Generate a squad</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">';
-    const gsel = '<select data-f="g_fac" data-redo="gen">' + GROUP_ORDER.map(g => { const fs = facs.filter(f => f.group === g); return fs.length ? '<optgroup label="' + g + '">' + fs.map(f => opt(f.id, f.flag + ' ' + f.name, fv('g_fac', 'ru'))).join('') + '</optgroup>' : ''; }).join('') + '</select>';
+    const gsel = facPick('g_fac', fv('g_fac', 'ru'), facs);
     const fac = facById(fv('g_fac', 'ru')) || facs[0], types = facTypes(fac);
     const tk = Object.keys(types); if (!tk.includes(fv('g_type', tk[0]))) V.f.g_type = tk[0];
     h += '<label class="f">Faction' + gsel + '</label>';
@@ -3207,7 +3228,7 @@ function facDialog() {
     const mine = S.customFactions; let h = '<h2>Factions</h2><p class="muted small">Every default faction is built in. Make your own by copying one and changing what you like. Custom factions use the same weapons and armor as the player sheet.</p>';
     h += '<div class="list" style="max-height:140px;margin-bottom:12px">' + (mine.length ? mine.map(f => '<div class="it row"><b>' + esc(f.flag || '') + ' ' + esc(f.name) + '</b><span class="muted small">' + esc(f.group) + '</span><span style="flex:1"></span><button class="btn sm" data-act="editfac" data-id="' + f.id + '">Edit</button><button class="btn sm danger" data-act="delfac" data-id="' + f.id + '">Delete</button></div>').join('') : '<div class="it muted">No custom factions yet.</div>') + '</div>';
     const edit = fv('fe_id', null) !== null, base = facById(fv('fe_base', 'ru'));
-    h += '<h4 style="margin:0 0 8px;color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase">' + (edit ? 'Edit faction' : 'New faction') + '</h4><div class="row" style="margin-bottom:8px"><label class="f">Copy from<select data-f="fe_base">' + allFactions().filter(f => !f.infected).map(f => opt(f.id, f.flag + ' ' + f.name, fv('fe_base', 'ru'))).join('') + '</select></label><button class="btn sm" data-act="fecopy">Load into the form</button></div>';
+    h += '<h4 style="margin:0 0 8px;color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase">' + (edit ? 'Edit faction' : 'New faction') + '</h4><div class="row" style="margin-bottom:8px"><label class="f">Copy from' + facPick('fe_base', fv('fe_base', 'ru'), allFactions().filter(f => !f.infected), '') + '</label><button class="btn sm" data-act="fecopy">Load into the form</button></div>';
     h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label class="f">Name' + inp('fe_name', '') + '</label><label class="f">Flag / icon' + inp('fe_flag', '⚔') + '</label><label class="f">Group<select data-f="fe_group">' + ['Military', 'Insurgent', 'PMC', 'Criminal', 'Other', 'Custom'].map(g => opt(g, g, fv('fe_group', 'Custom'))).join('') + '</select></label><label class="f">Names from<select data-f="fe_names">' + Object.keys(NAMES).map(k => opt(k, k, fv('fe_names', 'en'))).join('') + '</select></label><label class="f">Armor level<select data-f="fe_gear">' + [['none', 'None'], ['poor', 'Poor'], ['basic', 'Basic'], ['std', 'Standard'], ['high', 'High'], ['elite', 'Elite']].map(o => opt(o[0], o[1], fv('fe_gear', 'basic'))).join('') + '</select></label><label class="f">Never below skill<select data-f="fe_floor">' + opt('', 'No minimum', fv('fe_floor', '')) + SKILL_KEYS.map(k => opt(k, SKILLS[k].name, fv('fe_floor', ''))).join('') + '</select></label><label class="f">Callsigns / nicknames<input data-f="fe_nick" type="checkbox" ' + (fv('fe_nick', false) ? 'checked' : '') + '></label></div>';
     h += '<label class="f" style="margin-top:8px">Description' + inp('fe_blurb', '') + '</label>';
     h += '<p class="muted small" style="margin:10px 0 4px">Weapons per role. Hold Ctrl or Cmd to pick several; each soldier gets one at random.</p><table><tr><th>Role</th><th>Primary weapons</th><th>Secondary</th></tr>' +

@@ -2192,9 +2192,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.17.1",
+      "version": "1.17.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.17.2",
+          "date": "2026-12-14",
+          "items": [
+            "The faction list when generating a squad, and the Copy from list on the Factions page, now show each unit's logo next to its name."
+          ]
+        },
         {
           "version": "1.17.1",
           "date": "2026-12-14",
@@ -2640,8 +2647,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "d39153d7bbb5bd0817e8277f35118a348aa80138bc154100abc028e567d3b025",
-        "size": 36071424
+        "sha256": "a95f5abc1b9986d35adb61c6c5ccc2a3d2e6e841f18c6dbbc424ee2541875f02",
+        "size": 36074496
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -2649,10 +2656,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "f7fc04d30ca88f3559a4597b83c8ce9846ae85342b2650a7fd8ce2f0f5fa681d",
-        "size": 25172983,
-        "version": "1.17.1",
+        "sha256": "efe1f06dbf91daa48cc92d2ba756d4dd413cd8e3b42fbc0415a5f5af203c8fd6",
+        "size": 25173999,
+        "version": "1.17.2",
         "changelog": [
+          {
+            "version": "1.17.2",
+            "date": "2026-12-14",
+            "items": [
+              "The faction list when generating a squad, and the Copy from list on the Factions page, now show each unit's logo next to its name."
+            ]
+          },
           {
             "version": "1.17.1",
             "date": "2026-12-14",
