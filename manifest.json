@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.18.0",
+      "version": "1.18.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.18.1",
+          "date": "2026-12-13",
+          "items": [
+            "Fixed: characters who already had Open Harbour now get the updated description (The Doctor, Harbour Light, and Undertow)."
+          ]
+        },
         {
           "version": "1.18.0",
           "date": "2026-12-13",
@@ -1732,7 +1739,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "ec0c6cd03885fc269b5d2f33e849660a8063740c2fd69dde2d6f60efab9fb23c",
+        "sha256": "9fdfd317fecf53b1860524e157d6f5a0be7de2f88e7f2ca4a1eaf27ab29dfde3",
         "size": 51209216
       },
       "mac": {
@@ -1741,10 +1748,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "0eb020778d6739875ace8a3cf510326b8c603b97fce60984960a370470866deb",
+        "sha256": "bc0072e11fb8546db07094bb6a43396e48d65ffdb5be9568c0702ec7efcb72ef",
         "size": 38757785,
-        "version": "1.18.0",
+        "version": "1.18.1",
         "changelog": [
+          {
+            "version": "1.18.1",
+            "date": "2026-12-13",
+            "items": [
+              "Fixed: characters who already had Open Harbour now get the updated description (The Doctor, Harbour Light, and Undertow)."
+            ]
+          },
           {
             "version": "1.18.0",
             "date": "2026-12-13",

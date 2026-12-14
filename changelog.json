@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.18.1",
+      "date": "2026-12-13",
+      "items": [
+        "Fixed: characters who already had Open Harbour now get the updated description (The Doctor, Harbour Light, and Undertow)."
+      ]
+    },
+    {
       "version": "1.18.0",
       "date": "2026-12-13",
       "items": [
@@ -2194,6 +2201,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.18.1",
+      "date": "2026-12-13",
+      "items": [
+        "Fixed: characters who already had Open Harbour now get the updated description (The Doctor, Harbour Light, and Undertow)."
+      ]
+    },
     {
       "version": "1.18.0",
       "date": "2026-12-13",
