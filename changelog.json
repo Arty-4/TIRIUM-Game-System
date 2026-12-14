@@ -1,6 +1,19 @@
 {
   "sheet": [
     {
+      "version": "1.17.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light. Your choice is remembered.",
+        "Maps no longer show blank 'Map data not yet available' tiles when zoomed in far (South Korea and most of Asia). They show the closest detailed view, enlarged.",
+        "ATAK has a new Sync mission button: bring in your local Mission Planner, or refresh from your Squad Leader when you are in a squad.",
+        "Devices show messages as banners on the phone, tablet, laptop and watch screens. The tablet brightness buttons now show a brightness bar instead of a message.",
+        "Devices remember the size you made them. The tablet's function key bar now turns off with the screen. Dark maps no longer recolour Topo.",
+        "Reports and intel are now sent to your unit's TOC (for example ROMEO TOC) with your unit's patch as the picture.",
+        "Fixed: dragging an item out of a pouch onto an open container now shows where it will land, and it lands in that cell."
+      ]
+    },
+    {
       "version": "1.16.1",
       "date": "2026-12-13",
       "items": [
@@ -1698,6 +1711,14 @@
   ],
   "dm": [
     {
+      "version": "1.13.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light, and blank zoomed-in tiles are filled with the closest detailed view.",
+        "Reports from players now show up as a thread named for their unit TOC (for example ROMEO TOC) with the unit's patch as the picture."
+      ]
+    },
+    {
       "version": "1.12.4",
       "date": "2026-12-13",
       "items": [
@@ -2164,6 +2185,19 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.17.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light. Your choice is remembered.",
+        "Maps no longer show blank 'Map data not yet available' tiles when zoomed in far (South Korea and most of Asia). They show the closest detailed view, enlarged.",
+        "ATAK has a new Sync mission button: bring in your local Mission Planner, or refresh from your Squad Leader when you are in a squad.",
+        "Devices show messages as banners on the phone, tablet, laptop and watch screens. The tablet brightness buttons now show a brightness bar instead of a message.",
+        "Devices remember the size you made them. The tablet's function key bar now turns off with the screen. Dark maps no longer recolour Topo.",
+        "Reports and intel are now sent to your unit's TOC (for example ROMEO TOC) with your unit's patch as the picture.",
+        "Fixed: dragging an item out of a pouch onto an open container now shows where it will land, and it lands in that cell."
+      ]
+    },
+    {
       "version": "1.16.1",
       "date": "2026-12-13",
       "items": [
@@ -2434,6 +2468,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.13.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light, and blank zoomed-in tiles are filled with the closest detailed view.",
+        "Reports from players now show up as a thread named for their unit TOC (for example ROMEO TOC) with the unit's patch as the picture."
+      ]
+    },
     {
       "version": "1.12.4",
       "date": "2026-12-13",

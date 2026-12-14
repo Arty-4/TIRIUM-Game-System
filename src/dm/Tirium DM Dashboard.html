@@ -2280,7 +2280,7 @@ const TM = (function () {
         }
         function foot() {
             const n = D.items.length, imp = D.items.filter(x => x.s).length;
-            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="lay">🗺 ${TILES[tIdx][0]}</button><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button>${o.onPush ? '<button class="tme-b on" data-a="push" title="Send the AO and every visible marker to players\' ATAK. GM-only items are never sent.">📡 Push to players</button>' : ''}${o.onPrint ? '<button class="tme-b" data-a="prt" title="Save this map area as a printed paper map in your Paper Map folder">🖨 Print to paper map</button>' : ''}${o.me ? '<button class="tme-b" data-a="loc">📍 My position</button>' : ''}<button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
+            R('foot').innerHTML = `<input type="text" data-r="title" placeholder="Map title" maxlength="80" value="${esc(D.title)}" style="width:160px"><button class="tme-b" data-a="imp">⇩ Import</button><button class="tme-b" data-a="exp">⇧ Export</button>${o.onPush ? '<button class="tme-b on" data-a="push" title="Send the AO and every visible marker to players\' ATAK. GM-only items are never sent.">📡 Push to players</button>' : ''}${o.onPrint ? '<button class="tme-b" data-a="prt" title="Save this map area as a printed paper map in your Paper Map folder">🖨 Print to paper map</button>' : ''}${o.me ? '<button class="tme-b" data-a="loc">📍 My position</button>' : ''}<button class="tme-b dn" data-a="clr">🗑 Clear…</button><span class="tme-cnt">${n} item${n === 1 ? '' : 's'}${imp ? ' · ' + imp + ' imported' : ''}</span>`;
         }
         function draw() {
             if (!grp) return;
@@ -2363,7 +2363,7 @@ const TM = (function () {
         }
         let meDot = null;
         function locate(go) { const p = o.me && o.me(); if (!p || !map) { if (go) { const ov = dlg('<b>No position</b><div class="tme-hint" style="margin:0">This device has no GPS fix. Use a GPS-capable device or set your location.</div><button class="tme-b" data-x>OK</button>'); } return; } if (meDot) map.removeLayer(meDot); meDot = L.circleMarker([p.lat, p.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1, interactive: false }).addTo(map); if (go) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 14)); }
-        function layer(i) { tIdx = i; if (tl) map.removeLayer(tl); const T = TILES[i]; tl = L.tileLayer(T[1], { maxZoom: 19, attribution: '' });  tl.addTo(map); tl.bringToBack && tl.bringToBack(); }
+        function layer(i) { if (!map.__tms) map.__tms = TMAPS.attach(map, { pos: 'topright' }); }
         function mount() {
             if (dead) return; const c = D.center || o.center || { lat: 40.758, lon: -73.9855, z: 12 };
             map = L.map(R('map'), { zoomControl: true, doubleClickZoom: true, attributionControl: false }).setView([c.lat, c.lon], c.z || 12);
@@ -2395,7 +2395,7 @@ const TM = (function () {
             else if (a === 'nh') { NH = !NH; bar(); }
             else if (a === 'push') { if (o.onPush) { setCenter(); o.onPush(D, b); } }
             else if (a === 'aoreset') { snap(); D.ao = null; applyAo(); bar(); setTool('ao'); changed(); } else if (a === 'fin') fin1(); else if (a === 'cnc') cancel();
-            else if (a === 'lay') { layer((tIdx + 1) % TILES.length); foot(); }
+            else if (a === 'lay') { const b0 = R('map') && R('map').querySelector('.tms-b'); if (b0) b0.click(); }
             else if (a === 'prt') { api.getDoc(); o.onPrint(api.getDoc(), map ? map.getBounds() : null); } else if (a === 'loc') locate(true); else if (a === 'exp') exportDlg(); else if (a === 'imp') importDlg(); else if (a === 'clr') clearDlg();
         });
         root.addEventListener('input', e => {
@@ -2489,14 +2489,13 @@ function dmFindSquads(map) { const pts = dmSquadItems().map(i => [i.lat, i.lon])
 /* the plain Map tab: click anywhere to teleport connected players */
 function mountTpMap() {
     const host = $('#tp-host'); if (!host) return;
-    host.innerHTML = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px"><b>Teleport map</b><span class="muted small" style="flex:1;min-width:200px">Click or right-click anywhere, then pick who goes there.</span><input id="tp-q" type="text" placeholder="Search place or lat, lon" style="min-width:220px"><button class="btn" id="tp-go">Go</button><button class="btn" id="tp-sat">Satellite</button><button class="btn" id="tp-fs">Find squads</button></div><div id="tp-map" style="height:calc(100vh - 170px);min-height:320px;border:1px solid var(--line,#2b3035);border-radius:6px"></div>';
+    host.innerHTML = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px"><b>Teleport map</b><span class="muted small" style="flex:1;min-width:200px">Click or right-click anywhere, then pick who goes there.</span><input id="tp-q" type="text" placeholder="Search place or lat, lon" style="min-width:220px"><button class="btn" id="tp-go">Go</button><button class="btn" id="tp-fs">Find squads</button></div><div id="tp-map" style="height:calc(100vh - 170px);min-height:320px;border:1px solid var(--line,#2b3035);border-radius:6px"></div>';
     sqLeaflet(() => {
         const el = $('#tp-map'); if (!el || V.view !== 'tpmap') return; const map = L.map(el, { zoomControl: true, attributionControl: false, worldCopyJump: true }).setView([30, 0], 2);
-        const T = ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}']; let ti = 0, tl = L.tileLayer(T[0], { maxZoom: 19 }).addTo(map);
+        V.tms = TMAPS.attach(map, { pos: 'topright' });
         V.tp = { map };
         const menu = e => { if (e.originalEvent) e.originalEvent.preventDefault(); let ll = e.latlng.wrap(); dmTpMenu(ll, e.originalEvent.clientX, e.originalEvent.clientY); };
         map.on('click', menu); map.on('contextmenu', menu);
-        $('#tp-sat').onclick = () => { ti = 1 - ti; map.removeLayer(tl); tl = L.tileLayer(T[ti], { maxZoom: 19 }).addTo(map); tl.bringToBack(); $('#tp-sat').textContent = ti ? 'Topo' : 'Satellite'; };
         $('#tp-fs').onclick = () => dmFindSquads(map);
         const go = () => { const v = $('#tp-q').value.trim(); if (!v) return; const m = v.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/); if (m) { map.setView([+m[1], +m[2]], 13); return; } fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (j && j[0]) map.setView([+j[0].lat, +j[0].lon], 12); else toast('Place not found.'); }).catch(() => toast('Search needs an internet connection.')); };
         $('#tp-go').onclick = go; $('#tp-q').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
@@ -2582,6 +2581,115 @@ function menuView() {
     return h;
 }
 function modal(html) { const i = html.indexOf('</h2>'); if (i >= 0) html = html.slice(0, i + 5) + '<div class="mb">' + html.slice(i + 5) + '</div>'; V.modal = html; $('#modal').innerHTML = '<div class="box">' + html + '</div>'; $('#modal').classList.remove('hidden'); }
+
+/* ===== TMAPS: shared map sources, "no data" fallback and a source switcher (sheet + DM Dashboard) ===== */
+const TMAPS = (function () {
+    const ES = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    const SRC = [
+        { id: 'topo', n: 'Topo', d: 'Esri topographic', u: ES + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', a: 'Tiles © Esri, USGS, NOAA', m: 19, e: 1 },
+        { id: 'sat', n: 'Satellite', d: 'Esri imagery', u: ES + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', a: 'Tiles © Esri, Maxar, Earthstar', m: 19, e: 1 },
+        { id: 'esrist', n: 'Streets', d: 'Esri streets', u: ES + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', a: 'Tiles © Esri', m: 19, e: 1 },
+        { id: 'osm', n: 'OpenStreetMap', d: 'Community street map', u: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', a: '© OpenStreetMap contributors', m: 19 },
+        { id: 'otm', n: 'Terrain', d: 'OpenTopoMap contours', u: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', a: '© OpenTopoMap, OpenStreetMap', m: 17, s: 'abc' },
+        { id: 'dark', n: 'Dark', d: 'CARTO dark street map', u: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', a: '© CARTO, OpenStreetMap', m: 20, s: 'abcd' },
+        { id: 'light', n: 'Light', d: 'CARTO light street map', u: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', a: '© CARTO, OpenStreetMap', m: 20, s: 'abcd' }
+    ];
+    const KEY = 'tirium_map_src';
+    const bySrc = id => SRC.find(s => s.id === id) || SRC[0];
+    function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(id) { try { localStorage.setItem(KEY, id); } catch (e) { } }
+    /* ---- Esri serves a grey "Map data not yet available" picture (not an error) where it has no detail.
+       We learn what that picture looks like by asking for an ocean tile far beyond any real coverage,
+       then swap any tile that matches it for the nearest zoomed-out tile that has data, enlarged. ---- */
+    const BAD = {}, CACHE = new Map();
+    const hashBuf = b => { const a = new Uint8Array(b); let h = 2166136261 >>> 0; for (let i = 0; i < a.length; i++) { h ^= a[i]; h = Math.imul(h, 16777619) >>> 0; } return a.length + ':' + h; };
+    const tileUrl = (s, z, x, y) => s.u.replace('{z}', z).replace('{x}', x).replace('{y}', y).replace('{s}', (s.s || 'a')[0]);
+    function xy(z, lat, lon) { const n = Math.pow(2, z), r = lat * Math.PI / 180; return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)]; }
+    async function raw(s, z, x, y) { /* -> {bmp, hash} | {err:1} | {plain:Image} */
+        const url = tileUrl(s, z, x, y);
+        try {
+            const r = await fetch(url, { mode: 'cors' });
+            if (!r.ok) return { err: 1 };
+            const buf = await r.arrayBuffer(), h = hashBuf(buf);
+            const bmp = await createImageBitmap(new Blob([buf]));
+            return { bmp, hash: h };
+        } catch (e) { /* offline, or the server does not allow reading the picture: show it plainly, no fallback */
+            return new Promise(res => { const i = new Image(); i.onload = () => res({ plain: i }); i.onerror = () => res({ err: 1 }); i.src = url; });
+        }
+    }
+    function calibrate(s) {
+        if (BAD[s.id]) return BAD[s.id];
+        return BAD[s.id] = (async () => {
+            const set = new Set();
+            for (const z of [s.m, s.m - 1]) { const p = xy(z, 0, -140); const r = await raw(s, z, p[0], p[1]); if (r && r.hash) set.add(r.hash); }
+            return set;
+        })();
+    }
+    async function pic(s, z, x, y, depth) { /* -> {img, sx, sy, sw} (a square piece of a loaded tile) or null */
+        const k = s.id + '/' + z + '/' + x + '/' + y, hit = CACHE.get(k); if (hit) return hit;
+        const job = (async () => {
+            const bad = await calibrate(s), r = await raw(s, z, x, y);
+            if (r.plain) return { img: r.plain, sx: 0, sy: 0, sw: r.plain.naturalWidth || 256 };
+            if (r.bmp && !bad.has(r.hash)) return { img: r.bmp, sx: 0, sy: 0, sw: r.bmp.width };
+            if (depth >= 4 || z <= 2) return r.bmp ? { img: r.bmp, sx: 0, sy: 0, sw: r.bmp.width } : null;
+            const p = await pic(s, z - 1, x >> 1, y >> 1, depth + 1); if (!p) return null;
+            const half = p.sw / 2; return { img: p.img, sx: p.sx + (x & 1) * half, sy: p.sy + (y & 1) * half, sw: half };
+        })();
+        CACHE.set(k, job); if (CACHE.size > 600) CACHE.delete(CACHE.keys().next().value);
+        return job;
+    }
+    function make(s, extra) {
+        const base = Object.assign({ maxZoom: Math.max(19, s.m), maxNativeZoom: s.m, attribution: '', subdomains: s.s || 'abc' }, extra || {});
+        if (!s.e) return L.tileLayer(s.u, base);
+        const K = L.TileLayer.extend({
+            createTile: function (c, done) {
+                const cv = document.createElement('canvas'), sz = this.getTileSize(); cv.width = sz.x; cv.height = sz.y;
+                pic(s, c.z, c.x, c.y, 0).then(p => {
+                    if (p) { const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(p.img, p.sx, p.sy, p.sw, p.sw, 0, 0, sz.x, sz.y); }
+                    done(null, cv);
+                }).catch(e => done(e, cv));
+                return cv;
+            }
+        });
+        return new K(s.u, base);
+    }
+    /* ---- the switcher: a small button on the map that opens the list of sources ---- */
+    function css() {
+        if (document.getElementById('tms-css')) return; const st = document.createElement('style'); st.id = 'tms-css';
+        st.textContent = '.tms{position:relative;font:12px/1.2 system-ui,sans-serif}.tms-b{display:block;width:34px;height:34px;border:0;border-radius:4px;background:#fff;color:#111;font-size:18px;line-height:34px;text-align:center;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.45);padding:0}'
+            + '.tms-p{position:absolute;right:0;top:38px;min-width:190px;background:#10151a;color:#e5edf4;border:1px solid #33414d;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px;display:none;z-index:1200}.tms.open .tms-p{display:block}.tms.up .tms-p{top:auto;bottom:38px}'
+            + '.tms-p button{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;background:none;color:inherit;padding:8px 10px;border-radius:4px;cursor:pointer;font:inherit}.tms-p button b{font-size:13px}.tms-p button i{font-style:normal;opacity:.6;font-size:11px}.tms-p button:hover{background:#1d2a34}.tms-p button.on{background:#20303c;box-shadow:inset 3px 0 0 #fbbf24}';
+        document.head.appendChild(st);
+    }
+    function attach(map, o) {
+        o = o || {}; css();
+        let cur = bySrc(o.id || saved() || 'topo'), lay = null;
+        const credit = () => { try { const el = document.getElementById('nav-credit'); if (el) el.textContent = 'Map data ' + cur.a; } catch (e) { } };
+        function put(s, persist) {
+            cur = s; try { map.getContainer().setAttribute('data-tms', s.id); } catch (e) { } if (lay) map.removeLayer(lay);
+            lay = make(s, o.layer); lay.addTo(map); if (lay.bringToBack) lay.bringToBack();
+            if (persist) save(s.id); credit(); try { if (o.onChange) o.onChange(s); } catch (e) { }
+            if (box) box.querySelectorAll('.tms-p button').forEach(b => b.classList.toggle('on', b.dataset.id === s.id));
+            if (map.getZoom() > s.m + 1 && map.getZoom() > 19) map.setZoom(19);
+        }
+        let box = null;
+        const Ctl = L.Control.extend({
+            onAdd: function () {
+                box = L.DomUtil.create('div', 'tms' + (String(o.pos || '').indexOf('bottom') === 0 ? ' up' : ''));
+                box.innerHTML = '<button type="button" class="tms-b" title="Change the map">🗺</button><div class="tms-p">' + SRC.map(s => '<button type="button" data-id="' + s.id + '"' + (s.id === cur.id ? ' class="on"' : '') + '><b>' + s.n + '</b><i>' + s.d + '</i></button>').join('') + '</div>';
+                L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
+                box.querySelector('.tms-b').onclick = () => box.classList.toggle('open');
+                box.querySelector('.tms-p').onclick = e => { const b = e.target.closest('button[data-id]'); if (!b) return; put(bySrc(b.dataset.id), true); box.classList.remove('open'); };
+                return box;
+            }
+        });
+        new Ctl({ position: o.pos || 'topright' }).addTo(map);
+        put(cur, false);
+        return { set: id => put(bySrc(id), true), cur: () => cur, layer: () => lay };
+    }
+    return { SRC, attach, make, bySrc, cache: CACHE };
+})();
+
 /* in-page confirm: the Mac app window silently answers "no" to the browser's own confirm() box */
 function dmConfirm(msg, yes, back) { window.__cf = { yes, back }; modal('<h2>Are you sure?</h2><p>' + esc(msg) + '</p><div class="row end" style="margin-top:12px"><button class="btn" data-act="cfno">Cancel</button><button class="btn danger" data-act="cfyes">Delete</button></div>'); }
 function closeModal() { V.modal = null; render(); }
@@ -3700,7 +3808,7 @@ async function mgTick() {
             else if (b.type === 'dmxres') { try { ptRes(r, b); } catch (e) { } }
             else if (b.type === 'reg' || b.type === 'p2p' || b.type === 'p2pread') { mgRoute(r, b); if (b.type === 'reg') { try { mgSqCast(r.cid); } catch (e) { } } }
             else if (b.type === 'tmroom' || b.type === 'tmop' || b.type === 'tmleave' || b.type === 'tmdisband' || b.type === 'tmmove' || b.type === 'tmclock') mgTm(r, b);
-            else if (b.type === 'msg') { (M.threads[r.cid] = M.threads[r.cid] || []).push({ id: b.id || '', ts: r.ts, dir: 'in', body: b.body || '', thread: b.thread || '', rcpt: false }); if (M.threads[r.cid].length > 200) M.threads[r.cid].shift(); M.unread[r.cid] = (M.unread[r.cid] || 0) + 1; }
+            else if (b.type === 'msg') { if (b.pfp && b.thread && /^data:image\//.test(String(b.pfp))) { (M.tocPfp = M.tocPfp || {})[String(b.thread).toLowerCase()] = String(b.pfp).slice(0, 60000); } (M.threads[r.cid] = M.threads[r.cid] || []).push({ id: b.id || '', ts: r.ts, dir: 'in', body: b.body || '', thread: b.thread || '', rcpt: false }); if (M.threads[r.cid].length > 200) M.threads[r.cid].shift(); M.unread[r.cid] = (M.unread[r.cid] || 0) + 1; }
             ch = true;
         } catch (e) { console.error('hub item skipped', e); ch = true; } });
         M.inboxN = j.inboxN; M.delivN = j.delivN;
@@ -3839,7 +3947,7 @@ function mgAv(src, label, sz) {
     sz = sz || 34; const ini = String(label || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?';
     return src ? '<img src="' + src + '" style="width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #3b3e43">' : '<span style="width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:linear-gradient(145deg,#4a4d54,#2a2c31);color:#d6d8dc;font:700 ' + Math.round(sz * .36) + 'px \'Chakra Petch\',sans-serif">' + esc(ini) + '</span>';
 }
-function mgNpcPfp(label) { const k = (mgS().contacts || []).find(x => String(x.label).toLowerCase() === String(label).toLowerCase()); return (k && k.pfp) || ''; }
+function mgNpcPfp(label) { const k = (mgS().contacts || []).find(x => String(x.label).toLowerCase() === String(label).toLowerCase()); return (k && k.pfp) || ((mgS().tocPfp || {})[String(label).toLowerCase()]) || ''; }
 function mgPlayerPic(c) { const p = (MG.peers || []).find(x => x.cid === c); return (p && p.status && p.status.pic) || ''; }
 function mgChatThreadHtml(c, sender) {
     const items = mgChatItems(c).filter(x => String(x.sender).toLowerCase() === String(sender).toLowerCase()), nm = mgNames([c]);
@@ -4044,7 +4152,7 @@ function sqLeaflet(cb) {
 function sqMapInit(R) {
     (R.moves || []).forEach(m => {
         const el = document.getElementById('sqmap_' + m.id); if (!el) return; sqLeaflet(() => {
-            if (SQ_MAPS[m.id]) { try { SQ_MAPS[m.id].map.remove(); } catch (e) { } } const map = L.map(el, { zoomControl: true, attributionControl: false }); L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(map);
+            if (SQ_MAPS[m.id]) { try { SQ_MAPS[m.id].map.remove(); } catch (e) { } } const map = L.map(el, { zoomControl: true, attributionControl: false }); TMAPS.attach(map, { pos: 'topright' });
             const full = L.polyline(m.path, { color: '#e2e8f0', weight: 2, dashArray: '8 6', opacity: .6 }).addTo(map); SQ_MAPS[m.id] = { legs: [] }; m.path.slice(1).forEach((q, i) => { const sg = m.seg[i] || {}, col = SQ_TC[sg.t] || '#fff', ln = L.polyline([m.path[i], q], { color: col, weight: 8, opacity: .55 }).addTo(map), nd = L.circleMarker(q, { radius: 9, color: '#111', weight: 2, fillColor: col, fillOpacity: 1 }).addTo(map); nd.on('click', () => sqNodePop(m, i, ln, nd, map)); }); const part = L.polyline([m.path[0]], { color: '#22c55e', weight: 6 }).addTo(map);
             try { TM.render(L.layerGroup().addTo(map), (R.doc.items || []).filter(it => it.k === 'mk' && (it.tk || it.rc)), { noint: true }); } catch (e) { }
             L.circleMarker(m.path[0], { radius: 7, color: '#111', weight: 2, fillColor: '#94a3b8', fillOpacity: 1 }).addTo(map).bindTooltip('Start', { permanent: true, direction: 'top' });

@@ -3,9 +3,22 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.16.1",
+      "version": "1.17.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.17.0",
+          "date": "2026-12-13",
+          "items": [
+            "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light. Your choice is remembered.",
+            "Maps no longer show blank 'Map data not yet available' tiles when zoomed in far (South Korea and most of Asia). They show the closest detailed view, enlarged.",
+            "ATAK has a new Sync mission button: bring in your local Mission Planner, or refresh from your Squad Leader when you are in a squad.",
+            "Devices show messages as banners on the phone, tablet, laptop and watch screens. The tablet brightness buttons now show a brightness bar instead of a message.",
+            "Devices remember the size you made them. The tablet's function key bar now turns off with the screen. Dark maps no longer recolour Topo.",
+            "Reports and intel are now sent to your unit's TOC (for example ROMEO TOC) with your unit's patch as the picture.",
+            "Fixed: dragging an item out of a pouch onto an open container now shows where it will land, and it lands in that cell."
+          ]
+        },
         {
           "version": "1.16.1",
           "date": "2026-12-13",
@@ -1709,8 +1722,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "fb9f9abcdb64be854de2b54a0fe45f966a5a3bd1fd9eca902857035c9b7db6e0",
-        "size": 51051008
+        "sha256": "ef92980e54c657dd0ab01272aea682ed990d4fdbadb54bcaca4ad3f2319a2b2a",
+        "size": 51073536
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1718,10 +1731,23 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "3d4b51505d6f0310bff1c78b47e570efa7966f73831d83a3fc8631c69b18bc94",
-        "size": 38650322,
-        "version": "1.16.1",
+        "sha256": "bf50613b4d431d36ea8be5235f4baa5a7dae3424b01acaf1d9a90134e57654ad",
+        "size": 38656249,
+        "version": "1.17.0",
         "changelog": [
+          {
+            "version": "1.17.0",
+            "date": "2026-12-13",
+            "items": [
+              "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light. Your choice is remembered.",
+              "Maps no longer show blank 'Map data not yet available' tiles when zoomed in far (South Korea and most of Asia). They show the closest detailed view, enlarged.",
+              "ATAK has a new Sync mission button: bring in your local Mission Planner, or refresh from your Squad Leader when you are in a squad.",
+              "Devices show messages as banners on the phone, tablet, laptop and watch screens. The tablet brightness buttons now show a brightness bar instead of a message.",
+              "Devices remember the size you made them. The tablet's function key bar now turns off with the screen. Dark maps no longer recolour Topo.",
+              "Reports and intel are now sent to your unit's TOC (for example ROMEO TOC) with your unit's patch as the picture.",
+              "Fixed: dragging an item out of a pouch onto an open container now shows where it will land, and it lands in that cell."
+            ]
+          },
           {
             "version": "1.16.1",
             "date": "2026-12-13",
@@ -1996,9 +2022,17 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.12.4",
+      "version": "1.13.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.13.0",
+          "date": "2026-12-13",
+          "items": [
+            "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light, and blank zoomed-in tiles are filled with the closest detailed view.",
+            "Reports from players now show up as a thread named for their unit TOC (for example ROMEO TOC) with the unit's patch as the picture."
+          ]
+        },
         {
           "version": "1.12.4",
           "date": "2026-12-13",
@@ -2384,15 +2418,23 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "9d89f7f3909501024b39b732ecfb5c4b9cb3c3e6294f130a5757587fea8e9ab9",
-        "size": 35303936
+        "sha256": "a0be36063908e0bd87c14896185271f2c4761dec7acb2501bf7b73cb838b00a5",
+        "size": 35312128
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "28ee6e19d5974100fa00cc94321af022060ed465dcdfcf1f6a3208ca4443f217",
-        "size": 24606996,
-        "version": "1.12.4",
+        "sha256": "aebbd8a154566048118d446ac8fb3216f58b98af6b768b25302276b886d44824",
+        "size": 24609386,
+        "version": "1.13.0",
         "changelog": [
+          {
+            "version": "1.13.0",
+            "date": "2026-12-13",
+            "items": [
+              "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light, and blank zoomed-in tiles are filled with the closest detailed view.",
+              "Reports from players now show up as a thread named for their unit TOC (for example ROMEO TOC) with the unit's patch as the picture."
+            ]
+          },
           {
             "version": "1.12.4",
             "date": "2026-12-13",
