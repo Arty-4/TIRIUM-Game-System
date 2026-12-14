@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.18.2",
+      "version": "1.19.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.19.0",
+          "date": "2026-12-13",
+          "items": [
+            "Routes: the pace you pick is now remembered for your next routes.",
+            "Routes: every leg now gets a suggested terrain (road, trail, forest, open, built-up or swamp) from map data. If the map data can't be reached, it estimates from the satellite picture. Tap a node to change it.",
+            "Squads: any player can now Break off from the squad. Someone who broke off is not pulled back to the squad's location, gets their own token that follows them, and moves like their own squad. Use Rejoin squad to come back.",
+            "Squads: a new Who moves menu on the map lets you switch between the whole squad, a fireteam or yourself.",
+            "New: UNDERTOW is now a faction of its own, with its own logo and page. Open Harbour's history mentions them, and Dr. Obi is now called The Doctor."
+          ]
+        },
         {
           "version": "1.18.2",
           "date": "2026-12-13",
@@ -1746,8 +1757,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "97c74a281480eb685889d76ab2a69c67721dfdcccca383d439b48f089c531736",
-        "size": 51209216
+        "sha256": "a724b3e5a3d20f5af7c8e50470a7a3a88ef989c10518c5b653e8d8840af70c86",
+        "size": 51222016
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1755,10 +1766,21 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2631cad54963ca1a1ea8858b5a45ebdae598b79011b343164f8834984a8fd204",
-        "size": 38757862,
-        "version": "1.18.2",
+        "sha256": "c4f792975abbed92e886866ff9c5cfa5b5204d53f2a0954ec7ab836809def1e4",
+        "size": 38762715,
+        "version": "1.19.0",
         "changelog": [
+          {
+            "version": "1.19.0",
+            "date": "2026-12-13",
+            "items": [
+              "Routes: the pace you pick is now remembered for your next routes.",
+              "Routes: every leg now gets a suggested terrain (road, trail, forest, open, built-up or swamp) from map data. If the map data can't be reached, it estimates from the satellite picture. Tap a node to change it.",
+              "Squads: any player can now Break off from the squad. Someone who broke off is not pulled back to the squad's location, gets their own token that follows them, and moves like their own squad. Use Rejoin squad to come back.",
+              "Squads: a new Who moves menu on the map lets you switch between the whole squad, a fireteam or yourself.",
+              "New: UNDERTOW is now a faction of its own, with its own logo and page. Open Harbour's history mentions them, and Dr. Obi is now called The Doctor."
+            ]
+          },
           {
             "version": "1.18.2",
             "date": "2026-12-13",

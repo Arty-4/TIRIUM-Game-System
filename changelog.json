@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.19.0",
+      "date": "2026-12-13",
+      "items": [
+        "Routes: the pace you pick is now remembered for your next routes.",
+        "Routes: every leg now gets a suggested terrain (road, trail, forest, open, built-up or swamp) from map data. If the map data can't be reached, it estimates from the satellite picture. Tap a node to change it.",
+        "Squads: any player can now Break off from the squad. Someone who broke off is not pulled back to the squad's location, gets their own token that follows them, and moves like their own squad. Use Rejoin squad to come back.",
+        "Squads: a new Who moves menu on the map lets you switch between the whole squad, a fireteam or yourself.",
+        "New: UNDERTOW is now a faction of its own, with its own logo and page. Open Harbour's history mentions them, and Dr. Obi is now called The Doctor."
+      ]
+    },
+    {
       "version": "1.18.2",
       "date": "2026-12-13",
       "items": [
@@ -2208,6 +2219,17 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.19.0",
+      "date": "2026-12-13",
+      "items": [
+        "Routes: the pace you pick is now remembered for your next routes.",
+        "Routes: every leg now gets a suggested terrain (road, trail, forest, open, built-up or swamp) from map data. If the map data can't be reached, it estimates from the satellite picture. Tap a node to change it.",
+        "Squads: any player can now Break off from the squad. Someone who broke off is not pulled back to the squad's location, gets their own token that follows them, and moves like their own squad. Use Rejoin squad to come back.",
+        "Squads: a new Who moves menu on the map lets you switch between the whole squad, a fireteam or yourself.",
+        "New: UNDERTOW is now a faction of its own, with its own logo and page. Open Harbour's history mentions them, and Dr. Obi is now called The Doctor."
+      ]
+    },
     {
       "version": "1.18.2",
       "date": "2026-12-13",
