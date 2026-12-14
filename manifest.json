@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.19.0",
+      "version": "1.19.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.19.1",
+          "date": "2026-12-13",
+          "items": [
+            "Inventory: dragging a magazine or melee weapon from an open container onto a pouch or pocket now shows where it will go (green if it fits, red if not) and puts it in exactly that cell."
+          ]
+        },
         {
           "version": "1.19.0",
           "date": "2026-12-13",
@@ -1757,8 +1764,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "a724b3e5a3d20f5af7c8e50470a7a3a88ef989c10518c5b653e8d8840af70c86",
-        "size": 51222016
+        "sha256": "d3fec5a7ee482c2d9e6bb0d4bd63ef23d7a2da1a5a3c3b3b31ac6b0bb9b6dd58",
+        "size": 51225088
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1766,10 +1773,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "c4f792975abbed92e886866ff9c5cfa5b5204d53f2a0954ec7ab836809def1e4",
-        "size": 38762715,
-        "version": "1.19.0",
+        "sha256": "d60b03a2b99e3ad3bdfa8a0ac1ba91dbb196ae56783beb8897cf3f1b8900c089",
+        "size": 38762828,
+        "version": "1.19.1",
         "changelog": [
+          {
+            "version": "1.19.1",
+            "date": "2026-12-13",
+            "items": [
+              "Inventory: dragging a magazine or melee weapon from an open container onto a pouch or pocket now shows where it will go (green if it fits, red if not) and puts it in exactly that cell."
+            ]
+          },
           {
             "version": "1.19.0",
             "date": "2026-12-13",

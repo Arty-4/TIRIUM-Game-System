@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.19.1",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: dragging a magazine or melee weapon from an open container onto a pouch or pocket now shows where it will go (green if it fits, red if not) and puts it in exactly that cell."
+      ]
+    },
+    {
       "version": "1.19.0",
       "date": "2026-12-13",
       "items": [
@@ -2219,6 +2226,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.19.1",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: dragging a magazine or melee weapon from an open container onto a pouch or pocket now shows where it will go (green if it fits, red if not) and puts it in exactly that cell."
+      ]
+    },
     {
       "version": "1.19.0",
       "date": "2026-12-13",
