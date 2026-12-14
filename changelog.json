@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.20.0",
+      "date": "2026-12-14",
+      "items": [
+        "Characters now have a Birthday instead of an age. Your age is worked out from your birthday and the sheet's date, so characters get older as the years pass. An age you already had is turned into a birthday automatically.",
+        "A story cutscene from the DM can now change the date on every sheet, for example to jump the story ahead a few years.",
+        "The handbook has a new Helix Group page, and the DM has new notes in the Directive Master part.",
+        "The DM can now give NPC characters special units that players cannot pick."
+      ]
+    },
+    {
       "version": "1.19.3",
       "date": "2026-12-14",
       "items": [
@@ -1770,6 +1780,16 @@
   ],
   "dm": [
     {
+      "version": "1.15.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now have their own tab, separate from Messages.",
+        "You can export a character sheet for any NPC, either one you attached or a new starter sheet made from the profile.",
+        "Cutscene cards can now change the date on every player's sheet. Type a year to keep the month and day, or a full date.",
+        "The enemy creator has new Helix Group factions: Helix Group Security, Sable Team (black operations) and Helix Group Bioweapons with four mutant and zombie squad types."
+      ]
+    },
+    {
       "version": "1.14.0",
       "date": "2026-12-14",
       "items": [
@@ -2253,6 +2273,16 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.20.0",
+      "date": "2026-12-14",
+      "items": [
+        "Characters now have a Birthday instead of an age. Your age is worked out from your birthday and the sheet's date, so characters get older as the years pass. An age you already had is turned into a birthday automatically.",
+        "A story cutscene from the DM can now change the date on every sheet, for example to jump the story ahead a few years.",
+        "The handbook has a new Helix Group page, and the DM has new notes in the Directive Master part.",
+        "The DM can now give NPC characters special units that players cannot pick."
+      ]
+    },
+    {
       "version": "1.19.3",
       "date": "2026-12-14",
       "items": [
@@ -2595,6 +2625,16 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.15.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now have their own tab, separate from Messages.",
+        "You can export a character sheet for any NPC, either one you attached or a new starter sheet made from the profile.",
+        "Cutscene cards can now change the date on every player's sheet. Type a year to keep the month and day, or a full date.",
+        "The enemy creator has new Helix Group factions: Helix Group Security, Sable Team (black operations) and Helix Group Bioweapons with four mutant and zombie squad types."
+      ]
+    },
     {
       "version": "1.14.0",
       "date": "2026-12-14",

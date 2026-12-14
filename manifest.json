@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.19.3",
+      "version": "1.20.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.20.0",
+          "date": "2026-12-14",
+          "items": [
+            "Characters now have a Birthday instead of an age. Your age is worked out from your birthday and the sheet's date, so characters get older as the years pass. An age you already had is turned into a birthday automatically.",
+            "A story cutscene from the DM can now change the date on every sheet, for example to jump the story ahead a few years.",
+            "The handbook has a new Helix Group page, and the DM has new notes in the Directive Master part.",
+            "The DM can now give NPC characters special units that players cannot pick."
+          ]
+        },
         {
           "version": "1.19.3",
           "date": "2026-12-14",
@@ -1781,8 +1791,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "704e4ff08345dcc1b5ce52692b68d9438ed22b0bf696e9c02018f582e9a454c3",
-        "size": 51233280
+        "sha256": "3ee16216bd567b5276d9526db28c7c2ebf7d394db4dd4795617f2aa2c03af848",
+        "size": 51402752
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1790,10 +1800,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "46d37ec2ba452159f03e0db5659fa80db0ee51c0178ba3a96b51cc56543611a7",
-        "size": 38766534,
-        "version": "1.19.3",
+        "sha256": "66762e55103265e33ca8c37700a0d684a644e35b73f3390f392e9308bd3606aa",
+        "size": 38887426,
+        "version": "1.20.0",
         "changelog": [
+          {
+            "version": "1.20.0",
+            "date": "2026-12-14",
+            "items": [
+              "Characters now have a Birthday instead of an age. Your age is worked out from your birthday and the sheet's date, so characters get older as the years pass. An age you already had is turned into a birthday automatically.",
+              "A story cutscene from the DM can now change the date on every sheet, for example to jump the story ahead a few years.",
+              "The handbook has a new Helix Group page, and the DM has new notes in the Directive Master part.",
+              "The DM can now give NPC characters special units that players cannot pick."
+            ]
+          },
           {
             "version": "1.19.3",
             "date": "2026-12-14",
@@ -2140,9 +2160,19 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.15.0",
+          "date": "2026-12-14",
+          "items": [
+            "NPCs now have their own tab, separate from Messages.",
+            "You can export a character sheet for any NPC, either one you attached or a new starter sheet made from the profile.",
+            "Cutscene cards can now change the date on every player's sheet. Type a year to keep the month and day, or a full date.",
+            "The enemy creator has new Helix Group factions: Helix Group Security, Sable Team (black operations) and Helix Group Bioweapons with four mutant and zombie squad types."
+          ]
+        },
         {
           "version": "1.14.0",
           "date": "2026-12-14",
@@ -2545,15 +2575,25 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "02b9d11ff92c69f455ed52b6e4afdc8e2008588a3300fb171bca501ccc0b7f1f",
-        "size": 35316736
+        "sha256": "c4463ffaadc8d49c0a1f1ca48e4f4eb449c387cf2e1daa2d1622e5c8aed685b7",
+        "size": 35324416
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "758d7b3a88b94626117dc090ce57870aa4bc1ea50fc8db9307f5ad9d1c251f92",
-        "size": 24610991,
-        "version": "1.14.0",
+        "sha256": "c2ed246316931ba76aeec95cfca4f893101b2ebc776c8e3211687a2ef528e12a",
+        "size": 24613280,
+        "version": "1.15.0",
         "changelog": [
+          {
+            "version": "1.15.0",
+            "date": "2026-12-14",
+            "items": [
+              "NPCs now have their own tab, separate from Messages.",
+              "You can export a character sheet for any NPC, either one you attached or a new starter sheet made from the profile.",
+              "Cutscene cards can now change the date on every player's sheet. Type a year to keep the month and day, or a full date.",
+              "The enemy creator has new Helix Group factions: Helix Group Security, Sable Team (black operations) and Helix Group Bioweapons with four mutant and zombie squad types."
+            ]
+          },
           {
             "version": "1.14.0",
             "date": "2026-12-14",
