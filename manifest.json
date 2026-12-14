@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.20.0",
+      "version": "1.20.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.20.1",
+          "date": "2026-12-14",
+          "items": [
+            "The Unit File window has a new box for the DM to add NPC-only units (Helix Group and Sable Team) to a sheet, so NPCs and bosses can be built on a blank sheet."
+          ]
+        },
         {
           "version": "1.20.0",
           "date": "2026-12-14",
@@ -1791,8 +1798,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "3ee16216bd567b5276d9526db28c7c2ebf7d394db4dd4795617f2aa2c03af848",
-        "size": 51402752
+        "sha256": "2f17902b364539df4d1a3f3b6cced433e716e69b4e99ed17a06b23090dce786b",
+        "size": 51404288
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1800,10 +1807,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "66762e55103265e33ca8c37700a0d684a644e35b73f3390f392e9308bd3606aa",
-        "size": 38887426,
-        "version": "1.20.0",
+        "sha256": "d8984def06a15aa3c315a4d8ddb0c9b2d2960c3296a97c78c890d2e44e8a341f",
+        "size": 38887671,
+        "version": "1.20.1",
         "changelog": [
+          {
+            "version": "1.20.1",
+            "date": "2026-12-14",
+            "items": [
+              "The Unit File window has a new box for the DM to add NPC-only units (Helix Group and Sable Team) to a sheet, so NPCs and bosses can be built on a blank sheet."
+            ]
+          },
           {
             "version": "1.20.0",
             "date": "2026-12-14",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.20.1",
+      "date": "2026-12-14",
+      "items": [
+        "The Unit File window has a new box for the DM to add NPC-only units (Helix Group and Sable Team) to a sheet, so NPCs and bosses can be built on a blank sheet."
+      ]
+    },
+    {
       "version": "1.20.0",
       "date": "2026-12-14",
       "items": [
@@ -2272,6 +2279,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.20.1",
+      "date": "2026-12-14",
+      "items": [
+        "The Unit File window has a new box for the DM to add NPC-only units (Helix Group and Sable Team) to a sheet, so NPCs and bosses can be built on a blank sheet."
+      ]
+    },
     {
       "version": "1.20.0",
       "date": "2026-12-14",
