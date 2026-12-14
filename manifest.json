@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.20.1",
+      "version": "1.21.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.21.0",
+          "date": "2026-12-14",
+          "items": [
+            "Phones can receive contact cards: tap Save contact and the number or email becomes a saved contact with their name and picture.",
+            "Messages from people you have not saved now show their phone number or email instead of a name, like a real phone.",
+            "Old messages from that number move into the new saved contact when you save it, and your replies still reach the right person."
+          ]
+        },
         {
           "version": "1.20.1",
           "date": "2026-12-14",
@@ -1798,8 +1807,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "2f17902b364539df4d1a3f3b6cced433e716e69b4e99ed17a06b23090dce786b",
-        "size": 51404288
+        "sha256": "d352f0e49b21c148703f33a4153bd98331c7922e952bee36859f96d604599f9d",
+        "size": 51406848
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1807,10 +1816,19 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "d8984def06a15aa3c315a4d8ddb0c9b2d2960c3296a97c78c890d2e44e8a341f",
-        "size": 38887671,
-        "version": "1.20.1",
+        "sha256": "6c32ecd92027b442e94781e9a191dac0f0065af69754706c8b55ffa0346d210e",
+        "size": 38888384,
+        "version": "1.21.0",
         "changelog": [
+          {
+            "version": "1.21.0",
+            "date": "2026-12-14",
+            "items": [
+              "Phones can receive contact cards: tap Save contact and the number or email becomes a saved contact with their name and picture.",
+              "Messages from people you have not saved now show their phone number or email instead of a name, like a real phone.",
+              "Old messages from that number move into the new saved contact when you save it, and your replies still reach the right person."
+            ]
+          },
           {
             "version": "1.20.1",
             "date": "2026-12-14",
@@ -2174,9 +2192,19 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.16.0",
+          "date": "2026-12-14",
+          "items": [
+            "NPCs tab rebuilt: click anywhere on an NPC to open their profile; Message, Export sheet and Edit are now inside it.",
+            "NPCs have a name, phone number and email. Choose whether each message goes out as a Text, an Email or name only, and share a contact card the player can save.",
+            "Each faction has an outline color that shows when an NPC is hovered or selected.",
+            "Drag NPCs to reorder them, and add your own named, colored headers to group them."
+          ]
+        },
         {
           "version": "1.15.0",
           "date": "2026-12-14",
@@ -2589,15 +2617,25 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "c4463ffaadc8d49c0a1f1ca48e4f4eb449c387cf2e1daa2d1622e5c8aed685b7",
-        "size": 35324416
+        "sha256": "c10a05003973bfd48ece16490e5016ffe71443f31577a144fbfb48cc80b82071",
+        "size": 35340288
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "c2ed246316931ba76aeec95cfca4f893101b2ebc776c8e3211687a2ef528e12a",
-        "size": 24613280,
-        "version": "1.15.0",
+        "sha256": "e98ef42c19bd893623f8af5e799b7636d4524f5e906632b45a0977dce4120abd",
+        "size": 24617696,
+        "version": "1.16.0",
         "changelog": [
+          {
+            "version": "1.16.0",
+            "date": "2026-12-14",
+            "items": [
+              "NPCs tab rebuilt: click anywhere on an NPC to open their profile; Message, Export sheet and Edit are now inside it.",
+              "NPCs have a name, phone number and email. Choose whether each message goes out as a Text, an Email or name only, and share a contact card the player can save.",
+              "Each faction has an outline color that shows when an NPC is hovered or selected.",
+              "Drag NPCs to reorder them, and add your own named, colored headers to group them."
+            ]
+          },
           {
             "version": "1.15.0",
             "date": "2026-12-14",

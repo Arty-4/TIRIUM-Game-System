@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.21.0",
+      "date": "2026-12-14",
+      "items": [
+        "Phones can receive contact cards: tap Save contact and the number or email becomes a saved contact with their name and picture.",
+        "Messages from people you have not saved now show their phone number or email instead of a name, like a real phone.",
+        "Old messages from that number move into the new saved contact when you save it, and your replies still reach the right person."
+      ]
+    },
+    {
       "version": "1.20.1",
       "date": "2026-12-14",
       "items": [
@@ -1787,6 +1796,16 @@
   ],
   "dm": [
     {
+      "version": "1.16.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs tab rebuilt: click anywhere on an NPC to open their profile; Message, Export sheet and Edit are now inside it.",
+        "NPCs have a name, phone number and email. Choose whether each message goes out as a Text, an Email or name only, and share a contact card the player can save.",
+        "Each faction has an outline color that shows when an NPC is hovered or selected.",
+        "Drag NPCs to reorder them, and add your own named, colored headers to group them."
+      ]
+    },
+    {
       "version": "1.15.0",
       "date": "2026-12-14",
       "items": [
@@ -2280,6 +2299,15 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.21.0",
+      "date": "2026-12-14",
+      "items": [
+        "Phones can receive contact cards: tap Save contact and the number or email becomes a saved contact with their name and picture.",
+        "Messages from people you have not saved now show their phone number or email instead of a name, like a real phone.",
+        "Old messages from that number move into the new saved contact when you save it, and your replies still reach the right person."
+      ]
+    },
+    {
       "version": "1.20.1",
       "date": "2026-12-14",
       "items": [
@@ -2639,6 +2667,16 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.16.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs tab rebuilt: click anywhere on an NPC to open their profile; Message, Export sheet and Edit are now inside it.",
+        "NPCs have a name, phone number and email. Choose whether each message goes out as a Text, an Email or name only, and share a contact card the player can save.",
+        "Each faction has an outline color that shows when an NPC is hovered or selected.",
+        "Drag NPCs to reorder them, and add your own named, colored headers to group them."
+      ]
+    },
     {
       "version": "1.15.0",
       "date": "2026-12-14",
