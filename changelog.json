@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.18.2",
+      "date": "2026-12-13",
+      "items": [
+        "Tablet: when you power it off, the F1-F6 key bar now goes black together with the screen, and the whole tablet stays solid instead of fading see-through as it closes."
+      ]
+    },
+    {
       "version": "1.18.1",
       "date": "2026-12-13",
       "items": [
@@ -2201,6 +2208,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.18.2",
+      "date": "2026-12-13",
+      "items": [
+        "Tablet: when you power it off, the F1-F6 key bar now goes black together with the screen, and the whole tablet stays solid instead of fading see-through as it closes."
+      ]
+    },
     {
       "version": "1.18.1",
       "date": "2026-12-13",

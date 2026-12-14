@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.18.1",
+      "version": "1.18.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.18.2",
+          "date": "2026-12-13",
+          "items": [
+            "Tablet: when you power it off, the F1-F6 key bar now goes black together with the screen, and the whole tablet stays solid instead of fading see-through as it closes."
+          ]
+        },
         {
           "version": "1.18.1",
           "date": "2026-12-13",
@@ -1739,7 +1746,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "9fdfd317fecf53b1860524e157d6f5a0be7de2f88e7f2ca4a1eaf27ab29dfde3",
+        "sha256": "97c74a281480eb685889d76ab2a69c67721dfdcccca383d439b48f089c531736",
         "size": 51209216
       },
       "mac": {
@@ -1748,10 +1755,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "bc0072e11fb8546db07094bb6a43396e48d65ffdb5be9568c0702ec7efcb72ef",
-        "size": 38757785,
-        "version": "1.18.1",
+        "sha256": "2631cad54963ca1a1ea8858b5a45ebdae598b79011b343164f8834984a8fd204",
+        "size": 38757862,
+        "version": "1.18.2",
         "changelog": [
+          {
+            "version": "1.18.2",
+            "date": "2026-12-13",
+            "items": [
+              "Tablet: when you power it off, the F1-F6 key bar now goes black together with the screen, and the whole tablet stays solid instead of fading see-through as it closes."
+            ]
+          },
           {
             "version": "1.18.1",
             "date": "2026-12-13",
