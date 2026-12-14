@@ -1796,6 +1796,13 @@
   ],
   "dm": [
     {
+      "version": "1.17.1",
+      "date": "2026-12-14",
+      "items": [
+        "Ekolog Institute is now described as ecologists with light gear, and Blackfly Associates as cutthroat mercenaries with a wider gear range."
+      ]
+    },
+    {
       "version": "1.17.0",
       "date": "2026-12-14",
       "items": [
@@ -2683,6 +2690,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.17.1",
+      "date": "2026-12-14",
+      "items": [
+        "Ekolog Institute is now described as ecologists with light gear, and Blackfly Associates as cutthroat mercenaries with a wider gear range."
+      ]
+    },
     {
       "version": "1.17.0",
       "date": "2026-12-14",

@@ -2192,9 +2192,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.17.0",
+      "version": "1.17.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.17.1",
+          "date": "2026-12-14",
+          "items": [
+            "Ekolog Institute is now described as ecologists with light gear, and Blackfly Associates as cutthroat mercenaries with a wider gear range."
+          ]
+        },
         {
           "version": "1.17.0",
           "date": "2026-12-14",
@@ -2633,7 +2640,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "d0cb4f8fed7d5fd1ccef6ab0b0b0ba1986136d35d5ed8a3b3ee6e7ca865eb7ce",
+        "sha256": "d39153d7bbb5bd0817e8277f35118a348aa80138bc154100abc028e567d3b025",
         "size": 36071424
       },
       "mac": {
@@ -2642,10 +2649,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "748dac8f17f79f96ef1bda286ee839e46ad6c26dcaf71c13788cedd1c50be0d0",
-        "size": 25172950,
-        "version": "1.17.0",
+        "sha256": "f7fc04d30ca88f3559a4597b83c8ce9846ae85342b2650a7fd8ce2f0f5fa681d",
+        "size": 25172983,
+        "version": "1.17.1",
         "changelog": [
+          {
+            "version": "1.17.1",
+            "date": "2026-12-14",
+            "items": [
+              "Ekolog Institute is now described as ecologists with light gear, and Blackfly Associates as cutthroat mercenaries with a wider gear range."
+            ]
+          },
           {
             "version": "1.17.0",
             "date": "2026-12-14",
