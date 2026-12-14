@@ -2140,9 +2140,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.14.0",
+          "date": "2026-12-14",
+          "items": [
+            "NPC profiles are now simpler: picture, name, type, faction and backstory.",
+            "Each NPC can have a character sheet file attached. You can export it again to open it on the character sheet.",
+            "New buttons to export all NPC data and import it on another computer. Importing replaces NPCs with the same name."
+          ]
+        },
         {
           "version": "1.13.0",
           "date": "2026-12-13",
@@ -2536,15 +2545,24 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "a0be36063908e0bd87c14896185271f2c4761dec7acb2501bf7b73cb838b00a5",
-        "size": 35312128
+        "sha256": "02b9d11ff92c69f455ed52b6e4afdc8e2008588a3300fb171bca501ccc0b7f1f",
+        "size": 35316736
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
-        "sha256": "aebbd8a154566048118d446ac8fb3216f58b98af6b768b25302276b886d44824",
-        "size": 24609386,
-        "version": "1.13.0",
+        "sha256": "758d7b3a88b94626117dc090ce57870aa4bc1ea50fc8db9307f5ad9d1c251f92",
+        "size": 24610991,
+        "version": "1.14.0",
         "changelog": [
+          {
+            "version": "1.14.0",
+            "date": "2026-12-14",
+            "items": [
+              "NPC profiles are now simpler: picture, name, type, faction and backstory.",
+              "Each NPC can have a character sheet file attached. You can export it again to open it on the character sheet.",
+              "New buttons to export all NPC data and import it on another computer. Importing replaces NPCs with the same name."
+            ]
+          },
           {
             "version": "1.13.0",
             "date": "2026-12-13",

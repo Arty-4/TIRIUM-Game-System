@@ -1770,6 +1770,15 @@
   ],
   "dm": [
     {
+      "version": "1.14.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPC profiles are now simpler: picture, name, type, faction and backstory.",
+        "Each NPC can have a character sheet file attached. You can export it again to open it on the character sheet.",
+        "New buttons to export all NPC data and import it on another computer. Importing replaces NPCs with the same name."
+      ]
+    },
+    {
       "version": "1.13.0",
       "date": "2026-12-13",
       "items": [
@@ -2586,6 +2595,15 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.14.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPC profiles are now simpler: picture, name, type, faction and backstory.",
+        "Each NPC can have a character sheet file attached. You can export it again to open it on the character sheet.",
+        "New buttons to export all NPC data and import it on another computer. Importing replaces NPCs with the same name."
+      ]
+    },
     {
       "version": "1.13.0",
       "date": "2026-12-13",
