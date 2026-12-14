@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.19.3",
+      "date": "2026-12-14",
+      "items": [
+        "Fixed the backpack: the last column no longer gets cut off into a strip of extra cells. The grid now shrinks to fit.",
+        "Fixed dragging guns and other big gear into your backpack: you now see a correctly sized drop preview and it lands where you drop it.",
+        "Fixed the drop preview for gear already in your pack: it shows the real size instead of a small box.",
+        "The Open Harbour page in the handbook now shows the new Open Harbour patch."
+      ]
+    },
+    {
       "version": "1.19.2",
       "date": "2026-12-13",
       "items": [
@@ -2233,6 +2243,16 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.19.3",
+      "date": "2026-12-14",
+      "items": [
+        "Fixed the backpack: the last column no longer gets cut off into a strip of extra cells. The grid now shrinks to fit.",
+        "Fixed dragging guns and other big gear into your backpack: you now see a correctly sized drop preview and it lands where you drop it.",
+        "Fixed the drop preview for gear already in your pack: it shows the real size instead of a small box.",
+        "The Open Harbour page in the handbook now shows the new Open Harbour patch."
+      ]
+    },
     {
       "version": "1.19.2",
       "date": "2026-12-13",

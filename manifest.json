@@ -1,11 +1,21 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.19.2",
+      "version": "1.19.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.19.3",
+          "date": "2026-12-14",
+          "items": [
+            "Fixed the backpack: the last column no longer gets cut off into a strip of extra cells. The grid now shrinks to fit.",
+            "Fixed dragging guns and other big gear into your backpack: you now see a correctly sized drop preview and it lands where you drop it.",
+            "Fixed the drop preview for gear already in your pack: it shows the real size instead of a small box.",
+            "The Open Harbour page in the handbook now shows the new Open Harbour patch."
+          ]
+        },
         {
           "version": "1.19.2",
           "date": "2026-12-13",
@@ -1771,8 +1781,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "423f1a6f7965549bb8df31d9b5aa4dfb325dc5f1be9a96b416cc77836b59871b",
-        "size": 51225600
+        "sha256": "704e4ff08345dcc1b5ce52692b68d9438ed22b0bf696e9c02018f582e9a454c3",
+        "size": 51233280
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1780,10 +1790,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "ef4e1ff56fa817a8464e8cf28bb3e21b4ac26be232a387fe782565aca75722d1",
-        "size": 38762786,
-        "version": "1.19.2",
+        "sha256": "46d37ec2ba452159f03e0db5659fa80db0ee51c0178ba3a96b51cc56543611a7",
+        "size": 38766534,
+        "version": "1.19.3",
         "changelog": [
+          {
+            "version": "1.19.3",
+            "date": "2026-12-14",
+            "items": [
+              "Fixed the backpack: the last column no longer gets cut off into a strip of extra cells. The grid now shrinks to fit.",
+              "Fixed dragging guns and other big gear into your backpack: you now see a correctly sized drop preview and it lands where you drop it.",
+              "Fixed the drop preview for gear already in your pack: it shows the real size instead of a small box.",
+              "The Open Harbour page in the handbook now shows the new Open Harbour patch."
+            ]
+          },
           {
             "version": "1.19.2",
             "date": "2026-12-13",
