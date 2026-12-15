@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.23.2",
+      "date": "2026-12-15",
+      "items": [
+        "New: importing an NPC file made by the GM opens the character creation wizard with that NPC already filled in (name, callsign, birthday, nationality, home, unit and background)."
+      ]
+    },
+    {
       "version": "1.23.1",
       "date": "2026-12-15",
       "items": [
@@ -1818,6 +1825,13 @@
   ],
   "dm": [
     {
+      "version": "1.18.2",
+      "date": "2026-12-15",
+      "items": [
+        "Create sheet on an NPC profile now saves a file that opens the character creation wizard on the sheet, with the NPC's name, picture, birthday, occupation, location, relationships, country and faction filled in. Secrets and goals are never included. In the Messages chat, a + button lets you attach a picture, an image or PDF file, or an Intel file. The Send as options are now tucked behind a small dropdown so you can see more of the texts."
+      ]
+    },
+    {
       "version": "1.18.1",
       "date": "2026-12-15",
       "items": [
@@ -2372,6 +2386,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.23.2",
+      "date": "2026-12-15",
+      "items": [
+        "New: importing an NPC file made by the GM opens the character creation wizard with that NPC already filled in (name, callsign, birthday, nationality, home, unit and background)."
+      ]
+    },
+    {
       "version": "1.23.1",
       "date": "2026-12-15",
       "items": [
@@ -2762,6 +2783,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.18.2",
+      "date": "2026-12-15",
+      "items": [
+        "Create sheet on an NPC profile now saves a file that opens the character creation wizard on the sheet, with the NPC's name, picture, birthday, occupation, location, relationships, country and faction filled in. Secrets and goals are never included. In the Messages chat, a + button lets you attach a picture, an image or PDF file, or an Intel file. The Send as options are now tucked behind a small dropdown so you can see more of the texts."
+      ]
+    },
     {
       "version": "1.18.1",
       "date": "2026-12-15",
