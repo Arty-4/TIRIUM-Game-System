@@ -2250,9 +2250,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.18.2",
+      "version": "1.18.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.18.3",
+          "date": "2026-12-15",
+          "items": [
+            "Messages chat tidy-up: the Send as choice is now a small dropdown under the NPC's name at the top of the chat, and everything you can attach (picture, image or PDF file, Intel file, contact card) is behind the + button in the message bar. An attached item shows as a small preview beside the + until you send it."
+          ]
+        },
         {
           "version": "1.18.2",
           "date": "2026-12-15",
@@ -2733,8 +2740,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "3e82ddccbb455438492e2164f050e45c5eb49c89fc65f2210ff49eb0122cebc9",
-        "size": 36088832
+        "sha256": "cef2ca516d90e73809601a2460c5fc874cbaecd33a46eaefeab15c9eb8f2265a",
+        "size": 36089344
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -2742,10 +2749,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "6fae03e0b0f663c9d30259d52e7405d36242ace02aa12ce839ee23d1180004df",
-        "size": 25178585,
-        "version": "1.18.2",
+        "sha256": "54e6c2c101882192ab5d6feb8130995569b2e02ed718722bd0efb7923a07f551",
+        "size": 25178622,
+        "version": "1.18.3",
         "changelog": [
+          {
+            "version": "1.18.3",
+            "date": "2026-12-15",
+            "items": [
+              "Messages chat tidy-up: the Send as choice is now a small dropdown under the NPC's name at the top of the chat, and everything you can attach (picture, image or PDF file, Intel file, contact card) is behind the + button in the message bar. An attached item shows as a small preview beside the + until you send it."
+            ]
+          },
           {
             "version": "1.18.2",
             "date": "2026-12-15",
