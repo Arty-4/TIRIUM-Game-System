@@ -1796,6 +1796,13 @@
   ],
   "dm": [
     {
+      "version": "1.18.0",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now have a Country picker. It changes the example phone number format, and Random phone number follows the chosen country."
+      ]
+    },
+    {
       "version": "1.17.3",
       "date": "2026-12-15",
       "items": [
@@ -2704,6 +2711,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.18.0",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now have a Country picker. It changes the example phone number format, and Random phone number follows the chosen country."
+      ]
+    },
     {
       "version": "1.17.3",
       "date": "2026-12-15",

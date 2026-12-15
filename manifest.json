@@ -2192,9 +2192,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.17.3",
+      "version": "1.18.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.18.0",
+          "date": "2026-12-15",
+          "items": [
+            "NPC profiles now have a Country picker. It changes the example phone number format, and Random phone number follows the chosen country."
+          ]
+        },
         {
           "version": "1.17.3",
           "date": "2026-12-15",
@@ -2654,8 +2661,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "e264178772b3f1f9d64e5821940a16dba44fe3e9f203a458697ac74ac78c64cf",
-        "size": 36075008
+        "sha256": "a7aa0158d42b2faf8b130016b4297787f19fa8333dff4172f317c6fb6173459e",
+        "size": 36077056
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -2663,10 +2670,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "d91363d320127fafd45536ed9d634f6dabb8bdedbbbf3be789b747cfa176aaea",
-        "size": 25174124,
-        "version": "1.17.3",
+        "sha256": "be938f3915ff0eab07e4f6f689713262fc3611b38e3582bbda0cf841189a1578",
+        "size": 25174708,
+        "version": "1.18.0",
         "changelog": [
+          {
+            "version": "1.18.0",
+            "date": "2026-12-15",
+            "items": [
+              "NPC profiles now have a Country picker. It changes the example phone number format, and Random phone number follows the chosen country."
+            ]
+          },
           {
             "version": "1.17.3",
             "date": "2026-12-15",
