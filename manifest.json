@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.23.0",
+      "version": "1.23.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.23.1",
+          "date": "2026-12-15",
+          "items": [
+            "Fix for the Mac app: the Reset sheet button, Empty pouch, saved loadout Overwrite, Rename and Delete, and closing the character creation wizard now work. Mac was silently ignoring their confirmation boxes, so nothing happened. Home Country in the operator file can now always be changed. If you have a primary residence, its country changes with it."
+          ]
+        },
         {
           "version": "1.23.0",
           "date": "2026-12-15",
@@ -1822,8 +1829,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "b88dc5a36fc5ecad1c2062607544deb6f15ef6075ddfe0a56c2d005510ab09a6",
-        "size": 52320768
+        "sha256": "b4af789ad2c7b2cdc8ecf1b3e08ab763b5ddc5cb11d90bcbbd74dea1d42b21bb",
+        "size": 52323840
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1831,10 +1838,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "099aa2bd79a7e62e64644652ebecda2ef17163308c2b9bbd527d96aea8642c25",
-        "size": 39578321,
-        "version": "1.23.0",
+        "sha256": "cf23e922755805bcd07dbd1c1254cf52f4433d47e8916f2feaa30d7007ef4244",
+        "size": 39580653,
+        "version": "1.23.1",
         "changelog": [
+          {
+            "version": "1.23.1",
+            "date": "2026-12-15",
+            "items": [
+              "Fix for the Mac app: the Reset sheet button, Empty pouch, saved loadout Overwrite, Rename and Delete, and closing the character creation wizard now work. Mac was silently ignoring their confirmation boxes, so nothing happened. Home Country in the operator file can now always be changed. If you have a primary residence, its country changes with it."
+            ]
+          },
           {
             "version": "1.23.0",
             "date": "2026-12-15",
@@ -2222,9 +2236,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.18.0",
+      "version": "1.18.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.18.1",
+          "date": "2026-12-15",
+          "items": [
+            "NPC profiles now hold a birthday, occupation, home or last known location, relationships to other NPCs, and secrets and goals (these stay with the GM and are never sent to players). Each NPC also has a small combat block: max HP, armor, evasion, move, attack bonus, damage and notes. On the profile you can adjust their HP and roll their attack and damage. Fixed boxes losing focus while you type: the dashboard no longer redraws a form you are typing in."
+          ]
+        },
         {
           "version": "1.18.0",
           "date": "2026-12-15",
@@ -2691,8 +2712,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "a7aa0158d42b2faf8b130016b4297787f19fa8333dff4172f317c6fb6173459e",
-        "size": 36077056
+        "sha256": "d639fed131032c1d2ab367dd2cc877da010695a44c98a8a4ed09c4550f75c9a3",
+        "size": 36084736
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -2700,10 +2721,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "be938f3915ff0eab07e4f6f689713262fc3611b38e3582bbda0cf841189a1578",
-        "size": 25174708,
-        "version": "1.18.0",
+        "sha256": "36d12cfa8f0a255ab9ed7c2c4728f6d098111ed7873d0895b3cc3eb477a12146",
+        "size": 25177772,
+        "version": "1.18.1",
         "changelog": [
+          {
+            "version": "1.18.1",
+            "date": "2026-12-15",
+            "items": [
+              "NPC profiles now hold a birthday, occupation, home or last known location, relationships to other NPCs, and secrets and goals (these stay with the GM and are never sent to players). Each NPC also has a small combat block: max HP, armor, evasion, move, attack bonus, damage and notes. On the profile you can adjust their HP and roll their attack and damage. Fixed boxes losing focus while you type: the dashboard no longer redraws a form you are typing in."
+            ]
+          },
           {
             "version": "1.18.0",
             "date": "2026-12-15",

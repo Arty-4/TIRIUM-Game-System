@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.23.1",
+      "date": "2026-12-15",
+      "items": [
+        "Fix for the Mac app: the Reset sheet button, Empty pouch, saved loadout Overwrite, Rename and Delete, and closing the character creation wizard now work. Mac was silently ignoring their confirmation boxes, so nothing happened. Home Country in the operator file can now always be changed. If you have a primary residence, its country changes with it."
+      ]
+    },
+    {
       "version": "1.23.0",
       "date": "2026-12-15",
       "items": [
@@ -1811,6 +1818,13 @@
   ],
   "dm": [
     {
+      "version": "1.18.1",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now hold a birthday, occupation, home or last known location, relationships to other NPCs, and secrets and goals (these stay with the GM and are never sent to players). Each NPC also has a small combat block: max HP, armor, evasion, move, attack bonus, damage and notes. On the profile you can adjust their HP and roll their attack and damage. Fixed boxes losing focus while you type: the dashboard no longer redraws a form you are typing in."
+      ]
+    },
+    {
       "version": "1.18.0",
       "date": "2026-12-15",
       "items": [
@@ -2358,6 +2372,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.23.1",
+      "date": "2026-12-15",
+      "items": [
+        "Fix for the Mac app: the Reset sheet button, Empty pouch, saved loadout Overwrite, Rename and Delete, and closing the character creation wizard now work. Mac was silently ignoring their confirmation boxes, so nothing happened. Home Country in the operator file can now always be changed. If you have a primary residence, its country changes with it."
+      ]
+    },
+    {
       "version": "1.23.0",
       "date": "2026-12-15",
       "items": [
@@ -2741,6 +2762,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.18.1",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now hold a birthday, occupation, home or last known location, relationships to other NPCs, and secrets and goals (these stay with the GM and are never sent to players). Each NPC also has a small combat block: max HP, armor, evasion, move, attack bonus, damage and notes. On the profile you can adjust their HP and roll their attack and damage. Fixed boxes losing focus while you type: the dashboard no longer redraws a form you are typing in."
+      ]
+    },
     {
       "version": "1.18.0",
       "date": "2026-12-15",
