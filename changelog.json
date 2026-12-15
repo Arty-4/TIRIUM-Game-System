@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.22.0",
+      "date": "2026-12-15",
+      "items": [
+        "Screen overlays: blood splatter appears at the edges of the screen when your character is injured, and gets heavier the more vitality you lose.",
+        "A gas mask overlay appears whenever a full-face gas mask is equipped. The blood sits on top of the mask and both sit behind the sheet, so they never cover the interface."
+      ]
+    },
+    {
       "version": "1.21.0",
       "date": "2026-12-14",
       "items": [
@@ -2342,6 +2350,14 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.22.0",
+      "date": "2026-12-15",
+      "items": [
+        "Screen overlays: blood splatter appears at the edges of the screen when your character is injured, and gets heavier the more vitality you lose.",
+        "A gas mask overlay appears whenever a full-face gas mask is equipped. The blood sits on top of the mask and both sit behind the sheet, so they never cover the interface."
+      ]
+    },
     {
       "version": "1.21.0",
       "date": "2026-12-14",

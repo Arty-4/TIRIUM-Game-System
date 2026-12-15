@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.21.0",
+      "version": "1.22.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.22.0",
+          "date": "2026-12-15",
+          "items": [
+            "Screen overlays: blood splatter appears at the edges of the screen when your character is injured, and gets heavier the more vitality you lose.",
+            "A gas mask overlay appears whenever a full-face gas mask is equipped. The blood sits on top of the mask and both sit behind the sheet, so they never cover the interface."
+          ]
+        },
         {
           "version": "1.21.0",
           "date": "2026-12-14",
@@ -1807,8 +1815,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d352f0e49b21c148703f33a4153bd98331c7922e952bee36859f96d604599f9d",
-        "size": 51406848
+        "sha256": "385c0a6bddc292c24d3de78ec3b3d1e316478da6cb20071e273a8106b5eb85d8",
+        "size": 52275200
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1816,10 +1824,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6c32ecd92027b442e94781e9a191dac0f0065af69754706c8b55ffa0346d210e",
-        "size": 38888384,
-        "version": "1.21.0",
+        "sha256": "2f4c1ddeaf7decf6284bf09fcdbf002b08efbaf9485e9891b8060a653798701e",
+        "size": 39545789,
+        "version": "1.22.0",
         "changelog": [
+          {
+            "version": "1.22.0",
+            "date": "2026-12-15",
+            "items": [
+              "Screen overlays: blood splatter appears at the edges of the screen when your character is injured, and gets heavier the more vitality you lose.",
+              "A gas mask overlay appears whenever a full-face gas mask is equipped. The blood sits on top of the mask and both sit behind the sheet, so they never cover the interface."
+            ]
+          },
           {
             "version": "1.21.0",
             "date": "2026-12-14",
