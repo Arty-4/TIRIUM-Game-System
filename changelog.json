@@ -1796,6 +1796,13 @@
   ],
   "dm": [
     {
+      "version": "1.17.3",
+      "date": "2026-12-15",
+      "items": [
+        "NPCs now show their faction's logo automatically when the faction is one we already have a logo for. A logo you upload yourself still takes priority."
+      ]
+    },
+    {
       "version": "1.17.2",
       "date": "2026-12-14",
       "items": [
@@ -2697,6 +2704,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.17.3",
+      "date": "2026-12-15",
+      "items": [
+        "NPCs now show their faction's logo automatically when the faction is one we already have a logo for. A logo you upload yourself still takes priority."
+      ]
+    },
     {
       "version": "1.17.2",
       "date": "2026-12-14",
