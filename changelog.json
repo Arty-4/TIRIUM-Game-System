@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.23.0",
+      "date": "2026-12-15",
+      "items": [
+        "New: the Tirium Shield Generator. It goes in the armor plate slot and can only be used while you are wearing an exo suit. While it has power it adds +4 armor to every part of your body, and it drains quickly as you take hits. Press Recharge to refill it with a Tirium Power Cell from your storage or from an external source. Taking the suit off puts the generator back in storage. Both items are in the shop under suit attachments."
+      ]
+    },
+    {
       "version": "1.22.0",
       "date": "2026-12-15",
       "items": [
@@ -2350,6 +2357,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.23.0",
+      "date": "2026-12-15",
+      "items": [
+        "New: the Tirium Shield Generator. It goes in the armor plate slot and can only be used while you are wearing an exo suit. While it has power it adds +4 armor to every part of your body, and it drains quickly as you take hits. Press Recharge to refill it with a Tirium Power Cell from your storage or from an external source. Taking the suit off puts the generator back in storage. Both items are in the shop under suit attachments."
+      ]
+    },
     {
       "version": "1.22.0",
       "date": "2026-12-15",

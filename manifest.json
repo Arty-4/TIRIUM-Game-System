@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.22.0",
+      "version": "1.23.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.23.0",
+          "date": "2026-12-15",
+          "items": [
+            "New: the Tirium Shield Generator. It goes in the armor plate slot and can only be used while you are wearing an exo suit. While it has power it adds +4 armor to every part of your body, and it drains quickly as you take hits. Press Recharge to refill it with a Tirium Power Cell from your storage or from an external source. Taking the suit off puts the generator back in storage. Both items are in the shop under suit attachments."
+          ]
+        },
         {
           "version": "1.22.0",
           "date": "2026-12-15",
@@ -1815,8 +1822,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "385c0a6bddc292c24d3de78ec3b3d1e316478da6cb20071e273a8106b5eb85d8",
-        "size": 52275200
+        "sha256": "b88dc5a36fc5ecad1c2062607544deb6f15ef6075ddfe0a56c2d005510ab09a6",
+        "size": 52320768
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1824,10 +1831,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "2f4c1ddeaf7decf6284bf09fcdbf002b08efbaf9485e9891b8060a653798701e",
-        "size": 39545789,
-        "version": "1.22.0",
+        "sha256": "099aa2bd79a7e62e64644652ebecda2ef17163308c2b9bbd527d96aea8642c25",
+        "size": 39578321,
+        "version": "1.23.0",
         "changelog": [
+          {
+            "version": "1.23.0",
+            "date": "2026-12-15",
+            "items": [
+              "New: the Tirium Shield Generator. It goes in the armor plate slot and can only be used while you are wearing an exo suit. While it has power it adds +4 armor to every part of your body, and it drains quickly as you take hits. Press Recharge to refill it with a Tirium Power Cell from your storage or from an external source. Taking the suit off puts the generator back in storage. Both items are in the shop under suit attachments."
+            ]
+          },
           {
             "version": "1.22.0",
             "date": "2026-12-15",
