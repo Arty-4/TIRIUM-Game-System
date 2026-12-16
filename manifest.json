@@ -1,11 +1,20 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.23.2",
+      "version": "1.24.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.24.0",
+          "date": "2026-12-16",
+          "items": [
+            "Cutscenes can now show characters with expressions (happy, angry, sad, shocked and more), with a small mark popping up over their head.",
+            "Cutscenes can add screen effects: shakes, flashes, lightning, a red hit, eyes opening, heartbeat, glitch, radio static, rain, snow, dust, embers and fog.",
+            "Conversations no longer fade between every line. The screen only fades when the picture changes or someone new appears."
+          ]
+        },
         {
           "version": "1.23.2",
           "date": "2026-12-15",
@@ -1836,8 +1845,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "d56a3df85b923a333e05bd62a91ab6aafd6bd02617b952d1f855ffba1dde7c69",
-        "size": 52325888
+        "sha256": "b254d2ff48e55d18864b0f2cae5421a6e7082b624686c9ea4dea95b7bbff51c6",
+        "size": 52347904
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1845,10 +1854,19 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "6c5593b4004407c6a0f096c6c5b53f2f54e4b2cebaa2d58be978124b2cf20557",
-        "size": 39580966,
-        "version": "1.23.2",
+        "sha256": "78a3f360a181bb47496de7b26ee38e3bc962e10714b2e8eec6a319b9c21ebc5b",
+        "size": 39587249,
+        "version": "1.24.0",
         "changelog": [
+          {
+            "version": "1.24.0",
+            "date": "2026-12-16",
+            "items": [
+              "Cutscenes can now show characters with expressions (happy, angry, sad, shocked and more), with a small mark popping up over their head.",
+              "Cutscenes can add screen effects: shakes, flashes, lightning, a red hit, eyes opening, heartbeat, glitch, radio static, rain, snow, dust, embers and fog.",
+              "Conversations no longer fade between every line. The screen only fades when the picture changes or someone new appears."
+            ]
+          },
           {
             "version": "1.23.2",
             "date": "2026-12-15",
@@ -2250,9 +2268,19 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.18.3",
+      "version": "1.19.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.19.0",
+          "date": "2026-12-16",
+          "items": [
+            "New Script a scene button in Cinematics: type or paste a conversation and it becomes a whole slideshow of cards.",
+            "Cards now have expressions for each character, with optional pictures of your own for each one.",
+            "Cards now have 14 screen effects with a strength and a start delay.",
+            "Conversations stay on one screen instead of fading between every line."
+          ]
+        },
         {
           "version": "1.18.3",
           "date": "2026-12-15",
@@ -2740,8 +2768,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "cef2ca516d90e73809601a2460c5fc874cbaecd33a46eaefeab15c9eb8f2265a",
-        "size": 36089344
+        "sha256": "57c3b059a3c0692a14d5c2927b62907917629ecb9e23fcbb3ac366acf4b9afdb",
+        "size": 36130816
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -2749,10 +2777,20 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "54e6c2c101882192ab5d6feb8130995569b2e02ed718722bd0efb7923a07f551",
-        "size": 25178622,
-        "version": "1.18.3",
+        "sha256": "3566f293139d7fe64685fe4259dd6769d2b7cc15f89e92746c2a82a5db0e0385",
+        "size": 25189953,
+        "version": "1.19.0",
         "changelog": [
+          {
+            "version": "1.19.0",
+            "date": "2026-12-16",
+            "items": [
+              "New Script a scene button in Cinematics: type or paste a conversation and it becomes a whole slideshow of cards.",
+              "Cards now have expressions for each character, with optional pictures of your own for each one.",
+              "Cards now have 14 screen effects with a strength and a start delay.",
+              "Conversations stay on one screen instead of fading between every line."
+            ]
+          },
           {
             "version": "1.18.3",
             "date": "2026-12-15",

@@ -4846,7 +4846,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     '.tcn .bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:8}.tcn .bar.t{top:0}.tcn .bar.b{bottom:0}' +
     '.tcn.run .bar{animation:tcnbars 1.3s cubic-bezier(.2,.8,.2,1) forwards}@keyframes tcnbars{to{height:11%}}' +
     '@keyframes tcnblink{0%,100%{opacity:1}50%{opacity:.35}}' +
-    '.tcn.skip *:not(.bg):not(i){animation-delay:0s!important;animation-duration:.01s!important}' +
+    '.tcn.skip .fxw *:not(.bg):not(i){animation-delay:0s!important;animation-duration:.01s!important}' +
     '@keyframes tcnfin{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}@keyframes tcnop{to{opacity:1}}@keyframes tcnout{to{opacity:0}}' +
     /* cinematic */
     '.tcn.cinematic .vig{background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.72) 100%)}' +
@@ -4956,6 +4956,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var styleOf = function (k) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i].k === k) return STYLES[i]; return STYLES[0]; };
     CSS += '.tcn.hasfont,.tcn.hasfont *{font-family:var(--tf)!important}';
+    CSS += ".tcn .fxw{position:absolute;inset:0;overflow:hidden}.tcn .fxl{position:absolute;inset:0;pointer-events:none}.tcn.dialogue .ch .cx{position:relative;height:100%;transform-origin:50% 100%}.tcn.dialogue .ch .emo{position:absolute;top:3%;left:58%;font:900 5.6cqw/1 Impact,\"Arial Black\",sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 0 1.2cqw rgba(0,0,0,.85),.2cqw .2cqw 0 rgba(0,0,0,.6);opacity:0;white-space:nowrap}.tcn.dialogue .ch.r .emo{left:auto;right:58%}.tcn.dialogue .ch.c .emo{left:8%}.tcn.dialogue .ch.off .emo{display:none}.tcn.dialogue .ch.off .cx{animation:none!important}.tcn.dialogue.run .ch .emo{animation:tcnemo 2.6s 1.1s forwards}@keyframes tcnemo{0%{opacity:0;transform:scale(.3) rotate(-14deg)}14%{opacity:1;transform:scale(1.4) rotate(7deg)}26%{transform:scale(1) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translateY(-1cqw)}}.tcn.dialogue .ex-angry .emo{color:#ff5a4d}.tcn.dialogue .ex-shocked .emo{color:#ffd24a}.tcn.dialogue .ex-happy .emo{color:#7ff0c8}.tcn.dialogue .ex-confused .emo{color:#9cc9ff}.tcn.dialogue .ex-afraid .emo{color:#d9d2ff}.tcn.dialogue .ex-sad .emo{color:#aab4bd}.tcn.dialogue .ex-angry .cx{filter:saturate(1.35) sepia(.28) hue-rotate(-22deg)}.tcn.dialogue .ex-sad .cx{filter:brightness(.8) saturate(.55)}.tcn.dialogue .ex-happy .cx{filter:brightness(1.08) saturate(1.12)}.tcn.dialogue .ex-shocked .cx{filter:brightness(1.1)}.tcn.dialogue .ex-afraid .cx{filter:saturate(.55) brightness(.9)}.tcn.dialogue .ex-hurt .cx{filter:saturate(1.5) sepia(.25) hue-rotate(-35deg) brightness(.88)}.tcn.dialogue .ex-smug .cx{filter:brightness(1.05) contrast(1.06)}.tcn.dialogue .ex-whisper .cx{filter:blur(.5px) brightness(.9);opacity:.82}.tcn.dialogue.run .ex-happy .cx{animation:tcnxhap 1.3s .95s ease-in-out forwards}.tcn.dialogue.run .ex-angry .cx{animation:tcnxang 1.5s .95s ease-out forwards}.tcn.dialogue.run .ex-sad .cx{animation:tcnxsad 1.8s .95s ease-out forwards}.tcn.dialogue.run .ex-shocked .cx{animation:tcnxsho 1s .95s ease-out forwards}.tcn.dialogue.run .ex-confused .cx{animation:tcnxcon 2.8s .95s ease-in-out forwards}.tcn.dialogue.run .ex-afraid .cx{animation:tcnxafr 1.7s .95s linear forwards}.tcn.dialogue.run .ex-hurt .cx{animation:tcnxhur 1.3s .95s ease-out forwards}.tcn.dialogue.run .ex-smug .cx{animation:tcnxsmu 1.5s .95s ease-out forwards}@keyframes tcnxhap{0%,100%{transform:translateY(0)}28%{transform:translateY(-2.4cqw)}56%{transform:translateY(0)}76%{transform:translateY(-1.2cqw)}}@keyframes tcnxang{0%{transform:scale(1)}22%{transform:scale(1.06)}32%{transform:scale(1.06) translateX(-.28cqw)}42%{transform:scale(1.06) translateX(.28cqw)}52%{transform:scale(1.06) translateX(-.28cqw)}62%{transform:scale(1.06) translateX(.28cqw)}75%{transform:scale(1.05)}100%{transform:scale(1.035)}}@keyframes tcnxsad{0%{transform:translateY(0) scale(1)}100%{transform:translateY(1.9cqw) scale(.985)}}@keyframes tcnxsho{0%{transform:translateY(0) scale(1)}18%{transform:translateY(-3.4cqw) scale(1.05)}42%{transform:translateY(0) scale(1.02)}55%{transform:translateX(-.2cqw) scale(1.02)}70%{transform:translateX(.2cqw) scale(1.02)}100%{transform:scale(1.02)}}@keyframes tcnxcon{0%{transform:rotate(0)}25%{transform:rotate(-2.4deg)}55%{transform:rotate(2deg)}80%{transform:rotate(-1deg)}100%{transform:rotate(-.6deg)}}@keyframes tcnxafr{0%{transform:translateX(0)}6%{transform:translateX(-.22cqw)}12%{transform:translateX(.22cqw)}18%{transform:translateX(-.22cqw)}24%{transform:translateX(.22cqw)}30%{transform:translateX(-.22cqw)}36%{transform:translateX(.22cqw)}42%{transform:translateX(-.18cqw)}48%{transform:translateX(.18cqw)}54%{transform:translateX(-.18cqw)}60%{transform:translateX(.18cqw)}100%{transform:translateX(0) translateY(.6cqw) scale(.99)}}@keyframes tcnxhur{0%{transform:translateX(0);filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(.85)}10%{transform:translateX(-2.8cqw) rotate(-3.2deg)}35%{transform:translateX(-1.5cqw) rotate(-2deg)}100%{transform:translateX(-.6cqw) rotate(-1deg)}}@keyframes tcnxsmu{0%{transform:rotate(0) scale(1)}100%{transform:rotate(2.4deg) scale(1.02)}}.tcn.dialogue.run.upd .ch .cx{animation-delay:.05s!important}.tcn.dialogue.run.upd .ch .emo{animation-delay:.1s!important}";
     function injectCss() { if (document.getElementById('tcn-css')) return; var s = document.createElement('style'); s.id = 'tcn-css'; s.textContent = CSS; document.head.appendChild(s); }
 
     function themeAccent() { try { var v = getComputedStyle(document.documentElement).getPropertyValue('--theme-primary').trim(); if (v) return v; } catch (e) { } return '#e0a82e'; }
@@ -5001,6 +5002,118 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         var l = [c.sub, c.time].filter(Boolean); if (l.length) fitBlock(stage, stage.querySelector('.big.t2'), l);
     }
 
+    /* ---- expressions and screen effects (added) ---- */
+    var EXPR = [
+        { k: 'neutral', n: 'Neutral', e: '' }, { k: 'happy', n: 'Happy', e: '♪' }, { k: 'angry', n: 'Angry', e: '#!' }, { k: 'sad', n: 'Sad', e: '…' },
+        { k: 'shocked', n: 'Shocked', e: '!' }, { k: 'confused', n: 'Confused', e: '?' }, { k: 'afraid', n: 'Afraid', e: '!?' }, { k: 'hurt', n: 'Hurt', e: '' },
+        { k: 'smug', n: 'Smug', e: '' }, { k: 'whisper', n: 'Whisper', e: '' }
+    ];
+    var FX = [
+        { k: 'shake', n: 'Impact shake', one: 1, d: 'One hard shake that dies away. A blast nearby, a slammed door.' },
+        { k: 'rumble', n: 'Rumble', d: 'A low steady tremble until the card ends. Engines, distant shelling.' },
+        { k: 'flash', n: 'White flash', one: 1, d: 'A bright flash that fades. Flashbangs, camera, lightning strike.' },
+        { k: 'lightning', n: 'Lightning', one: 1, d: 'Two or three flickers of cold light.' },
+        { k: 'hit', n: 'Red hit', one: 1, d: 'Red edges and a small shake. Someone just got hurt.' },
+        { k: 'wake', n: 'Eyes open', one: 1, d: 'Black lids open and close while the picture comes into focus. Waking up, coming to.' },
+        { k: 'heartbeat', n: 'Heartbeat', d: 'Red edges pulse in a double beat. Low health, fear, tension.' },
+        { k: 'glitch', n: 'Glitch', one: 1, d: 'Colour splits and jitter. Jamming, tampered feeds, an EMP.' },
+        { k: 'static', n: 'Radio static', d: 'Grainy noise over everything. Jammed comms, bad signal.' },
+        { k: 'rain', n: 'Rain', d: 'Falling rain.' },
+        { k: 'snow', n: 'Snow', d: 'Drifting snow.' },
+        { k: 'dust', n: 'Dust motes', d: 'Slow floating specks in the light.' },
+        { k: 'embers', n: 'Embers', d: 'Sparks rising from a fire.' },
+        { k: 'fog', n: 'Fog', d: 'Slow drifting mist.' }
+    ];
+    var FXK = {}; FX.forEach(function (f) { FXK[f.k] = f; });
+    var EXK = {}; EXPR.forEach(function (x) { EXK[x.k] = x; });
+    function exMap(cm, os) { var m = {}, k; if (cm) for (k in cm) if (typeof cm[k] === 'string' && cm[k].indexOf('data:') === 0) m[k] = cm[k]; if (os) for (k in os) if (os[k]) m[k] = os[k]; return m; }
+
+    /* Starts the screen effects of a card on its stage. Returns { stop() } or null. */
+    function startFx(stage, card) {
+        var list = Array.isArray(card.fx) ? card.fx.filter(function (f) { return f && FXK[f.k]; }) : [];
+        if (!list.length) return null;
+        var I = Math.max(1, Math.min(3, +card.fxi || 2)), dd = (card.fxd == null || card.fxd === '') ? .5 : +card.fxd;
+        var fxw = stage.querySelector('.fxw'), T = [], stopped = false, modes = {}, parts = {}, cv = null, cx = null, sv = null, sx = null, raf = 0, t0 = 0, lastN = 0, rnd = Math.random;
+        var W = function () { return stage.clientWidth || 1; }, H = function () { return stage.clientHeight || 1; };
+        var amp = function () { return W() * [0, .004, .0075, .013][I]; };
+        var layer = function (css, life, html) {
+            var d = document.createElement('div'); d.className = 'L fxl'; d.style.cssText = 'z-index:30;' + css; if (html) d.innerHTML = html; stage.appendChild(d);
+            if (life) T.push(setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, life)); return d;
+        };
+        var anim = function (el, fr, o) { try { return el.animate(fr, o); } catch (e) { return null; } };
+        function shake(ms, k) {
+            var n = Math.max(4, Math.round(ms / 45)), fr = [], a = amp() * (k || 1), i, f;
+            for (i = 0; i <= n; i++) { f = 1 - i / n; fr.push({ transform: 'translate(' + ((rnd() * 2 - 1) * a * f).toFixed(1) + 'px,' + ((rnd() * 2 - 1) * a * f).toFixed(1) + 'px) scale(' + (1 + .05 * f).toFixed(3) + ')' }); }
+            fr[n].transform = 'translate(0,0) scale(1)'; anim(fxw, fr, { duration: ms, easing: 'linear' });
+        }
+        function spawn(k) {
+            var n, i, a = [];
+            if (k === 'rain') { n = 90 * I; for (i = 0; i < n; i++) a.push({ x: rnd() * 1.3, y: rnd(), v: 1.3 + rnd() * .9, l: .035 + rnd() * .04 }); }
+            if (k === 'snow') { n = 100 * I; for (i = 0; i < n; i++) a.push({ x: rnd(), y: rnd(), v: .06 + rnd() * .12, r: .8 + rnd() * 2.6, ph: rnd() * 6.3, f: .5 + rnd() * 1.2 }); }
+            if (k === 'dust') { n = 40 * I; for (i = 0; i < n; i++) a.push({ x: rnd(), y: rnd(), vx: .006 + rnd() * .02, vy: -.004 - rnd() * .014, r: .7 + rnd() * 2, ph: rnd() * 6.3, f: .4 + rnd() * 1.1 }); }
+            if (k === 'embers') { n = 28 * I; for (i = 0; i < n; i++) a.push({ x: rnd(), y: rnd() * 1.1, v: .08 + rnd() * .2, r: 1 + rnd() * 2.4, ph: rnd() * 6.3, f: .6 + rnd() * 1.6 }); }
+            parts[k] = a;
+        }
+        function ensureCanvas() {
+            if (cv) return; cv = document.createElement('canvas'); cv.className = 'L fxl'; cv.style.cssText = 'z-index:29;width:100%;height:100%'; cv.width = W(); cv.height = H(); stage.appendChild(cv); cx = cv.getContext('2d');
+            anim(cv, [{ opacity: 0 }, { opacity: 1 }], { duration: 1200, fill: 'forwards' });
+        }
+        function ensureLoop() { if (!raf) raf = requestAnimationFrame(tick); }
+        function drawParts(dt, ts) {
+            var w = cv.width, h = cv.height, k, i, p, t = ts / 1000;
+            cx.clearRect(0, 0, w, h);
+            if (modes.rain) { cx.fillStyle = 'rgba(8,14,24,' + (.1 * I) + ')'; cx.fillRect(0, 0, w, h); cx.strokeStyle = 'rgba(200,218,235,.38)'; cx.lineWidth = Math.max(1, w / 1100); cx.beginPath();
+                for (i = 0; i < parts.rain.length; i++) { p = parts.rain[i]; p.y += p.v * dt; p.x -= p.v * dt * .13 * h / w; if (p.y > 1.05) { p.y = -.05; p.x = rnd() * 1.3; } cx.moveTo(p.x * w, p.y * h); cx.lineTo(p.x * w + p.l * h * .13, p.y * h - p.l * h); } cx.stroke(); }
+            if (modes.snow) { cx.fillStyle = 'rgba(255,255,255,.82)'; cx.beginPath(); for (i = 0; i < parts.snow.length; i++) { p = parts.snow[i]; p.y += p.v * dt; p.x += Math.sin(t * p.f + p.ph) * .02 * dt * 6; if (p.y > 1.03) { p.y = -.03; p.x = rnd(); } if (p.x > 1.02) p.x = -.02; if (p.x < -.02) p.x = 1.02; var rr = p.r * w / 900; cx.moveTo(p.x * w + rr, p.y * h); cx.arc(p.x * w, p.y * h, rr, 0, 6.2832); } cx.fill(); }
+            if (modes.dust) { for (i = 0; i < parts.dust.length; i++) { p = parts.dust[i]; p.x += p.vx * dt; p.y += p.vy * dt + Math.sin(t * p.f + p.ph) * .002; if (p.x > 1.02) p.x = -.02; if (p.y < -.02) p.y = 1.02; cx.fillStyle = 'rgba(255,238,200,' + (.18 + .3 * (.5 + .5 * Math.sin(t * p.f * 1.7 + p.ph))).toFixed(2) + ')'; cx.beginPath(); cx.arc(p.x * w, p.y * h, p.r * w / 900, 0, 6.2832); cx.fill(); } }
+            if (modes.embers) { for (i = 0; i < parts.embers.length; i++) { p = parts.embers[i]; p.y -= p.v * dt; p.x += Math.sin(t * p.f + p.ph) * .035 * dt; if (p.y < -.05) { p.y = 1.05; p.x = rnd(); } var al = Math.max(0, Math.min(1, p.y * 1.5)); cx.fillStyle = 'rgba(255,' + (110 + Math.round(90 * p.y)) + ',40,' + (al * .9).toFixed(2) + ')'; cx.shadowColor = 'rgba(255,120,30,.9)'; cx.shadowBlur = 6; cx.beginPath(); cx.arc(p.x * w, p.y * h, p.r * w / 900 * (.5 + .5 * al), 0, 6.2832); cx.fill(); } cx.shadowBlur = 0; }
+        }
+        function drawStatic(ts) {
+            var w = sv.width, h = sv.height, im = sx.createImageData(w, h), d = im.data, i, g, a = 12 + I * 13, drop = rnd() < .06 ? 2.2 : 1, band = ((ts / 1900) % 1.5) - .25;
+            for (i = 0; i < d.length; i += 4) { g = rnd() * 255; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = a * drop; }
+            var by = Math.round(band * h), y, x; for (y = Math.max(0, by); y < Math.min(h, by + 7); y++) for (x = 0; x < w; x++) { i = (y * w + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = 40 + I * 12; }
+            sx.putImageData(im, 0, 0);
+        }
+        function tick(ts) {
+            raf = 0; if (stopped || !stage.isConnected) return;
+            var dt = Math.min(.05, (ts - (t0 || ts)) / 1000); t0 = ts;
+            if (cv) { if (cv.width !== W() || cv.height !== H()) { cv.width = W(); cv.height = H(); } drawParts(dt, ts); }
+            if (sv && ts - lastN > 66) { lastN = ts; drawStatic(ts); }
+            raf = requestAnimationFrame(tick);
+        }
+        function fire(k) {
+            if (stopped) return; var w = W(), s = [0, .6, 1, 1.5][I];
+            if (k === 'shake') shake(700 + I * 250, 1);
+            else if (k === 'rumble') { var fr = [], i; for (i = 0; i < 9; i++) fr.push({ transform: 'translate(' + ((rnd() * 2 - 1) * amp() * .3).toFixed(1) + 'px,' + ((rnd() * 2 - 1) * amp() * .3).toFixed(1) + 'px) scale(1.02)' }); fr.push(fr[0]); anim(fxw, fr, { duration: 900, iterations: Infinity, easing: 'linear' }); }
+            else if (k === 'flash') { var d = layer('background:#fff;opacity:0', 1700); anim(d, [{ opacity: 0 }, { opacity: 1, offset: .07 }, { opacity: 0 }], { duration: 600 + I * 250, easing: 'ease-out' }); }
+            else if (k === 'lightning') { var d2 = layer('background:#dfe8ff;opacity:0', 1700); anim(d2, [{ opacity: 0 }, { opacity: .9, offset: .05 }, { opacity: .1, offset: .12 }, { opacity: .7, offset: .2 }, { opacity: 0, offset: .32 }, { opacity: 1, offset: .38 }, { opacity: 0 }], { duration: 1300 }); }
+            else if (k === 'hit') { var d3 = layer('background:radial-gradient(ellipse at center,rgba(120,0,0,0) 26%,rgba(205,10,10,.85) 100%);opacity:0', 1600); anim(d3, [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: .35, offset: .5 }, { opacity: 0 }], { duration: 1100 + I * 150 }); shake(520, .8 * s); }
+            else if (k === 'wake') {
+                var d4 = layer('', 4300, '<i style="position:absolute;left:0;right:0;top:0;height:50%;background:#000;box-shadow:0 0 ' + (w * .04) + 'px ' + (w * .02) + 'px #000"></i><i style="position:absolute;left:0;right:0;bottom:0;height:50%;background:#000;box-shadow:0 0 ' + (w * .04) + 'px ' + (w * .02) + 'px #000"></i>');
+                var lid = [{ height: '50%' }, { height: '50%', offset: .12 }, { height: '26%', offset: .3 }, { height: '50%', offset: .42 }, { height: '50%', offset: .52 }, { height: '12%', offset: .72 }, { height: '32%', offset: .84 }, { height: '0%' }];
+                anim(d4.children[0], lid, { duration: 3800, fill: 'forwards', easing: 'ease-in-out' }); anim(d4.children[1], lid, { duration: 3800, fill: 'forwards', easing: 'ease-in-out' });
+                anim(fxw, [{ filter: 'blur(' + (w * .014) + 'px) brightness(.55)' }, { filter: 'blur(0px) brightness(1)' }], { duration: 3800, easing: 'ease-out' });
+            }
+            else if (k === 'heartbeat') { var d5 = layer('background:radial-gradient(ellipse at center,rgba(0,0,0,0) 38%,rgba(150,0,0,.9) 100%);opacity:0'), mx = [0, .55, .8, 1][I]; anim(d5, [{ opacity: 0 }, { opacity: mx, offset: .1 }, { opacity: mx * .25, offset: .2 }, { opacity: mx * .8, offset: .3 }, { opacity: 0, offset: .55 }, { opacity: 0 }], { duration: 1100, iterations: Infinity }); }
+            else if (k === 'glitch') {
+                var fr2 = [], j; for (j = 0; j < 14; j++) fr2.push({ transform: 'translateX(' + ((rnd() * 2 - 1) * amp() * 1.4).toFixed(1) + 'px)', filter: rnd() < .4 ? 'hue-rotate(' + Math.round(60 + rnd() * 200) + 'deg) saturate(2.4)' : 'none' }); fr2.push({ transform: 'none', filter: 'none' });
+                anim(fxw, fr2, { duration: 1000, iterations: 2, easing: 'steps(1)' });
+                var d6 = layer('', 2300), q; for (j = 0; j < 6; j++) { q = document.createElement('i'); q.style.cssText = 'position:absolute;left:0;right:0;top:' + (rnd() * 92).toFixed(1) + '%;height:' + (1.2 + rnd() * 6).toFixed(1) + '%;background:' + (j % 2 ? 'rgba(0,255,255,.28)' : 'rgba(255,0,90,.28)') + ';mix-blend-mode:screen;opacity:0'; d6.appendChild(q); anim(q, [{ opacity: 0, transform: 'translateX(-4%)' }, { opacity: 1, transform: 'translateX(5%)' }, { opacity: 0 }], { duration: 180 + j * 80, iterations: 7, delay: j * 70 }); }
+            }
+            else if (k === 'static') { if (!sv) { sv = document.createElement('canvas'); sv.width = 192; sv.height = 108; sv.className = 'L fxl'; sv.style.cssText = 'z-index:31;width:100%;height:100%;image-rendering:pixelated'; stage.appendChild(sv); sx = sv.getContext('2d'); anim(sv, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, fill: 'forwards' }); ensureLoop(); } }
+            else if (k === 'fog') { var d7 = layer('opacity:0', 0, '<i></i><i></i><i></i>'), q2, n; anim(d7, [{ opacity: 0 }, { opacity: 1 }], { duration: 1800, fill: 'forwards' }); for (n = 0; n < 3; n++) { q2 = d7.children[n]; q2.style.cssText = 'position:absolute;left:-25%;width:150%;top:' + (n * 28 - 6) + '%;height:55%;background:radial-gradient(ellipse at center,rgba(215,226,232,' + (.1 + .06 * I).toFixed(2) + ') 0%,rgba(215,226,232,0) 68%);filter:blur(' + (w * .012) + 'px)'; anim(q2, [{ transform: 'translateX(-9%)' }, { transform: 'translateX(9%)' }], { duration: 15000 + n * 5000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }); } }
+            else if (k === 'rain' || k === 'snow' || k === 'dust' || k === 'embers') { ensureCanvas(); modes[k] = 1; spawn(k); ensureLoop(); }
+        }
+        list.forEach(function (f) { var at = f.at != null && f.at !== '' ? +f.at : dd; T.push(setTimeout(function () { fire(f.k); }, Math.max(0, at) * 1000)); });
+        return { stop: function () { stopped = true; if (raf) cancelAnimationFrame(raf); T.forEach(function (t) { clearTimeout(t); }); } };
+    }
+
+    function ident(h) { return !h ? '' : h.k + ':' + (h.id || '') + ':' + (h.data ? h.data.length : 0); }
+    function sameLook(a, b) {
+        return a.style === 'dialogue' && b.style === 'dialogue' && ident(a.ch) === ident(b.ch) && ident(a.ch2) === ident(b.ch2) && ident(a.bg) === ident(b.bg) &&
+            (a.side || 'left') === (b.side || 'left') && !!a.flip === !!b.flip && !!a.flip2 === !!b.flip2 && (a.font || 'auto') === (b.font || 'auto') &&
+            a.dim == b.dim && (a.zoom || 'slow') === (b.zoom || 'slow') && (a.bars || 'auto') === (b.bars || 'auto');
+    }
     /* Draws one card into a container. Returns { stop(), refit() }. */
     function render(container, card, o) {
         injectCss(); o = o || {};
@@ -5026,8 +5139,9 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
                 var spk = two && card.spk === 2 ? 2 : 1, bx, nmSide;
                 if (two) { sd = sd === 'r' ? 'r' : 'l'; bx = 'left:9%;right:9%'; nmSide = spk === 2 ? 'right:1.6cqw' : 'left:1.6cqw'; }
                 else { bx = sd === 'l' ? 'left:31%;right:6%' : sd === 'r' ? 'left:6%;right:31%' : 'left:9%;right:9%'; nmSide = 'left:1.6cqw'; }
-                var one = function (src, side, fl, on) { return src ? '<div class="ch ' + side + (fl ? ' fl' : '') + (two && !on ? ' off' : '') + '"><img src="' + src.replace(/"/g, '%22') + '" alt=""></div>' : ''; };
-                h += '<div class="L vig"></div>' + one(chs, sd, card.flip, spk === 1) + (two ? one(chs2, sd === 'l' ? 'r' : 'l', card.flip2, spk === 2) : '') + '<div class="dbox" style="' + bx + '">' + (c.title ? '<div class="dnm" style="' + nmSide + '">' + esc(c.title) + '</div>' : '') + (c.sub ? '<div class="drl" style="' + (nmSide.indexOf('right') === 0 ? 'left:1.6cqw' : 'right:1.6cqw') + '">' + esc(c.sub) + '</div>' : '') + '<div class="dtx"></div></div>';
+                var xm1 = exMap(card.chx, o.chxSrc), xm2 = exMap(card.ch2x, o.ch2xSrc);
+                var one = function (src, side, fl, on, ex, xm) { ex = EXK[ex] ? ex : 'neutral'; var pic = xm[ex] || src; return pic ? '<div class="ch ' + side + (fl ? ' fl' : '') + (two && !on ? ' off' : '') + ' ex-' + ex + '"><div class="cx"><img src="' + pic.replace(/"/g, '%22') + '" alt=""></div>' + (EXK[ex].e ? '<div class="emo">' + esc(EXK[ex].e) + '</div>' : '') + '</div>' : ''; };
+                h += '<div class="L vig"></div>' + one(chs, sd, card.flip, spk === 1, card.ex, xm1) + (two ? one(chs2, sd === 'l' ? 'r' : 'l', card.flip2, spk === 2, card.ex2, xm2) : '') + '<div class="dbox" style="' + bx + '">' + (c.title ? '<div class="dnm" style="' + nmSide + '">' + esc(c.title) + '</div>' : '') + (c.sub ? '<div class="drl" style="' + (nmSide.indexOf('right') === 0 ? 'left:1.6cqw' : 'right:1.6cqw') + '">' + esc(c.sub) + '</div>' : '') + '<div class="dtx"></div></div>';
                 after = function () { typeInto(timers, stage.querySelector('.dtx'), c.text, 30, 1000); }; break;
             case 'narration':
                 h += '<div class="L vig"></div><div class="wrap"><div class="tag">' + esc([c.sub, c.time].filter(Boolean).join('  ·  ')) + '</div><div class="nar"></div></div>';
@@ -5052,20 +5166,47 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         }
         if (bars) h += '<div class="bar t"></div><div class="bar b"></div>';
         h += '<div class="L fadeout"></div>';
-        stage.innerHTML = h; container.appendChild(stage);
+        stage.innerHTML = '<div class="fxw">' + h + '</div>'; container.appendChild(stage);
         var fits = function () { var e = stage.querySelectorAll('[data-fit]'); for (var i = 0; i < e.length; i++) fitOne(stage, e[i], parseFloat(e[i].getAttribute('data-fit'))); if (st.k === 'titledrop') tdFit(stage, c); };
         var typers = [], settled = false;
         var settle = function () { if (settled) return; settled = true; if (o.onSettled) o.onSettled(); };
         var checkTyped = function () { for (var q = 0; q < typers.length; q++) if (!typers[q].done) return; timers.push(setTimeout(settle, 450)); };
-        fits(); void stage.offsetWidth; stage.classList.add('run');
+        fits(); void stage.offsetWidth; stage.classList.add('run'); var fxh = startFx(stage, card), extraFx = [], cur = { card: card, src: bgSrc };
         TY = typers; if (after) after(); TY = null;
         if (typers.length) typers.forEach(function (r) { r.cb = checkTyped; }); else timers.push(setTimeout(settle, st.k === 'titledrop' && (c.sub || c.time) ? 4300 : st.k === 'objective' ? 3200 : 2200));
         return {
             el: stage, refit: fits,
             isSettled: function () { return settled; },
+            canUpdate: function (nc, nsrc) { return st.k === 'dialogue' && !!stage.parentNode && cur.src === nsrc && sameLook(cur.card, nc); },
+            update: function (nc, cb) {
+                var prev = cur.card; cur.card = nc; if (cb) o.onSettled = cb; settled = false;
+                timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers.length = 0;
+                stage.classList.remove('skip'); stage.classList.add('upd');
+                var spk2 = two && nc.spk === 2 ? 2 : 1, ex1 = EXK[nc.ex] ? nc.ex : 'neutral', ex2 = EXK[nc.ex2] ? nc.ex2 : 'neutral', els = stage.querySelectorAll('.ch'), k = 0;
+                [[chs, spk2 === 1, ex1, exMap(nc.chx, null)], [chs2, spk2 === 2, ex2, exMap(nc.ch2x, null)]].forEach(function (sp) {
+                    if (!sp[0]) return; var el = els[k++]; if (!el) return;
+                    el.className = el.className.replace(/\s*\bex-\w+/, '') + ' ex-' + sp[2]; el.classList.toggle('off', two && !sp[1]);
+                    var im = el.querySelector('img'), pic = sp[3][sp[2]] || sp[0]; if (im && im.getAttribute('src') !== pic) im.setAttribute('src', pic);
+                    var eo = el.querySelector('.emo'); if (eo) el.removeChild(eo);
+                    if (EXK[sp[2]].e) { var em = document.createElement('div'); em.className = 'emo'; em.textContent = EXK[sp[2]].e; el.appendChild(em); }
+                });
+                var nm = two ? (spk2 === 2 ? 'right:1.6cqw' : 'left:1.6cqw') : 'left:1.6cqw', db = stage.querySelector('.dbox');
+                db.innerHTML = (nc.title ? '<div class="dnm" style="' + nm + '">' + esc(nc.title) + '</div>' : '') + (nc.sub ? '<div class="drl" style="' + (nm.indexOf('right') === 0 ? 'left:1.6cqw' : 'right:1.6cqw') + '">' + esc(nc.sub) + '</div>' : '') + '<div class="dtx"></div>';
+                typers = []; TY = typers; typeInto(timers, stage.querySelector('.dtx'), nc.text || '', 30, 250); TY = null; typers.forEach(function (r) { r.cb = checkTyped; });
+                var amb = function (cd) { return (cd.fx || []).filter(function (f) { return FXK[f.k] && !FXK[f.k].one; }).map(function (f) { return f.k; }).sort().join(','); };
+                if (amb(prev) === amb(nc) && (+prev.fxi || 2) === (+nc.fxi || 2)) {
+                    var ones = (nc.fx || []).filter(function (f) { return FXK[f.k] && FXK[f.k].one; });
+                    if (ones.length) { var hh = startFx(stage, { fx: ones, fxi: nc.fxi, fxd: nc.fxd }); if (hh) extraFx.push(hh); }
+                } else {
+                    if (fxh) fxh.stop(); extraFx.forEach(function (e) { e.stop(); }); extraFx = [];
+                    Array.prototype.slice.call(stage.children).forEach(function (x) { if (x.classList.contains('fxl')) stage.removeChild(x); });
+                    var fw = stage.querySelector('.fxw'); if (fw && fw.getAnimations) fw.getAnimations().forEach(function (a) { a.cancel(); });
+                    fxh = startFx(stage, nc);
+                }
+            },
             finish: function () { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers.length = 0; typers.forEach(function (r) { r.el.textContent = r.txt; r.done = true; }); stage.classList.add('skip'); timers.push(setTimeout(settle, 120)); },
             fadeOut: function (ms) { var f = stage.querySelector('.fadeout'); if (f) { f.style.transition = 'opacity ' + (ms || 600) + 'ms'; f.style.opacity = 1; } },
-            stop: function () { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); if (stage.parentNode) stage.parentNode.removeChild(stage); }
+            stop: function () { if (fxh) fxh.stop(); extraFx.forEach(function (e) { e.stop(); }); timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); if (stage.parentNode) stage.parentNode.removeChild(stage); }
         };
     }
 
@@ -5092,6 +5233,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (!quiet && card && card.dt && G.TiriumCine && G.TiriumCine.onDate) { try { G.TiriumCine.onDate(card.dt, card); } catch (e) { } }
         if (!keepDeck) { scr.deck = null; hideHint(); }
         var r = ensureRoot(), old = scr.cur;
+        if (old && old.canUpdate && old.canUpdate(card, bgSrc)) { scr.ready = false; old.update(card, function () { if (scr.cur === old) { scr.ready = true; hint(); } }); return; }
         scr.ready = false; var mine = null; var next = render(r, card, { bgSrc: bgSrc, onSettled: function () { if (scr.cur === mine) { scr.ready = true; hint(); } } }); mine = next;
         next.el.style.opacity = 0; next.el.style.transition = 'opacity .8s ease'; void next.el.offsetWidth; next.el.style.opacity = 1;
         r.style.pointerEvents = 'auto'; r.style.opacity = 1;
@@ -5127,7 +5269,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (!items || !items.length) return; scr.deck = { items: items, i: Math.max(0, Math.min(items.length - 1, start || 0)) };
         show(items[scr.deck.i].card, items[scr.deck.i].src, true); hint();
     }
-    G.TiriumCine = { showDeck: showDeck, STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES, FONTS: FONTS };
+    G.TiriumCine = { showDeck: showDeck, STYLES: STYLES, styleOf: styleOf, render: render, show: show, hide: hide, isShowing: function () { return !!scr.cur; }, ZOOM: ZOOM, THEMES: THEMES, FONTS: FONTS, EXPR: EXPR, FX: FX };
 })(window);
 
 </script>
@@ -5168,6 +5310,11 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (c.style === 'comms') { o.theme = c.theme && c.theme !== 'auto' ? c.theme : 'auto'; if (c.av && c.av.id) o.av = { data: await avOf(c) }; }
         if (c.bg && c.bg.k === 'lib') o.bg = { k: 'lib', id: c.bg.id };
         else if (c.bg && c.bg.k === 'up') o.bg = { k: 'up', data: await bgOf(c) };
+        if (c.fx && c.fx.length) { o.fx = c.fx.map(f => f.at != null ? { k: f.k, at: f.at } : { k: f.k }); o.fxi = Number(c.fxi) || 2; o.fxd = c.fxd == null ? 0.5 : Number(c.fxd); }
+        if (c.style === 'dialogue') {
+            if (c.ex && c.ex !== 'neutral') o.ex = c.ex; if (c.ex2 && c.ex2 !== 'neutral') o.ex2 = c.ex2;
+            const m1 = await chxMap(c, 'chx'), m2 = await chxMap(c, 'ch2x'); if (o.ex && m1[o.ex]) o.chx = { [o.ex]: m1[o.ex] }; if (o.ex2 && m2[o.ex2]) o.ch2x = { [o.ex2]: m2[o.ex2] };
+        }
         return o;
     }
     const online = () => (MG.peers || []).filter(p => mgOnline(p)).map(p => p.cid);
@@ -5198,7 +5345,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const d = deck(), c = cs();
         return '<div class="row" style="margin-bottom:10px;gap:8px"><h2 style="margin:0">Cinematics</h2><span class="muted small">Cards and slideshows that fill your players\' screens.</span><span class="grow"></span>' +
             '<select id="cn-deck" data-cn="deck">' + c.decks.map(x => '<option value="' + x.id + '"' + (x.id === d.id ? ' selected' : '') + '>' + esc(x.name) + ' (' + x.cards.length + ')</option>').join('') + '</select>' +
-            '<button class="btn" data-cnb="newdeck">+ New slideshow</button><button class="btn" data-cnb="rendeck">Rename</button><button class="btn danger" data-cnb="deldeck">Delete</button><span style="width:10px"></span><button class="btn" data-cnb="expdeck" title="Save this slideshow, pictures included, to a file">Export</button><button class="btn" data-cnb="expall" title="Save every slideshow to one file">Export all</button><button class="btn" data-cnb="impdeck" title="Load slideshows from a file made by Export">Import</button><input type="file" id="cn-impfile" accept=".json,application/json" style="display:none"></div>' +
+            '<button class="btn" data-cnb="newdeck">+ New slideshow</button><button class="btn pri" data-cnb="scrOpen" title="Type a conversation and turn it into a whole slideshow">+ Script a scene</button><button class="btn" data-cnb="rendeck">Rename</button><button class="btn danger" data-cnb="deldeck">Delete</button><span style="width:10px"></span><button class="btn" data-cnb="expdeck" title="Save this slideshow, pictures included, to a file">Export</button><button class="btn" data-cnb="expall" title="Save every slideshow to one file">Export all</button><button class="btn" data-cnb="impdeck" title="Load slideshows from a file made by Export">Import</button><input type="file" id="cn-impfile" accept=".json,application/json" style="display:none"></div>' +
             '<div id="cn-grid" style="display:grid;grid-template-columns:230px minmax(0,1fr) 270px;gap:14px;align-items:start">' +
             '<div class="panel"><h4>Cards</h4><div class="pb"><div id="cn-list"></div><div class="row" style="margin-top:8px"><select id="cn-addst">' + ST().map(s => '<option value="' + s.k + '">' + s.n + '</option>').join('') + '</select><button class="btn pri" data-cnb="add">+ Add</button></div></div></div>' +
             '<div class="panel"><h4>Card</h4><div class="pb" id="cn-edit"></div></div>' +
@@ -5223,6 +5370,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             Object.keys(f).map(k => inp(k, f[k], k === 'text' ? 3 : 0)).join('') +
             (c.style === 'dialogue' ? '<div class="muted small" style="margin-bottom:4px">Character</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div id="cn-chthumb" style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch && c.ch.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib">Operator library</button><button class="btn" data-cnb="upch">Upload cutout (PNG)</button>' + (c.ch ? '<button class="btn" data-cnb="noch">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].map(z => '<button class="btn sm' + ((c.side || 'left') === z[0] ? ' pri' : '') + '" data-cnb="side" data-k="' + z[0] + '">' + z[1] + '</button>').join('') + '<label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip" ' + (c.flip ? 'checked' : '') + ' style="width:auto">Mirror</label></div></div><input type="file" id="cn-chfile" accept="image/png,image/webp,image/*" style="display:none"></div>' + '<div class="muted small" style="margin-bottom:4px">Second character (optional, shown on the opposite side)</div><div class="row" style="margin-bottom:10px;gap:10px;align-items:flex-start"><div style="width:63px;height:84px;background:#000 center bottom/contain no-repeat;border:1px solid var(--border-color)' + (c.ch2 && c.ch2.k === 'lib' ? ';background-image:url(' + chLibSrc(c.ch2.id) + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="chlib2">Operator library</button><button class="btn" data-cnb="upch2">Upload cutout (PNG)</button>' + (c.ch2 ? '<button class="btn" data-cnb="noch2">Remove</button>' : '') + '</div>' + (c.ch2 ? '<div class="row" style="gap:6px"><span class="muted small">Who is speaking:</span><button class="btn sm' + (c.spk !== 2 ? ' pri' : '') + '" data-cnb="spk" data-k="1">First</button><button class="btn sm' + (c.spk === 2 ? ' pri' : '') + '" data-cnb="spk" data-k="2">Second</button><label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-cnf="flip2" ' + (c.flip2 ? 'checked' : '') + ' style="width:auto">Mirror second</label></div>' : '') + '</div><input type="file" id="cn-chfile2" accept="image/png,image/webp,image/*" style="display:none"></div>' : '') +
             (c.style === 'comms' ? '<div class="muted small" style="margin-bottom:4px">Speaker portrait and colour</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-avthumb" style="width:63px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)"></div><div style="display:flex;flex-direction:column;gap:6px"><div class="row" style="gap:6px"><button class="btn pri" data-cnb="avlib">Operator library</button><button class="btn" data-cnb="upav">Upload your own</button>' + (c.av && c.av.id ? '<button class="btn" data-cnb="noav">Remove</button>' : '') + '</div><div class="row" style="gap:6px">' + Object.keys(T().THEMES).map(k => '<button class="btn sm" data-cnb="theme" data-k="' + k + '" title="' + k + '" style="width:26px;height:26px;padding:0;background:' + T().THEMES[k] + ';outline:' + (c.theme === k ? '2px solid #fff' : 'none') + '"></button>').join('') + '</div></div><input type="file" id="cn-avfile" accept="image/*" style="display:none"></div>' : '') +
+            exprHtml(c) + fxHtml(c) +
             '<div class="muted small" style="margin-bottom:4px">Move players when this card shows (optional)</div><label style="display:block;margin-bottom:10px"><input data-cnf="tpn" value="' + esc(c.tpn || '') + '" placeholder="Anywhere: Germany, Berlin, Berlin, Germany, a landmark, a saved place, or 52.52, 13.40" style="width:100%"><div class="muted small" style="margin-top:3px">Saved places from their Locations tab come first. Anything else is looked up on the map by their sheet, so it needs their internet.</div></label>' +
             '<div class="muted small" style="margin-bottom:4px">Change the date on every sheet when this card shows (optional)</div><label style="display:block;margin-bottom:10px"><input data-cnf="dt" value="' + esc(c.dt || '') + '" placeholder="A year like 2031 (month and day stay), or a full date like 2031-06-14" style="width:100%"><div class="muted small" style="margin-top:3px">Characters age with the date, because their sheets track birthdays. Going back in time makes them younger.</div></label>' +
             '<div class="muted small" style="margin-bottom:4px">Picture</div><div class="row" style="margin-bottom:10px;gap:10px"><div id="cn-bgthumb" style="width:112px;height:63px;background:#000 center/cover no-repeat;border:1px solid var(--border-color)' + (lib ? ';background-image:url(' + lib.t + ')' : '') + '"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="muted small">' + (bg.k === 'lib' ? esc(lib ? lib.n : 'Picture') : bg.k === 'up' ? 'Your own picture' : 'No picture (black)') + '</span><div class="row" style="gap:6px"><button class="btn pri" data-cnb="pickbg">Choose picture</button><button class="btn" data-cnb="upbg">Upload your own</button>' + (bg.k && bg.k !== 'none' ? '<button class="btn" data-cnb="nobg">None</button>' : '') + '</div></div><input type="file" id="cn-file" accept="image/*" style="display:none"></div>' +
@@ -5237,7 +5385,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     let prevH = null;
     async function replay() {
         const w = document.getElementById('cn-prev'); if (!w) return; if (prevH) { prevH.stop(); prevH = null; } w.innerHTML = '';
-        const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c), avSrc: await avOf(c), chSrc: c.style === 'dialogue' ? await chUp(c) : '', ch2Src: c.style === 'dialogue' ? await chUp(c, 'ch2') : '' });
+        const c = card(); prevH = T().render(w, c, { bgSrc: await bgOf(c), avSrc: await avOf(c), chSrc: c.style === 'dialogue' ? await chUp(c) : '', ch2Src: c.style === 'dialogue' ? await chUp(c, 'ch2') : '', chxSrc: c.style === 'dialogue' ? await chxMap(c, 'chx') : null, ch2xSrc: c.style === 'dialogue' ? await chxMap(c, 'ch2x') : null });
     }
 
     function empPanel() {
@@ -5341,7 +5489,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
     }
 
     /* ---- export / import (move slideshows between computers) ---- */
-    const upIds = c => [c.bg, c.av, c.ch, c.ch2].filter(x => x && x.k === 'up' && x.id).map(x => x.id);
+    const upIds = c => [c.bg, c.av, c.ch, c.ch2].filter(x => x && x.k === 'up' && x.id).map(x => x.id).concat(Object.values(c.chx || {}), Object.values(c.ch2x || {}));
     async function exportDecks(decks, fname) {
         const images = {}; for (const dk of decks) for (const c of dk.cards) for (const id of upIds(c)) if (!images[id]) { const u = CN.up[id] || await idbGet('up_' + id); if (u) { CN.up[id] = u; images[id] = u; } }
         const out = { tirium: 'cinematic-slideshows', v: 1, decks: JSON.parse(JSON.stringify(decks)), images };
@@ -5355,7 +5503,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         const map = {}, cx = cs(); let n = 0;
         for (const id of Object.keys(j.images || {})) { const nid = uid(); map[id] = nid; await idbPut('up_' + nid, j.images[id]); CN.up[nid] = j.images[id]; }
         for (const dk of j.decks) {
-            const nd = { id: uid(), name: String(dk.name || 'Imported').slice(0, 40), self: !!dk.self, cards: (dk.cards || []).map(c => { const k = JSON.parse(JSON.stringify(c)); k.id = uid(); ['bg', 'av', 'ch', 'ch2'].forEach(f => { if (k[f] && k[f].k === 'up') k[f].id = map[k[f].id] || ''; }); return k; }) };
+            const nd = { id: uid(), name: String(dk.name || 'Imported').slice(0, 40), self: !!dk.self, cards: (dk.cards || []).map(c => { const k = JSON.parse(JSON.stringify(c)); k.id = uid(); ['bg', 'av', 'ch', 'ch2'].forEach(f => { if (k[f] && k[f].k === 'up') k[f].id = map[k[f].id] || ''; }); ['chx', 'ch2x'].forEach(f => { if (k[f]) Object.keys(k[f]).forEach(e => { k[f][e] = map[k[f][e]] || ''; if (!k[f][e]) delete k[f][e]; }); }); return k; }) };
             if (!nd.cards.length) continue; if (cx.decks.some(x => x.name === nd.name)) nd.name += ' (imported)'; cx.decks.push(nd); cx.deck = nd.id; cx.idx = 0; n++;
         }
         save(); render(); setTimeout(() => say('Imported ' + n + ' slideshow' + (n === 1 ? '' : 's') + '.'), 50);
@@ -5396,6 +5544,168 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
             fr.readAsDataURL(file);
         });
     }
+    /* ---- expressions, screen effects and scene scripts ---- */
+    const SCR = { txt: '', ov: {}, name: 'Scripted scene', append: false, flip: false, ready: false };
+    const SAMPLE = [
+        '[bg: Interrogation Corridor]',
+        '[cast: Hawk = Falco]',
+        '[cast: Dunn = Magallan]',
+        '[dust]',
+        '> The corridor smells of old metal and colder air. Somewhere below, a generator keeps stuttering.',
+        'Hawk: You were told to wait outside.',
+        'Dunn (confused): Outside? Did you see the door?',
+        'Hawk (angry): Get down!',
+        '[shake, flash]',
+        'Dunn (shocked): That was inside the building.',
+        '[skip: Ten minutes later | Lower level]',
+        '[static]',
+        'Hawk (radio, afraid): Anyone on this channel, say again. We are cut off.',
+        '[clear]',
+        '[wake]',
+        'Dunn (hurt): Easy. I am still here.',
+        'Hawk (smug): Told you it would hold.'
+    ].join('\n');
+    const exName = k => (T().EXPR.find(x => x.k === k) || {}).n || k;
+    async function chxMap(c, key) { const out = {}, m = c[key] || {}; for (const k of Object.keys(m)) { const id = m[k]; if (!CN.up[id]) CN.up[id] = await idbGet('up_' + id); if (CN.up[id]) out[k] = CN.up[id]; } return out; }
+    function exprHtml(c) {
+        if (c.style !== 'dialogue') return '';
+        const block = (slot, lab) => {
+            const key = slot === 2 ? 'ex2' : 'ex', mk = slot === 2 ? 'ch2x' : 'chx', cur = c[key] || 'neutral', own = (c[mk] || {})[cur];
+            return '<div class="muted small" style="margin-bottom:4px">' + lab + '</div><div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px">' +
+                T().EXPR.map(x => '<button class="btn sm' + (x.k === cur ? ' pri' : '') + '" data-cnb="ex" data-s="' + slot + '" data-k="' + x.k + '">' + x.n + ((c[mk] || {})[x.k] ? ' &#9679;' : '') + '</button>').join('') +
+                '</div><div class="row" style="gap:6px;margin-bottom:10px;flex-wrap:wrap"><span class="muted small">Own picture for ' + exName(cur) + ':</span><button class="btn sm" data-cnb="exup" data-s="' + slot + '">Upload</button>' + (own ? '<button class="btn sm" data-cnb="exclr" data-s="' + slot + '">Remove</button>' : '') + '<span class="muted small">Without one, the cutout is tinted and animated for you.</span></div>';
+        };
+        return block(1, 'Expression: first character') + (c.ch2 ? block(2, 'Expression: second character') : '') + '<input type="file" id="cn-exfile" accept="image/png,image/webp,image/*" style="display:none">';
+    }
+    function fxHtml(c) {
+        const on = k => (c.fx || []).some(f => f.k === k);
+        return '<div class="muted small" style="margin:4px 0">Screen effects on this card</div><div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px">' +
+            T().FX.map(f => '<button class="btn sm' + (on(f.k) ? ' pri' : '') + '" data-cnb="fxtog" data-k="' + f.k + '" title="' + esc(f.d) + '">' + f.n + '</button>').join('') + '</div>' +
+            '<div class="row" style="gap:12px;align-items:end;margin-bottom:10px"><label><div class="muted small">Strength</div><select data-cnf="fxi">' + [[1, 'Light'], [2, 'Medium'], [3, 'Heavy']].map(z => '<option value="' + z[0] + '"' + (Number(c.fxi || 2) === z[0] ? ' selected' : '') + '>' + z[1] + '</option>').join('') + '</select></label>' +
+            '<label><div class="muted small">Start after (seconds)</div><input type="number" min="0" max="60" step="0.1" data-cnf="fxd" value="' + (c.fxd == null ? 0.5 : c.fxd) + '" style="width:80px"></label><span class="muted small" style="flex:1">Hover a button to see what it does. Replay preview shows it.</span></div>';
+    }
+    /* parser shared with the preview page */
+    /* ---- scene scripts: paste a conversation, get a deck of cards ---- */
+function tiriumScriptParser(env) {
+    var T = env.T, EX = T.EXPR, FXL = T.FX;
+    var exKeys = EX.map(function (e) { return e.k; }), fxKeys = FXL.map(function (f) { return f.k; });
+    var ONE = {}; FXL.forEach(function (f) { ONE[f.k] = !!f.one; });
+    function cuts() { return env.portraits().filter(function (i) { return i.cut; }); }
+    function byName(L, n) { n = n.toLowerCase(); return L.filter(function (i) { return i.name.toLowerCase() === n; })[0] || L.filter(function (i) { return i.name.toLowerCase().indexOf(n) === 0; })[0] || null; }
+    function castFor(name, ov) {
+        if (ov && ov[name]) return ov[name];
+        var L = cuts(); if (!L.length) return ''; var m = byName(L, name); if (m) return m.id;
+        var h = 0, i; for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return L[h % L.length].id;
+    }
+    function bgByName(n) { var L = env.backgrounds(); n = n.toLowerCase(); return L.filter(function (b) { return b.n.toLowerCase() === n; })[0] || L.filter(function (b) { return b.n.toLowerCase().indexOf(n) >= 0; })[0] || null; }
+    function chunks(t, max) {
+        if (t.length <= max) return [t]; var parts = t.split(/(?<=[.!?…])\s+/), out = [], cur = '';
+        parts.forEach(function (p) { if (cur && (cur + ' ' + p).length > max) { out.push(cur); cur = p; } else cur = cur ? cur + ' ' + p : p; }); if (cur) out.push(cur); return out;
+    }
+    function parseTok(t, warn) {
+        var m = t.trim().toLowerCase().match(/^([a-z]+)(?:@([\d.]+))?$/); if (!m) { warn.push('Did not understand "' + t + '"'); return null; }
+        return { k: m[1], at: m[2] != null ? +m[2] : null };
+    }
+    return function parse(text, opt) {
+        opt = opt || {}; var ov = opt.cast || {}, cards = [], warn = [], castNames = [], slots = { left: null, right: null }, ex = {}, bg = opt.bg || null, ambient = [], pend = [], prevSlot = null, ids = {};
+        var base = function (style) { var c = env.newCard(style); if (bg) c.bg = { k: 'lib', id: bg }; var fx = ambient.map(function (k) { return { k: k }; }).concat(pend); pend = []; if (fx.length) c.fx = fx; return c; };
+        var libRef = function (name) { var id = castFor(name, ov); ids[name] = id; return id ? { k: 'lib', id: id } : null; };
+        text.split(/\r?\n/).forEach(function (raw, ln) {
+            var line = raw.trim(); if (!line || line.indexOf('//') === 0) return; var m, c, i;
+            if (line[0] === '[' && line[line.length - 1] === ']') {
+                var inner = line.slice(1, -1).trim(), mm = inner.match(/^([a-z]+)\s*:\s*(.*)$/i);
+                if (mm) {
+                    var key = mm[1].toLowerCase(), val = mm[2].trim(), pr = val.split('|').map(function (s) { return s.trim(); });
+                    if (key === 'bg') { var b = bgByName(val); if (b) bg = b.id; else warn.push('Line ' + (ln + 1) + ': no picture called "' + val + '"'); }
+                    else if (key === 'cast') { var cm = val.split('='); if (cm.length === 2) { var pl = byName(cuts(), cm[1].trim()); if (pl) ov[cm[0].trim()] = pl.id; else warn.push('Line ' + (ln + 1) + ': no library character called "' + cm[1].trim() + '"'); } }
+                    else if (key === 'skip') { c = base('timeskip'); c.title = pr[0] || ''; c.sub = pr[1] || ''; cards.push(c); }
+                    else if (key === 'title') { c = base('cinematic'); c.title = pr[0] || ''; c.sub = pr[1] || ''; c.time = pr[2] || ''; cards.push(c); }
+                    else if (key === 'chapter') { c = base('chapter'); c.sub = pr[0] || ''; c.title = pr[1] || ''; c.tag = pr[2] || ''; cards.push(c); }
+                    else if (key === 'alert') { c = base('alert'); c.tag = pr[0] || ''; c.title = pr[1] || ''; c.sub = pr[2] || ''; cards.push(c); }
+                    else warn.push('Line ' + (ln + 1) + ': unknown tag "' + key + '"');
+                    return;
+                }
+                inner.split(',').forEach(function (tk) {
+                    tk = tk.trim(); if (!tk) return; var low = tk.toLowerCase();
+                    if (low === 'clear') { ambient = []; return; }
+                    var off = low.match(/^([a-z]+)\s+off$/); if (off) { ambient = ambient.filter(function (k) { return k !== off[1]; }); return; }
+                    var t = parseTok(tk, warn); if (!t) return;
+                    if (fxKeys.indexOf(t.k) < 0) { warn.push('Line ' + (ln + 1) + ': unknown effect "' + t.k + '"'); return; }
+                    if (ONE[t.k]) pend.push(t.at != null ? { k: t.k, at: t.at } : { k: t.k }); else if (ambient.indexOf(t.k) < 0) ambient.push(t.k);
+                });
+                return;
+            }
+            if ((m = line.match(/^>\s*(.+)$/)) || (m = line.match(/^\*(.+)\*$/))) {
+                chunks(m[1].trim(), 230).forEach(function (t) { c = base('narration'); c.text = t; cards.push(c); }); return;
+            }
+            if ((m = line.match(/^([^:()\[\]>*]{1,40}?)\s*(?:\(([^)]*)\))?\s*:\s*(.+)$/))) {
+                var name = m[1].trim(), toks = (m[2] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean), e = null, side = null, radio = false, flip = null, fxs = [];
+                toks.forEach(function (tk) {
+                    var low = tk.toLowerCase(); if (low === 'radio') { radio = true; return; } if (low === 'left' || low === 'right') { side = low; return; } if (low === 'flip') { flip = true; return; }
+                    var t = parseTok(tk, warn); if (!t) return;
+                    if (exKeys.indexOf(t.k) >= 0) e = t.k; else if (fxKeys.indexOf(t.k) >= 0) fxs.push(t.at != null ? { k: t.k, at: t.at } : { k: t.k }); else warn.push('Line ' + (ln + 1) + ': unknown tag "' + tk + '"');
+                });
+                var parts = chunks(m[3].trim(), 190);
+                if (radio) { parts.forEach(function (t, pi) { c = base('comms'); c.title = name; c.sub = 'RADIO'; c.text = t; if (pi === 0 && fxs.length) c.fx = (c.fx || []).concat(fxs); cards.push(c); }); return; }
+                var slot = slots.left === name ? 'left' : slots.right === name ? 'right' : null;
+                if (!slot) { if (side === 'right' && !slots.right) slot = 'right'; else if (!slots.left) slot = 'left'; else if (!slots.right) slot = 'right'; else slot = prevSlot === 'left' ? 'right' : 'left'; slots[slot] = name; }
+                prevSlot = slot; if (e) ex[name] = e; else if (!ex[name]) ex[name] = 'neutral';
+                if (castNames.indexOf(name) < 0) castNames.push(name);
+                parts.forEach(function (t, pi) {
+                    c = base('dialogue'); c.title = name; c.text = t; var L = slots.left, R = slots.right;
+                    if (L && R) { c.ch = libRef(L); c.ch2 = libRef(R); c.side = 'left'; c.spk = slot === 'left' ? 1 : 2; c.ex = ex[L]; c.ex2 = ex[R]; c.flip2 = !!opt.flipRight; }
+                    else { var only = L || R; c.ch = libRef(only); c.side = L ? 'left' : 'right'; c.ex = ex[only]; if (L && !R) c.flip = false; }
+                    if (flip) c.flip = true;
+                    if (pi === 0 && fxs.length) c.fx = (c.fx || []).concat(fxs);
+                    cards.push(c);
+                }); return;
+            }
+            warn.push('Line ' + (ln + 1) + ': could not read "' + (line.length > 40 ? line.slice(0, 40) + '...' : line) + '"');
+        });
+        return { cards: cards, cast: ids, names: castNames, warn: warn };
+    };
+}
+
+    const scriptParse = () => tiriumScriptParser({ T: T(), portraits: avItems, backgrounds: () => (window.CINE_LIB ? CINE_LIB.items : []), newCard });
+    function scrRun() {
+        const b = (card().bg || {}); return scriptParse()(SCR.txt, { cast: Object.assign({}, SCR.ov), bg: b.k === 'lib' ? b.id : null, flipRight: SCR.flip });
+    }
+    function scrClose() { const o = document.getElementById('cn-scr'); if (o) o.remove(); }
+    function scrSide() {
+        const el = document.getElementById('cn-scrside'); if (!el) return; let r; try { r = scrRun(); } catch (e) { el.innerHTML = '<div class="small" style="color:#f87171">That script could not be read: ' + esc(e.message) + '</div>'; return; }
+        const nm = id => (avItems().find(i => i.id === id) || {}).name || '';
+        el.innerHTML = '<label style="display:block;margin-bottom:8px"><div class="muted small" style="margin-bottom:3px">Slideshow name</div><input id="cn-scrname" value="' + esc(SCR.name) + '" style="width:100%"></label>' +
+            '<label class="small" style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" data-scrt="append" ' + (SCR.append ? 'checked' : '') + ' style="width:auto">Add to the open slideshow instead</label>' +
+            '<label class="small" style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" data-scrt="flip" ' + (SCR.flip ? 'checked' : '') + ' style="width:auto">Mirror the character on the right</label>' +
+            '<div class="pt-lab" style="margin-bottom:4px">' + r.cards.length + ' card' + (r.cards.length === 1 ? '' : 's') + '</div>' +
+            (r.names.length ? '<div class="muted small" style="margin-bottom:4px">Who plays who. Type a library name to change one.</div>' + r.names.map(n => { const id = r.cast[n], it = avItems().find(i => i.id === id); return '<div class="row" style="gap:8px;margin-bottom:4px;align-items:center"><div style="width:26px;height:38px;background:#000 center bottom/contain no-repeat' + (it ? ';background-image:url(' + it.src + ')' : '') + ';border:1px solid var(--border-color)"></div><b style="width:90px;overflow:hidden;text-overflow:ellipsis">' + esc(n) + '</b><input list="cn-scrdl" data-scrcast="' + esc(n) + '" value="' + esc(nm(id)) + '" style="flex:1;min-width:0"></div>'; }).join('') + '<datalist id="cn-scrdl">' + avItems().filter(i => i.cut).map(i => '<option value="' + esc(i.name) + '">').join('') + '</datalist>' : '<div class="muted small">No speakers yet.</div>') +
+            (r.warn.length ? '<div class="small" style="margin-top:8px;color:#fbbf24">' + r.warn.slice(0, 6).map(esc).join('<br>') + '</div>' : '') +
+            '<div class="row" style="margin-top:12px;gap:8px"><button class="btn pri" data-cnb="scrBuild"' + (r.cards.length ? '' : ' disabled') + '>Build ' + r.cards.length + ' cards</button><button class="btn" data-cnb="scrSample">Reset to example</button></div>';
+    }
+    function scrOpen() {
+        scrClose(); if (!SCR.ready) { SCR.txt = SAMPLE; SCR.ready = true; }
+        const o = document.createElement('div'); o.id = 'cn-scr'; o.style.cssText = 'position:fixed;inset:0;z-index:9200;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px';
+        o.innerHTML = '<div style="background:#12161a;border:1px solid var(--border-color);width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column"><div class="row" style="padding:10px 12px;border-bottom:1px solid var(--border-color);gap:8px"><b style="letter-spacing:.1em">SCRIPT A SCENE</b><span class="muted small">Type or paste a conversation and it becomes a slideshow of cards.</span><span class="grow"></span><button class="btn" data-cnb="scrClose">Close</button></div>' +
+            '<div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;padding:12px;overflow:auto"><div><textarea id="cn-scrtxt" spellcheck="false" style="width:100%;height:340px;font-family:ui-monospace,Consolas,monospace;font-size:12px;resize:vertical">' + esc(SCR.txt) + '</textarea>' +
+            '<div class="muted small" style="margin-top:8px;line-height:1.7"><b>Name: line</b> is a dialogue card. <b>Name (angry, shake): line</b> adds an expression and effects. <b>&gt; text</b> is narration. <b>Name (radio): line</b> is a radio card.<br><b>[bg: Picture]</b> <b>[cast: Name = Library name]</b> <b>[skip: Text | Place]</b> <b>[title: A | B | C]</b> <b>[chapter: 2 | Title]</b> <b>[alert: HEADING | Detail]</b><br>Effects: <b>[shake@2]</b> waits 2 s. Weather and noise (<b>[rain]</b>, <b>[static]</b>) carry onto the cards after them until <b>[rain off]</b> or <b>[clear]</b>.<br>Expressions: ' + T().EXPR.map(x => x.k).join(', ') + '.<br>Effects: ' + T().FX.map(x => x.k).join(', ') + '.</div></div><div id="cn-scrside"></div></div></div>';
+        document.body.appendChild(o); scrSide();
+    }
+    function scrBuild() {
+        const r = scrRun(); if (!r.cards.length) return; const cx = cs();
+        if (SCR.append) { const d = deck(); const first = d.cards.length; d.cards.push(...r.cards); cx.idx = first; }
+        else { const nd = { id: uid(), name: (SCR.name || 'Scripted scene').slice(0, 40), self: true, cards: r.cards }; cx.decks.push(nd); cx.deck = nd.id; cx.idx = 0; }
+        save(); scrClose(); render(); setTimeout(() => say('Built ' + r.cards.length + ' cards. Click through them on the left to tune any card.'), 60);
+    }
+    document.addEventListener('input', e => {
+        const t = e.target; if (!t) return;
+        if (t.id === 'cn-scrtxt') { SCR.txt = t.value; clearTimeout(SCR.tm); SCR.tm = setTimeout(() => { if (!document.getElementById('cn-scr')) return; const ae = document.activeElement, id = ae && ae.id; const nm = document.getElementById('cn-scrname'); scrSide(); }, 350); }
+        if (t.id === 'cn-scrname') SCR.name = t.value;
+    });
+    document.addEventListener('change', e => {
+        const t = e.target; if (!t || !t.dataset) return;
+        if (t.dataset.scrt) { SCR[t.dataset.scrt] = t.checked; scrSide(); }
+        if (t.dataset.scrcast) { const it = avItems().find(i => i.cut && i.name.toLowerCase() === t.value.trim().toLowerCase()); if (it) { SCR.ov[t.dataset.scrcast] = it.id; scrSide(); } }
+    });
     /* ---- events ---- */
     async function readCut(file) { // keeps transparency (PNG), at most 1400 px tall
         const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
@@ -5460,6 +5770,14 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (a === 'next') { const n = (CN.run.deck === d.id && CN.run.idx >= 0 ? CN.run.idx : cx.idx - 1) + 1; if (n < d.cards.length) showCard(n); else say('That was the last card.'); return; }
         if (a === 'prev') { const n = (CN.run.deck === d.id && CN.run.idx >= 0 ? CN.run.idx : cx.idx + 1) - 1; if (n >= 0) showCard(n); return; }
         if (a === 'stop') { stopAll(); return; }
+        if (a === 'scrOpen') { scrOpen(); return; }
+        if (a === 'scrClose') { scrClose(); return; }
+        if (a === 'scrBuild') { scrBuild(); return; }
+        if (a === 'scrSample') { SCR.txt = SAMPLE; SCR.ov = {}; const t = document.getElementById('cn-scrtxt'); if (t) t.value = SAMPLE; scrSide(); return; }
+        if (a === 'fxtog') { const c = card(), k = el.dataset.k; c.fx = c.fx || []; const ix = c.fx.findIndex(f => f.k === k); if (ix >= 0) c.fx.splice(ix, 1); else c.fx.push({ k }); if (!c.fx.length) delete c.fx; save(); paintEdit(); paintList(); return; }
+        if (a === 'ex') { const c = card(); c[el.dataset.s === '2' ? 'ex2' : 'ex'] = el.dataset.k; save(); paintEdit(); return; }
+        if (a === 'exup') { CN.exSlot = el.dataset.s === '2' ? 2 : 1; document.getElementById('cn-exfile').click(); return; }
+        if (a === 'exclr') { const c = card(), two = el.dataset.s === '2', mk = two ? 'ch2x' : 'chx', cur = c[two ? 'ex2' : 'ex'] || 'neutral'; if (c[mk]) delete c[mk][cur]; save(); paintEdit(); return; }
     }, true);
     document.addEventListener('input', e => {
         const t = e.target; if (!t || !t.dataset) return;
@@ -5475,6 +5793,7 @@ window.CINE_LIB={"cats":["Rooms & Apartments","Houses & Estates","Hotels & Resta
         if (t.id === 'cn-avcat') { AV.cat = Number(t.value); avSide(); }
         if (t.id === 'cn-cat') { CN.cat = Number(t.value); fillPick(); }
         if (t.id === 'cn-impfile' && t.files && t.files[0]) { await importFile(t.files[0]); t.value = ''; }
+        if (t.id === 'cn-exfile' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]), c = card(), two = CN.exSlot === 2, mk = two ? 'ch2x' : 'chx', cur = c[two ? 'ex2' : 'ex'] || 'neutral'; c[mk] = c[mk] || {}; c[mk][cur] = id; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-chfile2' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch2 = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-chfile' && t.files && t.files[0]) { try { const id = await readCut(t.files[0]); card().ch = { k: 'up', id }; save(); paintEdit(); } catch (er) { say('Could not read that picture.'); } t.value = ''; }
         if (t.id === 'cn-avfile' && t.files && t.files[0]) { try { const url = await cropSquare(t.files[0], 512), id = uid(); await idbPut('up_' + id, url); CN.up[id] = url; card().av = { id }; save(); paintEdit(); } catch (er) { if (!er || er.message !== 'cancel') say('Could not read that picture.'); } t.value = ''; }
