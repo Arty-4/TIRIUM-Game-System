@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.25.0",
+      "date": "2026-12-17",
+      "items": [
+        "New: notebooks. Open a Pocket Notebook, Field Book or Survey Book to write and draw on real pages that turn.",
+        "Type in a handwriting font, or draw with a blue, black or red pen, a pencil and an eraser.",
+        "Add pages, give the cover a title, and your writing stays inside the notebook when you move it between pouches and storage.",
+        "New: Notes app on phones and tablets for quick typed notes with the in-world date and time."
+      ]
+    },
+    {
       "version": "1.24.0",
       "date": "2026-12-16",
       "items": [
@@ -2411,6 +2421,16 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.25.0",
+      "date": "2026-12-17",
+      "items": [
+        "New: notebooks. Open a Pocket Notebook, Field Book or Survey Book to write and draw on real pages that turn.",
+        "Type in a handwriting font, or draw with a blue, black or red pen, a pencil and an eraser.",
+        "Add pages, give the cover a title, and your writing stays inside the notebook when you move it between pouches and storage.",
+        "New: Notes app on phones and tablets for quick typed notes with the in-world date and time."
+      ]
+    },
     {
       "version": "1.24.0",
       "date": "2026-12-16",

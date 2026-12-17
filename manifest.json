@@ -1,11 +1,21 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.25.0",
+          "date": "2026-12-17",
+          "items": [
+            "New: notebooks. Open a Pocket Notebook, Field Book or Survey Book to write and draw on real pages that turn.",
+            "Type in a handwriting font, or draw with a blue, black or red pen, a pencil and an eraser.",
+            "Add pages, give the cover a title, and your writing stays inside the notebook when you move it between pouches and storage.",
+            "New: Notes app on phones and tablets for quick typed notes with the in-world date and time."
+          ]
+        },
         {
           "version": "1.24.0",
           "date": "2026-12-16",
@@ -1845,8 +1855,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "b254d2ff48e55d18864b0f2cae5421a6e7082b624686c9ea4dea95b7bbff51c6",
-        "size": 52347904
+        "sha256": "0f72470b8d61cc02222889f0189785a7d2860f7d6a3889c5798848e3cfaca265",
+        "size": 52369920
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1854,10 +1864,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "78a3f360a181bb47496de7b26ee38e3bc962e10714b2e8eec6a319b9c21ebc5b",
-        "size": 39587249,
-        "version": "1.24.0",
+        "sha256": "e8e134b8a556e46b8598069ccc8156e2598b45435f2f995ebc810558dff65bf1",
+        "size": 39594028,
+        "version": "1.25.0",
         "changelog": [
+          {
+            "version": "1.25.0",
+            "date": "2026-12-17",
+            "items": [
+              "New: notebooks. Open a Pocket Notebook, Field Book or Survey Book to write and draw on real pages that turn.",
+              "Type in a handwriting font, or draw with a blue, black or red pen, a pencil and an eraser.",
+              "Add pages, give the cover a title, and your writing stays inside the notebook when you move it between pouches and storage.",
+              "New: Notes app on phones and tablets for quick typed notes with the in-world date and time."
+            ]
+          },
           {
             "version": "1.24.0",
             "date": "2026-12-16",
