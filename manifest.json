@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.25.0",
+      "version": "1.25.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.25.1",
+          "date": "2026-12-17",
+          "items": [
+            "The Notes app now has more room inside the phone frame: bigger title, roomier list and a clearer note page.",
+            "Notebooks: New Pocket Notebook, Field Book and Survey Book to write and draw in. Notes app added to phones and tablets."
+          ]
+        },
         {
           "version": "1.25.0",
           "date": "2026-12-17",
@@ -1855,7 +1863,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "0f72470b8d61cc02222889f0189785a7d2860f7d6a3889c5798848e3cfaca265",
+        "sha256": "e599ac32b6e81b7733ef1f8ee7508641fc970feedf987695dfde8846963c6e73",
         "size": 52369920
       },
       "mac": {
@@ -1864,10 +1872,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "e8e134b8a556e46b8598069ccc8156e2598b45435f2f995ebc810558dff65bf1",
-        "size": 39594028,
-        "version": "1.25.0",
+        "sha256": "a3ddf58c3115b98c4a272eeff4791ab3154fb36d83ef2fe6d0b958f0654af4d0",
+        "size": 39594041,
+        "version": "1.25.1",
         "changelog": [
+          {
+            "version": "1.25.1",
+            "date": "2026-12-17",
+            "items": [
+              "The Notes app now has more room inside the phone frame: bigger title, roomier list and a clearer note page.",
+              "Notebooks: New Pocket Notebook, Field Book and Survey Book to write and draw in. Notes app added to phones and tablets."
+            ]
+          },
           {
             "version": "1.25.0",
             "date": "2026-12-17",

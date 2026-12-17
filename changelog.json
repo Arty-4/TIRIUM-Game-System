@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.25.1",
+      "date": "2026-12-17",
+      "items": [
+        "The Notes app now has more room inside the phone frame: bigger title, roomier list and a clearer note page.",
+        "Notebooks: New Pocket Notebook, Field Book and Survey Book to write and draw in. Notes app added to phones and tablets."
+      ]
+    },
+    {
       "version": "1.25.0",
       "date": "2026-12-17",
       "items": [
@@ -2421,6 +2429,14 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.25.1",
+      "date": "2026-12-17",
+      "items": [
+        "The Notes app now has more room inside the phone frame: bigger title, roomier list and a clearer note page.",
+        "Notebooks: New Pocket Notebook, Field Book and Survey Book to write and draw in. Notes app added to phones and tablets."
+      ]
+    },
     {
       "version": "1.25.0",
       "date": "2026-12-17",
