@@ -1,6 +1,20 @@
 {
   "sheet": [
     {
+      "version": "1.26.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: wind. Your weather and location now set a wind speed and direction, shown on the Weather and Time tab, with a button to re-roll it.",
+        "New: DOPE range cards for every rifle caliber. Open one like a device to read elevation and wind hold in mil.",
+        "New: Garmin watches now have real buttons and menus: weather, temperature, location, elevation and more.",
+        "New: Garmin Foretrex 901 Ballistic Edition and Tactix 7 Pro Ballistics Edition. Ballistic watches add a range card that reads the wind for you.",
+        "New: Ranging minigame for magnified scopes. Dial elevation and windage turrets, range your target and check your hold.",
+        "New: Binary Storm weather option.",
+        "New: hand items to another player, share locations with your team, and tear pages out of notebooks.",
+        "New: your DM can give you paper items (notes, intel, photos) that open as pages you can drag around."
+      ]
+    },
+    {
       "version": "1.25.1",
       "date": "2026-12-17",
       "items": [
@@ -1852,6 +1866,15 @@
   ],
   "dm": [
     {
+      "version": "1.20.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: Shared locations tab shows places your players have shared with each other.",
+        "New: create paper items (notes, intel, photos) and give them to players as loot.",
+        "New: you can see and block items players hand to each other."
+      ]
+    },
+    {
       "version": "1.19.0",
       "date": "2026-12-16",
       "items": [
@@ -2430,6 +2453,20 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.26.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: wind. Your weather and location now set a wind speed and direction, shown on the Weather and Time tab, with a button to re-roll it.",
+        "New: DOPE range cards for every rifle caliber. Open one like a device to read elevation and wind hold in mil.",
+        "New: Garmin watches now have real buttons and menus: weather, temperature, location, elevation and more.",
+        "New: Garmin Foretrex 901 Ballistic Edition and Tactix 7 Pro Ballistics Edition. Ballistic watches add a range card that reads the wind for you.",
+        "New: Ranging minigame for magnified scopes. Dial elevation and windage turrets, range your target and check your hold.",
+        "New: Binary Storm weather option.",
+        "New: hand items to another player, share locations with your team, and tear pages out of notebooks.",
+        "New: your DM can give you paper items (notes, intel, photos) that open as pages you can drag around."
+      ]
+    },
+    {
       "version": "1.25.1",
       "date": "2026-12-17",
       "items": [
@@ -2854,6 +2891,15 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.20.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: Shared locations tab shows places your players have shared with each other.",
+        "New: create paper items (notes, intel, photos) and give them to players as loot.",
+        "New: you can see and block items players hand to each other."
+      ]
+    },
     {
       "version": "1.19.0",
       "date": "2026-12-16",

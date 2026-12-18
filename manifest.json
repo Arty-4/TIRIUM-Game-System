@@ -1,11 +1,25 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.25.1",
+      "version": "1.26.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.26.0",
+          "date": "2026-12-18",
+          "items": [
+            "New: wind. Your weather and location now set a wind speed and direction, shown on the Weather and Time tab, with a button to re-roll it.",
+            "New: DOPE range cards for every rifle caliber. Open one like a device to read elevation and wind hold in mil.",
+            "New: Garmin watches now have real buttons and menus: weather, temperature, location, elevation and more.",
+            "New: Garmin Foretrex 901 Ballistic Edition and Tactix 7 Pro Ballistics Edition. Ballistic watches add a range card that reads the wind for you.",
+            "New: Ranging minigame for magnified scopes. Dial elevation and windage turrets, range your target and check your hold.",
+            "New: Binary Storm weather option.",
+            "New: hand items to another player, share locations with your team, and tear pages out of notebooks.",
+            "New: your DM can give you paper items (notes, intel, photos) that open as pages you can drag around."
+          ]
+        },
         {
           "version": "1.25.1",
           "date": "2026-12-17",
@@ -1863,8 +1877,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "e599ac32b6e81b7733ef1f8ee7508641fc970feedf987695dfde8846963c6e73",
-        "size": 52369920
+        "sha256": "e0a27c2d1b2244a1cbebe812a54ba09ec6f6b38ec88f589266c2c5b9842251fc",
+        "size": 52474880
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1872,10 +1886,24 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "a3ddf58c3115b98c4a272eeff4791ab3154fb36d83ef2fe6d0b958f0654af4d0",
-        "size": 39594041,
-        "version": "1.25.1",
+        "sha256": "5738a7aa48d06571b3994532a69825d69fb83d0eef7cc9afe2af2120f70c9e0a",
+        "size": 39625890,
+        "version": "1.26.0",
         "changelog": [
+          {
+            "version": "1.26.0",
+            "date": "2026-12-18",
+            "items": [
+              "New: wind. Your weather and location now set a wind speed and direction, shown on the Weather and Time tab, with a button to re-roll it.",
+              "New: DOPE range cards for every rifle caliber. Open one like a device to read elevation and wind hold in mil.",
+              "New: Garmin watches now have real buttons and menus: weather, temperature, location, elevation and more.",
+              "New: Garmin Foretrex 901 Ballistic Edition and Tactix 7 Pro Ballistics Edition. Ballistic watches add a range card that reads the wind for you.",
+              "New: Ranging minigame for magnified scopes. Dial elevation and windage turrets, range your target and check your hold.",
+              "New: Binary Storm weather option.",
+              "New: hand items to another player, share locations with your team, and tear pages out of notebooks.",
+              "New: your DM can give you paper items (notes, intel, photos) that open as pages you can drag around."
+            ]
+          },
           {
             "version": "1.25.1",
             "date": "2026-12-17",
@@ -2304,9 +2332,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.19.0",
+      "version": "1.20.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.20.0",
+          "date": "2026-12-18",
+          "items": [
+            "New: Shared locations tab shows places your players have shared with each other.",
+            "New: create paper items (notes, intel, photos) and give them to players as loot.",
+            "New: you can see and block items players hand to each other."
+          ]
+        },
         {
           "version": "1.19.0",
           "date": "2026-12-16",
@@ -2804,8 +2841,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2"
         ],
-        "sha256": "57c3b059a3c0692a14d5c2927b62907917629ecb9e23fcbb3ac366acf4b9afdb",
-        "size": 36130816
+        "sha256": "c76d1307d721b06a13c8bf67377c388d27d55aa1952d31daa78cc525671964f5",
+        "size": 36141056
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -2813,10 +2850,19 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "3566f293139d7fe64685fe4259dd6769d2b7cc15f89e92746c2a82a5db0e0385",
-        "size": 25189953,
-        "version": "1.19.0",
+        "sha256": "2021ac2820122fac8460315f67881781135675c864068ecd1672de7ecef13f54",
+        "size": 25192619,
+        "version": "1.20.0",
         "changelog": [
+          {
+            "version": "1.20.0",
+            "date": "2026-12-18",
+            "items": [
+              "New: Shared locations tab shows places your players have shared with each other.",
+              "New: create paper items (notes, intel, photos) and give them to players as loot.",
+              "New: you can see and block items players hand to each other."
+            ]
+          },
           {
             "version": "1.19.0",
             "date": "2026-12-16",
