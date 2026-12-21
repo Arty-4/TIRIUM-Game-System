@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.30.0",
+      "version": "1.30.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.30.1",
+          "date": "2026-12-21",
+          "items": [
+            "Added more operator images to the library."
+          ]
+        },
         {
           "version": "1.30.0",
           "date": "2026-12-21",
@@ -1969,19 +1976,27 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "34e7e0201f4729f786680ec664f63a4b2fd1352fad151bbdf530c185b2a12013",
-        "size": 55363584
+        "sha256": "1439ba1f27c21db2f05f9b7217b99c35863cc4173473b18c0f61bb6a5dac9ab2",
+        "size": 62099456
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
         "parts": [
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
-          "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
+          "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
+          "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "328b61c379816e0233dc20bfddfd5e5fa481e99c8a3a525c4422b571d4775574",
-        "size": 41432320,
-        "version": "1.30.0",
+        "sha256": "c83cb4416fe9cd0f713ce5f904e3dd0334a64fc7501bf46cd74dd28797016929",
+        "size": 46495400,
+        "version": "1.30.1",
         "changelog": [
+          {
+            "version": "1.30.1",
+            "date": "2026-12-21",
+            "items": [
+              "Added more operator images to the library."
+            ]
+          },
           {
             "version": "1.30.0",
             "date": "2026-12-21",
@@ -2509,9 +2524,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.23.0",
+      "version": "1.23.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.23.1",
+          "date": "2026-12-21",
+          "items": [
+            "Added more operator images to the library."
+          ]
+        },
         {
           "version": "1.23.0",
           "date": "2026-12-21",
@@ -3090,8 +3112,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "84ffea306c895e8e50422589def0dc9def18b72ee552cb60289191c1a2b370e0",
-        "size": 74379264
+        "sha256": "f4f73e2c534d108211fff8834d6d48bbd9381a15af2ff3f81251698d1a5ee9af",
+        "size": 81116160
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3100,10 +3122,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "c807036522292450a509b114658ad1ca005a2d200b27508a74facedb42c7d8c6",
-        "size": 51831853,
-        "version": "1.23.0",
+        "sha256": "43dfd58bc9e8940c8481f6e9a263068f941bc012e3a3bf05e0d259575b660d4a",
+        "size": 56893957,
+        "version": "1.23.1",
         "changelog": [
+          {
+            "version": "1.23.1",
+            "date": "2026-12-21",
+            "items": [
+              "Added more operator images to the library."
+            ]
+          },
           {
             "version": "1.23.0",
             "date": "2026-12-21",

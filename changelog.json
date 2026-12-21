@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.30.1",
+      "date": "2026-12-21",
+      "items": [
+        "Added more operator images to the library."
+      ]
+    },
+    {
       "version": "1.30.0",
       "date": "2026-12-21",
       "items": [
@@ -1958,6 +1965,13 @@
   ],
   "dm": [
     {
+      "version": "1.23.1",
+      "date": "2026-12-21",
+      "items": [
+        "Added more operator images to the library."
+      ]
+    },
+    {
       "version": "1.23.0",
       "date": "2026-12-21",
       "items": [
@@ -2615,6 +2629,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.30.1",
+      "date": "2026-12-21",
+      "items": [
+        "Added more operator images to the library."
+      ]
+    },
+    {
       "version": "1.30.0",
       "date": "2026-12-21",
       "items": [
@@ -3138,6 +3159,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.23.1",
+      "date": "2026-12-21",
+      "items": [
+        "Added more operator images to the library."
+      ]
+    },
     {
       "version": "1.23.0",
       "date": "2026-12-21",
