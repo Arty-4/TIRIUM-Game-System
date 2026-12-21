@@ -2524,9 +2524,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.23.1",
+      "version": "1.23.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.23.2",
+          "date": "2026-12-21",
+          "items": [
+            "Added more soundboard voices and gunship radio lines."
+          ]
+        },
         {
           "version": "1.23.1",
           "date": "2026-12-21",
@@ -3110,10 +3117,11 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "f4f73e2c534d108211fff8834d6d48bbd9381a15af2ff3f81251698d1a5ee9af",
-        "size": 81116160
+        "sha256": "7a1393232f03b9b310d3df5b2f266e144704e3ee2bac6f723bbd9ae69bc5b0e6",
+        "size": 87204352
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3122,10 +3130,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "43dfd58bc9e8940c8481f6e9a263068f941bc012e3a3bf05e0d259575b660d4a",
-        "size": 56893957,
-        "version": "1.23.1",
+        "sha256": "5266c3f321b229b5a2016fef723aa392d5e8a01e3983d945d8ec844dd9547ed7",
+        "size": 61270100,
+        "version": "1.23.2",
         "changelog": [
+          {
+            "version": "1.23.2",
+            "date": "2026-12-21",
+            "items": [
+              "Added more soundboard voices and gunship radio lines."
+            ]
+          },
           {
             "version": "1.23.1",
             "date": "2026-12-21",

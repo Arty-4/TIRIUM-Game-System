@@ -1965,6 +1965,13 @@
   ],
   "dm": [
     {
+      "version": "1.23.2",
+      "date": "2026-12-21",
+      "items": [
+        "Added more soundboard voices and gunship radio lines."
+      ]
+    },
+    {
       "version": "1.23.1",
       "date": "2026-12-21",
       "items": [
@@ -3159,6 +3166,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.23.2",
+      "date": "2026-12-21",
+      "items": [
+        "Added more soundboard voices and gunship radio lines."
+      ]
+    },
     {
       "version": "1.23.1",
       "date": "2026-12-21",
