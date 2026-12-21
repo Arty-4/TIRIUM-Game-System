@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.29.0",
+      "version": "1.30.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.30.0",
+          "date": "2026-12-21",
+          "items": [
+            "Driving and Piloting are now separate skills. Your old points went into Driving.",
+            "Trait bonuses now add to the matching skill rolls, and you can see them in the skills panel and the Skills & Traits list.",
+            "Special actions now roll the right stat automatically when you use them.",
+            "The full-screen button now works on every device."
+          ]
+        },
         {
           "version": "1.29.0",
           "date": "2026-12-21",
@@ -1959,8 +1969,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3"
         ],
-        "sha256": "4a9693d71be41b088d8eccced2e96b503e62612ca79e9c5f91d3f24880ef7365",
-        "size": 55356928
+        "sha256": "34e7e0201f4729f786680ec664f63a4b2fd1352fad151bbdf530c185b2a12013",
+        "size": 55363584
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1968,10 +1978,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2"
         ],
-        "sha256": "5657764e24850cb8fd5404d80b9d3a002d1fadbb11b0ffb66451a5c13793118a",
-        "size": 41428683,
-        "version": "1.29.0",
+        "sha256": "328b61c379816e0233dc20bfddfd5e5fa481e99c8a3a525c4422b571d4775574",
+        "size": 41432320,
+        "version": "1.30.0",
         "changelog": [
+          {
+            "version": "1.30.0",
+            "date": "2026-12-21",
+            "items": [
+              "Driving and Piloting are now separate skills. Your old points went into Driving.",
+              "Trait bonuses now add to the matching skill rolls, and you can see them in the skills panel and the Skills & Traits list.",
+              "Special actions now roll the right stat automatically when you use them.",
+              "The full-screen button now works on every device."
+            ]
+          },
           {
             "version": "1.29.0",
             "date": "2026-12-21",

@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.30.0",
+      "date": "2026-12-21",
+      "items": [
+        "Driving and Piloting are now separate skills. Your old points went into Driving.",
+        "Trait bonuses now add to the matching skill rolls, and you can see them in the skills panel and the Skills & Traits list.",
+        "Special actions now roll the right stat automatically when you use them.",
+        "The full-screen button now works on every device."
+      ]
+    },
+    {
       "version": "1.29.0",
       "date": "2026-12-21",
       "items": [
@@ -2604,6 +2614,16 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.30.0",
+      "date": "2026-12-21",
+      "items": [
+        "Driving and Piloting are now separate skills. Your old points went into Driving.",
+        "Trait bonuses now add to the matching skill rolls, and you can see them in the skills panel and the Skills & Traits list.",
+        "Special actions now roll the right stat automatically when you use them.",
+        "The full-screen button now works on every device."
+      ]
+    },
     {
       "version": "1.29.0",
       "date": "2026-12-21",
