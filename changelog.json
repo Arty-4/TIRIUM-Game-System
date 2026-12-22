@@ -1972,6 +1972,13 @@
   ],
   "dm": [
     {
+      "version": "1.25.1",
+      "date": "2026-12-21",
+      "items": [
+        "Added a yell volume slider and casualty reactions to the firefight mode."
+      ]
+    },
+    {
       "version": "1.25.0",
       "date": "2026-12-21",
       "items": [
@@ -3194,6 +3201,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.25.1",
+      "date": "2026-12-21",
+      "items": [
+        "Added a yell volume slider and casualty reactions to the firefight mode."
+      ]
+    },
     {
       "version": "1.25.0",
       "date": "2026-12-21",
