@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.32.0",
+      "date": "2026-12-22",
+      "items": [
+        "Weapons: the PKM and the AS VAL / VSS now fire with their own gunshot sounds, indoors and outdoors, suppressed or not."
+      ]
+    },
+    {
       "version": "1.31.0",
       "date": "2026-12-21",
       "items": [
@@ -1972,6 +1979,15 @@
   ],
   "dm": [
     {
+      "version": "1.28.0",
+      "date": "2026-12-22",
+      "items": [
+        "Fixed: changing a firefight setting no longer silences the fight.",
+        "Firefight: new soldier type, Sable Team (Helix security), with its own voices. Five new USEC and BEAR voice actors join the Western and Russian soldiers.",
+        "Firefight: the PKM and the AS VAL / VSS now fire with their own sounds, and every NPC that fires one on the soundboard uses them too."
+      ]
+    },
+    {
       "version": "1.27.0",
       "date": "2026-12-22",
       "items": [
@@ -2678,6 +2694,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.32.0",
+      "date": "2026-12-22",
+      "items": [
+        "Same update as the Windows sheet 1.32.0: the PKM and the AS VAL / VSS now have their own gunshot sounds."
+      ]
+    },
+    {
       "version": "1.31.0",
       "date": "2026-12-21",
       "items": [
@@ -3215,6 +3238,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.28.0",
+      "date": "2026-12-22",
+      "items": [
+        "Same update as the Windows DM Dashboard 1.28.0: new Sable Team soldiers, five new USEC and BEAR voice actors, PKM and AS VAL / VSS sounds, and the firefight settings fix."
+      ]
+    },
     {
       "version": "1.27.0",
       "date": "2026-12-22",

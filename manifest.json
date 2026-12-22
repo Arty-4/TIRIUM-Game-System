@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.31.0",
+      "version": "1.32.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.32.0",
+          "date": "2026-12-22",
+          "items": [
+            "Weapons: the PKM and the AS VAL / VSS now fire with their own gunshot sounds, indoors and outdoors, suppressed or not."
+          ]
+        },
         {
           "version": "1.31.0",
           "date": "2026-12-21",
@@ -1981,10 +1988,11 @@
         "parts": [
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2",
-          "dist/windows/TIRIUM Character Sheet.exe.part3"
+          "dist/windows/TIRIUM Character Sheet.exe.part3",
+          "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "e139f05dd8e351edf736090b9685f6105390c090138035a9458a02d4ab9c1f42",
-        "size": 62184448
+        "sha256": "77e2fc3cd17f26ab6d66c4abe7d46c567b12347608bc850b1d1cbe66ebd4194c",
+        "size": 63016960
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -1993,10 +2001,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "c2a723ea09c600da24f197d16798db4bb5554fc537012994710aedcf8facbc3a",
-        "size": 46554029,
-        "version": "1.31.0",
+        "sha256": "1e01010851aadb7c12d7d6dce4c88e834e6051e829f51ce14acb7dd696d12cd7",
+        "size": 47136837,
+        "version": "1.32.0",
         "changelog": [
+          {
+            "version": "1.32.0",
+            "date": "2026-12-22",
+            "items": [
+              "Same update as the Windows sheet 1.32.0: the PKM and the AS VAL / VSS now have their own gunshot sounds."
+            ]
+          },
           {
             "version": "1.31.0",
             "date": "2026-12-21",
@@ -2538,9 +2553,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.27.0",
+      "version": "1.28.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.28.0",
+          "date": "2026-12-22",
+          "items": [
+            "Fixed: changing a firefight setting no longer silences the fight.",
+            "Firefight: new soldier type, Sable Team (Helix security), with its own voices. Five new USEC and BEAR voice actors join the Western and Russian soldiers.",
+            "Firefight: the PKM and the AS VAL / VSS now fire with their own sounds, and every NPC that fires one on the soundboard uses them too."
+          ]
+        },
         {
           "version": "1.27.0",
           "date": "2026-12-22",
@@ -3168,10 +3192,11 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
         ],
-        "sha256": "7b17be40692b7910dba28acec8f18de97056dca039498a972e5fbfc1048af360",
-        "size": 107958784
+        "sha256": "5c958ffbe6b5d12b7f0b8d9e936f4f19fc2f53c67f2e4d18f35dfeaf620df09a",
+        "size": 141073920
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3179,12 +3204,20 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
         ],
-        "sha256": "e37a7bac3f72bf93d299e71612cb3ca51382aa4b18dfd7c76b4babae766bc6eb",
-        "size": 75991589,
-        "version": "1.27.0",
+        "sha256": "828f9d333faf9445907d86c25dff4e17d35d9237115a0f015529c14a571c2e42",
+        "size": 98044499,
+        "version": "1.28.0",
         "changelog": [
+          {
+            "version": "1.28.0",
+            "date": "2026-12-22",
+            "items": [
+              "Same update as the Windows DM Dashboard 1.28.0: new Sable Team soldiers, five new USEC and BEAR voice actors, PKM and AS VAL / VSS sounds, and the firefight settings fix."
+            ]
+          },
           {
             "version": "1.27.0",
             "date": "2026-12-22",
