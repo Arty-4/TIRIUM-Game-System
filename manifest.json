@@ -2538,9 +2538,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.26.0",
+      "version": "1.27.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.27.0",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: side drop-downs with removable chips, mixer for gunfire, explosions and NPC yell volume plus yell frequency, a cinematic mode (fire lulls for voicelines, grenade call-outs send people into cover), more weapon sounds from the sheet, no suppressors for poorer fighters, grenade fuse timing, louder close grenades and gunfire, casualty sounds when intensity is lowered, and a slow fade-out ending."
+          ]
+        },
         {
           "version": "1.26.0",
           "date": "2026-12-22",
@@ -3163,8 +3170,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "fc834b17ddc0014150e88a60a9dbd8406a94ca2ad1171760e162373ddeb6050d",
-        "size": 107741184
+        "sha256": "7b17be40692b7910dba28acec8f18de97056dca039498a972e5fbfc1048af360",
+        "size": 107958784
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3174,10 +3181,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "5fbee201fef61f4e8189506aa276109871fff5acb5e0c8d881a13d8aa3a01305",
-        "size": 75846421,
-        "version": "1.26.0",
+        "sha256": "e37a7bac3f72bf93d299e71612cb3ca51382aa4b18dfd7c76b4babae766bc6eb",
+        "size": 75991589,
+        "version": "1.27.0",
         "changelog": [
+          {
+            "version": "1.27.0",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: side drop-downs with removable chips, mixer for gunfire, explosions and NPC yell volume plus yell frequency, a cinematic mode (fire lulls for voicelines, grenade call-outs send people into cover), more weapon sounds from the sheet, no suppressors for poorer fighters, grenade fuse timing, louder close grenades and gunfire, casualty sounds when intensity is lowered, and a slow fade-out ending."
+            ]
+          },
           {
             "version": "1.26.0",
             "date": "2026-12-22",

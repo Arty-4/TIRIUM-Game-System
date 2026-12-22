@@ -1972,6 +1972,13 @@
   ],
   "dm": [
     {
+      "version": "1.27.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: side drop-downs with removable chips, mixer for gunfire, explosions and NPC yell volume plus yell frequency, a cinematic mode (fire lulls for voicelines, grenade call-outs send people into cover), more weapon sounds from the sheet, no suppressors for poorer fighters, grenade fuse timing, louder close grenades and gunfire, casualty sounds when intensity is lowered, and a slow fade-out ending."
+      ]
+    },
+    {
       "version": "1.26.0",
       "date": "2026-12-22",
       "items": [
@@ -3208,6 +3215,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.27.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: side drop-downs with removable chips, mixer for gunfire, explosions and NPC yell volume plus yell frequency, a cinematic mode (fire lulls for voicelines, grenade call-outs send people into cover), more weapon sounds from the sheet, no suppressors for poorer fighters, grenade fuse timing, louder close grenades and gunfire, casualty sounds when intensity is lowered, and a slow fade-out ending."
+      ]
+    },
     {
       "version": "1.26.0",
       "date": "2026-12-22",
