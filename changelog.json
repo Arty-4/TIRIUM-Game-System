@@ -1,0 +1,3573 @@
+{
+  "sheet": [
+    {
+      "version": "1.29.0",
+      "date": "2026-12-21",
+      "items": [
+        "New: TradePost, a marketplace in the phone's browser. Buy used gear from sellers around the world, bid in auctions that end at set times, and answer Wanted ads. Listings change all the time. Without a DM connection it works with NPC sellers and NPC buyers; when you are connected to the DM, you can also sell to other players and buy from them. Open it from the TradePost app or from Oogoo.",
+        "TradePost: sell items from your storage for a price you choose (8% fee). Money arrives in your bank, and what you buy arrives as an InterShip parcel.",
+        "Delivery menu: when you collect a package, drag its items onto the grid for the exact location you want them stored in, including stashes you are not currently in.",
+        "New Gear Finder website (a 1998-style directory) for finding gear by need, such as magazines for the weapon you have equipped.",
+        "The internet app is now Oogoo, a search engine with a Back button, parody pages and ad sites, and stores from other countries with shipping costs.",
+        "Item catalogue: kits and pouches list what is inside them, and you can add a single item from a kit (an IFAK without its pouch, for example). A Categories menu helps you browse.",
+        "The catalogue follows your colour scheme. Three new colour schemes: MONARCH (purple), URSUS (orange) and IVORY (white).",
+        "The phone has a full-screen button (Esc exits)."
+      ]
+    },
+    {
+      "version": "1.28.2",
+      "date": "2026-12-20",
+      "items": [
+        "Level up: the attribute point picker now shows your current score in each attribute and what it becomes with the extra point."
+      ]
+    },
+    {
+      "version": "1.28.1",
+      "date": "2026-12-20",
+      "items": [
+        "Messages: tap a contact's name at the top of a text from an unknown phone number, then Create New Contact, to give that number a name. The photo and organization carry over, and later texts from that number land in the same conversation.",
+        "DOPE cards and the range table book now have their own group in the item catalogue, and are sold at Pinnacle Optics & Rail, Fieldmark Provisions and Ironside Army Surplus."
+      ]
+    },
+    {
+      "version": "1.28.0",
+      "date": "2026-12-20",
+      "items": [
+        "New web shops that ship anywhere in the world: Ridgeback Tactical (plate carriers, rigs, belts, pouches), Crown Ballistic Systems (helmets, eyewear, hearing protection, night vision), Packline Outfitters (packs and cases), Lifeline Medical Supply, Pinnacle Optics & Rail (weapon attachments), Ironside Army Surplus and Fieldmark Provisions.",
+        "Eastern Europe only: Voentorg (Eastern-issue armor, helmets and packs) and Spetssnab (special-purpose rifles such as the VSS and AS VAL).",
+        "New local gun dealers in Korea (Hanguk Sporting Arms) and Japan (Wajima Meiji Arms). Most weapons can now be bought at a dealer in the region they come from.",
+        "Hollis & Hollis and Horizon now list every magazine, not just the first 70."
+      ]
+    },
+    {
+      "version": "1.27.3",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: reloading launchers and shotguns is now tested against every launcher and shotgun with every kind of ammo from the catalog. If your rounds are boxed, reload opens a box for you.",
+        "Fixed: rockets and grenades delivered to you are no longer packed into boxes of 60."
+      ]
+    },
+    {
+      "version": "1.27.2",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: reloading a launcher now finds all of your rockets. Any 84mm rocket or round on you works in a Carl Gustaf, including the 84mm HEAT rockets and the rounds from a Carl Gustaf Round Bag. If your rockets are in storage and not on you, it says so."
+      ]
+    },
+    {
+      "version": "1.27.1",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: launchers and shotguns now reload from your loose ammo. Rocket launchers (Carl Gustaf, RPG-7, Panzerfaust, Javelin), grenade launchers and shotguns take rockets, grenades and shells from your loose ammo, not magazines. If you carry more than one type, it asks which to load.",
+        "Fixed: the Nambu Type 14 and Type 94 pistols can use magazines."
+      ]
+    },
+    {
+      "version": "1.27.0",
+      "date": "2026-12-20",
+      "items": [
+        "New: sound. Weapons now fire, click dry and reload with their own sounds. Gear makes noise when you pick it up, equip it, drop it or open your pouch, and changing stance or switching night vision on or off has a sound too.",
+        "New: Sound volume settings. Set how loud each kind of sound is. It is saved on this device.",
+        "New: a Firing indoors box in the fire window. Shots sound different inside a room.",
+        "Changed: the 8-25x High-Power Scope and the Digital Night Vision Scope now have elevation and windage dials instead of a zero setting. The dials matter at Far and Extreme range, and the fire window shows a note and extra rows for long shots.",
+        "Changed: DOPE cards now open in the new precision window."
+      ]
+    },
+    {
+      "version": "1.26.1",
+      "date": "2026-12-20",
+      "items": [
+        "New: a Zero tab on the weapon inspect screen. Click a weapon to find the zeroing controls for its scope, red dot or laser right there.",
+        "Fixed: unit logos in the top bar now have no solid background for Gargoyle, Regnum, Neptune, Zmey and Griffin & Kryuger.",
+        "Handbook: added a Directive Master page on the Vaskar."
+      ]
+    },
+    {
+      "version": "1.26.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: wind. Your weather and location now set a wind speed and direction, shown on the Weather and Time tab, with a button to re-roll it.",
+        "New: DOPE range cards for every rifle caliber. Open one like a device to read elevation and wind hold in mil.",
+        "New: Garmin watches now have real buttons and menus: weather, temperature, location, elevation and more.",
+        "New: Garmin Foretrex 901 Ballistic Edition and Tactix 7 Pro Ballistics Edition. Ballistic watches add a range card that reads the wind for you.",
+        "New: Ranging minigame for magnified scopes. Dial elevation and windage turrets, range your target and check your hold.",
+        "New: Binary Storm weather option.",
+        "New: hand items to another player, share locations with your team, and tear pages out of notebooks.",
+        "New: your DM can give you paper items (notes, intel, photos) that open as pages you can drag around."
+      ]
+    },
+    {
+      "version": "1.25.1",
+      "date": "2026-12-17",
+      "items": [
+        "The Notes app now has more room inside the phone frame: bigger title, roomier list and a clearer note page.",
+        "Notebooks: New Pocket Notebook, Field Book and Survey Book to write and draw in. Notes app added to phones and tablets."
+      ]
+    },
+    {
+      "version": "1.25.0",
+      "date": "2026-12-17",
+      "items": [
+        "New: notebooks. Open a Pocket Notebook, Field Book or Survey Book to write and draw on real pages that turn.",
+        "Type in a handwriting font, or draw with a blue, black or red pen, a pencil and an eraser.",
+        "Add pages, give the cover a title, and your writing stays inside the notebook when you move it between pouches and storage.",
+        "New: Notes app on phones and tablets for quick typed notes with the in-world date and time."
+      ]
+    },
+    {
+      "version": "1.24.0",
+      "date": "2026-12-16",
+      "items": [
+        "Cutscenes can now show characters with expressions (happy, angry, sad, shocked and more), with a small mark popping up over their head.",
+        "Cutscenes can add screen effects: shakes, flashes, lightning, a red hit, eyes opening, heartbeat, glitch, radio static, rain, snow, dust, embers and fog.",
+        "Conversations no longer fade between every line. The screen only fades when the picture changes or someone new appears."
+      ]
+    },
+    {
+      "version": "1.23.2",
+      "date": "2026-12-15",
+      "items": [
+        "New: importing an NPC file made by the GM opens the character creation wizard with that NPC already filled in (name, callsign, birthday, nationality, home, unit and background)."
+      ]
+    },
+    {
+      "version": "1.23.1",
+      "date": "2026-12-15",
+      "items": [
+        "Fix for the Mac app: the Reset sheet button, Empty pouch, saved loadout Overwrite, Rename and Delete, and closing the character creation wizard now work. Mac was silently ignoring their confirmation boxes, so nothing happened. Home Country in the operator file can now always be changed. If you have a primary residence, its country changes with it."
+      ]
+    },
+    {
+      "version": "1.23.0",
+      "date": "2026-12-15",
+      "items": [
+        "New: the Tirium Shield Generator. It goes in the armor plate slot and can only be used while you are wearing an exo suit. While it has power it adds +4 armor to every part of your body, and it drains quickly as you take hits. Press Recharge to refill it with a Tirium Power Cell from your storage or from an external source. Taking the suit off puts the generator back in storage. Both items are in the shop under suit attachments."
+      ]
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-15",
+      "items": [
+        "Screen overlays: blood splatter appears at the edges of the screen when your character is injured, and gets heavier the more vitality you lose.",
+        "A gas mask overlay appears whenever a full-face gas mask is equipped. The blood sits on top of the mask and both sit behind the sheet, so they never cover the interface."
+      ]
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-14",
+      "items": [
+        "Phones can receive contact cards: tap Save contact and the number or email becomes a saved contact with their name and picture.",
+        "Messages from people you have not saved now show their phone number or email instead of a name, like a real phone.",
+        "Old messages from that number move into the new saved contact when you save it, and your replies still reach the right person."
+      ]
+    },
+    {
+      "version": "1.20.1",
+      "date": "2026-12-14",
+      "items": [
+        "The Unit File window has a new box for the DM to add NPC-only units (Helix Group and Sable Team) to a sheet, so NPCs and bosses can be built on a blank sheet."
+      ]
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-14",
+      "items": [
+        "Characters now have a Birthday instead of an age. Your age is worked out from your birthday and the sheet's date, so characters get older as the years pass. An age you already had is turned into a birthday automatically.",
+        "A story cutscene from the DM can now change the date on every sheet, for example to jump the story ahead a few years.",
+        "The handbook has a new Helix Group page, and the DM has new notes in the Directive Master part.",
+        "The DM can now give NPC characters special units that players cannot pick."
+      ]
+    },
+    {
+      "version": "1.19.3",
+      "date": "2026-12-14",
+      "items": [
+        "Fixed the backpack: the last column no longer gets cut off into a strip of extra cells. The grid now shrinks to fit.",
+        "Fixed dragging guns and other big gear into your backpack: you now see a correctly sized drop preview and it lands where you drop it.",
+        "Fixed the drop preview for gear already in your pack: it shows the real size instead of a small box.",
+        "The Open Harbour page in the handbook now shows the new Open Harbour patch."
+      ]
+    },
+    {
+      "version": "1.19.2",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: medical items, supplies and throwables dragged from an open container onto a pouch or pocket now show where they will go too (green if it fits, red if not) and land in exactly that cell. Items that match one already in the pouch stack onto it."
+      ]
+    },
+    {
+      "version": "1.19.1",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: dragging a magazine or melee weapon from an open container onto a pouch or pocket now shows where it will go (green if it fits, red if not) and puts it in exactly that cell."
+      ]
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-13",
+      "items": [
+        "Routes: the pace you pick is now remembered for your next routes.",
+        "Routes: every leg now gets a suggested terrain (road, trail, forest, open, built-up or swamp) from map data. If the map data can't be reached, it estimates from the satellite picture. Tap a node to change it.",
+        "Squads: any player can now Break off from the squad. Someone who broke off is not pulled back to the squad's location, gets their own token that follows them, and moves like their own squad. Use Rejoin squad to come back.",
+        "Squads: a new Who moves menu on the map lets you switch between the whole squad, a fireteam or yourself.",
+        "New: UNDERTOW is now a faction of its own, with its own logo and page. Open Harbour's history mentions them, and Dr. Obi is now called The Doctor."
+      ]
+    },
+    {
+      "version": "1.18.2",
+      "date": "2026-12-13",
+      "items": [
+        "Tablet: when you power it off, the F1-F6 key bar now goes black together with the screen, and the whole tablet stays solid instead of fading see-through as it closes."
+      ]
+    },
+    {
+      "version": "1.18.1",
+      "date": "2026-12-13",
+      "items": [
+        "Fixed: characters who already had Open Harbour now get the updated description (The Doctor, Harbour Light, and Undertow)."
+      ]
+    },
+    {
+      "version": "1.18.0",
+      "date": "2026-12-13",
+      "items": [
+        "New faction: UNDERTOW, a secretive paramilitary special forces group, now has its own unit page and logo. Its details are mostly unknown.",
+        "Open Harbour's history now credits Undertow agents with helping found the company, and the relief group it grew from is called Harbour Light again.",
+        "Dr. Obi is now simply called The Doctor.",
+        "Fixed the F1-F12 key bar not showing on the tablet home screen. It now only goes dark when the tablet is powered off."
+      ]
+    },
+    {
+      "version": "1.17.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light. Your choice is remembered.",
+        "Maps no longer show blank 'Map data not yet available' tiles when zoomed in far (South Korea and most of Asia). They show the closest detailed view, enlarged.",
+        "ATAK has a new Sync mission button: bring in your local Mission Planner, or refresh from your Squad Leader when you are in a squad.",
+        "Devices show messages as banners on the phone, tablet, laptop and watch screens. The tablet brightness buttons now show a brightness bar instead of a message.",
+        "Devices remember the size you made them. The tablet's function key bar now turns off with the screen. Dark maps no longer recolour Topo.",
+        "Reports and intel are now sent to your unit's TOC (for example ROMEO TOC) with your unit's patch as the picture.",
+        "Fixed: dragging an item out of a pouch onto an open container now shows where it will land, and it lands in that cell."
+      ]
+    },
+    {
+      "version": "1.16.1",
+      "date": "2026-12-13",
+      "items": [
+        "Open Harbour is now a straight rebrand of Rhodes Island: the original lore is back, with new radio callsigns.",
+        "Undertow is now the older relief group that Open Harbour grew out of."
+      ]
+    },
+    {
+      "version": "1.16.0",
+      "date": "2026-12-13",
+      "items": [
+        "Open Harbour replaces Rhodes Island: new name, new black-and-white lighthouse patch, and rewritten lore (the Beacon, the camp clinic sign, and androids aboard).",
+        "Every mention of T-Dolls now says Androids, in the sheet and the Field Handbook."
+      ]
+    },
+    {
+      "version": "1.15.1",
+      "date": "2026-12-13",
+      "items": [
+        "Your portrait is now shared with the GM's message screen, so the GM sees your picture when texting you."
+      ]
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-13",
+      "items": [
+        "InterShip now texts you when you order something, and again when it is out for delivery. The GM can send you gifts: they arrive in InterShip with a note saying who they are from, or go straight into your storage. Gifted vehicles show up under Locations & Vehicles."
+      ]
+    },
+    {
+      "version": "1.14.3",
+      "date": "2026-12-13",
+      "items": [
+        "Vehicles: new vehicles now start where you actually are, not at your home. Pick them from a new catalogue window. Teleport a vehicle from its More menu (to where you are, to a place, or to coordinates). Vehicles show on your maps as NATO symbols (not the mission planner). Your home screen location now follows you when your squad moves you. Backpack: items keep their real size when you move them into a pack (a rifle is a rifle). Connecting: the sheet now finds the DM automatically on startup. It can also search the whole network, and you can type the DM's address if needed. Every phone gets its own number. The Windows window now fits small screens."
+      ]
+    },
+    {
+      "version": "1.14.2",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: sheets now heal themselves when the DM restarts or goes quiet, failed connections offer Enter address and a wide network search, every phone gets its own number, and the window now fits small screens."
+      ]
+    },
+    {
+      "version": "1.14.1",
+      "date": "2026-12-12",
+      "items": [
+        "Connection fix: failed connections now show an Enter address button, the sheet searches the wider network for the DM automatically, and the Connection page has a Search the whole network button."
+      ]
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-12",
+      "items": [
+        "Tablet: the round key is now a real Home button, and every hardware key has a press animation",
+        "Tablet: F1-F6 soft key labels along the bottom of the screen (Fn for a second bank), mouse key opens a context menu, brightness keys dim the screen",
+        "ATAK on the tablet: marker wheel on F1 and a support request panel with a radio readout",
+        "New tablet apps: Reports (support request, contact, casualty evac, sitrep) and Intel Board (free-form document builder)",
+        "Maps on every device go dark at night (follows the character clock) and the tablet's key legends backlight"
+      ]
+    },
+    {
+      "version": "1.13.0",
+      "date": "2026-12-11",
+      "items": [
+        "ATAK: your marker is now a small dashed NATO symbol when you're solo, and solo players move with the same route-and-approve system as squads",
+        "ATAK: range rings toggle button",
+        "ATAK: GM mission packages (AO + markers) appear on your map and stay live-synced while the GM has Live on",
+        "ATAK: other players show on your map (greyed out when offline)"
+      ]
+    },
+    {
+      "version": "1.12.3",
+      "date": "2026-12-11",
+      "items": [
+        "Tablet: drag it by its case, opens smaller so it can be enlarged, and uses the phone's lock screen (unit logo), open and power-off animations. The Handheld GPS can be dragged by its case too."
+      ]
+    },
+    {
+      "version": "1.12.2",
+      "date": "2026-12-11",
+      "items": [
+        "Devices lying in a room, drawer or stash (like a tablet) now open with a left click and have Open in the right-click menu. Tablet names like Rugged Tablet are recognized."
+      ]
+    },
+    {
+      "version": "1.12.1",
+      "date": "2026-12-11",
+      "items": [
+        "Tablets now use the rugged tablet case (with its cable), and the interference effect fits its screen."
+      ]
+    },
+    {
+      "version": "1.12.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: electrical interference. The GM can make every electronic device (phones, tablets, laptops, GPS units, watches, detectors, radios) glitch with static, tearing and colour splitting, up to an EMP pulse that blacks them out. Paper maps are unaffected."
+      ]
+    },
+    {
+      "version": "1.11.2",
+      "date": "2026-12-10",
+      "items": [
+        "Removed the Walk to and enter button on locations."
+      ]
+    },
+    {
+      "version": "1.11.1",
+      "date": "2026-12-10",
+      "items": [
+        "Squad members are never kicked by the country check; Rejoin button for your own squad."
+      ]
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK markers resync after a reload, tokens slide along approved routes, squad members stand on their token, and devices have a corner grip to resize."
+      ]
+    },
+    {
+      "version": "1.10.4",
+      "date": "2026-12-10",
+      "items": [
+        "In a squad, ATAK shows only the NATO symbol instead of the blue arrow."
+      ]
+    },
+    {
+      "version": "1.10.3",
+      "date": "2026-12-10",
+      "items": [
+        "Players can be teleported by the GM from the DM Dashboard mission map."
+      ]
+    },
+    {
+      "version": "1.10.2",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK map resizes when you rotate the phone; the X closes the open app first, then powers the phone off."
+      ]
+    },
+    {
+      "version": "1.10.1",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK: stays put when the phone refreshes, Maps remembers your view, new home/squad/profile pages with callsign and role, real-app look, AO button and collapsible legend that jumps to markers, pending routes stay drawn."
+      ]
+    },
+    {
+      "version": "1.10.0",
+      "date": "2026-12-10",
+      "items": [
+        "New ATAK app: squad operations map with the leader's plan, right-click recon markers, fireteam tokens, node-by-node routes the GM approves. Squad time follows the leader."
+      ]
+    },
+    {
+      "version": "1.9.9",
+      "date": "2026-12-10",
+      "items": [
+        "Squads in the Mission Planner (ATAK): create and join squads, fireteams with their own leaders, leader handoff, disband. Squad leaders draw a route on the map and request a move; the GM approves, cuts it short or denies it. Approved moves cost time, food and water like a Traverse."
+      ]
+    },
+    {
+      "version": "1.9.7",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
+      "version": "1.9.6",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
+      "version": "1.9.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
+      "version": "1.9.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "date": "2026-12-10",
+      "items": [
+        "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "items": [
+        "New Dialogue card: a character cutout from the operator library (or your own PNG) over the background with a name plate and typed lines"
+      ]
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards: the DM can put full-screen title cards on your screen (double-click or Esc to close one)"
+      ]
+    },
+    {
+      "version": "1.7.61",
+      "date": "2026-12-10",
+      "items": [
+        "The sheet now keeps looking for the DM Dashboard every 5 seconds until it links, then stops searching. It starts again only if the link drops."
+      ]
+    },
+    {
+      "version": "1.7.60",
+      "date": "2026-12-10",
+      "items": [
+        "Locations: new '\ud83e\udd7e Walk to and enter' button. It measures the distance from your map position to the place, opens the Traverse popup with it filled in (time, food, water, weather, events), and enters the place on arrival, moving your map position there. 'Enter' still teleports."
+      ]
+    },
+    {
+      "version": "1.7.58",
+      "date": "2026-12-10",
+      "items": [
+        "Native Mac app (no Chrome needed).",
+        "Message 'Read' receipts now show the character's in-game time instead of the real-world clock."
+      ]
+    },
+    {
+      "version": "1.7.57",
+      "date": "2026-12-10",
+      "items": [
+        "Fix expanded watch layouts; wizard pouches/armor/clothing now use the catalogue; wallet label fix"
+      ]
+    },
+    {
+      "version": "1.7.56",
+      "date": "2026-12-09",
+      "items": [
+        "Fix: 'No Helmet/Carrier/Plate/Belt' no longer add default weight"
+      ]
+    },
+    {
+      "version": "1.7.55",
+      "date": "2026-12-09",
+      "items": [
+        "Bonus Point Library: 267 numeric traits; library buttons in wizard, level-up, and skill creator"
+      ]
+    },
+    {
+      "version": "1.7.54",
+      "date": "2026-12-09",
+      "items": [
+        "Special Action Library: removed 40 near-duplicate actions (now 515)"
+      ]
+    },
+    {
+      "version": "1.7.53",
+      "date": "2026-12-09",
+      "items": [
+        "Special Action Library: 555 special actions and abilities in 21 categories, searchable, opened from the character wizard and the new-skill window. Bonus points can now go to each firing range band, each weapon type, single shots, bursts, braced fire, darkness, and many more skill categories."
+      ]
+    },
+    {
+      "version": "1.7.52",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: adding or spending cash no longer redraws the window. A spare note slides up from behind the button bar when you add and slides back down behind it when you spend."
+      ]
+    },
+    {
+      "version": "1.7.51",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: button box only appears with the buttons, thinner row, and the 'on you' total sits below it."
+      ]
+    },
+    {
+      "version": "1.7.50",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: the cash buttons now appear only when a bill is pulled up (box fades in, then the buttons slide out from it). Switching Cash/Cards no longer redraws the window; the tab highlight just fades. Wallet size is fixed."
+      ]
+    },
+    {
+      "version": "1.7.49",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet: one-line cash row (+50 +25 +15 +10 +5 [box] -5 -10 -15 -25 -50). Typing in the box swaps it for Add + / - Spend. The wallet window no longer changes size."
+      ]
+    },
+    {
+      "version": "1.7.48",
+      "date": "2026-12-09",
+      "items": [
+        "Fix: dragging an ammo pile (or throwable) from a pouch into a container could merge it into a matching stack in a different location instead of the container you dropped on. Stacks now only merge within the same container."
+      ]
+    },
+    {
+      "version": "1.7.47",
+      "date": "2026-12-09",
+      "items": [
+        "Messages picture viewer: Back and zoom buttons moved in from the rounded corners so the phone frame no longer crops them."
+      ]
+    },
+    {
+      "version": "1.7.46",
+      "date": "2026-12-09",
+      "items": [
+        "Phone zoom removed. Messages pictures open full screen in the phone and can be zoomed (mouse wheel, + / \u2212 buttons, double-click, pinch) and dragged to pan."
+      ]
+    },
+    {
+      "version": "1.7.45",
+      "date": "2026-12-09",
+      "items": [
+        "Phone: the \u2212 / + buttons (or Ctrl + scroll) now enlarge the whole phone, case included, up to the size of your window."
+      ]
+    },
+    {
+      "version": "1.7.44",
+      "date": "2026-12-09",
+      "items": [
+        "Phone: zoom buttons (\u2212 / +) in the phone's title bar, or Ctrl + scroll, to enlarge text up to 250%; full-screen picture viewer now stays inside the phone screen."
+      ]
+    },
+    {
+      "version": "1.7.43",
+      "date": "2026-12-09",
+      "items": [
+        "Messages: tap a picture in a conversation to view it full screen inside the phone (Close button or tap to return)."
+      ]
+    },
+    {
+      "version": "1.7.42",
+      "date": "2026-12-09",
+      "items": [
+        "Old characters saved with UNDERTOW now update to RHODES ISLAND (name, history, base and all unit info)."
+      ]
+    },
+    {
+      "version": "1.7.41",
+      "date": "2026-12-09",
+      "items": [
+        "New live party view support: while your phone is linked to the DM, your sheet reports your health (limbs, injuries, posture, evasion, armor, move) so the DM can see the party live.",
+        "The DM can apply damage to you (random location or a chosen limb) and treat you from the DM Dashboard. Hits run through your own sheet's rules (armor, penetration, injuries, pain), exactly like typing them in VITALS // DMG INPUT, and show up in your event log."
+      ]
+    },
+    {
+      "version": "1.7.40",
+      "date": "2026-12-09",
+      "items": [
+        "Watch faces now repaint immediately when the character's time zone shifts the clock by 12+ hours (the watch window could show the old time until the next minute change)."
+      ]
+    },
+    {
+      "version": "1.7.39",
+      "date": "2026-12-09",
+      "items": [
+        "Fixed: the watch's hands (and glass sheen) no longer disappear when you switch tabs with the watch window up."
+      ]
+    },
+    {
+      "version": "1.7.38",
+      "date": "2026-12-09",
+      "items": [
+        "Fixed: in the Locations window (and the parcel pickup window) the rooms and spots of a container, like a vehicle's Cabin, Cargo and seats, can be clicked again. The watch window only blocks clicks where the watch actually is."
+      ]
+    },
+    {
+      "version": "1.7.37",
+      "date": "2026-12-09",
+      "items": [
+        "Phone lock screen only shows a unit logo when the character is actually in a unit."
+      ]
+    },
+    {
+      "version": "1.7.36",
+      "date": "2026-12-09",
+      "items": [
+        "Powering a phone off now goes to the same lock screen, with the unit logo as the wallpaper behind the clock."
+      ]
+    },
+    {
+      "version": "1.7.35",
+      "date": "2026-12-09",
+      "items": [
+        "Phone start-up: the unit logo is now the lock-screen wallpaper (behind the clock and faintly behind the PIN pad) instead of a separate logo screen before the lock screen."
+      ]
+    },
+    {
+      "version": "1.7.34",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet redesign: cash is now a fan of notes (one per currency, in a fixed order) you slide across, pull out and spend; cards are printed as real ID, bank, key, membership and press cards in a fan that enlarges under the mouse, edited right on the card. Add any currency with a search; old saved cards are kept. Colours follow your theme. Worn watches now open as just the watch, draggable, with a small close button that scales with the watch."
+      ]
+    },
+    {
+      "version": "1.7.33",
+      "date": "2026-12-09",
+      "items": [
+        "Left-clicking your worn watch now opens it in the draggable watch window (stays up while you use the sheet), like your devices. Right-click > Inspect still shows the item card."
+      ]
+    },
+    {
+      "version": "1.7.32",
+      "date": "2026-12-09",
+      "items": [
+        "Wallet appearance moved: left-click or right-click > Open still opens the wallet, and Inspect now opens the regular inspect screen, where you pick between the standard wallet, black leather, designer monogram and aluminum card clip."
+      ]
+    },
+    {
+      "version": "1.7.31",
+      "date": "2026-12-09",
+      "items": [
+        "New wallet looks: right-click your wallet and pick Change appearance (or open it and press Appearance) to switch between the standard wallet, black leather, designer monogram and an aluminum card clip. It only changes the icon; your wallet still can't be removed."
+      ]
+    },
+    {
+      "version": "1.7.30",
+      "date": "2026-12-09",
+      "items": [
+        "The weather sync message now respects your gear: the exact time only shows if you carry a watch, phone or HUD, and the exact temperature only with a thermometer, phone or HUD. Otherwise it just says how the weather feels."
+      ]
+    },
+    {
+      "version": "1.7.29",
+      "date": "2026-12-09",
+      "items": [
+        "Fixed the false 'Can't reach the weather service' message that showed on every startup right after a successful weather sync."
+      ]
+    },
+    {
+      "version": "1.7.28",
+      "date": "2026-12-09",
+      "items": [
+        "Fixed/checked: guns put in a stash or container and taken out again keep their attachments and zero (tested every route). New places now come furnished: houses get beds, nightstands, wardrobes, sofas, kitchens, bathrooms, offices and a garage workbench; bases and bunkers get barracks bunks and a gun bench in the armory. Existing places are not changed."
+      ]
+    },
+    {
+      "version": "1.7.27",
+      "date": "2026-12-09",
+      "items": [
+        "New Gunsmith screen replaces the attachments menu: pick a slot on a front-to-back build map, compare parts side by side at every range, preview the whole build before you fit anything, then press Fit. Fits and removes use your stash exactly as before, and the sidearm has its own tab",
+        "New optional Gun bench rule (a switch on the Gunsmith screen, off by default): when on, changing a barrel, handguard, trigger or stock needs a Gun bench at your location. Add one under Locations, a room, Add storage, Gun bench"
+      ]
+    },
+    {
+      "version": "1.7.26",
+      "date": "2026-12-09",
+      "items": [
+        "Military ground vehicles (Humvees, MRAPs, trucks, APCs, tanks) now show an armored-vehicle interior as the backdrop when you are inside, and boats show a storm-at-sea scene"
+      ]
+    },
+    {
+      "version": "1.7.25",
+      "date": "2026-12-09",
+      "items": [
+        "Digital locations are gone: their files now live in your phone's Files app (existing digital items are moved there automatically; physical items in them are kept in your storage)",
+        "Vehicle tabs updated: the compact worn-gear and Carried column now shows on every vehicle tab, and the overview, weapons, condition, fuel and storage panels use the same cards and chips as Equipment",
+        "Booking and ticket confirmations are now texted to your phone from the hotel or carrier, as well as saved in your Files"
+      ]
+    },
+    {
+      "version": "1.7.24",
+      "date": "2026-12-09",
+      "items": [
+        "Locations & Vehicles rebuilt in the Equipment style: opening a location shows a compact copy of your worn gear and Carried panel on the left and the place's rooms and container grids on the right (room and container management is under a button); the tab's cards, chips and tiles match Equipment",
+        "Fixed the 'items don't fit in your pack' warning always showing when no pack is equipped"
+      ]
+    },
+    {
+      "version": "1.7.23",
+      "date": "2026-12-09",
+      "items": [
+        "Shops now drift with the in-game day: every shop's prices slowly rise and fall, with weekly sales and shortages per product category, regional price differences, and a note at the top of each shop when prices are off their usual level",
+        "Shops now sell the items they were missing: real food, electronics and watches (grocers, electronics shops, Horizon, Jormungandr), gun cleaning kits (Hollis & Hollis, arms dealers, Horizon), night vision (Horizon, Jormungandr), melee weapons (Horizon, some arms dealers), suit mounts (Jormungandr)"
+      ]
+    },
+    {
+      "version": "1.7.22",
+      "date": "2026-12-09",
+      "items": [
+        "DM Dashboard check runs once at startup; if it fails, phones and computers say they failed to connect to the network, and the player can retry manually from Settings > Network or the Messenger app (no repeating automatic retries)",
+        "Every device now boots with the player's unit logo (phones show a logo splash before the lock screen; laptops and desktops get a new boot screen)"
+      ]
+    },
+    {
+      "version": "1.7.21",
+      "date": "2026-12-09",
+      "items": [
+        "Windows app no longer freezes while saving to disk or looking for the DM Dashboard (both moved off the window thread); performance log removed"
+      ]
+    },
+    {
+      "version": "1.7.20",
+      "date": "2026-12-08",
+      "items": [
+        "Vehicle interiors only show while you are inside a vehicle; location pictures unchanged. New Performance log in Display settings."
+      ]
+    },
+    {
+      "version": "1.7.19",
+      "date": "2026-12-08",
+      "items": [
+        "Vehicle locations use the new interior pictures (cars, vans, troop cabins, cargo bays) as their card backgrounds as well as the Horizon background"
+      ]
+    },
+    {
+      "version": "1.7.18",
+      "date": "2026-12-08",
+      "items": [
+        "Vehicle backgrounds (car interior, two plane interiors) with time and weather tint; launch sync repaints lightly; no more away-time survival catch-up"
+      ]
+    },
+    {
+      "version": "1.7.17",
+      "date": "2026-12-08",
+      "items": [
+        "Undo keeps the last 5 steps"
+      ]
+    },
+    {
+      "version": "1.7.16",
+      "date": "2026-12-08",
+      "items": [
+        "Smoother menus: a slow save now waits for an idle moment instead of running mid-click"
+      ]
+    },
+    {
+      "version": "1.7.15",
+      "date": "2026-12-08",
+      "items": [
+        "Unarmored headwear takes 1x1 in storage"
+      ]
+    },
+    {
+      "version": "1.7.14",
+      "date": "2026-12-08",
+      "items": [
+        "Headwear icons now have transparent backgrounds"
+      ]
+    },
+    {
+      "version": "1.7.13",
+      "date": "2026-12-08",
+      "items": [
+        "Headwear: 7 unarmored hats (Beanie, UF Pro Beanie, Fleece Beanie, Door Kicker Boonie, 5.11 Flag Bearer Hat, Multicam Hat, Multicam Black Hat); catalogue Helmets renamed Headwear"
+      ]
+    },
+    {
+      "version": "1.7.12",
+      "date": "2026-12-08",
+      "items": [
+        "Mouse wheel now scrolls the page when over the Carried, Readout and Open container columns"
+      ]
+    },
+    {
+      "version": "1.7.11",
+      "date": "2026-12-08",
+      "items": [
+        "Vest and rig pouches now leave with the carrier when you take it off, and return when you wear it again"
+      ]
+    },
+    {
+      "version": "1.7.10",
+      "date": "2026-12-08",
+      "items": [
+        "Empty mag pouches: rifle, pistol, SMG, battle rifle, LMG and universal, for belt or vest"
+      ]
+    },
+    {
+      "version": "1.7.9",
+      "date": "2026-12-08",
+      "items": [
+        "Smoother sheet: the game clock now repaints only the survival cards and weather card each minute (full redraw only when a new hour turns, and then when the sheet is idle), barrel cooling updates just the heat readouts, and background saves run quietly in idle time instead of blocking"
+      ]
+    },
+    {
+      "version": "1.7.8",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed the sheet stuttering: the once-a-minute clock tick no longer redraws the whole sheet, saves serialize your character once instead of twice, undo history is capped by size, and the home gear grids lay out in one pass",
+        "Plate carriers and vests keep what is in their front panel when you take them off or stash them, and you can right-click a stored carrier and choose Open vest to take items out",
+        "Items an earlier carrier change had parked out of sight are given back to the front panel",
+        "The Delivery menu and other full-screen menus no longer slide under the Windows title bar",
+        "Home weather card shows a vehicle, boat or plane instead of a house when you are sheltered in one"
+      ]
+    },
+    {
+      "version": "1.7.7",
+      "date": "2026-12-08",
+      "items": [
+        "Rhodes Island people rewritten as original characters for our setting (founder Dr. Ilinca Radu, CMO Dr. Adaeze Obi, CEO Lena Sorescu, Col. Daniel Weiss), no Arknights characters"
+      ]
+    },
+    {
+      "version": "1.7.6",
+      "date": "2026-12-08",
+      "items": [
+        "UNDERTOW is now RHODES ISLAND: new cut-out logo, landship, cast and lore adapted from Arknights (Kal'tsit, Amiya, the Doctor, Dobermann), updated in the handbook and unit pages"
+      ]
+    },
+    {
+      "version": "1.7.5",
+      "date": "2026-12-08",
+      "items": [
+        "Handbook unit pages re-laid out: centered patch, type, parent and command beneath it, then larger description text with bold section headers, so the pages are no longer mostly blank"
+      ]
+    },
+    {
+      "version": "1.7.4",
+      "date": "2026-12-08",
+      "items": [
+        "Weapon Sling card: the swap Primary / Sidearm buttons now sit beneath the weapon slot, so narrowing the window no longer hides the weapon icon"
+      ]
+    },
+    {
+      "version": "1.7.3",
+      "date": "2026-12-08",
+      "items": [
+        "Handbook unit pages now cover lore only: what the unit is, its history before and during the Tirium era"
+      ]
+    },
+    {
+      "version": "1.7.2",
+      "date": "2026-12-08",
+      "items": [
+        "Handbook: one page per default unit (35) with an index page; Paper map: Find position roll using Survival, plus a small DM landmark override"
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: contacts are added by typing a number or email (bump and code swap removed)"
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: contacts, own number and email, bump and code swapping, player-to-player texts, wires and files, matching-number lock, mission file viewer"
+      ]
+    },
+    {
+      "version": "1.6.110",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: replies show Read once the DM opens or answers them"
+      ]
+    },
+    {
+      "version": "1.6.109",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger: Delivered shows as soon as the DM receives your reply, faster retry, text bar raised clear of the phone frame"
+      ]
+    },
+    {
+      "version": "1.6.108",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger redesigned as a phone-style app with contact cards and organization badges"
+      ]
+    },
+    {
+      "version": "1.6.107",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger shows sender profile pictures in the thread list and header"
+      ]
+    },
+    {
+      "version": "1.6.106",
+      "date": "2026-12-08",
+      "items": [
+        "Messenger now shows your character's name to the DM, not your callsign"
+      ]
+    },
+    {
+      "version": "1.6.105",
+      "date": "2026-12-08",
+      "items": [
+        "New Messenger app on phones, tablets, laptops and desktops: texts, pictures and bank wires from your DM arrive over the local network",
+        "Money wired by the DM lands in your account, shows in your transaction history and comes with a bank text",
+        "The Windows sheet finds the DM by itself; you can also type the DM's address in Messenger"
+      ]
+    },
+    {
+      "version": "1.6.104",
+      "date": "2026-12-08",
+      "items": [
+        "Shoes and gloves now have their own pictures (104 icons)",
+        "Added Outdoor Research Ironsight Sensor Gloves and PIG FDT Delta+ Utility Gloves"
+      ]
+    },
+    {
+      "version": "1.6.103",
+      "date": "2026-12-08",
+      "items": [
+        "Cleaner top bar: Display, Event Log and Saves now live in a cogwheel menu next to Characters",
+        "Export Token moved into the Characters window"
+      ]
+    },
+    {
+      "version": "1.6.102",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed: right-click on a pouch in your stash now offers Open pouch and Discard"
+      ]
+    },
+    {
+      "version": "1.6.101",
+      "date": "2026-12-08",
+      "items": [
+        "Phones can be powered off: press home on the home screen for a red power button, then the phone locks, goes black and is put away. The phone's X button plays the same animation as a shortcut",
+        "Laptops and desktops no longer have a close X: shut them down from the Start menu (Shut down), which plays a shutdown screen before the computer is put away"
+      ]
+    },
+    {
+      "version": "1.6.100",
+      "date": "2026-12-08",
+      "items": [
+        "The phone home button now visibly presses in when clicked (sinks, darkens and springs back) before the app closes"
+      ]
+    },
+    {
+      "version": "1.6.99",
+      "date": "2026-12-08",
+      "items": [
+        "Phone startup now shows a lock screen: it swipes up, a PIN is entered, then the home screen opens (replaces the device-name splash)"
+      ]
+    },
+    {
+      "version": "1.6.98",
+      "date": "2026-12-08",
+      "items": [
+        "Phones now play a quick startup animation when opened: screen wakes from black with the device name",
+        "Opening an app and pressing the home button now animate: apps zoom open, going home shrinks the app away and the home screen zooms in"
+      ]
+    },
+    {
+      "version": "1.6.97",
+      "date": "2026-12-08",
+      "items": [
+        "Rugged Smartphone case frame redone from a cleaner photo: the mounting clamp, arm and tripod are gone and the case is whole"
+      ]
+    },
+    {
+      "version": "1.6.96",
+      "date": "2026-12-08",
+      "items": [
+        "Stays now come furnished: hotels, hostels, guest houses, rentals, safehouses, quarters, barracks, cabins and vans get rooms, storage, furniture and comforts that fit the place. Budget, business, luxury hotels and penthouse suites each have their own layout",
+        "Add a stay has a 'How nice is it' choice for hotel rooms; booking on Waypoint furnishes by the tier you book",
+        "Rugged Smartphone now uses a cut-out rugged case frame (landscape by default, rotate for portrait)"
+      ]
+    },
+    {
+      "version": "1.6.95",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed the phone frame image not loading (broken in 1.6.94)"
+      ]
+    },
+    {
+      "version": "1.6.94",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed device windows (phone, laptop) drifting up and left on every click and jumping when dropped after a drag when Text & UI size is not 100%; device frames now also fit the screen at larger UI sizes"
+      ]
+    },
+    {
+      "version": "1.6.93",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed teleporting by map right-click not updating synced location, time and weather when the map had been scrolled across the world edge (longitude is now wrapped)",
+        "A weather/time sync that starts while another is running is now queued instead of being dropped"
+      ]
+    },
+    {
+      "version": "1.6.92",
+      "date": "2026-12-08",
+      "items": [
+        "New Panel opacity slider in Display: fade the panels and the boxes inside them to see more of the background (100% looks exactly like before)"
+      ]
+    },
+    {
+      "version": "1.6.91",
+      "date": "2026-12-08",
+      "items": [
+        "Fixed device windows jittering while dragged and not staying where dropped (Mac); phones and laptops can now also be dragged by their bezel"
+      ]
+    },
+    {
+      "version": "1.6.90",
+      "date": "2026-12-08",
+      "items": [
+        "Laptops and desktop computers now run apps as draggable windows inside the screen, with minimize, maximize and close buttons, a taskbar and Start menu",
+        "Black laptop frame, and the phone frame now works in landscape too; fixed a see-through gap around the phone screen",
+        "Device and map windows float, drag, stack and close with X or Esc while the sheet stays usable",
+        "Settings app (wallpaper per device) and Files app (create, import and export .tirfile mission briefs)",
+        "Detectors read from damage dice per turn, with the table settings behind a Calibrate button"
+      ]
+    },
+    {
+      "version": "1.6.89",
+      "date": "2026-12-08",
+      "items": [
+        "City backgrounds now follow the region your character is synced to, so a night in a US city no longer shows a Chinese or Japanese street. Fixed the location label showing a storage path like Apartment > Bedroom > Drawer after leaving a place."
+      ]
+    },
+    {
+      "version": "1.6.88",
+      "date": "2026-12-08",
+      "items": [
+        "Backpack pouches can be dragged straight onto an empty rig pouch slot, and rig pouches dragged back into the backpack. Right-clicking a backpack pouch now offers Open, Take out to stash and Discard. Every medical item now has an icon, including new art for painkillers, antibiotics, burn dressings and heat packs."
+      ]
+    },
+    {
+      "version": "1.6.87",
+      "date": "2026-12-08",
+      "items": [
+        "Inspecting a medical item now shows just what is left (HP or uses), the injuries it treats with the same icons as Vitals, and what it does."
+      ]
+    },
+    {
+      "version": "1.6.86",
+      "date": "2026-12-08",
+      "items": [
+        "Backpack grids use the bigger gear cell size. Top bar collapses on every tab, including when you scroll inside a column. Phone map no longer shows an old spot (like London) when your character is in another place."
+      ]
+    },
+    {
+      "version": "1.6.85",
+      "date": "2026-12-07",
+      "items": [
+        "Power armor and exosuits removed from the ordinary clothing shops. Horizon and Jormungandr sell them at $10,000 and up, with realistic weights. Online shop prices now vary by store and item."
+      ]
+    },
+    {
+      "version": "1.6.84",
+      "date": "2026-12-07",
+      "items": [
+        "Color theme moved into the Display menu and now saved per character. Event Log, Export Token, Characters and Saves sit on the same row as Display and Handbook."
+      ]
+    },
+    {
+      "version": "1.6.83",
+      "date": "2026-12-07",
+      "items": [
+        "On wide screens the unit logo moves out into the empty space beside the sheet instead of hiding behind the callsign"
+      ]
+    },
+    {
+      "version": "1.6.82",
+      "date": "2026-12-07",
+      "items": [
+        "New InterShip app on phones and internet devices replaces Parcel Pickup: track incoming orders and mark them delivered. Illicit orders (Jormungandr) show disguised contents like Curtain rods and Tupperware set."
+      ]
+    },
+    {
+      "version": "1.6.81",
+      "date": "2026-12-07",
+      "items": [
+        "Top bar only returns when you scroll back to the top"
+      ]
+    },
+    {
+      "version": "1.6.80",
+      "date": "2026-12-07",
+      "items": [
+        "Removed the Reset Default button from the top bar"
+      ]
+    },
+    {
+      "version": "1.6.79",
+      "date": "2026-12-07",
+      "items": [
+        "Top bar now slides out of the way when you scroll down and comes back when you scroll up"
+      ]
+    },
+    {
+      "version": "1.6.78",
+      "date": "2026-12-07",
+      "items": [
+        "Glass top bar with a see-through pane look. Unit logo now sits behind the bar and fades at its edges, with new cut-out bar logos for ten units (your real unit logos are unchanged). New Display setting to put the logo on the left or right."
+      ]
+    },
+    {
+      "version": "1.6.77",
+      "date": "2026-12-07",
+      "items": [
+        "Military Duffel Bag now uses the green duffel icon"
+      ]
+    },
+    {
+      "version": "1.6.76",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed pack icons: Pelican Case Frame Pack, Vertx EDC Medic Pack, USMC Sea Bag, Condor Sling Bag and the others now find their picture even though the item name has no size suffix"
+      ]
+    },
+    {
+      "version": "1.6.75",
+      "date": "2026-12-07",
+      "items": [
+        "USMC Sea Bag now uses the duffel icon you supplied"
+      ]
+    },
+    {
+      "version": "1.6.74",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed Juice Box showing an ammo box icon. Only real ammo boxes get the ammo box pictures now."
+      ]
+    },
+    {
+      "version": "1.6.73",
+      "date": "2026-12-07",
+      "items": [
+        "Medical items (medkits, surgical kits, bandages, painkillers) now use the new Inspect screen with Stats, Condition and Actions tabs. Healing limbs from a kit's HP pool, treating injuries, handing out HP, Move, Edit and Discard all work as before."
+      ]
+    },
+    {
+      "version": "1.6.72",
+      "date": "2026-12-07",
+      "items": [
+        "Delivery menu and Parcel Pickup now sit above the sheet's top bar instead of being cropped by it.",
+        "Dragging an item in the delivery menu shows the green drop highlight on the cells it will fill (red if it will not fit)."
+      ]
+    },
+    {
+      "version": "1.6.71",
+      "date": "2026-12-07",
+      "items": [
+        "Phone maps and the Locations tab now sync both ways. Entering a place moves your map position there: exact coordinates if the place has them, otherwise its city, region or country.",
+        "Setting your spot on the map within about 150 m of a saved place puts you in that place."
+      ]
+    },
+    {
+      "version": "1.6.70",
+      "date": "2026-12-07",
+      "items": [
+        "New Parcel Pickup button at the top of the sheet. Every online order from any website lands there, so you never have to remember which site you used. Collect a parcel there when your GM says it has arrived, and the delivery screen opens.",
+        "Shop websites no longer have their own collect buttons. Add Item still opens the delivery screen.",
+        "Equipment page columns and the delivery screen now scroll independently, so you can reach the bottom of your backpack while the rest stays put."
+      ]
+    },
+    {
+      "version": "1.6.69",
+      "date": "2026-12-07",
+      "items": [
+        "New delivery menu: shop orders, parcels and + Add Item now open a two-sided screen. New items wait on the left; drag them onto your gear or into a location's grid on the right.",
+        "RECEIVE ALL files everything automatically. Close it and a DELIVERY button keeps the leftovers waiting."
+      ]
+    },
+    {
+      "version": "1.6.68",
+      "date": "2026-12-07",
+      "items": [
+        "Ammo cans are real containers now: a can takes 2x2 but holds a 5x5 grid inside. Open it to take the ammo boxes out or to store ammo, mags and small kit. It stays with you.",
+        "Big ammo orders arrive as cans pre-filled with boxes. Small orders arrive as loose boxes you unpack.",
+        "Ordered guns arrive in a matching case (pistol, rifle, medical, small equipment or heavy equipment crate). Open the case to take the gun out. Cases are also in Add Item under Packs."
+      ]
+    },
+    {
+      "version": "1.6.67",
+      "date": "2026-12-07",
+      "items": [
+        "All ammo (loose rounds, boxes and cans) now takes exactly one grid cell",
+        "Ammo ordered from any in-world shop now arrives in factory boxes that you unpack (right-click > Unpack box) into loose rounds; large orders arrive as ammo cans holding 10 boxes (right-click > Open can). Boxes and cans have their own icons by ammo type",
+        "Add Item now offers both loose ammo stacks and boxes of ammo"
+      ]
+    },
+    {
+      "version": "1.6.66",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed items dropped on the top row of a storage grid (Equipment page, open container) appearing one or more rows lower than where they were placed",
+        "The Maps app and Mission Map now keep the shape of the device they are on (a phone stays a phone, portrait or landscape) instead of turning into a wide tablet"
+      ]
+    },
+    {
+      "version": "1.6.65",
+      "date": "2026-12-07",
+      "items": [
+        "The Markers and Paper Map Folder popups in the Maps app now open inside the phone (or whatever device you're using) instead of over the whole sheet"
+      ]
+    },
+    {
+      "version": "1.6.64",
+      "date": "2026-12-07",
+      "items": [
+        "Paper maps no longer show your position. Your location appears only in the phone's Maps app, or on a paper map when you also carry a GPS device (handheld GPS, GPS watch such as the Garmin Foretrex)",
+        "Items added to a location with + Add Item are now filed straight into a room's storage grid instead of sitting loose"
+      ]
+    },
+    {
+      "version": "1.6.63",
+      "date": "2026-12-07",
+      "items": [
+        "The Electronics item catalogue is now called Tech & Navigation Gear, since it also holds paper maps and other non-electronic items"
+      ]
+    },
+    {
+      "version": "1.6.62",
+      "date": "2026-12-07",
+      "items": [
+        "Clear all in the Mission Markers dialog now also removes the Area of Operations, so you start fresh"
+      ]
+    },
+    {
+      "version": "1.6.61",
+      "date": "2026-12-07",
+      "items": [
+        "Horizon background now switches to city scenes automatically when you are in a city (picked from your map position or synced location), with variants for time of day, weather and temperature. Locations you are inside still use their own background",
+        "Fixed the Locations popup opening partly behind the top bar (a popup layering bug from 1.6.53)",
+        "Evasion in the top bar is now blue like Armor"
+      ]
+    },
+    {
+      "version": "1.6.60",
+      "date": "2026-12-07",
+      "items": [
+        "Evasion now shows in the top status bar (posture, cover and skill bonuses included; hover for the breakdown)"
+      ]
+    },
+    {
+      "version": "1.6.59",
+      "date": "2026-12-07",
+      "items": [
+        "Phone Maps app: the landscape phone window is taller and the map shrinks to fit, so the waypoint list, hint line and map credit are no longer cut off"
+      ]
+    },
+    {
+      "version": "1.6.58",
+      "date": "2026-12-07",
+      "items": [
+        "Reaching a waypoint now removes it from your waypoint list, and the map centres on your new position (a waypoint you drifted away from or got lost on stays)"
+      ]
+    },
+    {
+      "version": "1.6.57",
+      "date": "2026-12-07",
+      "items": [
+        "Setting your location on the map (or finishing a move) now takes you out of any building you were in (vehicles stay with you)",
+        "When Real-World Sync is on, it now follows your map position: weather, temperature and local time come from where the operator actually is"
+      ]
+    },
+    {
+      "version": "1.6.56",
+      "date": "2026-12-07",
+      "items": [
+        "Home page: weapon slings now look and work exactly like they do on the Equipment page (name, 1/1 count, weapon picture, Primary and Sidearm swap buttons)"
+      ]
+    },
+    {
+      "version": "1.6.55",
+      "date": "2026-12-07",
+      "items": [
+        "Every export (characters, mission maps, tokens, packs, images) now opens a Save As window so you choose where the file goes, instead of dropping into Downloads"
+      ]
+    },
+    {
+      "version": "1.6.54",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map: hold right mouse button and drag to pan the map with any tool, including while drawing the AO"
+      ]
+    },
+    {
+      "version": "1.6.53",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed the Characters window (and other popups) opening behind the sheet or leaving the Horizon background black",
+        "Every popup now opens above whatever is already open",
+        "Mission Map now starts by drawing an Area of Operations (AO); markers, exports and printed paper maps are limited to it",
+        "Printed paper maps show only the AO: no map outside it and no panning away"
+      ]
+    },
+    {
+      "version": "1.6.52",
+      "date": "2026-12-07",
+      "items": [
+        "Paper Map folder: print a Mission Map to paper from any digital device and it's filed in your Paper Map's \ud83d\udcc1 Folder as a printed map (static marks, no position)",
+        "Mission Map editor: \ud83d\udccd My position shows where you are relative to the plan; imported markers show on digital maps live",
+        "Maps now use only Topo and Satellite layers (street map removed)"
+      ]
+    },
+    {
+      "version": "1.6.51",
+      "date": "2026-12-07",
+      "items": [
+        "New Mission Map app on phones, tablets, laptops and desktops: place NATO-style markers, draw freehand, add Arma-style movement arrows, routes, areas and text",
+        "Export your mission map as a code or file to share with other players, and import map data from your GM or squad (\ud83d\udccc Markers button on every map)",
+        "Clear imported markers, your own, or everything",
+        "Fixed the Move-to dialog appearing behind the map window"
+      ]
+    },
+    {
+      "version": "1.6.50",
+      "date": "2026-12-07",
+      "items": [
+        "Paper map now opens beside a DAGR-style handheld GPS (MGRS position, elevation, lat/lon and waypoint pages, MARK / FAST FIX / BACK / POS PAGE buttons) when you carry a dedicated GPS",
+        "GPS watches use the same paper map + GPS display",
+        "Move-to traverse dialog now appears over the map window"
+      ]
+    },
+    {
+      "version": "1.6.49",
+      "date": "2026-12-07",
+      "items": [
+        "Handheld GPS now opens inside a Garmin-style device body: status bar with bearing, time and coordinates, map in the screen, waypoint readout over the map."
+      ]
+    },
+    {
+      "version": "1.6.48",
+      "date": "2026-12-07",
+      "items": [
+        "Paper map restyled as a modern topographic map: clean light frame and bars, no aged-paper look."
+      ]
+    },
+    {
+      "version": "1.6.47",
+      "date": "2026-12-07",
+      "items": [
+        "Map fix: switched to map tiles that load from the sheet (the OpenStreetMap server was blocking them), bigger map window, removed the compass rose and paper effects, moved the map credit off the map."
+      ]
+    },
+    {
+      "version": "1.6.46",
+      "date": "2026-12-07",
+      "items": [
+        "Carrying a GPS device now adds a live GPS fix to the paper map (exact position, bearing and distance to your waypoint). A dedicated GPS or GPS watch gives +2d6 on navigation rolls; a phone gives +10, so it almost always works."
+      ]
+    },
+    {
+      "version": "1.6.45",
+      "date": "2026-12-07",
+      "items": [
+        "Paper map now looks like a paper map (aged paper, creases, compass rose, pencil X for your estimate, scale bar) and the Paper Map item has its icon."
+      ]
+    },
+    {
+      "version": "1.6.44",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed weapon reload not finding mags in vest grids and pockets. Interactive map on GPS devices, phone Maps and paper maps: right-click to set a waypoint or set your location, Move to a waypoint with a navigation roll (GPS gives advantage, cities are always exact). Single items can sit directly in a gear slot. New wallet icon."
+      ]
+    },
+    {
+      "version": "1.6.43",
+      "date": "2026-12-07",
+      "items": [
+        "Pouch card rebuilt: big grid, one action row, folded settings, editable grid size and cut-out cells; vest grids open it too. Backpack + Item offers loot code or catalogue. Pouches are storage only: item-duplicate pouches removed, presets are generic pouches with the gear inside."
+      ]
+    },
+    {
+      "version": "1.6.42",
+      "date": "2026-12-07",
+      "items": [
+        "Handbook now lists every default unit up to 2026 in Part I (Default Units chapters), and the future events, 2030 changes and DM notes for each unit in Part II (Units: What Comes Next)"
+      ]
+    },
+    {
+      "version": "1.6.41",
+      "date": "2026-12-07",
+      "items": [
+        "You can now edit your vest or rig grid in Equipment: Edit layout lets you move grids left, right, up and down, resize them, add new grids, remove them, or reset to the default"
+      ]
+    },
+    {
+      "version": "1.6.40",
+      "date": "2026-12-07",
+      "items": [
+        "Default unit histories now follow the game date, so future events stay hidden until the date reaches them, and GM notes are gone from unit text. Home page vest and pouch grids scale up to fill the column, and each section has a caret to open and close it"
+      ]
+    },
+    {
+      "version": "1.6.39",
+      "date": "2026-12-07",
+      "items": [
+        "Added the Mayflower APC and Tyr PICO icons"
+      ]
+    },
+    {
+      "version": "1.6.38",
+      "date": "2026-12-07",
+      "items": [
+        "The S&S PlateFrame icon is now only on the PlateFrame. Mayflower APC and Tyr PICO no longer borrow it and are blank until they get their own icons"
+      ]
+    },
+    {
+      "version": "1.6.37",
+      "date": "2026-12-07",
+      "items": [
+        "S&S PlateFrame now uses the icon already in the sheet instead of a duplicate copy"
+      ]
+    },
+    {
+      "version": "1.6.36",
+      "date": "2026-12-07",
+      "items": [
+        "Added the S&S Precision PlateFrame (built-in triple mag pouch, side pouch and radio pouch grid, with its icon). Home page Sync Time, Pass Time and Traverse buttons now sit in one horizontal row under the watch and weather"
+      ]
+    },
+    {
+      "version": "1.6.35",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed items with a custom grid size (like 1x2 glasses) shrinking to 1x1 when moved between a pouch and storage"
+      ]
+    },
+    {
+      "version": "1.6.34",
+      "date": "2026-12-07",
+      "items": [
+        "Vests and rigs with a built-in grid front now hide the Placard slot completely in Equipment"
+      ]
+    },
+    {
+      "version": "1.6.33",
+      "date": "2026-12-07",
+      "items": [
+        "The vest or rig's built-in pouches now always sit at the very top of the gear list on the home page."
+      ]
+    },
+    {
+      "version": "1.6.32",
+      "date": "2026-12-07",
+      "items": [
+        "Home page pouches now look like the Equipment page: same grid size, an icon and used/total cell count in each header, and the vest front and pockets match. Tiles still open, drag and reorder as before, and the column keeps its width."
+      ]
+    },
+    {
+      "version": "1.6.31",
+      "date": "2026-12-07",
+      "items": [
+        "The vest and rig pouch grids now also show on the home page, in a larger size so they are easy to see.",
+        "Every vest, rig and carrier grid set now has a Tarkov-style arrangement in rows (big grids on top, pockets underneath) instead of wrapping automatically. Exosuit grids follow the same layout.",
+        "Removed the Add to grid picker. Tap an empty grid to add a magazine or item."
+      ]
+    },
+    {
+      "version": "1.6.30",
+      "date": "2026-12-07",
+      "items": [
+        "Vest and rig pouches now show only the grids, with a title like \"FCPC V5 Pouches\" and no size labels. Tap an empty grid to add a magazine or item.",
+        "FCPC V5 now has its real in-game layout: three 1x2 grids on top, then 1x2, 2x2 and 1x2 below."
+      ]
+    },
+    {
+      "version": "1.6.29",
+      "date": "2026-12-07",
+      "items": [
+        "Chest rigs, vests and plate carriers now have a built-in grid layout, like Tarkov (97 of them, in the real Tarkov grid order where one exists). The grids hold magazines and any item, so extra mags no longer need pouches.",
+        "Rigs with a built-in front take no placard, and lose 1 to 2 pouch slots to make up for it. Open-MOLLE rigs and exosuits still take placards.",
+        "Exosuit built-in placards are now real grids of 1x2 spaces.",
+        "The base Mag Pouches slot now holds 1 magazine unless a placard adds more. Extra mags move into your front grids, other pouches or storage.",
+        "Pouches now grow wider before taller, so a pouch never turns into a long strip."
+      ]
+    },
+    {
+      "version": "1.6.28",
+      "date": "2026-12-07",
+      "items": [
+        "Mac: clicking the sheet's Dock icon to bring it back no longer leaves a blank Google tab. The blank window is closed and the sheet comes to the front."
+      ]
+    },
+    {
+      "version": "1.6.27",
+      "date": "2026-12-07",
+      "items": [
+        "All glasses and goggles now have icons: sunglasses for glasses, goggle icon for goggles."
+      ]
+    },
+    {
+      "version": "1.6.26",
+      "date": "2026-12-07",
+      "items": [
+        "All ear protection now has an icon: in-ear comms use the earbud, military headsets use the ComTac, and simple and passive ear protection use the Walker's Razor."
+      ]
+    },
+    {
+      "version": "1.6.25",
+      "date": "2026-12-07",
+      "items": [
+        "Eyewear, face masks and hearing protection are now standalone worn items, not helmet attachments: they stay on when you change helmets and have their own Add Item category. Night vision stays a helmet mount. New icons for eight pairs of glasses and ear protection, plus two new hearing items."
+      ]
+    },
+    {
+      "version": "1.6.24",
+      "date": "2026-12-07",
+      "items": [
+        "Exosuits now cover every limb: arms and legs get half of your body armor (like the stomach) while the suit works. Armor by location is shown on the suit panel and the armor tooltip."
+      ]
+    },
+    {
+      "version": "1.6.23",
+      "date": "2026-12-07",
+      "items": [
+        "Fixed the exosuit descriptions so each one lists its own melee damage die."
+      ]
+    },
+    {
+      "version": "1.6.22",
+      "date": "2026-12-06",
+      "items": [
+        "The exoframe melee bonus is an extra roll in the same damage type as the weapon (slash with an axe, crushing unarmed)."
+      ]
+    },
+    {
+      "version": "1.6.21",
+      "date": "2026-12-06",
+      "items": [
+        "Every exosuit now adds crushing damage to melee and unarmed attacks, and stronger suits add more (Lodestone 1d3 up to Bastion 1d10)."
+      ]
+    },
+    {
+      "version": "1.6.20",
+      "date": "2026-12-06",
+      "items": [
+        "Exoframe melee bonus is now worded as 1d4 crushing damage, including on unarmed attacks."
+      ]
+    },
+    {
+      "version": "1.6.19",
+      "date": "2026-12-06",
+      "items": [
+        "A deployed arm shield now cuts your speed (SP) to a quarter instead of 1 SP."
+      ]
+    },
+    {
+      "version": "1.6.18",
+      "date": "2026-12-06",
+      "items": [
+        "Exo arm shields (and future deployable gear) now have a toggle in the Cover card on the home page: Deploy Shield: <name>. It applies the shield's effects.",
+        "Exoframes can now carry special Exo cases on their back mount: Skull, Medic, THICC, Baklan crate, 7truck and Bar cases. Normal backpacks stay locked while a suit is worn."
+      ]
+    },
+    {
+      "version": "1.6.17",
+      "date": "2026-12-06",
+      "items": [
+        "Removed the old Loose Rounds placeholder that came inside the Loose Ammo Pouch, including from existing characters."
+      ]
+    },
+    {
+      "version": "1.6.16",
+      "date": "2026-12-06",
+      "items": [
+        "Add Item now has a Qty box for preset items. Each copy is its own item, and a price is charged per item."
+      ]
+    },
+    {
+      "version": "1.6.15",
+      "date": "2026-12-06",
+      "items": [
+        "The exoframe's built-in placard tile now uses the suit's own icon."
+      ]
+    },
+    {
+      "version": "1.6.14",
+      "date": "2026-12-06",
+      "items": [
+        "The exoframe's built-in placard now shows in the Equipment tab, and its pouches show under Vest / rig."
+      ]
+    },
+    {
+      "version": "1.6.13",
+      "date": "2026-12-06",
+      "items": [
+        "Fixed location backgrounds breaking when entering a building while a HUD is worn."
+      ]
+    },
+    {
+      "version": "1.6.12",
+      "date": "2026-12-06",
+      "items": [
+        "HUD overlay restyled in an Endfield-inspired look that follows your sheet theme color. Wide windows get angled side panels; cramped windows get thin edge bars."
+      ]
+    },
+    {
+      "version": "1.6.11",
+      "date": "2026-12-06",
+      "items": [
+        "HUD overlay for suits, helmets and visors with a HUD. Sits behind the sheet and in front of night vision. Thin edge bars in a small window, side panels with vitals, readings, locations and alerts in a wide one. Settings are under Display."
+      ]
+    },
+    {
+      "version": "1.6.10",
+      "date": "2026-12-06",
+      "items": [
+        "Removed the HUD overlay that was added in 1.6.9. It was not approved yet. Everything else from 1.6.8 is unchanged."
+      ]
+    },
+    {
+      "version": "1.6.9",
+      "date": "2026-12-06",
+      "items": [
+        "New HUD overlay for suits, helmets and visors with a HUD: faint vitals and readings panel, a compass strip with your locations, and occasional alerts. Settings are under Display."
+      ]
+    },
+    {
+      "version": "1.6.8",
+      "date": "2026-12-06",
+      "items": [
+        "Every exoframe now has a built-in placard: R-Series 3, R-11 4, R-31 5, Bastion 6, Ironhide 4 rifle mags in your first Mag Pouches slot."
+      ]
+    },
+    {
+      "version": "1.6.7",
+      "date": "2026-12-06",
+      "items": [
+        "UNDERTOW is now open to every background. The HUD screen no longer shows in the watch area."
+      ]
+    },
+    {
+      "version": "1.6.6",
+      "date": "2026-12-06",
+      "items": [
+        "Double-click, or right-click and Open pouch, on a pouch in a storage grid opens its own grid so you can click items out into storage",
+        "Melee attack tabs (including Unarmed) no longer ask for target evasion: Attack shows what you rolled, Damage shows the damage",
+        "Item card icons now stay inside their box, and storage-picker tiles no longer let icons spill out"
+      ]
+    },
+    {
+      "version": "1.6.5",
+      "date": "2026-12-06",
+      "items": [
+        "Removed the weather-report / watch style setting from Display. The watch area now shows whatever you actually wear",
+        "New HUD screen in the watch area when you wear a HUD suit (R-11, R-31, Bastion, Ironhide), a HUD helmet (Caiman Apex/Zenith, Scuba, MARS Exo) or the new Visor HUD Module. It gives time, temperature and position",
+        "Terminal color theme is now a sheet-wide setting: switching characters or making a new one keeps it",
+        "New Unarmed attack button in the Loadout bar: d20 + STR + Hand-to-Hand + melee bonuses, 1d4 blunt damage",
+        "Exoframes add 1d4 damage to every melee attack, unarmed included",
+        "Removed an Arknights mention from the Bastion description"
+      ]
+    },
+    {
+      "version": "1.6.4",
+      "date": "2026-12-06",
+      "items": [
+        "Fixed the terminal theme randomly switching back to green during character creation (your chosen theme now stays)"
+      ]
+    },
+    {
+      "version": "1.6.3",
+      "date": "2026-12-06",
+      "items": [
+        "Field Handbook now opens with an animated title splash and its pages slide in as you scroll"
+      ]
+    },
+    {
+      "version": "1.6.2",
+      "date": "2026-12-06",
+      "items": [
+        "Balance pass on power armor: suit armor now sits just above top human kit (about 10 to 12 fully fitted), STR bonuses trimmed on the heavy suits, arm shield gives +3"
+      ]
+    },
+    {
+      "version": "1.6.1",
+      "date": "2026-12-06",
+      "items": [
+        "R-11 Assault and R-31 Heavy power armor now use the R-series armor icon"
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-06",
+      "items": [
+        "New Android body option in character creation (and the Operator File): benefits and drawbacks, extra skill with proficient weapons and a penalty with others, no Arts",
+        "Power-armor suits: R-Series Experimental, R-11 Assault, R-31 Heavy, Bastion Heavy Siege Frame and the unique Ironhide. Each locks the right slots, has its own durability and built-in helmet armor, and takes mounts",
+        "New suit mounts: armor plating, cargo mount, deployable arm shield, shoulder weapon gimbal (swaps with your primary)",
+        "GPNVG-18 now uses the quad-tube NVG icon; new icons for R-Series Experimental and Ironhide",
+        "Home page: a weapon sling now shows the slung weapon's icon and name"
+      ]
+    },
+    {
+      "version": "1.5.3",
+      "date": "2026-12-06",
+      "items": [
+        "Weapon sling is now a single weapon slot of any size (no grid): swap its weapon with your primary or sidearm, or drag and drop weapons to and from it",
+        "Item cards: scroll to zoom and drag to look around the item icon (double-click to reset)"
+      ]
+    },
+    {
+      "version": "1.5.2",
+      "date": "2026-12-06",
+      "items": [
+        "Equipment tab: the Open Container panel now shows small room cards; click a room to see its storage locations and grids"
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "date": "2026-12-06",
+      "items": [
+        "Rooms now get a matching background picture automatically (Armory, Kitchen, Medbay and more); change it any time in Edit room"
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-06",
+      "items": [
+        "Storage is now organized by room: open a property to see its rooms as cards, click a room to see all its storage",
+        "Each room can have its own background picture (pick one or upload your own)",
+        "Location pickers are grouped by property and room, and new items go into a room's storage instead of loose on the property",
+        "Items stored loose on a property show under Not in a room yet, with a Sort into rooms button"
+      ]
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-06",
+      "items": [
+        "Tarkov item icons replaced with clean transparent images"
+      ]
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-06",
+      "items": [
+        "Tarkov item icons now have their backgrounds removed so they match the rest of the icons"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-06",
+      "items": [
+        "51 new catalogue items for the Tarkov icons that had no item: armored rigs and vests, packs, and helmets"
+      ]
+    },
+    {
+      "version": "1.3.3",
+      "date": "2026-12-06",
+      "items": [
+        "Pistol-caliber magazines holding 30+ rounds now use the ribbed magazine icon"
+      ]
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-12-06",
+      "items": [
+        "Tarkov icons now on every matching pack, armor, helmet and rig, with correct names",
+        "New icons for boots, watches, .338 Lapua, .50 AE, belt boxes and drums, and more magazines",
+        "Existing items without a Tarkov icon now use the closest matching icon"
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-05",
+      "items": [
+        "Every rocket round now shows the rocket icon"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-05",
+      "items": [
+        "New All tab in the catalogue: search every item by name in one list",
+        "Rocket and grenade-launcher rounds now live under Ammunition in the catalogue, with blast and armor details",
+        "New icons for 40mm grenades, PG-7V rockets, and one rocket launcher icon for every rocket launcher"
+      ]
+    },
+    {
+      "version": "1.2.9",
+      "date": "2026-12-05",
+      "items": [
+        "Older characters are only searched for when you press Find Older Characters in the Library (nothing runs at startup), and repeat presses never add duplicates"
+      ]
+    },
+    {
+      "version": "1.2.8",
+      "date": "2026-12-05",
+      "items": [
+        "Older-character search now also finds the characters saved by sheet 1.0 (its fixed TiriumSheet folder), which earlier searches missed"
+      ]
+    },
+    {
+      "version": "1.2.7",
+      "date": "2026-12-05",
+      "items": [
+        "Older-character search can read saves even while an old copy of the app is still open, also checks browser profiles, and shows a search report in the Library"
+      ]
+    },
+    {
+      "version": "1.2.6",
+      "date": "2026-12-05",
+      "items": [
+        "Finding older characters now uses the app's own browser engine to read old saves, so every character in an older copy is found (not just the first)"
+      ]
+    },
+    {
+      "version": "1.2.5",
+      "date": "2026-12-05",
+      "items": [
+        "Windows app: characters are now kept in one fixed folder, so renaming or re-downloading the exe never hides them",
+        "Characters saved by any older copy of the app are found automatically and added to the Library as \"(recovered)\"; Library has a Find Older Characters button"
+      ]
+    },
+    {
+      "version": "1.2.4",
+      "date": "2026-12-05",
+      "items": [
+        "Characters saved by an older copy of the app (any exe file name) are found and added to your Library as \"(recovered)\" entries; nothing is overwritten"
+      ]
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-12-05",
+      "items": [
+        "IFAK and AFAK items use the IFAK/AFAK icons again, and any item with its own icon keeps it instead of the generic pouch art"
+      ]
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-12-05",
+      "items": [
+        "Windows app now finds characters saved under an older exe file name and imports them automatically (old data is backed up first)"
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-05",
+      "items": [
+        "New \"Full-Suits\" section in the clothing catalogue: Citadel, Lodestone and Slon exo suits are now grouped there instead of under Shirts & jackets"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-05",
+      "items": [
+        "Base builder: every default unit base now ships with a full set of rooms, furniture, mood, lighting, security and upgrades",
+        "Expanded room descriptions drawn from each unit's facilities and weak points",
+        "Custom title bar restored on the Windows app",
+        "Characters saved on older sheets are loaded and ported automatically"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-05",
+      "items": [
+        "New Equipment tab: Loadout Bench with drag and drop, R to rotate, pouches, belts and pockets",
+        "Storage is now cell based, and containers only work where you are",
+        "Item creator wizard: make your own gear, weapons, consumables, ammo and mags, with icons, export and import",
+        "Base builder: rooms, furniture, comfort, stations, templates, upgrades and base export/import",
+        "Gas masks are independent from helmets and keep their own filter",
+        "Magazines can move between pouches and containers, pouch size follows your placard, Add Item buttons in Equipment",
+        "More belts, pouch icons and full right-click menu with confirmed Discard"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "items": [
+        "Item icons now show on every tile in bag, pack and pouch grids",
+        "Equip button on any equipment slot can now pick items sitting in your backpack",
+        "Mask filters can be packed into the backpack and swapped back in",
+        "New Faction & Unit step in character creation (shows the units your background would know)",
+        "Gear icons, lore rework, Infection Record and Field Handbook updates"
+      ]
+    }
+  ],
+  "dm": [
+    {
+      "version": "1.23.0",
+      "date": "2026-12-21",
+      "items": [
+        "New TradePost tab under Players, Messages. While the Dashboard is open it hosts the shared market: players see each other's listings, items are held until they sell, and sellers are paid automatically.",
+        "Close or open the market, set the sales fee, set how fast NPC buyers shop, take down any listing (the item goes back to its seller), cancel player bids on NPC auctions, and read an activity log."
+      ]
+    },
+    {
+      "version": "1.22.6",
+      "date": "2026-12-20",
+      "items": [
+        "Messages: you can text all players, or everyone online, as one NPC again. Pick it in the Send to box under the chat."
+      ]
+    },
+    {
+      "version": "1.22.5",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: bullet cracks from NPC attacks now play (they use the Incoming Fire recordings). The distance slider is replaced with a gunfire volume slider, and NPC gunfire is much quieter by default."
+      ]
+    },
+    {
+      "version": "1.22.4",
+      "date": "2026-12-20",
+      "items": [
+        "New: when an NPC attacks in the squad menu you can turn on \"Shooting at a player\" to play bullet cracks, and set how far away the shooter is (0 to 1000 m). The distance changes how loud, how late and how dull the gunfire sounds.",
+        "New: every Soundboard tab has its own volume slider that sets the volume of every sound played from that tab."
+      ]
+    },
+    {
+      "version": "1.22.3",
+      "date": "2026-12-20",
+      "items": [
+        "Changed: the ear ringing after a close blast is much quieter and lower, and the muffling is the same as before. The flashbang ringing is also quieter."
+      ]
+    },
+    {
+      "version": "1.22.2",
+      "date": "2026-12-20",
+      "items": [
+        "New: every looping sound in the Soundboard now drops down its own volume slider under the button while it plays, so you can turn it up or down on its own."
+      ]
+    },
+    {
+      "version": "1.22.1",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: the print styles in Intel now print clean. No paper texture, folds, stains or borders, and the person of interest sheet prints as just the sheet without the folder. Paper tints become plain white, and the ID pass keeps a thin outline to cut along."
+      ]
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-20",
+      "items": [
+        "New: the Soundboard now has its own tab next to Tools, restyled to match the rest of the dashboard.",
+        "New: NPC attacks in the squad menu now play sound. Single shots, bursts and squad volleys play gunfire for the weapon type, plus bullet cracks for the number of shots fired, and empty weapons click. Thrown grenades go off after a short delay. Vehicle guns use stand-in sounds for now. All of it follows the soundboard's Location setting (indoors or outdoors), and there are switches for NPC attack sounds and bullet cracks at the top of the Soundboard.",
+        "New: every Intel generator has print options. Choose Screen, Print in colour (light paper, saves ink) or Print in black and white, and export a PNG or a one-page PDF sized for US Letter or A4."
+      ]
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-20",
+      "items": [
+        "New: the Soundboard, under Tools. Ambient, explosions, gunship, helicopter, jet, station, vehicle, incoming fire, artillery and NPC voice sounds in one place. Sounds keep playing while you move to other pages.",
+        "New: one Location setting for the whole board (outdoors or indoors, with presets for rooms, buildings, bunkers, warehouses and more, plus sliders for walls, reverb and echo). It shapes every sound the players would hear, but never radio calls.",
+        "New: an Event button next to NPC grenade-spotted lines plays the scream and then a grenade, near or far to suit the location. Rain and wind blend between outdoors and indoors when you change location.",
+        "New: My sounds. Add your own audio files or import a whole folder. They stay on this computer."
+      ]
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: Shared locations tab shows places your players have shared with each other.",
+        "New: create paper items (notes, intel, photos) and give them to players as loot.",
+        "New: you can see and block items players hand to each other."
+      ]
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-16",
+      "items": [
+        "New Script a scene button in Cinematics: type or paste a conversation and it becomes a whole slideshow of cards.",
+        "Cards now have expressions for each character, with optional pictures of your own for each one.",
+        "Cards now have 14 screen effects with a strength and a start delay.",
+        "Conversations stay on one screen instead of fading between every line."
+      ]
+    },
+    {
+      "version": "1.18.3",
+      "date": "2026-12-15",
+      "items": [
+        "Messages chat tidy-up: the Send as choice is now a small dropdown under the NPC's name at the top of the chat, and everything you can attach (picture, image or PDF file, Intel file, contact card) is behind the + button in the message bar. An attached item shows as a small preview beside the + until you send it."
+      ]
+    },
+    {
+      "version": "1.18.2",
+      "date": "2026-12-15",
+      "items": [
+        "Create sheet on an NPC profile now saves a file that opens the character creation wizard on the sheet, with the NPC's name, picture, birthday, occupation, location, relationships, country and faction filled in. Secrets and goals are never included. In the Messages chat, a + button lets you attach a picture, an image or PDF file, or an Intel file. The Send as options are now tucked behind a small dropdown so you can see more of the texts."
+      ]
+    },
+    {
+      "version": "1.18.1",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now hold a birthday, occupation, home or last known location, relationships to other NPCs, and secrets and goals (these stay with the GM and are never sent to players). Each NPC also has a small combat block: max HP, armor, evasion, move, attack bonus, damage and notes. On the profile you can adjust their HP and roll their attack and damage. Fixed boxes losing focus while you type: the dashboard no longer redraws a form you are typing in."
+      ]
+    },
+    {
+      "version": "1.18.0",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now have a Country picker. It changes the example phone number format, and Random phone number follows the chosen country."
+      ]
+    },
+    {
+      "version": "1.17.3",
+      "date": "2026-12-15",
+      "items": [
+        "NPCs now show their faction's logo automatically when the faction is one we already have a logo for. A logo you upload yourself still takes priority."
+      ]
+    },
+    {
+      "version": "1.17.2",
+      "date": "2026-12-14",
+      "items": [
+        "The faction list when generating a squad, and the Copy from list on the Factions page, now show each unit's logo next to its name."
+      ]
+    },
+    {
+      "version": "1.17.1",
+      "date": "2026-12-14",
+      "items": [
+        "Ekolog Institute is now described as ecologists with light gear, and Blackfly Associates as cutthroat mercenaries with a wider gear range."
+      ]
+    },
+    {
+      "version": "1.17.0",
+      "date": "2026-12-14",
+      "items": [
+        "The enemy faction list now includes 18 more default units: Night Nine, Regnum, Neptune, Konni, Zmey, Rossiya Aerospace, Renegades, Victory or Death XIII, Sphinx-78, Morskaya Pekhota, Gargoyle, Balkan Dragons, Cherepa, Black Movement, MoI Crisis Troop, PMC Elite Group, Ekolog Institute and Blackfly Associates.",
+        "Squad cards and squad headers show the faction's logo when it has one (Helix Group and Sable Team included). Regular militaries keep their flags.",
+        "Riot Police / Gendarmerie moved into the Police group."
+      ]
+    },
+    {
+      "version": "1.16.1",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now show their faction's logo next to the faction name. Helix Group and Sable Team have theirs built in, and you can upload one for any other faction."
+      ]
+    },
+    {
+      "version": "1.16.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs tab rebuilt: click anywhere on an NPC to open their profile; Message, Export sheet and Edit are now inside it.",
+        "NPCs have a name, phone number and email. Choose whether each message goes out as a Text, an Email or name only, and share a contact card the player can save.",
+        "Each faction has an outline color that shows when an NPC is hovered or selected.",
+        "Drag NPCs to reorder them, and add your own named, colored headers to group them."
+      ]
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now have their own tab, separate from Messages.",
+        "You can export a character sheet for any NPC, either one you attached or a new starter sheet made from the profile.",
+        "Cutscene cards can now change the date on every player's sheet. Type a year to keep the month and day, or a full date.",
+        "The enemy creator has new Helix Group factions: Helix Group Security, Sable Team (black operations) and Helix Group Bioweapons with four mutant and zombie squad types."
+      ]
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPC profiles are now simpler: picture, name, type, faction and backstory.",
+        "Each NPC can have a character sheet file attached. You can export it again to open it on the character sheet.",
+        "New buttons to export all NPC data and import it on another computer. Importing replaces NPCs with the same name."
+      ]
+    },
+    {
+      "version": "1.13.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light, and blank zoomed-in tiles are filled with the closest detailed view.",
+        "Reports from players now show up as a thread named for their unit TOC (for example ROMEO TOC) with the unit's patch as the picture."
+      ]
+    },
+    {
+      "version": "1.12.4",
+      "date": "2026-12-13",
+      "items": [
+        "New NPC profiles tab under Messages: build a catalogue of the people you text as, with a name or number and a picture for each. Edit pictures there instead of in the chat. Starting a new text thread now picks from your NPC profiles."
+      ]
+    },
+    {
+      "version": "1.12.3",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now look like the phone Messenger: each NPC thread has a picture, and you can see the player's portrait and your NPC's picture. Click your NPC's picture to change it. The gift item picker now uses the sheet's full catalogue (about 1,900 items) with a search box."
+      ]
+    },
+    {
+      "version": "1.12.2",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now work like a phone: pick a player, then pick a text thread for each NPC, read what the player said and answer right there (Enter sends). Start a new thread with any NPC from the New text thread button. Fixed: the Push to players button on the Mission Map was off the bottom of the screen."
+      ]
+    },
+    {
+      "version": "1.12.1",
+      "date": "2026-12-13",
+      "items": [
+        "Fixed: deleting a squad, unit, faction or slideshow did nothing on Mac. It now asks 'Are you sure?' inside the dashboard, and you can delete your last squad to leave the Squads menu empty."
+      ]
+    },
+    {
+      "version": "1.12.0",
+      "date": "2026-12-13",
+      "items": [
+        "The whole DM Dashboard has a new look and layout. Four tabs (Operations, Maps, Players, Tools) with sub-tabs, a live status bar showing the hub, players online, squads and waiting routes, and a new Windows title bar. New Gifts & Loot panel: give players items and vehicles with a From note, either as an InterShip delivery or straight into their storage."
+      ]
+    },
+    {
+      "version": "1.11.2",
+      "date": "2026-12-13",
+      "items": [
+        "DM Dashboard: the Players list now updates live as people connect and disconnect. New Test connection button. The player list keeps working if something goes wrong reading the hub."
+      ]
+    },
+    {
+      "version": "1.11.1",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: new Test connection button, the player list and sending keep working if something goes wrong reading the hub, and a restarted hub is picked up automatically."
+      ]
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-12-11",
+      "items": [
+        "Mission Map: hide markers from players (dimmed for you), or reveal them",
+        "Mission Map: Push to players with a Live sync mode that streams your edits",
+        "Mission Map: see every player live; offline players grey out"
+      ]
+    },
+    {
+      "version": "1.10.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: Interference panel in Cinematics (presets, level, duration, fade-in, EMP pulse, Clear) sent to the ticked players."
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "New Map tab: click anywhere to teleport players, with squad tokens shown."
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "date": "2026-12-10",
+      "items": [
+        "Squad country follows its leader; existing members can always rejoin."
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "items": [
+        "Player squad tokens and recon markers now show on the DM Mission map (Find squads button) and in route review."
+      ]
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Squad tokens slide along routes, teleporting a squad member moves their token, and lost squads are cleaned up."
+      ]
+    },
+    {
+      "version": "1.8.3",
+      "date": "2026-12-10",
+      "items": [
+        "Teleporting players also moves their squad token."
+      ]
+    },
+    {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Right-click the Mission map to teleport connected players. Removed the round advance button."
+      ]
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-12-10",
+      "items": [
+        "Squad callsigns and roles from ATAK profiles."
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK squads: per-leg terrain editing on routes, country check, squad clock."
+      ]
+    },
+    {
+      "version": "1.7.6",
+      "date": "2026-12-10",
+      "items": [
+        "Player squads view: see squad routes on a real map and approve, cut off or deny moves."
+      ]
+    },
+    {
+      "version": "1.7.4",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
+      "version": "1.7.3",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
+      "version": "1.7.2",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: choosing a radio portrait from the operator library now opens the crop window too"
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: crop the radio speaker portrait (drag and zoom) when you upload your own picture"
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: Export and Import buttons move slideshows (with your uploaded pictures) between computers"
+      ]
+    },
+    {
+      "version": "1.6.6",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
+      "version": "1.6.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
+      "version": "1.6.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
+      "version": "1.6.3",
+      "date": "2026-12-10",
+      "items": [
+        "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+      ]
+    },
+    {
+      "version": "1.6.2",
+      "date": "2026-12-10",
+      "items": [
+        "New Dialogue card: a character cutout from the operator library (or your own PNG) over the background with a name plate and typed lines"
+      ]
+    },
+    {
+      "version": "1.6.1",
+      "date": "2026-12-10",
+      "items": [
+        "Radio/comms cards can use the Operator Library (pictures with backgrounds, like character creation) or an uploaded picture for the speaker"
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
+      "version": "1.5.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-10",
+      "items": [
+        "New Cinematics view: 10 card styles, picture library with previews, upload your own pictures, slideshows with auto-advance, pick which players see them"
+      ]
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-10",
+      "items": [
+        "Native Mac app (no Chrome needed)."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-09",
+      "items": [
+        "New Party tab: live view of every linked player's health on the body map, with posture, evasion, armor and move. Hit a limb or a random location (single or multi-hit, several players at once), treat injuries, restore HP or do a full medical reset, and see what each sheet reported back.",
+        "Intel tab: four new tools: Spot report (SALUTE), ID / access pass, Cargo manifest and Coded message (Caesar, Atbash or Vigenere, with an optional solution line for you)."
+      ]
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-12-08",
+      "items": [
+        "UNDERTOW renamed RHODES ISLAND with the new logo"
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-08",
+      "items": [
+        "Removed bump and code swap routing"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-08",
+      "items": [
+        "Routes player-to-player messages (see and block), sends mission files (image, PDF, Intel output), matching-number detection"
+      ]
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-12-08",
+      "items": [
+        "Sends a read receipt when you open or reply to a player's message"
+      ]
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-12-08",
+      "items": [
+        "Organization (default unit with logo, or custom name and logo) on saved senders"
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-08",
+      "items": [
+        "Saved senders (numbers, emails, names) with profile pictures; operator library and upload with crop"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-08",
+      "items": [
+        "New Messages tab: send texts (from any number, email, name or unknown sender, with a picture) and wire or charge money",
+        "Pick several players at once; see who is online, delivery status, balances after wires, and players' replies",
+        "Windows app only: the DM app opens a small network port (Windows may ask to allow it the first time)"
+      ]
+    },
+    {
+      "version": "1.1.9",
+      "date": "2026-12-08",
+      "items": [
+        "New Mission brief tool in the Intel tab: operation name, location, date, element, threat level, optional picture or map, and sections for situation, mission, objectives, enemy forces, ROE, extraction, comms, special instructions and compensation. Dark tactical or paper style, [[hidden]] text blacked out, exports as a PNG"
+      ]
+    },
+    {
+      "version": "1.1.8",
+      "date": "2026-12-08",
+      "items": [
+        "Intercepted comms: you now choose what is hidden. Wrap words in [[double brackets]] to black them out, {{double braces}} for [UNINTELLIGIBLE]. Random static is off by default (optional slider)"
+      ]
+    },
+    {
+      "version": "1.1.7",
+      "date": "2026-12-08",
+      "items": [
+        "New Intel tab: mock news report, redacted document, surveillance still (CCTV/night vision/thermal/drone), intercepted comms, phone message thread, target dossier - all export to PNG",
+        "Intel tools include a built-in library of 118 background pictures (plus upload your own)"
+      ]
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-12-08",
+      "items": [
+        "New Intel tab with a mock news report generator: TV broadcast or newspaper front page, your own photo, editable headline, ticker and more, exports as a PNG"
+      ]
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-12-07",
+      "items": [
+        "Clear all on the Mission Map now also removes the Area of Operations"
+      ]
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-12-07",
+      "items": [
+        "Every export (session, mission maps, tokens) now opens a Save As window so you choose where the file goes, instead of dropping into Downloads"
+      ]
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map: hold right mouse button and drag to pan the map with any tool, including while drawing the AO"
+      ]
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map now starts by drawing an Area of Operations (AO); exports cover only that area"
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-07",
+      "items": [
+        "Mission Map uses only Topo and Satellite layers"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-07",
+      "items": [
+        "New Mission Map view: place NATO-style markers (friendly, hostile, GREENFOR, civilian, unknown, infected), objectives, movement arrows, routes, areas, circles, freehand and text on a topo map",
+        "Export the mission map as a code or .tirmap file for players to import"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "items": [
+        "Player default units available as factions, enemy squad token export"
+      ]
+    }
+  ],
+  "launcher": [
+    {
+      "version": "1.2.1",
+      "date": "2026-12-07",
+      "items": [
+        "Rebuilt without symbol stripping (same build settings as earlier versions) to reduce antivirus false positives"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-07",
+      "items": [
+        "Updates are now read from one pinned GitHub commit, so the version list and the files always match (fixes stale 'latest' versions and checksum errors)",
+        "A checksum failure now re-checks for the newest release and retries up to 5 times before giving up"
+      ]
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-12-07",
+      "items": [
+        "Mac: clicking the launcher's or handbook's Dock icon to bring it back no longer leaves a blank Google tab. The blank window is closed and the launcher comes to the front."
+      ]
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-12-06",
+      "items": [
+        "Check for updates now greys out with a spinner and confirms the result (up to date, or how many updates are available)"
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-06",
+      "items": [
+        "Field Handbook now opens in its own standalone window instead of a browser tab"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-06",
+      "items": [
+        "Cards now show only Launch and Update; Reinstall and Add desktop shortcut moved into a More dropdown",
+        "Field Handbook opens in your browser in a new tab",
+        "Handbook has an opening animation"
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-12-05",
+      "items": [
+        "Themed title bar replaces the default Windows one",
+        "Downloads bypass GitHub's cache and retry automatically, fixing checksum errors right after a release"
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-12-05",
+      "items": [
+        "Launcher clears its own browser cache on every start (never touches the Character Sheet or DM Dashboard data)"
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-05",
+      "items": [
+        "Update launcher button: the launcher can now replace itself from the update banner",
+        "Windows build no longer uses PowerShell for shortcuts"
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-05",
+      "items": [
+        "Desktop shortcuts no longer use PowerShell (reduces false antivirus detections)"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "items": [
+        "Installs and updates the Character Sheet and DM Dashboard for your system",
+        "Desktop shortcuts, changelog panel, built-in Field Handbook reader",
+        "Setting to minimize or close the launcher after launching an app"
+      ]
+    }
+  ],
+  "sheet-mac": [
+    {
+      "version": "1.29.0",
+      "date": "2026-12-21",
+      "items": [
+        "Same update as the Windows sheet 1.29.0: TradePost marketplace, new delivery menu, Gear Finder, Oogoo, kit contents in the catalogue, MONARCH, URSUS and IVORY colour schemes."
+      ]
+    },
+    {
+      "version": "1.28.2",
+      "date": "2026-12-20",
+      "items": [
+        "Level up: the attribute point picker now shows your current score in each attribute and what it becomes with the extra point."
+      ]
+    },
+    {
+      "version": "1.28.1",
+      "date": "2026-12-20",
+      "items": [
+        "Messages: tap a contact's name at the top of a text from an unknown phone number, then Create New Contact, to give that number a name. The photo and organization carry over, and later texts from that number land in the same conversation.",
+        "DOPE cards and the range table book now have their own group in the item catalogue, and are sold at Pinnacle Optics & Rail, Fieldmark Provisions and Ironside Army Surplus."
+      ]
+    },
+    {
+      "version": "1.28.0",
+      "date": "2026-12-20",
+      "items": [
+        "New web shops that ship anywhere in the world: Ridgeback Tactical (plate carriers, rigs, belts, pouches), Crown Ballistic Systems (helmets, eyewear, hearing protection, night vision), Packline Outfitters (packs and cases), Lifeline Medical Supply, Pinnacle Optics & Rail (weapon attachments), Ironside Army Surplus and Fieldmark Provisions.",
+        "Eastern Europe only: Voentorg (Eastern-issue armor, helmets and packs) and Spetssnab (special-purpose rifles such as the VSS and AS VAL).",
+        "New local gun dealers in Korea (Hanguk Sporting Arms) and Japan (Wajima Meiji Arms). Most weapons can now be bought at a dealer in the region they come from.",
+        "Hollis & Hollis and Horizon now list every magazine, not just the first 70."
+      ]
+    },
+    {
+      "version": "1.27.3",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: reloading launchers and shotguns is now tested against every launcher and shotgun with every kind of ammo from the catalog. If your rounds are boxed, reload opens a box for you.",
+        "Fixed: rockets and grenades delivered to you are no longer packed into boxes of 60."
+      ]
+    },
+    {
+      "version": "1.27.2",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: reloading a launcher now finds all of your rockets. Any 84mm rocket or round on you works in a Carl Gustaf, including the 84mm HEAT rockets and the rounds from a Carl Gustaf Round Bag. If your rockets are in storage and not on you, it says so."
+      ]
+    },
+    {
+      "version": "1.27.1",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: launchers and shotguns now reload from your loose ammo. Rocket launchers (Carl Gustaf, RPG-7, Panzerfaust, Javelin), grenade launchers and shotguns take rockets, grenades and shells from your loose ammo, not magazines. If you carry more than one type, it asks which to load.",
+        "Fixed: the Nambu Type 14 and Type 94 pistols can use magazines."
+      ]
+    },
+    {
+      "version": "1.27.0",
+      "date": "2026-12-20",
+      "items": [
+        "New: sound. Weapons now fire, click dry and reload with their own sounds. Gear makes noise when you pick it up, equip it, drop it or open your pouch, and changing stance or switching night vision on or off has a sound too.",
+        "New: Sound volume settings. Set how loud each kind of sound is. It is saved on this device.",
+        "New: a Firing indoors box in the fire window. Shots sound different inside a room.",
+        "Changed: the 8-25x High-Power Scope and the Digital Night Vision Scope now have elevation and windage dials instead of a zero setting. The dials matter at Far and Extreme range, and the fire window shows a note and extra rows for long shots.",
+        "Changed: DOPE cards now open in the new precision window."
+      ]
+    },
+    {
+      "version": "1.26.1",
+      "date": "2026-12-20",
+      "items": [
+        "New: a Zero tab on the weapon inspect screen. Click a weapon to find the zeroing controls for its scope, red dot or laser right there.",
+        "Fixed: unit logos in the top bar now have no solid background for Gargoyle, Regnum, Neptune, Zmey and Griffin & Kryuger.",
+        "Handbook: added a Directive Master page on the Vaskar."
+      ]
+    },
+    {
+      "version": "1.26.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: wind. Your weather and location now set a wind speed and direction, shown on the Weather and Time tab, with a button to re-roll it.",
+        "New: DOPE range cards for every rifle caliber. Open one like a device to read elevation and wind hold in mil.",
+        "New: Garmin watches now have real buttons and menus: weather, temperature, location, elevation and more.",
+        "New: Garmin Foretrex 901 Ballistic Edition and Tactix 7 Pro Ballistics Edition. Ballistic watches add a range card that reads the wind for you.",
+        "New: Ranging minigame for magnified scopes. Dial elevation and windage turrets, range your target and check your hold.",
+        "New: Binary Storm weather option.",
+        "New: hand items to another player, share locations with your team, and tear pages out of notebooks.",
+        "New: your DM can give you paper items (notes, intel, photos) that open as pages you can drag around."
+      ]
+    },
+    {
+      "version": "1.25.1",
+      "date": "2026-12-17",
+      "items": [
+        "The Notes app now has more room inside the phone frame: bigger title, roomier list and a clearer note page.",
+        "Notebooks: New Pocket Notebook, Field Book and Survey Book to write and draw in. Notes app added to phones and tablets."
+      ]
+    },
+    {
+      "version": "1.25.0",
+      "date": "2026-12-17",
+      "items": [
+        "New: notebooks. Open a Pocket Notebook, Field Book or Survey Book to write and draw on real pages that turn.",
+        "Type in a handwriting font, or draw with a blue, black or red pen, a pencil and an eraser.",
+        "Add pages, give the cover a title, and your writing stays inside the notebook when you move it between pouches and storage.",
+        "New: Notes app on phones and tablets for quick typed notes with the in-world date and time."
+      ]
+    },
+    {
+      "version": "1.24.0",
+      "date": "2026-12-16",
+      "items": [
+        "Cutscenes can now show characters with expressions (happy, angry, sad, shocked and more), with a small mark popping up over their head.",
+        "Cutscenes can add screen effects: shakes, flashes, lightning, a red hit, eyes opening, heartbeat, glitch, radio static, rain, snow, dust, embers and fog.",
+        "Conversations no longer fade between every line. The screen only fades when the picture changes or someone new appears."
+      ]
+    },
+    {
+      "version": "1.23.2",
+      "date": "2026-12-15",
+      "items": [
+        "New: importing an NPC file made by the GM opens the character creation wizard with that NPC already filled in (name, callsign, birthday, nationality, home, unit and background)."
+      ]
+    },
+    {
+      "version": "1.23.1",
+      "date": "2026-12-15",
+      "items": [
+        "Fix for the Mac app: the Reset sheet button, Empty pouch, saved loadout Overwrite, Rename and Delete, and closing the character creation wizard now work. Mac was silently ignoring their confirmation boxes, so nothing happened. Home Country in the operator file can now always be changed. If you have a primary residence, its country changes with it."
+      ]
+    },
+    {
+      "version": "1.23.0",
+      "date": "2026-12-15",
+      "items": [
+        "New: the Tirium Shield Generator. It goes in the armor plate slot and can only be used while you are wearing an exo suit. While it has power it adds +4 armor to every part of your body, and it drains quickly as you take hits. Press Recharge to refill it with a Tirium Power Cell from your storage or from an external source. Taking the suit off puts the generator back in storage. Both items are in the shop under suit attachments."
+      ]
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-15",
+      "items": [
+        "Screen overlays: blood splatter appears at the edges of the screen when your character is injured, and gets heavier the more vitality you lose.",
+        "A gas mask overlay appears whenever a full-face gas mask is equipped. The blood sits on top of the mask and both sit behind the sheet, so they never cover the interface."
+      ]
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-14",
+      "items": [
+        "Phones can receive contact cards: tap Save contact and the number or email becomes a saved contact with their name and picture.",
+        "Messages from people you have not saved now show their phone number or email instead of a name, like a real phone.",
+        "Old messages from that number move into the new saved contact when you save it, and your replies still reach the right person."
+      ]
+    },
+    {
+      "version": "1.20.1",
+      "date": "2026-12-14",
+      "items": [
+        "The Unit File window has a new box for the DM to add NPC-only units (Helix Group and Sable Team) to a sheet, so NPCs and bosses can be built on a blank sheet."
+      ]
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-14",
+      "items": [
+        "Characters now have a Birthday instead of an age. Your age is worked out from your birthday and the sheet's date, so characters get older as the years pass. An age you already had is turned into a birthday automatically.",
+        "A story cutscene from the DM can now change the date on every sheet, for example to jump the story ahead a few years.",
+        "The handbook has a new Helix Group page, and the DM has new notes in the Directive Master part.",
+        "The DM can now give NPC characters special units that players cannot pick."
+      ]
+    },
+    {
+      "version": "1.19.3",
+      "date": "2026-12-14",
+      "items": [
+        "Fixed the backpack: the last column no longer gets cut off into a strip of extra cells. The grid now shrinks to fit.",
+        "Fixed dragging guns and other big gear into your backpack: you now see a correctly sized drop preview and it lands where you drop it.",
+        "Fixed the drop preview for gear already in your pack: it shows the real size instead of a small box.",
+        "The Open Harbour page in the handbook now shows the new Open Harbour patch."
+      ]
+    },
+    {
+      "version": "1.19.2",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: medical items, supplies and throwables dragged from an open container onto a pouch or pocket now show where they will go too (green if it fits, red if not) and land in exactly that cell. Items that match one already in the pouch stack onto it."
+      ]
+    },
+    {
+      "version": "1.19.1",
+      "date": "2026-12-13",
+      "items": [
+        "Inventory: dragging a magazine or melee weapon from an open container onto a pouch or pocket now shows where it will go (green if it fits, red if not) and puts it in exactly that cell."
+      ]
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-13",
+      "items": [
+        "Routes: the pace you pick is now remembered for your next routes.",
+        "Routes: every leg now gets a suggested terrain (road, trail, forest, open, built-up or swamp) from map data. If the map data can't be reached, it estimates from the satellite picture. Tap a node to change it.",
+        "Squads: any player can now Break off from the squad. Someone who broke off is not pulled back to the squad's location, gets their own token that follows them, and moves like their own squad. Use Rejoin squad to come back.",
+        "Squads: a new Who moves menu on the map lets you switch between the whole squad, a fireteam or yourself.",
+        "New: UNDERTOW is now a faction of its own, with its own logo and page. Open Harbour's history mentions them, and Dr. Obi is now called The Doctor."
+      ]
+    },
+    {
+      "version": "1.18.2",
+      "date": "2026-12-13",
+      "items": [
+        "Tablet: when you power it off, the F1-F6 key bar now goes black together with the screen, and the whole tablet stays solid instead of fading see-through as it closes."
+      ]
+    },
+    {
+      "version": "1.18.1",
+      "date": "2026-12-13",
+      "items": [
+        "Fixed: characters who already had Open Harbour now get the updated description (The Doctor, Harbour Light, and Undertow)."
+      ]
+    },
+    {
+      "version": "1.18.0",
+      "date": "2026-12-13",
+      "items": [
+        "New faction: UNDERTOW, a secretive paramilitary special forces group, now has its own unit page and logo. Its details are mostly unknown.",
+        "Open Harbour's history now credits Undertow agents with helping found the company, and the relief group it grew from is called Harbour Light again.",
+        "Dr. Obi is now simply called The Doctor.",
+        "Fixed the F1-F12 key bar not showing on the tablet home screen. It now only goes dark when the tablet is powered off."
+      ]
+    },
+    {
+      "version": "1.17.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light. Your choice is remembered.",
+        "Maps no longer show blank 'Map data not yet available' tiles when zoomed in far (South Korea and most of Asia). They show the closest detailed view, enlarged.",
+        "ATAK has a new Sync mission button: bring in your local Mission Planner, or refresh from your Squad Leader when you are in a squad.",
+        "Devices show messages as banners on the phone, tablet, laptop and watch screens. The tablet brightness buttons now show a brightness bar instead of a message.",
+        "Devices remember the size you made them. The tablet's function key bar now turns off with the screen. Dark maps no longer recolour Topo.",
+        "Reports and intel are now sent to your unit's TOC (for example ROMEO TOC) with your unit's patch as the picture.",
+        "Fixed: dragging an item out of a pouch onto an open container now shows where it will land, and it lands in that cell."
+      ]
+    },
+    {
+      "version": "1.16.1",
+      "date": "2026-12-13",
+      "items": [
+        "Open Harbour is now a straight rebrand of Rhodes Island: the original lore is back, with new radio callsigns.",
+        "Undertow is now the older relief group that Open Harbour grew out of."
+      ]
+    },
+    {
+      "version": "1.16.0",
+      "date": "2026-12-13",
+      "items": [
+        "Open Harbour replaces Rhodes Island: new name, new black-and-white lighthouse patch, and rewritten lore (the Beacon, the camp clinic sign, and androids aboard).",
+        "Every mention of T-Dolls now says Androids, in the sheet and the Field Handbook."
+      ]
+    },
+    {
+      "version": "1.15.1",
+      "date": "2026-12-13",
+      "items": [
+        "Your portrait is now shared with the GM's message screen, so the GM sees your picture when texting you."
+      ]
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-13",
+      "items": [
+        "InterShip now texts you when you order something, and again when it is out for delivery. The GM can send you gifts: they arrive in InterShip with a note saying who they are from, or go straight into your storage. Gifted vehicles show up under Locations & Vehicles."
+      ]
+    },
+    {
+      "version": "1.14.3",
+      "date": "2026-12-13",
+      "items": [
+        "Vehicles: new vehicles now start where you actually are, not at your home. Pick them from a new catalogue window. Teleport a vehicle from its More menu (to where you are, to a place, or to coordinates). Vehicles show on your maps as NATO symbols (not the mission planner). Your home screen location now follows you when your squad moves you. Backpack: items keep their real size when you move them into a pack (a rifle is a rifle). Connecting: the sheet now finds the DM automatically on startup. It can also search the whole network, and you can type the DM's address if needed. Every phone gets its own number. The Windows window now fits small screens."
+      ]
+    },
+    {
+      "version": "1.14.2",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: sheets now heal themselves when the DM restarts or goes quiet, failed connections offer Enter address and a wide network search, every phone gets its own number, and the window now fits small screens."
+      ]
+    },
+    {
+      "version": "1.14.1",
+      "date": "2026-12-12",
+      "items": [
+        "Connection fix: failed connections now show an Enter address button, the sheet searches the wider network for the DM automatically, and the Connection page has a Search the whole network button."
+      ]
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-12",
+      "items": [
+        "Tablet home button, F-key labels, context key, Reports and Intel Board apps, night-mode maps and backlit key legends"
+      ]
+    },
+    {
+      "version": "1.13.1",
+      "date": "2026-12-11",
+      "items": [
+        "Fixed the background image stutter/jumping when scrolling in the Mac app"
+      ]
+    },
+    {
+      "version": "1.13.0",
+      "date": "2026-12-11",
+      "items": [
+        "ATAK solo marker, range rings, mission packages, live player positions"
+      ]
+    },
+    {
+      "version": "1.12.3",
+      "date": "2026-12-11",
+      "items": [
+        "Tablet: drag it by its case, opens smaller so it can be enlarged, and uses the phone's lock screen (unit logo), open and power-off animations. The Handheld GPS can be dragged by its case too."
+      ]
+    },
+    {
+      "version": "1.12.2",
+      "date": "2026-12-11",
+      "items": [
+        "Devices lying in a room, drawer or stash (like a tablet) now open with a left click and have Open in the right-click menu. Tablet names like Rugged Tablet are recognized."
+      ]
+    },
+    {
+      "version": "1.12.1",
+      "date": "2026-12-11",
+      "items": [
+        "Tablets now use the rugged tablet case (with its cable), and the interference effect fits its screen."
+      ]
+    },
+    {
+      "version": "1.12.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: electrical interference on all devices, plus the full-screen crash fix."
+      ]
+    },
+    {
+      "version": "1.11.3",
+      "date": "2026-12-11",
+      "items": [
+        "Fix: the Mac app no longer crashes and drops into a Chrome window when you use macOS full screen."
+      ]
+    },
+    {
+      "version": "1.11.2",
+      "date": "2026-12-10",
+      "items": [
+        "Removed the Walk to and enter button on locations."
+      ]
+    },
+    {
+      "version": "1.11.1",
+      "date": "2026-12-10",
+      "items": [
+        "Squad members are never kicked by the country check; Rejoin button for your own squad."
+      ]
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK markers resync after a reload, tokens slide along approved routes, squad members stand on their token, and devices have a corner grip to resize."
+      ]
+    },
+    {
+      "version": "1.10.4",
+      "date": "2026-12-10",
+      "items": [
+        "In a squad, ATAK shows only the NATO symbol instead of the blue arrow."
+      ]
+    },
+    {
+      "version": "1.10.3",
+      "date": "2026-12-10",
+      "items": [
+        "Players can be teleported by the GM from the DM Dashboard mission map."
+      ]
+    },
+    {
+      "version": "1.10.2",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK map resizes when you rotate the phone; the X closes the open app first, then powers the phone off."
+      ]
+    },
+    {
+      "version": "1.10.1",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK: stays put when the phone refreshes, Maps remembers your view, new home/squad/profile pages with callsign and role, real-app look, AO button and collapsible legend that jumps to markers, pending routes stay drawn."
+      ]
+    },
+    {
+      "version": "1.10.0",
+      "date": "2026-12-10",
+      "items": [
+        "New ATAK app: squad operations map with the leader's plan, right-click recon markers, fireteam tokens, node-by-node routes the GM approves. Squad time follows the leader."
+      ]
+    },
+    {
+      "version": "1.9.9",
+      "date": "2026-12-10",
+      "items": [
+        "Squads in the Mission Planner (ATAK): create and join squads, fireteams with their own leaders, leader handoff, disband. Squad leaders draw a route on the map and request a move; the GM approves, cuts it short or denies it. Approved moves cost time, food and water like a Traverse."
+      ]
+    },
+    {
+      "version": "1.9.7",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
+      "version": "1.9.6",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
+      "version": "1.9.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
+      "version": "1.9.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "date": "2026-12-10",
+      "items": [
+        "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "items": [
+        "New Dialogue card: a character cutout from the operator library (or your own PNG) over the background with a name plate and typed lines"
+      ]
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards: the DM can put full-screen title cards on your screen (double-click or Esc to close one)"
+      ]
+    },
+    {
+      "version": "1.7.61",
+      "date": "2026-12-10",
+      "items": [
+        "The sheet now keeps looking for the DM Dashboard every 5 seconds until it links, then stops searching. It starts again only if the link drops."
+      ]
+    },
+    {
+      "version": "1.7.60",
+      "date": "2026-12-10",
+      "items": [
+        "Locations: new 'Walk to and enter' button (see above)."
+      ]
+    },
+    {
+      "version": "1.7.59",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: home stat cards (Evasion/Move/Strength/Dexterity) no longer crush or hide the Base SP number when the window is small.",
+        "The window remembers its size and no longer opens wider than your screen."
+      ]
+    }
+  ],
+  "dm-mac": [
+    {
+      "version": "1.23.0",
+      "date": "2026-12-21",
+      "items": [
+        "Same update as the Windows Dashboard 1.23.0: the TradePost market tab, with open and close, fee, NPC buyer speed and listing controls."
+      ]
+    },
+    {
+      "version": "1.22.6",
+      "date": "2026-12-20",
+      "items": [
+        "Messages: you can text all players, or everyone online, as one NPC again. Pick it in the Send to box under the chat."
+      ]
+    },
+    {
+      "version": "1.22.5",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: bullet cracks from NPC attacks now play (they use the Incoming Fire recordings). The distance slider is replaced with a gunfire volume slider, and NPC gunfire is much quieter by default."
+      ]
+    },
+    {
+      "version": "1.22.4",
+      "date": "2026-12-20",
+      "items": [
+        "New: when an NPC attacks in the squad menu you can turn on \"Shooting at a player\" to play bullet cracks, and set how far away the shooter is (0 to 1000 m). The distance changes how loud, how late and how dull the gunfire sounds.",
+        "New: every Soundboard tab has its own volume slider that sets the volume of every sound played from that tab."
+      ]
+    },
+    {
+      "version": "1.22.3",
+      "date": "2026-12-20",
+      "items": [
+        "Changed: the ear ringing after a close blast is much quieter and lower, and the muffling is the same as before. The flashbang ringing is also quieter."
+      ]
+    },
+    {
+      "version": "1.22.2",
+      "date": "2026-12-20",
+      "items": [
+        "New: every looping sound in the Soundboard now drops down its own volume slider under the button while it plays, so you can turn it up or down on its own."
+      ]
+    },
+    {
+      "version": "1.22.1",
+      "date": "2026-12-20",
+      "items": [
+        "Fixed: the print styles in Intel now print clean. No paper texture, folds, stains or borders, and the person of interest sheet prints as just the sheet without the folder. Paper tints become plain white, and the ID pass keeps a thin outline to cut along."
+      ]
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-20",
+      "items": [
+        "New: the Soundboard now has its own tab next to Tools, restyled to match the rest of the dashboard.",
+        "New: NPC attacks in the squad menu now play sound. Single shots, bursts and squad volleys play gunfire for the weapon type, plus bullet cracks for the number of shots fired, and empty weapons click. Thrown grenades go off after a short delay. Vehicle guns use stand-in sounds for now. All of it follows the soundboard's Location setting (indoors or outdoors), and there are switches for NPC attack sounds and bullet cracks at the top of the Soundboard.",
+        "New: every Intel generator has print options. Choose Screen, Print in colour (light paper, saves ink) or Print in black and white, and export a PNG or a one-page PDF sized for US Letter or A4."
+      ]
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-20",
+      "items": [
+        "New: the Soundboard, under Tools. Ambient, explosions, gunship, helicopter, jet, station, vehicle, incoming fire, artillery and NPC voice sounds in one place. Sounds keep playing while you move to other pages.",
+        "New: one Location setting for the whole board (outdoors or indoors, with presets for rooms, buildings, bunkers, warehouses and more, plus sliders for walls, reverb and echo). It shapes every sound the players would hear, but never radio calls.",
+        "New: an Event button next to NPC grenade-spotted lines plays the scream and then a grenade, near or far to suit the location. Rain and wind blend between outdoors and indoors when you change location.",
+        "New: My sounds. Add your own audio files or import a whole folder. They stay on this computer."
+      ]
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-18",
+      "items": [
+        "New: Shared locations tab shows places your players have shared with each other.",
+        "New: create paper items (notes, intel, photos) and give them to players as loot.",
+        "New: you can see and block items players hand to each other."
+      ]
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-16",
+      "items": [
+        "New Script a scene button in Cinematics: type or paste a conversation and it becomes a whole slideshow of cards.",
+        "Cards now have expressions for each character, with optional pictures of your own for each one.",
+        "Cards now have 14 screen effects with a strength and a start delay.",
+        "Conversations stay on one screen instead of fading between every line."
+      ]
+    },
+    {
+      "version": "1.18.3",
+      "date": "2026-12-15",
+      "items": [
+        "Messages chat tidy-up: the Send as choice is now a small dropdown under the NPC's name at the top of the chat, and everything you can attach (picture, image or PDF file, Intel file, contact card) is behind the + button in the message bar. An attached item shows as a small preview beside the + until you send it."
+      ]
+    },
+    {
+      "version": "1.18.2",
+      "date": "2026-12-15",
+      "items": [
+        "Create sheet on an NPC profile now saves a file that opens the character creation wizard on the sheet, with the NPC's name, picture, birthday, occupation, location, relationships, country and faction filled in. Secrets and goals are never included. In the Messages chat, a + button lets you attach a picture, an image or PDF file, or an Intel file. The Send as options are now tucked behind a small dropdown so you can see more of the texts."
+      ]
+    },
+    {
+      "version": "1.18.1",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now hold a birthday, occupation, home or last known location, relationships to other NPCs, and secrets and goals (these stay with the GM and are never sent to players). Each NPC also has a small combat block: max HP, armor, evasion, move, attack bonus, damage and notes. On the profile you can adjust their HP and roll their attack and damage. Fixed boxes losing focus while you type: the dashboard no longer redraws a form you are typing in."
+      ]
+    },
+    {
+      "version": "1.18.0",
+      "date": "2026-12-15",
+      "items": [
+        "NPC profiles now have a Country picker. It changes the example phone number format, and Random phone number follows the chosen country."
+      ]
+    },
+    {
+      "version": "1.17.3",
+      "date": "2026-12-15",
+      "items": [
+        "NPCs now show their faction's logo automatically when the faction is one we already have a logo for. A logo you upload yourself still takes priority."
+      ]
+    },
+    {
+      "version": "1.17.2",
+      "date": "2026-12-14",
+      "items": [
+        "The faction list when generating a squad, and the Copy from list on the Factions page, now show each unit's logo next to its name."
+      ]
+    },
+    {
+      "version": "1.17.1",
+      "date": "2026-12-14",
+      "items": [
+        "Ekolog Institute is now described as ecologists with light gear, and Blackfly Associates as cutthroat mercenaries with a wider gear range."
+      ]
+    },
+    {
+      "version": "1.17.0",
+      "date": "2026-12-14",
+      "items": [
+        "The enemy faction list now includes 18 more default units: Night Nine, Regnum, Neptune, Konni, Zmey, Rossiya Aerospace, Renegades, Victory or Death XIII, Sphinx-78, Morskaya Pekhota, Gargoyle, Balkan Dragons, Cherepa, Black Movement, MoI Crisis Troop, PMC Elite Group, Ekolog Institute and Blackfly Associates.",
+        "Squad cards and squad headers show the faction's logo when it has one (Helix Group and Sable Team included). Regular militaries keep their flags.",
+        "Riot Police / Gendarmerie moved into the Police group."
+      ]
+    },
+    {
+      "version": "1.16.1",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now show their faction's logo next to the faction name. Helix Group and Sable Team have theirs built in, and you can upload one for any other faction."
+      ]
+    },
+    {
+      "version": "1.16.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs tab rebuilt: click anywhere on an NPC to open their profile; Message, Export sheet and Edit are now inside it.",
+        "NPCs have a name, phone number and email. Choose whether each message goes out as a Text, an Email or name only, and share a contact card the player can save.",
+        "Each faction has an outline color that shows when an NPC is hovered or selected.",
+        "Drag NPCs to reorder them, and add your own named, colored headers to group them."
+      ]
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPCs now have their own tab, separate from Messages.",
+        "You can export a character sheet for any NPC, either one you attached or a new starter sheet made from the profile.",
+        "Cutscene cards can now change the date on every player's sheet. Type a year to keep the month and day, or a full date.",
+        "The enemy creator has new Helix Group factions: Helix Group Security, Sable Team (black operations) and Helix Group Bioweapons with four mutant and zombie squad types."
+      ]
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-14",
+      "items": [
+        "NPC profiles are now simpler: picture, name, type, faction and backstory.",
+        "Each NPC can have a character sheet file attached. You can export it again to open it on the character sheet.",
+        "New buttons to export all NPC data and import it on another computer. Importing replaces NPCs with the same name."
+      ]
+    },
+    {
+      "version": "1.13.0",
+      "date": "2026-12-13",
+      "items": [
+        "Maps: every map now has a map button to switch between Topo, Satellite, Streets, OpenStreetMap, Terrain, Dark and Light, and blank zoomed-in tiles are filled with the closest detailed view.",
+        "Reports from players now show up as a thread named for their unit TOC (for example ROMEO TOC) with the unit's patch as the picture."
+      ]
+    },
+    {
+      "version": "1.12.4",
+      "date": "2026-12-13",
+      "items": [
+        "New NPC profiles tab under Messages: build a catalogue of the people you text as, with a name or number and a picture for each. Edit pictures there instead of in the chat. Starting a new text thread now picks from your NPC profiles."
+      ]
+    },
+    {
+      "version": "1.12.3",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now look like the phone Messenger: each NPC thread has a picture, and you can see the player's portrait and your NPC's picture. Click your NPC's picture to change it. The gift item picker now uses the sheet's full catalogue (about 1,900 items) with a search box."
+      ]
+    },
+    {
+      "version": "1.12.2",
+      "date": "2026-12-13",
+      "items": [
+        "Messages now work like a phone: pick a player, then pick a text thread for each NPC, read what the player said and answer right there (Enter sends). Start a new thread with any NPC from the New text thread button. Fixed: the Push to players button on the Mission Map was off the bottom of the screen."
+      ]
+    },
+    {
+      "version": "1.12.1",
+      "date": "2026-12-13",
+      "items": [
+        "Fixed: deleting a squad, unit, faction or slideshow did nothing on Mac. It now asks 'Are you sure?' inside the dashboard, and you can delete your last squad to leave the Squads menu empty."
+      ]
+    },
+    {
+      "version": "1.12.0",
+      "date": "2026-12-13",
+      "items": [
+        "The whole DM Dashboard has a new look and layout. Four tabs (Operations, Maps, Players, Tools) with sub-tabs, a live status bar showing the hub, players online, squads and waiting routes, and a new Windows title bar. New Gifts & Loot panel: give players items and vehicles with a From note, either as an InterShip delivery or straight into their storage."
+      ]
+    },
+    {
+      "version": "1.11.2",
+      "date": "2026-12-13",
+      "items": [
+        "DM Dashboard: the Players list now updates live as people connect and disconnect. New Test connection button. The player list keeps working if something goes wrong reading the hub."
+      ]
+    },
+    {
+      "version": "1.11.1",
+      "date": "2026-12-12",
+      "items": [
+        "Network fixes: new Test connection button, the player list and sending keep working if something goes wrong reading the hub, and a restarted hub is picked up automatically."
+      ]
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-12-11",
+      "items": [
+        "Hidden markers, mission package push with Live sync, live player positions"
+      ]
+    },
+    {
+      "version": "1.10.0",
+      "date": "2026-12-11",
+      "items": [
+        "New: Interference panel, plus the full-screen crash fix."
+      ]
+    },
+    {
+      "version": "1.9.4",
+      "date": "2026-12-11",
+      "items": [
+        "Fix: the Mac app no longer crashes and drops into a Chrome window when you use macOS full screen."
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "date": "2026-12-10",
+      "items": [
+        "New Map tab: click anywhere to teleport players, with squad tokens shown."
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "date": "2026-12-10",
+      "items": [
+        "Squad country follows its leader; existing members can always rejoin."
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-12-10",
+      "items": [
+        "Player squad tokens and recon markers now show on the DM Mission map (Find squads button) and in route review."
+      ]
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-10",
+      "items": [
+        "Squad tokens slide along routes, teleporting a squad member moves their token, and lost squads are cleaned up."
+      ]
+    },
+    {
+      "version": "1.8.3",
+      "date": "2026-12-10",
+      "items": [
+        "Teleporting players also moves their squad token."
+      ]
+    },
+    {
+      "version": "1.8.2",
+      "date": "2026-12-10",
+      "items": [
+        "Right-click the Mission map to teleport connected players. Removed the round advance button."
+      ]
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-12-10",
+      "items": [
+        "Squad callsigns and roles from ATAK profiles."
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-10",
+      "items": [
+        "ATAK squads: per-leg terrain editing on routes, country check, squad clock."
+      ]
+    },
+    {
+      "version": "1.7.6",
+      "date": "2026-12-10",
+      "items": [
+        "Player squads view: see squad routes on a real map and approve, cut off or deny moves."
+      ]
+    },
+    {
+      "version": "1.7.4",
+      "date": "2026-12-10",
+      "items": [
+        "Fix: the Dialogue card's role line showed as a big white box on the sheet"
+      ]
+    },
+    {
+      "version": "1.7.3",
+      "date": "2026-12-10",
+      "items": [
+        "Click-through cards work like Arknights: a click finishes the text instantly, the next click moves on after a Click to continue prompt, and rapid clicks can never skip more than one card"
+      ]
+    },
+    {
+      "version": "1.7.2",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: choosing a radio portrait from the operator library now opens the crop window too"
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: crop the radio speaker portrait (drag and zoom) when you upload your own picture"
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematics: Export and Import buttons move slideshows (with your uploaded pictures) between computers"
+      ]
+    },
+    {
+      "version": "1.6.6",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards have a Font dropdown (serif, book, clean sans, bold display, condensed, typewriter, terminal mono, stencil, script, handwriting)"
+      ]
+    },
+    {
+      "version": "1.6.5",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic card teleport accepts any place: a country, a city, \"Berlin, Germany\", a landmark, a saved place or coordinates"
+      ]
+    },
+    {
+      "version": "1.6.4",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic cards now use each player's own sheet colour for their accents (radio, dialogue, objective, terminal and more)"
+      ]
+    },
+    {
+      "version": "1.6.3",
+      "date": "2026-12-10",
+      "items": [
+        "Dialogue cards can show two characters talking: the speaker is lit and the other dims"
+      ]
+    },
+    {
+      "version": "1.6.2",
+      "date": "2026-12-10",
+      "items": [
+        "New Dialogue card: a character cutout from the operator library (or your own PNG) over the background with a name plate and typed lines"
+      ]
+    },
+    {
+      "version": "1.6.1",
+      "date": "2026-12-10",
+      "items": [
+        "Radio/comms cards can use the Operator Library (pictures with backgrounds, like character creation) or an uploaded picture for the speaker"
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-10",
+      "items": [
+        "Cinematic slideshows can let players click or press space to move through the cards, and a card can move players to a saved place or map coordinates when it shows"
+      ]
+    },
+    {
+      "version": "1.5.2",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop text is all white; radio/comms cards can show a speaker portrait and a colour theme"
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "date": "2026-12-10",
+      "items": [
+        "Title drop: the title pops on and cuts out, then the place and time pop up in the same space"
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-10",
+      "items": [
+        "New Cinematics view: 10 card styles, picture library with previews, upload your own pictures, slideshows with auto-advance, pick which players see them"
+      ]
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-10",
+      "items": [
+        "The window remembers its size and no longer opens wider than your screen."
+      ]
+    }
+  ],
+  "launcher-mac": [
+    {
+      "version": "1.2.3",
+      "date": "2026-12-10",
+      "items": [
+        "The launcher is now a standalone Mac app (its own window, no Chrome needed). It remembers its window size, and falls back to a browser window if the native one can't start."
+      ]
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-12-10",
+      "items": [
+        "Mac and Windows can now update independently."
+      ]
+    }
+  ]
+}
