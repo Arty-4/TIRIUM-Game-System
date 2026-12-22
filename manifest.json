@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
@@ -2538,9 +2538,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.25.1",
+      "version": "1.26.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.26.0",
+          "date": "2026-12-22",
+          "items": [
+            "Added USEC and BEAR voice lines to the soundboard, soldier types per side, dynamic fight openings, and grenade sequences with wounded shooters to the firefight mode."
+          ]
+        },
         {
           "version": "1.25.1",
           "date": "2026-12-21",
@@ -3153,22 +3160,31 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "53d781ced1a9a4092fd57035905e9b9eacb60c4df9257fdb3b78cc03a0d037b4",
-        "size": 87756800
+        "sha256": "fc834b17ddc0014150e88a60a9dbd8406a94ca2ad1171760e162373ddeb6050d",
+        "size": 107741184
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
         "parts": [
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "d0b7059973433eebfc7d0df04df4871579188e7d894cee5379def7f1a5e6141e",
-        "size": 61658798,
-        "version": "1.25.1",
+        "sha256": "5fbee201fef61f4e8189506aa276109871fff5acb5e0c8d881a13d8aa3a01305",
+        "size": 75846421,
+        "version": "1.26.0",
         "changelog": [
+          {
+            "version": "1.26.0",
+            "date": "2026-12-22",
+            "items": [
+              "Added USEC and BEAR voice lines to the soundboard, soldier types per side, dynamic fight openings, and grenade sequences with wounded shooters to the firefight mode."
+            ]
+          },
           {
             "version": "1.25.1",
             "date": "2026-12-21",
