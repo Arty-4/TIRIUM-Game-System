@@ -1972,6 +1972,13 @@
   ],
   "dm": [
     {
+      "version": "1.25.0",
+      "date": "2026-12-21",
+      "items": [
+        "Added a close-range firefight mode to the soundboard."
+      ]
+    },
+    {
       "version": "1.24.0",
       "date": "2026-12-21",
       "items": [
@@ -3187,6 +3194,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.25.0",
+      "date": "2026-12-21",
+      "items": [
+        "Added a close-range firefight mode to the soundboard."
+      ]
+    },
     {
       "version": "1.24.0",
       "date": "2026-12-21",

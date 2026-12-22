@@ -2538,9 +2538,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.25.0",
+          "date": "2026-12-21",
+          "items": [
+            "Added a close-range firefight mode to the soundboard."
+          ]
+        },
         {
           "version": "1.24.0",
           "date": "2026-12-21",
@@ -3141,8 +3148,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "8578e0ced29ae4a6e9c3a765daed374e54d0b2099084b8505ea81f7983d27449",
-        "size": 87334400
+        "sha256": "78e22a33d064c9cc68363a5d7d1d2943cd4b8422cb3d3b5ecfe8bd56bec47f9d",
+        "size": 87754752
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3151,10 +3158,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "62c7079cdcf18ebfaac3fda141179e1ed5b2af86f302cce491e0847d559f55c3",
-        "size": 61364896,
-        "version": "1.24.0",
+        "sha256": "cca88407bf0f3b1ab19c7ba2fce1d7d7d87528bf5c89f2bb85109f37817d6d74",
+        "size": 61658115,
+        "version": "1.25.0",
         "changelog": [
+          {
+            "version": "1.25.0",
+            "date": "2026-12-21",
+            "items": [
+              "Added a close-range firefight mode to the soundboard."
+            ]
+          },
           {
             "version": "1.24.0",
             "date": "2026-12-21",
