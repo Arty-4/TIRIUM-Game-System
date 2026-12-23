@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.33.0",
+      "date": "2026-12-22",
+      "items": [
+        "Weapons: the AT4, Carl Gustaf and Panzerfaust 3 now have their own firing sounds, indoors and outdoors, including the rocket igniting."
+      ]
+    },
+    {
       "version": "1.32.0",
       "date": "2026-12-22",
       "items": [
@@ -1979,6 +1986,18 @@
   ],
   "dm": [
     {
+      "version": "1.30.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: the AT4, Carl Gustaf and Panzerfaust 3 now fire for NPCs, and the rocket explodes where it lands.",
+        "Firefight: a Hit with RPG button for when a player fires one, and the explosion and shoot buttons no longer play sounds the sheet already plays.",
+        "Firefight: a distance to the enemy slider, so sound and rockets take time to arrive and far things sound duller and echoier.",
+        "Firefight: intensity can follow the head count, so a few men sound quiet and a dozen sound hectic.",
+        "Firefight: nothing is hurt by itself when only the players are fighting. NPC allies on the players' side fight as normal.",
+        "Firefight: settings rearranged to use the empty space."
+      ]
+    },
+    {
       "version": "1.29.1",
       "date": "2026-12-22",
       "items": [
@@ -2713,6 +2732,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.33.0",
+      "date": "2026-12-22",
+      "items": [
+        "Weapons: the AT4, Carl Gustaf and Panzerfaust 3 now have their own firing sounds, indoors and outdoors, including the rocket igniting."
+      ]
+    },
+    {
       "version": "1.32.0",
       "date": "2026-12-22",
       "items": [
@@ -3257,6 +3283,18 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.30.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: the AT4, Carl Gustaf and Panzerfaust 3 now fire for NPCs, and the rocket explodes where it lands.",
+        "Firefight: a Hit with RPG button for when a player fires one, and the explosion and shoot buttons no longer play sounds the sheet already plays.",
+        "Firefight: a distance to the enemy slider, so sound and rockets take time to arrive and far things sound duller and echoier.",
+        "Firefight: intensity can follow the head count, so a few men sound quiet and a dozen sound hectic.",
+        "Firefight: nothing is hurt by itself when only the players are fighting. NPC allies on the players' side fight as normal.",
+        "Firefight: settings rearranged to use the empty space."
+      ]
+    },
     {
       "version": "1.29.1",
       "date": "2026-12-22",

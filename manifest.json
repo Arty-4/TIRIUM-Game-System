@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.32.0",
+      "version": "1.33.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.33.0",
+          "date": "2026-12-22",
+          "items": [
+            "Weapons: the AT4, Carl Gustaf and Panzerfaust 3 now have their own firing sounds, indoors and outdoors, including the rocket igniting."
+          ]
+        },
         {
           "version": "1.32.0",
           "date": "2026-12-22",
@@ -1991,8 +1998,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "77e2fc3cd17f26ab6d66c4abe7d46c567b12347608bc850b1d1cbe66ebd4194c",
-        "size": 63016960
+        "sha256": "6f8ba9f1bbbb710eeb53a1b1827e920aae4b157f3884e85b78a7ffa87b79e1f7",
+        "size": 63819264
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2001,10 +2008,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "1e01010851aadb7c12d7d6dce4c88e834e6051e829f51ce14acb7dd696d12cd7",
-        "size": 47136837,
-        "version": "1.32.0",
+        "sha256": "0473bce550fad2ba9cf81cdeebe116dec85533b2ef5f07d6df2c98f410a99c5d",
+        "size": 47717157,
+        "version": "1.33.0",
         "changelog": [
+          {
+            "version": "1.33.0",
+            "date": "2026-12-22",
+            "items": [
+              "Weapons: the AT4, Carl Gustaf and Panzerfaust 3 now have their own firing sounds, indoors and outdoors, including the rocket igniting."
+            ]
+          },
           {
             "version": "1.32.0",
             "date": "2026-12-22",
@@ -2553,9 +2567,21 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.29.1",
+      "version": "1.30.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.30.0",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: the AT4, Carl Gustaf and Panzerfaust 3 now fire for NPCs, and the rocket explodes where it lands.",
+            "Firefight: a Hit with RPG button for when a player fires one, and the explosion and shoot buttons no longer play sounds the sheet already plays.",
+            "Firefight: a distance to the enemy slider, so sound and rockets take time to arrive and far things sound duller and echoier.",
+            "Firefight: intensity can follow the head count, so a few men sound quiet and a dozen sound hectic.",
+            "Firefight: nothing is hurt by itself when only the players are fighting. NPC allies on the players' side fight as normal.",
+            "Firefight: settings rearranged to use the empty space."
+          ]
+        },
         {
           "version": "1.29.1",
           "date": "2026-12-22",
@@ -3214,8 +3240,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
         ],
-        "sha256": "4b1845fecf960c82c49483428a5631c7c0afb6c3e631718f5eea9c1bc0c56d6d",
-        "size": 141086208
+        "sha256": "4c54352d2fa07bc570d7d37e6901cec9b31ef4c01ccf1f2c034b6c451e13a3a5",
+        "size": 141933568
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3226,10 +3252,22 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
         ],
-        "sha256": "5e8998bd7904658fbe3f82ed075bdedcb0e0325ce415779c7b7f53a3e15e1651",
-        "size": 98047862,
-        "version": "1.29.1",
+        "sha256": "829137eb4d0015f9628f997166077f4a314125f87ef64224b2a66b7088189cdb",
+        "size": 98655019,
+        "version": "1.30.0",
         "changelog": [
+          {
+            "version": "1.30.0",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: the AT4, Carl Gustaf and Panzerfaust 3 now fire for NPCs, and the rocket explodes where it lands.",
+              "Firefight: a Hit with RPG button for when a player fires one, and the explosion and shoot buttons no longer play sounds the sheet already plays.",
+              "Firefight: a distance to the enemy slider, so sound and rockets take time to arrive and far things sound duller and echoier.",
+              "Firefight: intensity can follow the head count, so a few men sound quiet and a dozen sound hectic.",
+              "Firefight: nothing is hurt by itself when only the players are fighting. NPC allies on the players' side fight as normal.",
+              "Firefight: settings rearranged to use the empty space."
+            ]
+          },
           {
             "version": "1.29.1",
             "date": "2026-12-22",
