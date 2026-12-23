@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.3.5"
+const launcherVersion = "1.3.8"
 
 // The launcher's own pages (UI, handbook, backgrounds) can be refreshed from the repo without replacing this
 // program: a "launcherui" content pack is unpacked into the data folder and served in place of the built-in copy.
@@ -1041,21 +1041,66 @@ func offerMoveToApplications() {
 		}
 	}
 	if orig != "" && orig != target {
-		if exec.Command("osascript", "-e", `tell application "Finder" to delete POSIX file "`+orig+`"`).Run() != nil {
-			if _, e := os.Stat(orig); e == nil { // Finder was not allowed to: move it into the Trash folder directly
-				tr := filepath.Join(h, ".Trash", "TIRIUM "+time.Now().Format("150405")+".app")
-				_ = os.Rename(orig, tr)
-			}
-		}
-		if _, e := os.Stat(orig); e == nil {
-			_ = exec.Command("osascript", "-e", `display dialog "TIRIUM was moved to Applications, but the copy you opened could not be removed. You can drag it to the Trash yourself." with title "TIRIUM" buttons {"OK"}`).Start()
-		} else if filepath.Dir(orig) == filepath.Join(h, "Desktop") {
-			// it was on the Desktop: leave a shortcut there to the new location
-			_ = exec.Command("osascript", "-e", fmt.Sprintf(`tell application "Finder" to make alias file to POSIX file "%s" at POSIX file "%s"`, target, filepath.Join(h, "Desktop"))).Run()
-		}
+		removeOriginal(orig, target, h)
+	} else {
+		desktopShortcut(target, h)
 	}
 	_ = exec.Command("open", "-n", target).Start()
 	exitClean()
+}
+
+func macLog(f string, a ...interface{}) {
+	h, _ := os.UserHomeDir()
+	d := filepath.Join(h, "Library", "Logs", "Tirium")
+	_ = os.MkdirAll(d, 0755)
+	if fh, e := os.OpenFile(filepath.Join(d, "TIRIUM.log"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644); e == nil {
+		fmt.Fprintf(fh, "%s "+f+"\n", append([]interface{}{time.Now().Format("2006-01-02 15:04:05")}, a...)...)
+		fh.Close()
+	}
+}
+
+// removeOriginal gets rid of the copy that was opened (the new one is already in Applications): Finder's Trash first, then
+// a move into the Trash folder, then deleting it. If none is allowed, the user is told and shown where it is.
+func removeOriginal(orig, target, h string) {
+	gone := func() bool { _, e := os.Stat(orig); return e != nil }
+	if e := exec.Command("osascript", "-e", `tell application "Finder" to delete POSIX file "`+orig+`"`).Run(); e != nil {
+		macLog("finder trash failed: %v", e)
+	}
+	if !gone() {
+		tr := filepath.Join(h, ".Trash", "TIRIUM "+time.Now().Format("150405")+".app")
+		if e := os.Rename(orig, tr); e != nil {
+			macLog("move to trash failed: %v", e)
+		}
+	}
+	if !gone() {
+		if e := os.RemoveAll(orig); e != nil {
+			macLog("delete failed: %v", e)
+		}
+	}
+	if !gone() {
+		out, _ := exec.Command("osascript", "-e", `button returned of (display dialog "TIRIUM is now in Applications, but macOS did not allow it to remove the copy you opened. You can drag that copy to the Trash yourself." with title "TIRIUM" buttons {"OK", "Show in Finder"} default button "Show in Finder")`).Output()
+		desktopShortcut(target, h)
+		if strings.TrimSpace(string(out)) == "Show in Finder" {
+			_ = exec.Command("open", "-R", orig).Run()
+		}
+		return
+	}
+	macLog("removed the opened copy %s", orig)
+	desktopShortcut(target, h)
+}
+
+// desktopShortcut leaves an alias named TIRIUM on the Desktop pointing at the installed launcher (if none is there yet).
+func desktopShortcut(target, h string) {
+	desk := filepath.Join(h, "Desktop")
+	if _, e := os.Lstat(filepath.Join(desk, "TIRIUM")); e == nil {
+		return
+	}
+	if e := exec.Command("osascript", "-e", fmt.Sprintf(`tell application "Finder" to make alias file to POSIX file "%s" at POSIX file "%s"`, target, desk)).Run(); e != nil {
+		macLog("desktop shortcut via Finder failed: %v", e)
+		if e2 := os.Symlink(target, filepath.Join(desk, "TIRIUM")); e2 != nil {
+			macLog("desktop shortcut failed: %v", e2)
+		}
+	}
 }
 
 // translocatedOriginal returns where a translocated .app really lives (macOS lists it as the source of a nullfs mount), or "".

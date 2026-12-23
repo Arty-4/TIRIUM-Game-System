@@ -83,7 +83,16 @@ func runUI(url string, done <-chan struct{}) {
 		runUIBrowser(url, done)
 		return
 	}
-	openWindow("TIRIUM", "launcher", url, 1000, 740, done)
+	// if the native window cannot start for any reason, fall back to a browser window served by this same process
+	func() {
+		defer func() {
+			if r := recover(); r != nil {
+				macLog("native window failed, using the browser: %v", r)
+				runUIBrowser(url, done)
+			}
+		}()
+		openWindow("TIRIUM", "launcher", url, 1000, 740, done)
+	}()
 }
 
 // hides the whole launcher app (the Mac way of getting it out of the way)

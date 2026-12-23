@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.34.0",
+      "version": "1.35.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.35.0",
+          "date": "2026-12-22",
+          "items": [
+            "Sounds are now downloaded by the launcher to your computer instead of being packed into the sheet. The launcher checks they're all there, and More > Verify local files repairs them."
+          ]
+        },
         {
           "version": "1.34.0",
           "date": "2026-12-22",
@@ -2009,8 +2016,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "82f91468025d2c060f251366de4d8596661cf8455951b5f481df9ec6e6c6e318",
-        "size": 63835136
+        "sha256": "23134ad8f6525cc9c7320bedc60037dafb4b641f3a626696e62318eb886d4026",
+        "size": 64721920
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2019,10 +2026,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "a0a3075211c0c94fe1b92a04382e6c25ec87c460ac5033a42d863af032246430",
-        "size": 47721367,
-        "version": "1.34.0",
+        "sha256": "f6a39d7580611073b66f8d4674996da1c94581c7136f2f518c46c34a3a20c531",
+        "size": 45011828,
+        "version": "1.35.0",
         "changelog": [
+          {
+            "version": "1.35.0",
+            "date": "2026-12-22",
+            "items": [
+              "Sounds are now downloaded by the launcher to your computer instead of being packed into the sheet. The launcher checks they're all there, and More > Verify local files repairs them."
+            ]
+          },
           {
             "version": "1.34.0",
             "date": "2026-12-22",
@@ -2589,9 +2603,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.31.0",
+      "version": "1.32.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.32.0",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: distance to the enemy is now a dropdown of sound profiles (Close, Near, Far, Extreme, Distant) instead of a slider. Close is right on top of you, Near is across a city street, Far is a fight out in a field."
+          ]
+        },
         {
           "version": "1.31.0",
           "date": "2026-12-22",
@@ -3291,8 +3312,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "923c30b5a6eebc2a8538ceb9d26acbdebcc7afb767d9c44e423e3de50754a426",
-        "size": 43621888
+        "sha256": "1f62690b5bd327c87fd21ddd71bc2c743cabf3833657a99aa2cec489d670cab7",
+        "size": 43622912
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3300,10 +3321,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "18cb5f5c56e74cc4f2a7d711320c0a1956f31e5cc91776c986ccd1dd4363b25f",
-        "size": 30525815,
-        "version": "1.31.0",
+        "sha256": "13e427b397d9522c06fc68b7604a3c614f9df359c7af3e4401d645c35a53a3ce",
+        "size": 30526338,
+        "version": "1.32.0",
         "changelog": [
+          {
+            "version": "1.32.0",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: distance to the enemy is now a dropdown of sound profiles (Close, Near, Far, Extreme, Distant) instead of a slider. Close is right on top of you, Near is across a city street, Far is a fight out in a field."
+            ]
+          },
           {
             "version": "1.31.0",
             "date": "2026-12-22",
@@ -3864,7 +3892,7 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.3.5",
+      "version": "1.3.8",
       "notes": "TIRIUM launcher.",
       "changelog": [
         {
@@ -3963,15 +3991,23 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "6658239d93a437449f4bae45197510a15df3079f5fbae7a926c033a7a9e25dbf",
+        "sha256": "b27eb16654fd136a41b5f7391bc0f56d385d7bb734ae1e4789a6a6b06a43cee8",
         "size": 17275392
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "afa1f74cb363a2050a1c46cd86cd22ca7567acacee01314b2c5fa0eebf776e9e",
-        "size": 16767689,
-        "version": "1.3.5",
+        "sha256": "c083dd3a00a912ae72f8ecbcd7bb20fa0695de6f91de5b5a2af3d223076e3b6a",
+        "size": 16835717,
+        "version": "1.3.8",
         "changelog": [
+          {
+            "version": "1.3.8",
+            "date": "2026-12-22",
+            "items": [
+              "Fixed: the launcher now includes the library it needs to draw its own window, so it opens as a real Mac app instead of crashing or falling back to a blank browser page.",
+              "Moving to Applications is more reliable (asks macOS for the permissions it needs, falls back to other ways of removing the copy you opened, logs problems to ~/Library/Logs/Tirium/TIRIUM.log) and leaves a TIRIUM shortcut on the Desktop."
+            ]
+          },
           {
             "version": "1.3.5",
             "date": "2026-12-22",
