@@ -2109,6 +2109,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.3",
+      "date": "2026-12-23",
+      "items": [
+        "Firefight: the Russian side is now the Russian Armed Forces (RUAF), plus Konni, PMC Elite, Sphinx-78, Morskaya Pekhota, Zmey, Victory or Death XIII, Rossiya Aerospace, Yaeger Company and the Ursus Nationalist Front; how well funded each force is decides how many carry suppressed weapons. The players' side always has at least two simulated shooters (shots and reloads only, no voices), and enemies no longer stop shooting while they keep yelling."
+      ]
+    },
+    {
       "version": "1.35.2",
       "date": "2026-12-23",
       "items": [
@@ -3649,6 +3656,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.3",
+      "date": "2026-12-23",
+      "items": [
+        "Firefight: the Russian side is now the Russian Armed Forces (RUAF), plus Konni, PMC Elite, Sphinx-78, Morskaya Pekhota, Zmey, Victory or Death XIII, Rossiya Aerospace, Yaeger Company and the Ursus Nationalist Front; how well funded each force is decides how many carry suppressed weapons. The players' side always has at least two simulated shooters (shots and reloads only, no voices), and enemies no longer stop shooting while they keep yelling."
+      ]
+    },
     {
       "version": "1.35.2",
       "date": "2026-12-23",

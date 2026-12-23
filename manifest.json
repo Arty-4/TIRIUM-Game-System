@@ -2811,9 +2811,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.2",
+      "version": "1.35.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.3",
+          "date": "2026-12-23",
+          "items": [
+            "Firefight: the Russian side is now the Russian Armed Forces (RUAF), plus Konni, PMC Elite, Sphinx-78, Morskaya Pekhota, Zmey, Victory or Death XIII, Rossiya Aerospace, Yaeger Company and the Ursus Nationalist Front; how well funded each force is decides how many carry suppressed weapons. The players' side always has at least two simulated shooters (shots and reloads only, no voices), and enemies no longer stop shooting while they keep yelling."
+          ]
+        },
         {
           "version": "1.35.2",
           "date": "2026-12-23",
@@ -3593,8 +3600,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "62c297351b899f1c7cd88b4df99bd3776c9f2a4a0074b8e9cb81e5d608ad7b9f",
-        "size": 44496896
+        "sha256": "28050f12831c2a4f8bd94642f2dac05300698349002b4cc8d350dd9c04895998",
+        "size": 44498432
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3602,10 +3609,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "88b39adfe11077abdb888ccbe5657f5ccc82cc4daa92cb528ac9e2e2f86a5375",
-        "size": 31020366,
-        "version": "1.35.2",
+        "sha256": "74db9c853e6c3219ca0812a5b8e782af0e14841db6d912b9244c56069ec78dca",
+        "size": 31021207,
+        "version": "1.35.3",
         "changelog": [
+          {
+            "version": "1.35.3",
+            "date": "2026-12-23",
+            "items": [
+              "Firefight: the Russian side is now the Russian Armed Forces (RUAF), plus Konni, PMC Elite, Sphinx-78, Morskaya Pekhota, Zmey, Victory or Death XIII, Rossiya Aerospace, Yaeger Company and the Ursus Nationalist Front; how well funded each force is decides how many carry suppressed weapons. The players' side always has at least two simulated shooters (shots and reloads only, no voices), and enemies no longer stop shooting while they keep yelling."
+            ]
+          },
           {
             "version": "1.35.2",
             "date": "2026-12-23",
