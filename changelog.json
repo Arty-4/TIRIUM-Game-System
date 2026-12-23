@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.7",
+      "date": "2026-12-23",
+      "items": [
+        "Loot windows now show the GM's fields in the layout the GM chose."
+      ]
+    },
+    {
       "version": "1.37.6",
       "date": "2026-12-23",
       "items": [
@@ -2116,6 +2123,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.8",
+      "date": "2026-12-23",
+      "items": [
+        "Loot menu fields can now be placed anywhere in any layout, with +/- buttons for size. Dragging a name selection off a window no longer closes it."
+      ]
+    },
+    {
       "version": "1.35.7",
       "date": "2026-12-23",
       "items": [
@@ -3019,6 +3033,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.37.7",
+      "date": "2026-12-23",
+      "items": [
+        "Loot windows now show the GM's fields in the layout the GM chose."
+      ]
+    },
+    {
       "version": "1.37.6",
       "date": "2026-12-23",
       "items": [
@@ -3698,6 +3719,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.8",
+      "date": "2026-12-23",
+      "items": [
+        "Loot menu fields can now be placed anywhere in any layout, with +/- buttons for size. Dragging a name selection off a window no longer closes it."
+      ]
+    },
     {
       "version": "1.35.7",
       "date": "2026-12-23",
