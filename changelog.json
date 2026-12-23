@@ -2109,6 +2109,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.6",
+      "date": "2026-12-23",
+      "items": [
+        "Gunfights: grenades, grenade launchers and RPGs now each have their own toggle and their own frequency slider under each side. A grenade the players throw at close range indoors is now much louder, with deep bass and a corridor-like echo."
+      ]
+    },
+    {
       "version": "1.35.5",
       "date": "2026-12-23",
       "items": [
@@ -3670,6 +3677,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.6",
+      "date": "2026-12-23",
+      "items": [
+        "Gunfights: grenades, grenade launchers and RPGs now each have their own toggle and their own frequency slider under each side. A grenade the players throw at close range indoors is now much louder, with deep bass and a corridor-like echo."
+      ]
+    },
     {
       "version": "1.35.5",
       "date": "2026-12-23",

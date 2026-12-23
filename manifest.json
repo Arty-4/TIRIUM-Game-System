@@ -2811,9 +2811,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.5",
+      "version": "1.35.6",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.6",
+          "date": "2026-12-23",
+          "items": [
+            "Gunfights: grenades, grenade launchers and RPGs now each have their own toggle and their own frequency slider under each side. A grenade the players throw at close range indoors is now much louder, with deep bass and a corridor-like echo."
+          ]
+        },
         {
           "version": "1.35.5",
           "date": "2026-12-23",
@@ -3614,8 +3621,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "0df85bc05810b9368c30cab8985b5bff3a5da6463642404c8e20fef6b75b77d1",
-        "size": 44552704
+        "sha256": "b874942f08a9d557716de8ebf6c91ccf02a4615c6414b53f26a3aa56913f60a4",
+        "size": 44554752
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3623,10 +3630,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "a50510e0d9bb9d0a3415ba7e7eb02481d66055a2ae7c5b6ae392d6efe155c3d0",
-        "size": 31037212,
-        "version": "1.35.5",
+        "sha256": "302ae2292340f340edc1fd271f2b2ab36d6db0d40d45f67e7553515de7beb1db",
+        "size": 31038207,
+        "version": "1.35.6",
         "changelog": [
+          {
+            "version": "1.35.6",
+            "date": "2026-12-23",
+            "items": [
+              "Gunfights: grenades, grenade launchers and RPGs now each have their own toggle and their own frequency slider under each side. A grenade the players throw at close range indoors is now much louder, with deep bass and a corridor-like echo."
+            ]
+          },
           {
             "version": "1.35.5",
             "date": "2026-12-23",
