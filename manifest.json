@@ -2811,9 +2811,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.3",
+      "version": "1.35.4",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.4",
+          "date": "2026-12-23",
+          "items": [
+            "Firefight: added Western forces (Hound Cell, UNDERTOW, Night Nine, RAIDER, Romeo, Regnum, Task Force Comanche, Knight, KJERAG, Yaeger Company, Maccrag, Neptune, Blacksteel). Every force now has a discipline level: disciplined units trade far fewer insults, stay calmer and give short calls and contact reports, and fire in a more measured way. Yaeger Company is no longer listed as Russian."
+          ]
+        },
         {
           "version": "1.35.3",
           "date": "2026-12-23",
@@ -3600,8 +3607,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "28050f12831c2a4f8bd94642f2dac05300698349002b4cc8d350dd9c04895998",
-        "size": 44498432
+        "sha256": "05a9e4607b9bab6d990f2d9416e7bb0cee6d4aeb433b4a840d8db625b0e69fd8",
+        "size": 44499968
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3609,10 +3616,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "74db9c853e6c3219ca0812a5b8e782af0e14841db6d912b9244c56069ec78dca",
-        "size": 31021207,
-        "version": "1.35.3",
+        "sha256": "5e1d69bc824a764849e10f86a929a871e95fcb1a87c9f46afda80b7df50c119c",
+        "size": 31022018,
+        "version": "1.35.4",
         "changelog": [
+          {
+            "version": "1.35.4",
+            "date": "2026-12-23",
+            "items": [
+              "Firefight: added Western forces (Hound Cell, UNDERTOW, Night Nine, RAIDER, Romeo, Regnum, Task Force Comanche, Knight, KJERAG, Yaeger Company, Maccrag, Neptune, Blacksteel). Every force now has a discipline level: disciplined units trade far fewer insults, stay calmer and give short calls and contact reports, and fire in a more measured way. Yaeger Company is no longer listed as Russian."
+            ]
+          },
           {
             "version": "1.35.3",
             "date": "2026-12-23",

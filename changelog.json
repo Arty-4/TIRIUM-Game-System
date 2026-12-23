@@ -2109,6 +2109,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.4",
+      "date": "2026-12-23",
+      "items": [
+        "Firefight: added Western forces (Hound Cell, UNDERTOW, Night Nine, RAIDER, Romeo, Regnum, Task Force Comanche, Knight, KJERAG, Yaeger Company, Maccrag, Neptune, Blacksteel). Every force now has a discipline level: disciplined units trade far fewer insults, stay calmer and give short calls and contact reports, and fire in a more measured way. Yaeger Company is no longer listed as Russian."
+      ]
+    },
+    {
       "version": "1.35.3",
       "date": "2026-12-23",
       "items": [
@@ -3656,6 +3663,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.4",
+      "date": "2026-12-23",
+      "items": [
+        "Firefight: added Western forces (Hound Cell, UNDERTOW, Night Nine, RAIDER, Romeo, Regnum, Task Force Comanche, Knight, KJERAG, Yaeger Company, Maccrag, Neptune, Blacksteel). Every force now has a discipline level: disciplined units trade far fewer insults, stay calmer and give short calls and contact reports, and fire in a more measured way. Yaeger Company is no longer listed as Russian."
+      ]
+    },
     {
       "version": "1.35.3",
       "date": "2026-12-23",
