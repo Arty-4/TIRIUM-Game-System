@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.36.3",
+      "version": "1.36.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.36.4",
+          "date": "2026-12-23",
+          "items": [
+            "Maps load much faster, especially the first tile after you open ATAK or a map app. The sheet no longer waits on a slow check before drawing the map.",
+            "In ATAK, hold the right mouse button and drag to move the camera while you plot a route. A plain right click still opens the radial menu."
+          ]
+        },
         {
           "version": "1.36.3",
           "date": "2026-12-23",
@@ -2060,8 +2068,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "35e7edebaf1a9ce57bd784c28180dd4ef100d9f954d873c2eff3acac2c7ba526",
-        "size": 64734208
+        "sha256": "3af3ee7f53797c86997169a9c879f2ddd16c5ffe7d403557aea2bf71e777553c",
+        "size": 64735744
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2070,10 +2078,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "d54246f787e6a7ea4265a6bcce8f79d48c8ef78eaef54fbfbf975c80f267d831",
-        "size": 45013892,
-        "version": "1.36.3",
+        "sha256": "e05c5177be1327fbbcdd7495df98ac8db84c5c4cebb35c4e0e38eead36cd8d21",
+        "size": 45014359,
+        "version": "1.36.4",
         "changelog": [
+          {
+            "version": "1.36.4",
+            "date": "2026-12-23",
+            "items": [
+              "Maps load much faster, especially the first tile after you open ATAK or a map app. The sheet no longer waits on a slow check before drawing the map.",
+              "In ATAK, hold the right mouse button and drag to move the camera while you plot a route. A plain right click still opens the radial menu."
+            ]
+          },
           {
             "version": "1.36.3",
             "date": "2026-12-23",

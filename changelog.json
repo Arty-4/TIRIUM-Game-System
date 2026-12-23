@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.36.4",
+      "date": "2026-12-23",
+      "items": [
+        "Maps load much faster, especially the first tile after you open ATAK or a map app. The sheet no longer waits on a slow check before drawing the map.",
+        "In ATAK, hold the right mouse button and drag to move the camera while you plot a route. A plain right click still opens the radial menu."
+      ]
+    },
+    {
       "version": "1.36.3",
       "date": "2026-12-23",
       "items": [
@@ -2887,6 +2895,14 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.36.4",
+      "date": "2026-12-23",
+      "items": [
+        "Maps load much faster, especially the first tile after you open ATAK or a map app. The sheet no longer waits on a slow check before drawing the map.",
+        "In ATAK, hold the right mouse button and drag to move the camera while you plot a route. A plain right click still opens the radial menu."
+      ]
+    },
     {
       "version": "1.36.3",
       "date": "2026-12-23",
