@@ -3905,6 +3905,14 @@
   ],
   "launcher-mac": [
     {
+      "version": "1.3.5",
+      "date": "2026-12-22",
+      "items": [
+        "Fixed: clicking the Dock icon after quitting no longer opens an empty browser window.",
+        "When opened from Downloads or the Desktop, the launcher offers to move itself into Applications so it can update in place, leaves a shortcut on the Desktop if it came from there, and trashes the copy you opened."
+      ]
+    },
+    {
       "version": "1.3.2",
       "date": "2026-12-22",
       "items": [

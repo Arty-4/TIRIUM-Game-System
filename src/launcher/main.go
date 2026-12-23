@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.3.2"
+const launcherVersion = "1.3.5"
 
 // The launcher's own pages (UI, handbook, backgrounds) can be refreshed from the repo without replacing this
 // program: a "launcherui" content pack is unpacked into the data folder and served in place of the built-in copy.
@@ -571,6 +571,7 @@ func main() {
 	cleanOldLauncher()
 	go stripTranslocation()
 	loadState()
+	offerMoveToApplications()
 	writeMarker()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
@@ -983,6 +984,78 @@ func selfInstall(tp string, fr *fileRef) error {
 	}
 	go func() { time.Sleep(1500 * time.Millisecond); exitClean() }()
 	return nil
+}
+
+// offerMoveToApplications (Mac only): when the app is opened from Downloads, the Desktop or a disk image, ask once whether to
+// move it into Applications, so later updates can replace it in place like any other app.
+func offerMoveToApplications() {
+	if runtime.GOOS != "darwin" || os.Getenv("TIRIUM_HOME") != "" {
+		return
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		return
+	}
+	b := exe
+	for b != "/" && !strings.HasSuffix(b, ".app") {
+		b = filepath.Dir(b)
+	}
+	if !strings.HasSuffix(b, ".app") {
+		return
+	}
+	orig := b
+	if strings.Contains(b, "/AppTranslocation/") {
+		orig = translocatedOriginal(b)
+	}
+	h, _ := os.UserHomeDir()
+	if orig != "" && (strings.HasPrefix(orig, "/Applications/") || strings.HasPrefix(orig, filepath.Join(h, "Applications")+"/")) {
+		return
+	}
+	no := filepath.Join(dataDir(), "nomove")
+	if _, e := os.Stat(no); e == nil {
+		return
+	}
+	script := `button returned of (display dialog "Move TIRIUM to your Applications folder?\n\nThen the launcher can update itself in place, and the copy you opened is put in the Trash." with title "TIRIUM" buttons {"Don't Ask Again", "Not Now", "Move"} default button "Move" with icon note)`
+	out, e := exec.Command("osascript", "-e", script).Output()
+	if e != nil {
+		return
+	}
+	switch strings.TrimSpace(string(out)) {
+	case "Don't Ask Again":
+		_ = os.MkdirAll(dataDir(), 0755)
+		_ = os.WriteFile(no, []byte("1"), 0644)
+		return
+	case "Move":
+	default:
+		return
+	}
+	target := "/Applications/TIRIUM.app"
+	if fi, e := os.Stat("/Applications"); e != nil || fi.Mode().Perm()&0020 == 0 {
+		target = userAppsBundle()
+	}
+	if e := replaceBundle(target, b); e != nil {
+		target = userAppsBundle()
+		if e := replaceBundle(target, b); e != nil {
+			_ = exec.Command("osascript", "-e", `display dialog "Could not move TIRIUM. You can drag it into Applications yourself." with title "TIRIUM" buttons {"OK"}`).Run()
+			return
+		}
+	}
+	if orig != "" && orig != target {
+		if exec.Command("osascript", "-e", `tell application "Finder" to delete POSIX file "`+orig+`"`).Run() != nil {
+			if _, e := os.Stat(orig); e == nil { // Finder was not allowed to: move it into the Trash folder directly
+				tr := filepath.Join(h, ".Trash", "TIRIUM "+time.Now().Format("150405")+".app")
+				_ = os.Rename(orig, tr)
+			}
+		}
+		if _, e := os.Stat(orig); e == nil {
+			_ = exec.Command("osascript", "-e", `display dialog "TIRIUM was moved to Applications, but the copy you opened could not be removed. You can drag it to the Trash yourself." with title "TIRIUM" buttons {"OK"}`).Start()
+		} else if filepath.Dir(orig) == filepath.Join(h, "Desktop") {
+			// it was on the Desktop: leave a shortcut there to the new location
+			_ = exec.Command("osascript", "-e", fmt.Sprintf(`tell application "Finder" to make alias file to POSIX file "%s" at POSIX file "%s"`, target, filepath.Join(h, "Desktop"))).Run()
+		}
+	}
+	_ = exec.Command("open", "-n", target).Start()
+	exitClean()
 }
 
 // translocatedOriginal returns where a translocated .app really lives (macOS lists it as the source of a nullfs mount), or "".
