@@ -263,6 +263,7 @@ func startHub(name string) error {
 		}
 		w.Write([]byte(`{"ok":true}`))
 	})
+	xferRegister(mux, name)
 	go http.Serve(ln, mux)
 	go beacon(name)
 	return nil

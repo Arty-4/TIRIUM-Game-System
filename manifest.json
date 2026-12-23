@@ -2755,9 +2755,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.33.3",
+      "version": "1.34.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.34.0",
+          "date": "2026-12-23",
+          "items": [
+            "New: Transfer, under Tools. With the Dashboard open on two computers on the same wifi, tick NPC profiles, squads, the mission map, custom factions and templates and send them across. The other side accepts first, and you choose what happens when a name already exists."
+          ]
+        },
         {
           "version": "1.33.3",
           "date": "2026-12-22",
@@ -3509,8 +3516,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "bc388d4c7b475f85de7456c494c8f3fa5655bab21f4478884d3d8693fd273fc5",
-        "size": 43629056
+        "sha256": "c9cb80c89c5f4e464f2ba95491cb3a39faa232ce374a91471456951f83c0cac2",
+        "size": 44487680
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3518,10 +3525,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "ad35b175d46552828103141b67347270ad9de535015c7d718109f47efbadaeb5",
-        "size": 30528555,
-        "version": "1.33.3",
+        "sha256": "05bd81db688ce3311080b237281e7db0d14846d4e244a52a1a85f3eeece03c74",
+        "size": 31016509,
+        "version": "1.34.0",
         "changelog": [
+          {
+            "version": "1.34.0",
+            "date": "2026-12-23",
+            "items": [
+              "New: Transfer, under Tools. With the Dashboard open on two computers on the same wifi, tick NPC profiles, squads, the mission map, custom factions and templates and send them across. The other side accepts first, and you choose what happens when a name already exists."
+            ]
+          },
           {
             "version": "1.33.3",
             "date": "2026-12-22",
