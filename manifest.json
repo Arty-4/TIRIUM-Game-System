@@ -2637,9 +2637,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.33.0",
+      "version": "1.33.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.33.1",
+          "date": "2026-12-22",
+          "items": [
+            "Close-range grenades now deafen everyone, including us when we throw them within 30 m.",
+            "At long range, both sides shoot in short controlled bursts with longer pauses between them.",
+            "With a side set as us, the other side's blasts, hits, voices and screams now sit clearly on their side of the stereo picture."
+          ]
+        },
         {
           "version": "1.33.0",
           "date": "2026-12-22",
@@ -3368,8 +3377,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "3ae3e7106f9a31206670db3dee8c9f8af28f7656261096781478e5009dd9daf4",
-        "size": 43627520
+        "sha256": "512a1cc9a273d93619972a3e7504324908399a9c0a68352165a2321d7b153d23",
+        "size": 43628032
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3377,10 +3386,19 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "e7a0f18a05c9c58ea7a4d4cd24ec26eb3d195b6df6bbeb09a3b25e6c66ed9be9",
-        "size": 30527888,
-        "version": "1.33.0",
+        "sha256": "2b87828c783015e899421f726e40f94d075c1d9947cd7303b092047baae7915e",
+        "size": 30528338,
+        "version": "1.33.1",
         "changelog": [
+          {
+            "version": "1.33.1",
+            "date": "2026-12-22",
+            "items": [
+              "Close-range grenades now deafen everyone, including us when we throw them within 30 m.",
+              "At long range, both sides shoot in short controlled bursts with longer pauses between them.",
+              "With a side set as us, the other side's blasts, hits, voices and screams now sit clearly on their side of the stereo picture."
+            ]
+          },
           {
             "version": "1.33.0",
             "date": "2026-12-22",
