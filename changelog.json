@@ -3905,6 +3905,13 @@
   ],
   "launcher-mac": [
     {
+      "version": "1.3.2",
+      "date": "2026-12-22",
+      "items": [
+        "Mac: updating the launcher now replaces the app you opened, in place, instead of installing a second copy. It also stops macOS running it from a temporary copy."
+      ]
+    },
+    {
       "version": "1.3.1",
       "date": "2026-12-22",
       "items": [

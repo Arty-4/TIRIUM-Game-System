@@ -34,7 +34,7 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.3.1"
+const launcherVersion = "1.3.2"
 
 // The launcher's own pages (UI, handbook, backgrounds) can be refreshed from the repo without replacing this
 // program: a "launcherui" content pack is unpacked into the data folder and served in place of the built-in copy.
@@ -569,6 +569,7 @@ func main() {
 		return
 	}
 	cleanOldLauncher()
+	go stripTranslocation()
 	loadState()
 	writeMarker()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -958,7 +959,12 @@ func selfInstall(tp string, fr *fileRef) error {
 		// writable. In either case the new launcher goes into ~/Applications instead of failing.
 		target := bundle
 		if strings.Contains(bundle, "/AppTranslocation/") {
-			target = userAppsBundle()
+			// the translocated copy is read-only, but the real app is not: find it and update it in place
+			if o := translocatedOriginal(bundle); o != "" {
+				target = o
+			} else {
+				target = userAppsBundle()
+			}
 		}
 		e := replaceBundle(target, nb)
 		if e != nil && target == bundle {
@@ -977,6 +983,61 @@ func selfInstall(tp string, fr *fileRef) error {
 	}
 	go func() { time.Sleep(1500 * time.Millisecond); exitClean() }()
 	return nil
+}
+
+// translocatedOriginal returns where a translocated .app really lives (macOS lists it as the source of a nullfs mount), or "".
+func translocatedOriginal(bundle string) string {
+	out, err := exec.Command("/sbin/mount").Output()
+	if err != nil {
+		return ""
+	}
+	return originalFromMount(string(out), bundle)
+}
+
+func originalFromMount(out, bundle string) string {
+	cands := []string{bundle}
+	if r, e := filepath.EvalSymlinks(bundle); e == nil {
+		cands = append(cands, r)
+	}
+	for _, ln := range strings.Split(out, "\n") {
+		i := strings.Index(ln, " on ")
+		j := strings.LastIndex(ln, " (")
+		if i < 0 || j < i || !strings.Contains(ln, "nullfs") {
+			continue
+		}
+		src, mp := ln[:i], ln[i+4:j]
+		for _, c := range cands {
+			if strings.HasPrefix(c, mp+"/") || c == mp {
+				if strings.HasSuffix(src, ".app") && !strings.Contains(src, "/AppTranslocation/") {
+					if _, e := os.Stat(src); e == nil {
+						return src
+					}
+				}
+				if strings.HasSuffix(src, "/") || !strings.HasSuffix(src, ".app") {
+					continue
+				}
+			}
+		}
+	}
+	return ""
+}
+
+// stripTranslocation clears the download flag on the real app so macOS stops running it from a temporary copy next time.
+func stripTranslocation() {
+	if runtime.GOOS != "darwin" {
+		return
+	}
+	exe, err := os.Executable()
+	if err != nil || !strings.Contains(exe, "/AppTranslocation/") {
+		return
+	}
+	b := exe
+	for b != "/" && !strings.HasSuffix(b, ".app") {
+		b = filepath.Dir(b)
+	}
+	if o := translocatedOriginal(b); o != "" {
+		_ = exec.Command("xattr", "-dr", "com.apple.quarantine", o).Run()
+	}
 }
 
 func userAppsBundle() string {
