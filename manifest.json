@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.36.5",
+      "version": "1.37.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.0",
+          "date": "2026-12-23",
+          "items": [
+            "Pouches are now real ones: general purpose, admin, radio, IFAK, grenade, mag and more. Most hold only what they were made for.",
+            "Dragging a pouch onto your rig adds just the pouch, and an item adds just the item.",
+            "Full-screen devices have a Home bar at the bottom, and shop popups now open inside the phone.",
+            "Oogoo's All sites page has Filter by Local."
+          ]
+        },
         {
           "version": "1.36.5",
           "date": "2026-12-23",
@@ -2076,8 +2086,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "8402a3f5e1ba4df3b45fef49c51cf76773f35aa47f6de0fc65618341396957e3",
-        "size": 64743936
+        "sha256": "d31603162f89bb2b792f8326775bf8c78a128f219bd8afee7fedbef117cfd1aa",
+        "size": 64753152
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2086,10 +2096,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "8768820a8810981be28647cbe8059ece84759a31ca68e6834deef12fc014fc6f",
-        "size": 45016308,
-        "version": "1.36.5",
+        "sha256": "fcd09ef625fe6d06548609d33d45a3232a3e51c43173f0e75e0397e9f54c8981",
+        "size": 45019891,
+        "version": "1.37.0",
         "changelog": [
+          {
+            "version": "1.37.0",
+            "date": "2026-12-23",
+            "items": [
+              "Pouches are now real ones: general purpose, admin, radio, IFAK, grenade, mag and more. Most hold only what they were made for.",
+              "Full-screen devices have a Home bar at the bottom, and shop popups now open inside the phone."
+            ]
+          },
           {
             "version": "1.36.5",
             "date": "2026-12-23",

@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.37.0",
+      "date": "2026-12-23",
+      "items": [
+        "Pouches are now real ones: general purpose, admin, radio, IFAK, grenade, mag and more. Most hold only what they were made for.",
+        "Dragging a pouch onto your rig adds just the pouch, and an item adds just the item.",
+        "Full-screen devices have a Home bar at the bottom, and shop popups now open inside the phone.",
+        "Oogoo's All sites page has Filter by Local."
+      ]
+    },
+    {
       "version": "1.36.5",
       "date": "2026-12-23",
       "items": [
@@ -2903,6 +2913,14 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.37.0",
+      "date": "2026-12-23",
+      "items": [
+        "Pouches are now real ones: general purpose, admin, radio, IFAK, grenade, mag and more. Most hold only what they were made for.",
+        "Full-screen devices have a Home bar at the bottom, and shop popups now open inside the phone."
+      ]
+    },
     {
       "version": "1.36.5",
       "date": "2026-12-23",
