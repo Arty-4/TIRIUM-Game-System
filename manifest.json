@@ -2553,9 +2553,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.29.0",
+      "version": "1.29.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.29.1",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: moved the side settings (which side is us, launchers, headcount) next to the side selectors."
+          ]
+        },
         {
           "version": "1.29.0",
           "date": "2026-12-22",
@@ -3207,7 +3214,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
         ],
-        "sha256": "398f760a209bb158431141464e42e2f4924110587c08bbe9d15ef29275d3db69",
+        "sha256": "4b1845fecf960c82c49483428a5631c7c0afb6c3e631718f5eea9c1bc0c56d6d",
         "size": 141086208
       },
       "mac": {
@@ -3219,10 +3226,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
         ],
-        "sha256": "9477c26eaa15b270d6b1211c9f5f0c08a79be07d5650f8023b20a15e2fedd585",
-        "size": 98047832,
-        "version": "1.29.0",
+        "sha256": "5e8998bd7904658fbe3f82ed075bdedcb0e0325ce415779c7b7f53a3e15e1651",
+        "size": 98047862,
+        "version": "1.29.1",
         "changelog": [
+          {
+            "version": "1.29.1",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: moved the side settings (which side is us, launchers, headcount) next to the side selectors."
+            ]
+          },
           {
             "version": "1.29.0",
             "date": "2026-12-22",
