@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.2",
+      "version": "1.37.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.3",
+          "date": "2026-12-23",
+          "items": [
+            "Items now take the same space while you drag them as when you drop them, and the stash, pouches and straps all agree (Grizzly kit 2x2, bottles 1x2, MRE 2x1, laptops and drones 3x2, big drums 1x2). In any storage, vehicles included, you can drag an item onto a pack, case or pouch to put it inside if it is allowed and fits. Double click or right click > Open still opens them."
+          ]
+        },
         {
           "version": "1.37.2",
           "date": "2026-12-23",
@@ -2100,8 +2107,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "abb85590cc2f4885055535a98716c8e2ef76c985f637d46160bbc86cafc68cf6",
-        "size": 64772608
+        "sha256": "dd0475c35dab82fca8d39597f1a69cb595c579da20bbb45d1c2af468522b8f09",
+        "size": 64776192
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2110,10 +2117,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "418db9951ca702d73cfa53fe426d93d3e6a25f43ed4e262af26a5c4517fb294d",
-        "size": 45030327,
-        "version": "1.37.2",
+        "sha256": "401124fd82a888e76846e8128657a1062761f57e3f4719b063c7614e623cc676",
+        "size": 45030879,
+        "version": "1.37.3",
         "changelog": [
+          {
+            "version": "1.37.3",
+            "date": "2026-12-23",
+            "items": [
+              "Items now take the same space while you drag them as when you drop them, and the stash, pouches and straps all agree (Grizzly kit 2x2, bottles 1x2, MRE 2x1, laptops and drones 3x2, big drums 1x2). In any storage, vehicles included, you can drag an item onto a pack, case or pouch to put it inside if it is allowed and fits. Double click or right click > Open still opens them."
+            ]
+          },
           {
             "version": "1.37.2",
             "date": "2026-12-23",

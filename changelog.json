@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.3",
+      "date": "2026-12-23",
+      "items": [
+        "Items now take the same space while you drag them as when you drop them, and the stash, pouches and straps all agree (Grizzly kit 2x2, bottles 1x2, MRE 2x1, laptops and drones 3x2, big drums 1x2). In any storage, vehicles included, you can drag an item onto a pack, case or pouch to put it inside if it is allowed and fits. Double click or right click > Open still opens them."
+      ]
+    },
+    {
       "version": "1.37.2",
       "date": "2026-12-23",
       "items": [
@@ -2941,6 +2948,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.37.3",
+      "date": "2026-12-23",
+      "items": [
+        "Items now take the same space while you drag them as when you drop them, and the stash, pouches and straps all agree (Grizzly kit 2x2, bottles 1x2, MRE 2x1, laptops and drones 3x2, big drums 1x2). In any storage, vehicles included, you can drag an item onto a pack, case or pouch to put it inside if it is allowed and fits. Double click or right click > Open still opens them."
+      ]
+    },
     {
       "version": "1.37.2",
       "date": "2026-12-23",
