@@ -2032,6 +2032,13 @@
   ],
   "dm": [
     {
+      "version": "1.33.3",
+      "date": "2026-12-22",
+      "items": [
+        "The red STOP NOW button now shows on the Firefight card itself after you click FADE OUT, as well as next to STOP ALL, so you can cut the sound dead."
+      ]
+    },
+    {
       "version": "1.33.2",
       "date": "2026-12-22",
       "items": [
@@ -3462,6 +3469,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.33.3",
+      "date": "2026-12-22",
+      "items": [
+        "The red STOP NOW button now shows on the Firefight card itself after you click FADE OUT, as well as next to STOP ALL, so you can cut the sound dead."
+      ]
+    },
     {
       "version": "1.33.2",
       "date": "2026-12-22",

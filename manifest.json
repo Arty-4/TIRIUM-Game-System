@@ -2659,9 +2659,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.33.2",
+      "version": "1.33.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.33.3",
+          "date": "2026-12-22",
+          "items": [
+            "The red STOP NOW button now shows on the Firefight card itself after you click FADE OUT, as well as next to STOP ALL, so you can cut the sound dead."
+          ]
+        },
         {
           "version": "1.33.2",
           "date": "2026-12-22",
@@ -3406,8 +3413,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "eed259c919e70c1bdf610145ef1d15373a5a397377527ac39698d771d8b35ffa",
-        "size": 43628544
+        "sha256": "bc388d4c7b475f85de7456c494c8f3fa5655bab21f4478884d3d8693fd273fc5",
+        "size": 43629056
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3415,10 +3422,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "4b6cc1f5cef7851b6780c9459bf6d4e750659e84b9d24709f428c0b908118c2e",
-        "size": 30528422,
-        "version": "1.33.2",
+        "sha256": "ad35b175d46552828103141b67347270ad9de535015c7d718109f47efbadaeb5",
+        "size": 30528555,
+        "version": "1.33.3",
         "changelog": [
+          {
+            "version": "1.33.3",
+            "date": "2026-12-22",
+            "items": [
+              "The red STOP NOW button now shows on the Firefight card itself after you click FADE OUT, as well as next to STOP ALL, so you can cut the sound dead."
+            ]
+          },
           {
             "version": "1.33.2",
             "date": "2026-12-22",
