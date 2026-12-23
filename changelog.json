@@ -1979,6 +1979,18 @@
   ],
   "dm": [
     {
+      "version": "1.29.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: you can now pick Players as a side. They keep their gunfire but have no voices.",
+        "Firefight: when the players are in the fight, buttons let me shoot at them, blow them up, suppress, hit, down or kill an enemy, and have the enemy shoot, throw a grenade, or fire a grenade launcher or RPG at us.",
+        "Firefight: choose which side is us. Rounds at us crack past and blasts on us deafen; the enemy side sounds further off.",
+        "Firefight: count the men on each side, lower the numbers by hand or let it whittle down so the fight ends on its own.",
+        "Firefight: arm either side with grenade launchers or RPGs, plus an overall volume slider up to 500%.",
+        "Firefight: burning pain and burning death screams now play for Arab and Russian fighters."
+      ]
+    },
+    {
       "version": "1.28.0",
       "date": "2026-12-22",
       "items": [
@@ -3238,6 +3250,18 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.29.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: you can now pick Players as a side. They keep their gunfire but have no voices.",
+        "Firefight: when the players are in the fight, buttons let me shoot at them, blow them up, suppress, hit, down or kill an enemy, and have the enemy shoot, throw a grenade, or fire a grenade launcher or RPG at us.",
+        "Firefight: choose which side is us. Rounds at us crack past and blasts on us deafen; the enemy side sounds further off.",
+        "Firefight: count the men on each side, lower the numbers by hand or let it whittle down so the fight ends on its own.",
+        "Firefight: arm either side with grenade launchers or RPGs, plus an overall volume slider up to 500%.",
+        "Firefight: burning pain and burning death screams now play for Arab and Russian fighters."
+      ]
+    },
     {
       "version": "1.28.0",
       "date": "2026-12-22",

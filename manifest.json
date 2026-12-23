@@ -2553,9 +2553,21 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.28.0",
+      "version": "1.29.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.29.0",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: you can now pick Players as a side. They keep their gunfire but have no voices.",
+            "Firefight: when the players are in the fight, buttons let me shoot at them, blow them up, suppress, hit, down or kill an enemy, and have the enemy shoot, throw a grenade, or fire a grenade launcher or RPG at us.",
+            "Firefight: choose which side is us. Rounds at us crack past and blasts on us deafen; the enemy side sounds further off.",
+            "Firefight: count the men on each side, lower the numbers by hand or let it whittle down so the fight ends on its own.",
+            "Firefight: arm either side with grenade launchers or RPGs, plus an overall volume slider up to 500%.",
+            "Firefight: burning pain and burning death screams now play for Arab and Russian fighters."
+          ]
+        },
         {
           "version": "1.28.0",
           "date": "2026-12-22",
@@ -3195,8 +3207,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
         ],
-        "sha256": "5c958ffbe6b5d12b7f0b8d9e936f4f19fc2f53c67f2e4d18f35dfeaf620df09a",
-        "size": 141073920
+        "sha256": "398f760a209bb158431141464e42e2f4924110587c08bbe9d15ef29275d3db69",
+        "size": 141086208
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3207,10 +3219,22 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
         ],
-        "sha256": "828f9d333faf9445907d86c25dff4e17d35d9237115a0f015529c14a571c2e42",
-        "size": 98044499,
-        "version": "1.28.0",
+        "sha256": "9477c26eaa15b270d6b1211c9f5f0c08a79be07d5650f8023b20a15e2fedd585",
+        "size": 98047832,
+        "version": "1.29.0",
         "changelog": [
+          {
+            "version": "1.29.0",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: you can now pick Players as a side. They keep their gunfire but have no voices.",
+              "Firefight: when the players are in the fight, buttons let me shoot at them, blow them up, suppress, hit, down or kill an enemy, and have the enemy shoot, throw a grenade, or fire a grenade launcher or RPG at us.",
+              "Firefight: choose which side is us. Rounds at us crack past and blasts on us deafen; the enemy side sounds further off.",
+              "Firefight: count the men on each side, lower the numbers by hand or let it whittle down so the fight ends on its own.",
+              "Firefight: arm either side with grenade launchers or RPGs, plus an overall volume slider up to 500%.",
+              "Firefight: burning pain and burning death screams now play for Arab and Russian fighters."
+            ]
+          },
           {
             "version": "1.28.0",
             "date": "2026-12-22",
