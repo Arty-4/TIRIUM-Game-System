@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.5",
+      "version": "1.37.6",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.6",
+          "date": "2026-12-23",
+          "items": [
+            "New loot window: the GM can share a container of items; take what you need and drag it onto your gear."
+          ]
+        },
         {
           "version": "1.37.5",
           "date": "2026-12-23",
@@ -2121,8 +2128,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "d360f942dc95f8689826bd2581c2dc4d2998ccbc1cfa4072d8e51eeb848f97ee",
-        "size": 64781312
+        "sha256": "e5d71b5a7960db0b66702048b606c3f108eb68421c0bdec81ac8f5e4956664c9",
+        "size": 64795648
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2131,10 +2138,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "7619acc49485579869eb89028c605553abc095113766a45737178bc588370c65",
-        "size": 45032545,
-        "version": "1.37.5",
+        "sha256": "39e22d5bc25d66b4fa1a3e7158ce7d2ea7f756be192bffb8f56f245a5bd7b44b",
+        "size": 45037372,
+        "version": "1.37.6",
         "changelog": [
+          {
+            "version": "1.37.6",
+            "date": "2026-12-23",
+            "items": [
+              "New loot window: the GM can share a container of items; take what you need and drag it onto your gear."
+            ]
+          },
           {
             "version": "1.37.5",
             "date": "2026-12-23",
@@ -2811,9 +2825,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.6",
+      "version": "1.35.7",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.7",
+          "date": "2026-12-23",
+          "items": [
+            "New Loot Menu: build grid containers from the catalogue, share them with players, and see who took what."
+          ]
+        },
         {
           "version": "1.35.6",
           "date": "2026-12-23",
@@ -3621,8 +3642,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "b874942f08a9d557716de8ebf6c91ccf02a4615c6414b53f26a3aa56913f60a4",
-        "size": 44554752
+        "sha256": "f9ccf519a4aa1208405a2b6ab9ff61f741162744fb8e824e4a8db45903978125",
+        "size": 44700672
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3630,10 +3651,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "302ae2292340f340edc1fd271f2b2ab36d6db0d40d45f67e7553515de7beb1db",
-        "size": 31038207,
-        "version": "1.35.6",
+        "sha256": "30ffefea1b407c9920eb2a3df8649a542a9b2da542c14241499045a87f6d774f",
+        "size": 31071894,
+        "version": "1.35.7",
         "changelog": [
+          {
+            "version": "1.35.7",
+            "date": "2026-12-23",
+            "items": [
+              "New Loot Menu: build grid containers from the catalogue, share them with players, and see who took what."
+            ]
+          },
           {
             "version": "1.35.6",
             "date": "2026-12-23",

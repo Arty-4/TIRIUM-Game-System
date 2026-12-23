@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.6",
+      "date": "2026-12-23",
+      "items": [
+        "New loot window: the GM can share a container of items; take what you need and drag it onto your gear."
+      ]
+    },
+    {
       "version": "1.37.5",
       "date": "2026-12-23",
       "items": [
@@ -2109,6 +2116,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.7",
+      "date": "2026-12-23",
+      "items": [
+        "New Loot Menu: build grid containers from the catalogue, share them with players, and see who took what."
+      ]
+    },
+    {
       "version": "1.35.6",
       "date": "2026-12-23",
       "items": [
@@ -3005,6 +3019,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.37.6",
+      "date": "2026-12-23",
+      "items": [
+        "New loot window: the GM can share a container of items; take what you need and drag it onto your gear."
+      ]
+    },
+    {
       "version": "1.37.5",
       "date": "2026-12-23",
       "items": [
@@ -3677,6 +3698,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.7",
+      "date": "2026-12-23",
+      "items": [
+        "New Loot Menu: build grid containers from the catalogue, share them with players, and see who took what."
+      ]
+    },
     {
       "version": "1.35.6",
       "date": "2026-12-23",
