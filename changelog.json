@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.2",
+      "date": "2026-12-23",
+      "items": [
+        "A medic bag or water bottle is one item, so you can strap it to a rig or belt slot even with a big charge count. Stacks of separate items still go in pouches."
+      ]
+    },
+    {
       "version": "1.37.1",
       "date": "2026-12-23",
       "items": [
@@ -2081,6 +2088,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.0",
+      "date": "2026-12-23",
+      "items": [
+        "New Anomalies and Anomaly hits tabs in the Soundboard: Tirium hum and static discharges, gravity, buzzing and fire anomalies as seamless loops, plus one-shot discharges, a Tirium blowout and gravity thumps. Tirium hum in Ambient now uses the real recording."
+      ]
+    },
+    {
       "version": "1.34.0",
       "date": "2026-12-23",
       "items": [
@@ -2928,6 +2942,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.37.2",
+      "date": "2026-12-23",
+      "items": [
+        "A medic bag or water bottle is one item, so you can strap it to a rig or belt slot even with a big charge count. Stacks of separate items still go in pouches."
+      ]
+    },
+    {
       "version": "1.37.1",
       "date": "2026-12-23",
       "items": [
@@ -3572,6 +3593,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.0",
+      "date": "2026-12-23",
+      "items": [
+        "New Anomalies and Anomaly hits tabs in the Soundboard: Tirium hum and static discharges, gravity, buzzing and fire anomalies as seamless loops, plus one-shot discharges, a Tirium blowout and gravity thumps. Tirium hum in Ambient now uses the real recording."
+      ]
+    },
     {
       "version": "1.34.0",
       "date": "2026-12-23",

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.1",
+      "version": "1.37.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.2",
+          "date": "2026-12-23",
+          "items": [
+            "A medic bag or water bottle is one item, so you can strap it to a rig or belt slot even with a big charge count. Stacks of separate items still go in pouches."
+          ]
+        },
         {
           "version": "1.37.1",
           "date": "2026-12-23",
@@ -2093,8 +2100,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "bb8da0379b007b5f473f8058a5e52d00706b24b3707bdee4f0003e9bb363c293",
-        "size": 64772096
+        "sha256": "abb85590cc2f4885055535a98716c8e2ef76c985f637d46160bbc86cafc68cf6",
+        "size": 64772608
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2103,10 +2110,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "abbc3e894decae64debd6c9fce630953ee987480130a16813ec128702b6e92ca",
-        "size": 45029881,
-        "version": "1.37.1",
+        "sha256": "418db9951ca702d73cfa53fe426d93d3e6a25f43ed4e262af26a5c4517fb294d",
+        "size": 45030327,
+        "version": "1.37.2",
         "changelog": [
+          {
+            "version": "1.37.2",
+            "date": "2026-12-23",
+            "items": [
+              "A medic bag or water bottle is one item, so you can strap it to a rig or belt slot even with a big charge count. Stacks of separate items still go in pouches."
+            ]
+          },
           {
             "version": "1.37.1",
             "date": "2026-12-23",
@@ -2755,9 +2769,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.34.0",
+      "version": "1.35.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.0",
+          "date": "2026-12-23",
+          "items": [
+            "New Anomalies and Anomaly hits tabs in the Soundboard: Tirium hum and static discharges, gravity, buzzing and fire anomalies as seamless loops, plus one-shot discharges, a Tirium blowout and gravity thumps. Tirium hum in Ambient now uses the real recording."
+          ]
+        },
         {
           "version": "1.34.0",
           "date": "2026-12-23",
@@ -3516,8 +3537,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "c9cb80c89c5f4e464f2ba95491cb3a39faa232ce374a91471456951f83c0cac2",
-        "size": 44487680
+        "sha256": "a7b360c80d0ef35ab35e092424af51afdd6acf4ac4fa435c7f2a0e6d8d950725",
+        "size": 44492800
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3525,10 +3546,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "05bd81db688ce3311080b237281e7db0d14846d4e244a52a1a85f3eeece03c74",
-        "size": 31016509,
-        "version": "1.34.0",
+        "sha256": "e40e7ce123b4985f07307b1097a063729cfcaeb02ca0bde72d122a1d0bc90690",
+        "size": 31018656,
+        "version": "1.35.0",
         "changelog": [
+          {
+            "version": "1.35.0",
+            "date": "2026-12-23",
+            "items": [
+              "New Anomalies and Anomaly hits tabs in the Soundboard: Tirium hum and static discharges, gravity, buzzing and fire anomalies as seamless loops, plus one-shot discharges, a Tirium blowout and gravity thumps. Tirium hum in Ambient now uses the real recording."
+            ]
+          },
           {
             "version": "1.34.0",
             "date": "2026-12-23",
