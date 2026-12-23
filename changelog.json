@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.36.3",
+      "date": "2026-12-23",
+      "items": [
+        "Clicking a grenade or drone now opens the throw screen straight away, and using the last one removes it from your inventory.",
+        "Single-use items now vanish when used up: grenades, drones, stims, medical supplies, food and charges. Water bottles and canteens stay.",
+        "Grenades, drones and charges already sitting at zero are cleaned out of existing characters when the sheet loads."
+      ]
+    },
+    {
       "version": "1.36.2",
       "date": "2026-12-22",
       "items": [
@@ -2878,6 +2887,15 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.36.3",
+      "date": "2026-12-23",
+      "items": [
+        "Clicking a grenade or drone now opens the throw screen straight away, and using the last one removes it from your inventory.",
+        "Single-use items now vanish when used up: grenades, drones, stims, medical supplies, food and charges. Water bottles and canteens stay.",
+        "Grenades, drones and charges already sitting at zero are cleaned out of existing characters when the sheet loads."
+      ]
+    },
     {
       "version": "1.36.2",
       "date": "2026-12-22",
