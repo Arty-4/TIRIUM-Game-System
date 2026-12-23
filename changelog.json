@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.36.1",
+      "date": "2026-12-22",
+      "items": [
+        "The Mission Map app is gone from phones, tablets and computers. Missions are opened and planned in ATAK, and map data sent to you opens there.",
+        "Rugged phone full screen now works, and every device that has full screen goes in and out of it properly.",
+        "TradePost: you can scroll the page when the mouse is over a listing.",
+        "Items without a picture now show a big placeholder icon that fills the slot like a real item picture.",
+        "Spotter kits no longer come with range cards. The DOPE card does that job."
+      ]
+    },
+    {
       "version": "1.36.0",
       "date": "2026-12-22",
       "items": [
@@ -2021,6 +2032,13 @@
   ],
   "dm": [
     {
+      "version": "1.33.2",
+      "date": "2026-12-22",
+      "items": [
+        "Immersive firefight sound: with a side set as us, that side sounds closer and all around you, and the other side sounds far off and narrow, not hard left or right."
+      ]
+    },
+    {
       "version": "1.33.1",
       "date": "2026-12-22",
       "items": [
@@ -2847,6 +2865,17 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.36.1",
+      "date": "2026-12-22",
+      "items": [
+        "The Mission Map app is gone from phones, tablets and computers. Missions are opened and planned in ATAK, and map data sent to you opens there.",
+        "Rugged phone full screen now works, and every device that has full screen goes in and out of it properly.",
+        "TradePost: you can scroll the page when the mouse is over a listing.",
+        "Items without a picture now show a big placeholder icon that fills the slot like a real item picture.",
+        "Spotter kits no longer come with range cards. The DOPE card does that job."
+      ]
+    },
+    {
       "version": "1.36.0",
       "date": "2026-12-22",
       "items": [
@@ -3433,6 +3462,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.33.2",
+      "date": "2026-12-22",
+      "items": [
+        "Immersive firefight sound: with a side set as us, that side sounds closer and all around you, and the other side sounds far off and narrow, not hard left or right."
+      ]
+    },
     {
       "version": "1.33.1",
       "date": "2026-12-22",

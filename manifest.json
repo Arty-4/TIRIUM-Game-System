@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.36.0",
+      "version": "1.36.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.36.1",
+          "date": "2026-12-22",
+          "items": [
+            "The Mission Map app is gone from phones, tablets and computers. Missions are opened and planned in ATAK, and map data sent to you opens there.",
+            "Rugged phone full screen now works, and every device that has full screen goes in and out of it properly.",
+            "TradePost: you can scroll the page when the mouse is over a listing.",
+            "Items without a picture now show a big placeholder icon that fills the slot like a real item picture.",
+            "Spotter kits no longer come with range cards. The DOPE card does that job."
+          ]
+        },
         {
           "version": "1.36.0",
           "date": "2026-12-22",
@@ -2033,8 +2044,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "b6183b21cab3a14dd46071bc7d7dd5b6e29628e6b3d1c309351ca4e2dd15ed24",
-        "size": 64728576
+        "sha256": "bdfe05abf6103219122012b12460451a96e66afa1537b7367cb8c6938c6b61ad",
+        "size": 64730624
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2043,10 +2054,21 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "127b93d896b4105366f9ca28cdc7798c39bd1e1a2d5845b648fcd7c38506cba3",
-        "size": 45013789,
-        "version": "1.36.0",
+        "sha256": "491f7562c183df6a6cd018efa6146dfd256bcb68921b51e65016865225043e07",
+        "size": 45013961,
+        "version": "1.36.1",
         "changelog": [
+          {
+            "version": "1.36.1",
+            "date": "2026-12-22",
+            "items": [
+              "The Mission Map app is gone from phones, tablets and computers. Missions are opened and planned in ATAK, and map data sent to you opens there.",
+              "Rugged phone full screen now works, and every device that has full screen goes in and out of it properly.",
+              "TradePost: you can scroll the page when the mouse is over a listing.",
+              "Items without a picture now show a big placeholder icon that fills the slot like a real item picture.",
+              "Spotter kits no longer come with range cards. The DOPE card does that job."
+            ]
+          },
           {
             "version": "1.36.0",
             "date": "2026-12-22",
@@ -2637,9 +2659,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.33.1",
+      "version": "1.33.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.33.2",
+          "date": "2026-12-22",
+          "items": [
+            "Immersive firefight sound: with a side set as us, that side sounds closer and all around you, and the other side sounds far off and narrow, not hard left or right."
+          ]
+        },
         {
           "version": "1.33.1",
           "date": "2026-12-22",
@@ -3377,8 +3406,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "512a1cc9a273d93619972a3e7504324908399a9c0a68352165a2321d7b153d23",
-        "size": 43628032
+        "sha256": "eed259c919e70c1bdf610145ef1d15373a5a397377527ac39698d771d8b35ffa",
+        "size": 43628544
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3386,10 +3415,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "2b87828c783015e899421f726e40f94d075c1d9947cd7303b092047baae7915e",
-        "size": 30528338,
-        "version": "1.33.1",
+        "sha256": "4b6cc1f5cef7851b6780c9459bf6d4e750659e84b9d24709f428c0b908118c2e",
+        "size": 30528422,
+        "version": "1.33.2",
         "changelog": [
+          {
+            "version": "1.33.2",
+            "date": "2026-12-22",
+            "items": [
+              "Immersive firefight sound: with a side set as us, that side sounds closer and all around you, and the other side sounds far off and narrow, not hard left or right."
+            ]
+          },
           {
             "version": "1.33.1",
             "date": "2026-12-22",
