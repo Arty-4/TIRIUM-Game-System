@@ -2617,9 +2617,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.32.0",
+      "version": "1.32.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.32.1",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight distance now only sets how far away the shooters sound (volume, dullness, travel time). Echo and reverb come only from the environment you pick."
+          ]
+        },
         {
           "version": "1.32.0",
           "date": "2026-12-22",
@@ -3326,8 +3333,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "1f62690b5bd327c87fd21ddd71bc2c743cabf3833657a99aa2cec489d670cab7",
-        "size": 43622912
+        "sha256": "64887f7c2021cd0ddbe1e297b3218d48ac2075f1e78b02f16a5849f0efbd12a8",
+        "size": 43622400
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3335,10 +3342,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "13e427b397d9522c06fc68b7604a3c614f9df359c7af3e4401d645c35a53a3ce",
-        "size": 30526338,
-        "version": "1.32.0",
+        "sha256": "36ddc246f723caa3c5a3f020e9b830386d83bd2eecbd2bc2dc28d6e97a5d43ea",
+        "size": 30526282,
+        "version": "1.32.1",
         "changelog": [
+          {
+            "version": "1.32.1",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight distance now only sets how far away the shooters sound (volume, dullness, travel time). Echo and reverb come only from the environment you pick."
+            ]
+          },
           {
             "version": "1.32.0",
             "date": "2026-12-22",
