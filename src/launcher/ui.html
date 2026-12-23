@@ -50,23 +50,27 @@ footer button{padding:6px 12px;font-size:10.5px}
 <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div><div class="veil"></div>
 <header><img src="/logo.png" alt=""><div><h1>TIRIUM</h1><div class="sub">Operations launcher // install · update · deploy</div></div><button id="hbbtn" class="pri" style="margin-left:auto">Field Handbook</button><span class="chip" id="sys" style="margin-left:0">--</span></header>
 <div class="top" id="lupd"></div>
+<div class="top" id="asb" style="background:#102420;color:#bff0dc;border-bottom-color:#1d5a49"></div>
 <div class="errb" id="err"></div>
 <main id="cards"></main>
 <div id="hb" style="display:none;position:fixed;inset:0;z-index:20;flex-direction:column;background:#0b0e11"><div style="display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(19,22,23,.97);border-bottom:3px solid var(--acc)"><button id="hbclose">← Back to launcher</button><span style="font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase">Tirium Field Handbook</span></div><iframe id="hbf" style="flex:1;border:0;width:100%;background:#2a2e33"></iframe></div>
 <div class="credit" id="credit"></div>
 <footer><span id="ver"></span><span style="flex:1"></span><span>AFTER LAUNCH</span><select id="aft"><option value="stay">Stay open</option><option value="minimize">Minimize launcher</option><option value="close">Close launcher</option></select><span>GITHUB REPO</span><input id="repo" placeholder="yourname/tirium" spellcheck="false"><button id="saverepo">Save</button><button id="refresh">Check for updates</button><span id="rchk" style="display:inline-flex;align-items:center;gap:8px"><i id="rspin" style="display:none"></i><span id="rmsg"></span></span></footer>
 <script>
-const $=s=>document.querySelector(s);let busy={};
+const $=s=>document.querySelector(s);let busy={},run={},starting={};
 const SIZE=n=>n?(n/1048576).toFixed(n>1e7?0:1)+' MB':'';
 async function j(u,o){const r=await fetch(u,o);return r.json()}
 const NAMES=['Sea Cliffs','Neon Rain Street','Desert','Snowy Mountain Forest','Lantern City at Night','Moonlit Lake','Autumn Forest','Rainy Plaza','Steel Bridge at Night','Mountain Meadow Path','Berlin Rooftops','Fighter Formation','Chinook in the Valley','Dusk Highlands','Cloudy Sea','Rail Street at Dusk'];
-(function(){const order=NAMES.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]]}
-let n=0,cur=0;const L=[$('#bgA'),$('#bgB')];
-function show(){const i=order[n%order.length],el=L[cur];el.style.backgroundImage='url(/bg/'+String(i).padStart(2,'0')+'.jpg)';
-const img=new Image();img.onload=()=>{L[1-cur].classList.remove('on');el.classList.add('on');$('#credit').textContent=NAMES[i];cur=1-cur;n++};img.src='/bg/'+String(i).padStart(2,'0')+'.jpg'}
-show();setInterval(show,10000)})();
+(function(){const i=Math.floor(Math.random()*NAMES.length),el=$('#bgA'),u='/bg/'+String(i).padStart(2,'0')+'.jpg';el.style.backgroundImage='url('+u+')';
+const img=new Image();img.onload=()=>{el.classList.add('on');$('#credit').textContent=NAMES[i]};img.src=u})();
 function clHtml(a){const c=a.changelog||[];if(!c.length)return '';const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
   return `<details class="cl" ${a.changelogNew&&a.status==='update'?'open':''}><summary>${a.changelogNew?"What's new":'Latest changes'}<i>${esc(c[0].version)}</i></summary>${c.map(e=>`<h4>${esc(e.version)}${e.date?' · '+esc(e.date):''}</h4><ul>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`}
+async function watchAssets(m){let a;do{await new Promise(x=>setTimeout(x,600));a=await j('/api/assets');if(a.busy&&m)m.textContent=(a.phase||'Working')+(a.total?' · '+(a.done/1048576).toFixed(0)+' / '+(a.total/1048576).toFixed(0)+' MB':'')+'…'}while(a.busy);return a}
+async function pollAssets(){try{const a=await j('/api/assets'),b=$('#asb');if(a.busy){b.style.display='block';b.textContent='● '+(a.phase||'Working')+(a.total?' · '+(a.done/1048576).toFixed(0)+' / '+(a.total/1048576).toFixed(0)+' MB':'')+'  (sound files for your apps; you can keep using the launcher)'}else if(a.err){b.style.display='block';b.style.color='#ffc0b8';b.textContent='✗ '+a.err}else b.style.display='none'}catch(e){}}
+function runBusy(id){return !!run[id]||(starting[id]&&Date.now()-starting[id]<25000)}
+function runLabel(id){return run[id]?'Running ●':(starting[id]&&Date.now()-starting[id]<25000)?'Starting…':'Launch'}
+function paintRun(){document.querySelectorAll('.card').forEach(c=>{const id=c.dataset.id,b=c.querySelector('button[data-act="launch"]');if(!b)return;if(run[id])delete starting[id];b.disabled=runBusy(id);b.textContent=runLabel(id);b.style.color=run[id]?'#58d9a8':'';const m=c.querySelector('.msg');if(run[id]&&m&&m.textContent==='Starting…'){m.textContent=''}})}
+async function pollRun(){try{run=await j('/api/running');paintRun()}catch(e){}}
 function card(a,i){
   const st=a.status,label={install:'Not installed',update:'Update ready',current:'Up to date',unavailable:'Not for this system',unknown:'Unknown'}[st]||st;
   const main=st==='install'?'Install':st==='update'?'Update':'Reinstall';
@@ -74,8 +78,8 @@ function card(a,i){
   return `<div class="card" data-id="${a.id}"><div class="banner"><span class="num">0${i+1}</span>${a.name}<span class="pill ${st}">${label}</span></div><div class="body">
   <div class="ver">${a.installed?'INSTALLED '+(a.installedVersion||''):'NOT INSTALLED'}${a.latest?' · LATEST '+a.latest:''}${a.size?' · '+SIZE(a.size):''}</div>
   <div class="notes">${a.notes||''}</div>${clHtml(a)}<div class="bar"><i></i></div><div class="msg"></div>
-  <div class="row">${(st==='install'||st==='update')?`<button class="pri" data-act="install" ${busy[a.id]?'disabled':''}>${main}</button>`:''}${a.installed?`<button class="${st==='update'?'':'pri'}" data-act="launch">Launch</button>`:''}
-  ${a.installed?`<div class="dd"><button class="ddb" data-dd="1" title="More options">More ▾</button><div class="ddm"><button data-act="install" ${busy[a.id]?'disabled':''}>Reinstall</button><button data-act="shortcut">Add desktop shortcut</button></div></div>`:''}</div></div></div>`}
+  <div class="row">${(st==='install'||st==='update')?`<button class="pri" data-act="install" ${busy[a.id]?'disabled':''}>${main}</button>`:''}${a.installed?`<button class="${st==='update'?'':'pri'}" data-act="launch" ${runBusy(a.id)?'disabled':''}>${runLabel(a.id)}</button>`:''}
+  ${a.installed?`<div class="dd"><button class="ddb" data-dd="1" title="More options">More ▾</button><div class="ddm"><button data-act="install" ${busy[a.id]?'disabled':''}>Reinstall</button><button data-act="verify">Verify local files</button><button data-act="shortcut">Add desktop shortcut</button></div></div>`:''}</div></div></div>`}
 async function load(){
   const s=await j('/api/state');
   $('#sys').textContent=({windows:'WINDOWS',mac:'MAC',linux:'LINUX'})[s.os]||s.os;
@@ -97,7 +101,11 @@ document.addEventListener('click',async e=>{
   const dd=e.target.closest('[data-dd]');document.querySelectorAll('.dd.open').forEach(x=>{if(!dd||x!==dd.parentNode)x.classList.remove('open')});if(dd){dd.parentNode.classList.toggle('open');return}
   const b=e.target.closest('button[data-act]');if(!b)return;document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));const c=b.closest('.card'),id=c.dataset.id,m=c.querySelector('.msg');
   if(b.dataset.act==='install'){busy[id]=true;b.disabled=true;const r=await j('/api/install?app='+id,{method:'POST'});if(r.error){busy[id]=false;b.disabled=false;m.className='msg err';m.textContent=r.error;return}poll(id)}
-  else{const r=await j('/api/'+b.dataset.act+'?app='+id,{method:'POST'});m.className='msg '+(r.error?'err':'ok');m.textContent=r.error?r.error:(r.ok==='1'?'Launching…':r.ok)}
+  else if(b.dataset.act==='verify'){m.className='msg';m.textContent='Checking files…';const r=await j('/api/verify?app='+id);
+    if((r.issues||[]).length){m.className='msg err';m.textContent='✗ '+r.issues.join(' ')+' Repairing…';busy[id]=true;const q=await j('/api/install?app='+id,{method:'POST'});if(q.error){busy[id]=false;m.textContent=q.error}else poll(id)}
+    else if(r.soundBad){m.className='msg err';m.textContent='✗ '+r.soundBad+' sound file(s) missing or damaged. Repairing…';await new Promise(x=>setTimeout(x,700));const done=await watchAssets(m);m.className='msg '+(done.err?'err':'ok');m.textContent=done.err?done.err:'✓ Repaired. All files are present.'}
+    else{m.className='msg ok';m.textContent='✓ All files are present'+(r.checkedHash?' and match the release.':'.')}}
+  else{const r=await j('/api/'+b.dataset.act+'?app='+id,{method:'POST'});m.className='msg '+(r.error?'err':'ok');if(b.dataset.act==='launch'&&!r.error){starting[id]=Date.now();m.className='msg';m.textContent='Starting…';paintRun();setTimeout(paintRun,25500)}else{m.textContent=r.error?r.error:r.ok}}
 });
 $('#saverepo').onclick=async()=>{await j('/api/repo',{method:'POST',body:JSON.stringify({repo:$('#repo').value})});load()};
 $('#repo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#saverepo').click()});
@@ -107,5 +115,5 @@ sp.style.display='none';b.disabled=false;
 if(bad||!s||s.error){m.className='err';m.textContent='✗ Could not check for updates'}
 else{const n=s.apps.filter(a=>a.status==='update').length+(s.launcherUpdate?1:0);const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 if(n){m.className='up';m.textContent='● '+n+(n>1?' updates':' update')+' available · '+t}else{m.className='ok';m.textContent='✓ Everything is up to date · checked '+t}}};document.addEventListener('click',async e=>{if(!e.target.closest('#lupbtn'))return;const b=$('#lupbtn'),m=$('#lmsg');b.disabled=true;const r=await j('/api/install?app=launcher',{method:'POST'});if(r.error){m.textContent=r.error;b.disabled=false;return}const t=setInterval(async()=>{const p=await j('/api/progress?app=launcher');if(p.busy){m.textContent=p.phase+' '+(p.total?Math.round(p.done*100/p.total)+'%':'')}else{clearInterval(t);if(p.err){m.textContent=p.err;b.disabled=false}else m.textContent=p.msg||'Updated.'}},400)});$('#hbbtn').onclick=async()=>{const r=await j('/api/openhandbook',{method:'POST'});if(r&&r.error){const f=$('#hbf');if(!f.src)f.src='/handbook.html';$('#hb').style.display='flex'}};$('#hbclose').onclick=()=>{$('#hb').style.display='none'};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb').style.display='none'});$('#aft').onchange=()=>fetch('/api/afterlaunch?v='+$('#aft').value,{method:'POST'});
-setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');load();
+setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');load();pollRun();setInterval(pollRun,2000);fetch('/api/syncassets').catch(()=>{});setInterval(pollAssets,1500);let SHELL=null;setInterval(async()=>{try{const s=await j('/api/state');if(SHELL===null)SHELL=s.shell;else if(s.shell&&s.shell!==SHELL&&!Object.values(busy).some(Boolean))location.reload()}catch(e){}},60000);
 </script></body></html>

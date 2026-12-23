@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.34.0",
+      "date": "2026-12-22",
+      "items": [
+        "ATAK: hold the left mouse button and drag to paint a move line.",
+        "ATAK: a squad or fireteam now shows as one marker with a head count when zoomed out, and splits into its members' own markers when zoomed in.",
+        "ATAK: new measuring tool for distance and bearing between points.",
+        "ATAK: mark a target for CAS from the right-click radial menu.",
+        "Fixed: device windows no longer select text or scroll the menus behind them."
+      ]
+    },
+    {
       "version": "1.33.0",
       "date": "2026-12-22",
       "items": [
@@ -1986,6 +1997,17 @@
   ],
   "dm": [
     {
+      "version": "1.31.0",
+      "date": "2026-12-22",
+      "items": [
+        "Sounds are no longer packed into the app. The launcher downloads them to your computer when you install or update, checks they're all there, and the Dashboard now opens in about a second and uses roughly a third of the memory. Use More > Verify local files in the launcher to repair them.",
+        "Firefight: a literal headcount. Every man on the field is his own shooter with his own weapon and voice, and downed men stay down.",
+        "Firefight: distance now goes well past 300 m (1000 m for semi-auto), with the crack before the report, echo, and no voicelines at long range. Indoor and outdoor shooters sound different.",
+        "Firefight: no injury voices for unhurt Russians, quieter enemy reloads plus simulated reloads, and Sable Team (Helix security) speak far less since they share one voice actor. Their death and injury lines are unchanged.",
+        "ATAK: squads show as one token with a head count when zoomed out and split into members when zoomed in, with a measuring tool and red CAS rings on the Mission and Teleport maps."
+      ]
+    },
+    {
       "version": "1.30.3",
       "date": "2026-12-22",
       "items": [
@@ -2668,6 +2690,15 @@
   ],
   "launcher": [
     {
+      "version": "1.3.1",
+      "date": "2026-12-22",
+      "items": [
+        "The launcher now detects when the sheet or DM Dashboard is running: Launch shows Running and goes back to Launch when you close it.",
+        "New: sounds download automatically when the DM Dashboard installs or updates, and More > Verify local files checks and repairs your install.",
+        "New random background each launch (it stays the same while open), and the handbook has been updated."
+      ]
+    },
+    {
       "version": "1.2.1",
       "date": "2026-12-07",
       "items": [
@@ -2753,6 +2784,17 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.34.0",
+      "date": "2026-12-22",
+      "items": [
+        "ATAK: hold the left mouse button and drag to paint a move line.",
+        "ATAK: a squad or fireteam now shows as one marker with a head count when zoomed out, and splits into its members' own markers when zoomed in.",
+        "ATAK: new measuring tool for distance and bearing between points.",
+        "ATAK: mark a target for CAS from the right-click radial menu.",
+        "Fixed: device windows no longer select text or scroll the menus behind them."
+      ]
+    },
     {
       "version": "1.33.0",
       "date": "2026-12-22",
@@ -3306,6 +3348,17 @@
   ],
   "dm-mac": [
     {
+      "version": "1.31.0",
+      "date": "2026-12-22",
+      "items": [
+        "Sounds are no longer packed into the app. The launcher downloads them to your computer when you install or update, checks they're all there, and the Dashboard now opens in about a second and uses roughly a third of the memory. Use More > Verify local files in the launcher to repair them.",
+        "Firefight: a literal headcount. Every man on the field is his own shooter with his own weapon and voice, and downed men stay down.",
+        "Firefight: distance now goes well past 300 m (1000 m for semi-auto), with the crack before the report, echo, and no voicelines at long range. Indoor and outdoor shooters sound different.",
+        "Firefight: no injury voices for unhurt Russians, quieter enemy reloads plus simulated reloads, and Sable Team (Helix security) speak far less since they share one voice actor. Their death and injury lines are unchanged.",
+        "ATAK: squads show as one token with a head count when zoomed out and split into members when zoomed in, with a measuring tool and red CAS rings on the Mission and Teleport maps."
+      ]
+    },
+    {
       "version": "1.30.3",
       "date": "2026-12-22",
       "items": [
@@ -3851,6 +3904,15 @@
     }
   ],
   "launcher-mac": [
+    {
+      "version": "1.3.1",
+      "date": "2026-12-22",
+      "items": [
+        "Mac: clicking the Dock icon no longer opens a blank page, and if the launcher can't update in place it installs itself into your Applications folder instead of asking you to reinstall.",
+        "The launcher now detects when the sheet or DM Dashboard is running: Launch shows Running and goes back to Launch when you close it.",
+        "New: sounds download automatically when the DM Dashboard installs or updates, and More > Verify local files checks and repairs your install."
+      ]
+    },
     {
       "version": "1.2.3",
       "date": "2026-12-10",

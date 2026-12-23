@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.33.0",
+      "version": "1.34.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.34.0",
+          "date": "2026-12-22",
+          "items": [
+            "ATAK: hold the left mouse button and drag to paint a move line.",
+            "ATAK: a squad or fireteam now shows as one marker with a head count when zoomed out, and splits into its members' own markers when zoomed in.",
+            "ATAK: new measuring tool for distance and bearing between points.",
+            "ATAK: mark a target for CAS from the right-click radial menu.",
+            "Fixed: device windows no longer select text or scroll the menus behind them."
+          ]
+        },
         {
           "version": "1.33.0",
           "date": "2026-12-22",
@@ -1998,8 +2009,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "6f8ba9f1bbbb710eeb53a1b1827e920aae4b157f3884e85b78a7ffa87b79e1f7",
-        "size": 63819264
+        "sha256": "82f91468025d2c060f251366de4d8596661cf8455951b5f481df9ec6e6c6e318",
+        "size": 63835136
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2008,10 +2019,21 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "0473bce550fad2ba9cf81cdeebe116dec85533b2ef5f07d6df2c98f410a99c5d",
-        "size": 47717157,
-        "version": "1.33.0",
+        "sha256": "a0a3075211c0c94fe1b92a04382e6c25ec87c460ac5033a42d863af032246430",
+        "size": 47721367,
+        "version": "1.34.0",
         "changelog": [
+          {
+            "version": "1.34.0",
+            "date": "2026-12-22",
+            "items": [
+              "ATAK: hold the left mouse button and drag to paint a move line.",
+              "ATAK: a squad or fireteam now shows as one marker with a head count when zoomed out, and splits into its members' own markers when zoomed in.",
+              "ATAK: new measuring tool for distance and bearing between points.",
+              "ATAK: mark a target for CAS from the right-click radial menu.",
+              "Fixed: device windows no longer select text or scroll the menus behind them."
+            ]
+          },
           {
             "version": "1.33.0",
             "date": "2026-12-22",
@@ -2567,9 +2589,20 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.30.3",
+      "version": "1.31.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.31.0",
+          "date": "2026-12-22",
+          "items": [
+            "Sounds are no longer packed into the app. The launcher downloads them to your computer when you install or update, checks they're all there, and the Dashboard now opens in about a second and uses roughly a third of the memory. Use More > Verify local files in the launcher to repair them.",
+            "Firefight: a literal headcount. Every man on the field is his own shooter with his own weapon and voice, and downed men stay down.",
+            "Firefight: distance now goes well past 300 m (1000 m for semi-auto), with the crack before the report, echo, and no voicelines at long range. Indoor and outdoor shooters sound different.",
+            "Firefight: no injury voices for unhurt Russians, quieter enemy reloads plus simulated reloads, and Sable Team (Helix security) speak far less since they share one voice actor. Their death and injury lines are unchanged.",
+            "ATAK: squads show as one token with a head count when zoomed out and split into members when zoomed in, with a measuring tool and red CAS rings on the Mission and Teleport maps."
+          ]
+        },
         {
           "version": "1.30.3",
           "date": "2026-12-22",
@@ -3256,28 +3289,32 @@
         "parts": [
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "8d767cc1a09678bf8be7f303679bacde15260a22d0772f9781a8d0dde6dfddda",
-        "size": 141935104
+        "sha256": "923c30b5a6eebc2a8538ceb9d26acbdebcc7afb767d9c44e423e3de50754a426",
+        "size": 43621888
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
         "parts": [
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "2ebd86a6ca0e512a6d95ebe82efc2760fd968baa7a26470a314bb1985f6e2aa7",
-        "size": 98655406,
-        "version": "1.30.3",
+        "sha256": "18cb5f5c56e74cc4f2a7d711320c0a1956f31e5cc91776c986ccd1dd4363b25f",
+        "size": 30525815,
+        "version": "1.31.0",
         "changelog": [
+          {
+            "version": "1.31.0",
+            "date": "2026-12-22",
+            "items": [
+              "Sounds are no longer packed into the app. The launcher downloads them to your computer when you install or update, checks they're all there, and the Dashboard now opens in about a second and uses roughly a third of the memory. Use More > Verify local files in the launcher to repair them.",
+              "Firefight: a literal headcount. Every man on the field is his own shooter with his own weapon and voice, and downed men stay down.",
+              "Firefight: distance now goes well past 300 m (1000 m for semi-auto), with the crack before the report, echo, and no voicelines at long range. Indoor and outdoor shooters sound different.",
+              "Firefight: no injury voices for unhurt Russians, quieter enemy reloads plus simulated reloads, and Sable Team (Helix security) speak far less since they share one voice actor. Their death and injury lines are unchanged.",
+              "ATAK: squads show as one token with a head count when zoomed out and split into members when zoomed in, with a measuring tool and red CAS rings on the Mission and Teleport maps."
+            ]
+          },
           {
             "version": "1.30.3",
             "date": "2026-12-22",
@@ -3827,9 +3864,18 @@
     },
     "launcher": {
       "name": "TIRIUM Launcher",
-      "version": "1.2.1",
+      "version": "1.3.1",
       "notes": "TIRIUM launcher.",
       "changelog": [
+        {
+          "version": "1.3.1",
+          "date": "2026-12-22",
+          "items": [
+            "The launcher now detects when the sheet or DM Dashboard is running: Launch shows Running and goes back to Launch when you close it.",
+            "New: sounds download automatically when the DM Dashboard installs or updates, and More > Verify local files checks and repairs your install.",
+            "New random background each launch (it stays the same while open), and the handbook has been updated."
+          ]
+        },
         {
           "version": "1.2.1",
           "date": "2026-12-07",
@@ -3917,15 +3963,24 @@
       ],
       "windows": {
         "path": "dist/windows/TIRIUM.exe",
-        "sha256": "a19598c0149547b988b1e8492faa73a7179dd720c98a449d86c0a18ba3117da0",
-        "size": 17204736
+        "sha256": "0d5ad0d2ef6b9988d7ab2e5d7fc86774927b320ac689dc83db2f4adfc3385b8c",
+        "size": 17274880
       },
       "mac": {
         "path": "dist/mac/TIRIUM-Mac.zip",
-        "sha256": "1c776baeacdc2c09a3dd08b560d6c1a063f73fe2beb2eb8726230ddd923d9143",
-        "size": 16727475,
-        "version": "1.2.3",
+        "sha256": "9d25e3af15ab9dcc1dcce83977dc7732c3f1b8392ca9ef4e12664d949e59de7c",
+        "size": 16755282,
+        "version": "1.3.1",
         "changelog": [
+          {
+            "version": "1.3.1",
+            "date": "2026-12-22",
+            "items": [
+              "Mac: clicking the Dock icon no longer opens a blank page, and if the launcher can't update in place it installs itself into your Applications folder instead of asking you to reinstall.",
+              "The launcher now detects when the sheet or DM Dashboard is running: Launch shows Running and goes back to Launch when you close it.",
+              "New: sounds download automatically when the DM Dashboard installs or updates, and More > Verify local files checks and repairs your install."
+            ]
+          },
           {
             "version": "1.2.3",
             "date": "2026-12-10",
@@ -3941,6 +3996,22 @@
             ]
           }
         ]
+      }
+    },
+    "launcherui": {
+      "name": "TIRIUM Launcher pages",
+      "version": "1.3.0",
+      "notes": "The launcher's own pages, handbook and backgrounds.",
+      "changelog": [],
+      "windows": {
+        "path": "dist/windows/launcher-ui.zip",
+        "sha256": "cffd0d6e6b00d1147f627d4d5ae26fd8a1b9fd1bf7842cab6d9e6a50dfa90866",
+        "size": 5072701
+      },
+      "mac": {
+        "path": "dist/mac/launcher-ui.zip",
+        "sha256": "cffd0d6e6b00d1147f627d4d5ae26fd8a1b9fd1bf7842cab6d9e6a50dfa90866",
+        "size": 5072701
       }
     }
   }

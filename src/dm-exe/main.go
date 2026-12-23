@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -36,6 +37,7 @@ func main() {
 	w.Bind("__setTitle", func(t string) { w.SetTitle(t) })
 	w.Bind("__saveAs", func(name, b64 string) string { return saveAsDialog(uintptr(w.Window()), name, b64) })
 	go func() { _ = startHub(dmHostName()) }()
+	w.Init(fmt.Sprintf("window.__ASSET_BASE=%q;", startAssets(47310)))
 	w.Init(titleJS)
 	installFrame(w)
 	w.Navigate("file:///" + filepath.ToSlash(p))

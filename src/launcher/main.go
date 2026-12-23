@@ -34,7 +34,13 @@ var logoPNG []byte
 //go:embed bg/*.jpg
 var bgFS embed.FS
 
-const launcherVersion = "1.2.3"
+const launcherVersion = "1.3.1"
+
+// The launcher's own pages (UI, handbook, backgrounds) can be refreshed from the repo without replacing this
+// program: a "launcherui" content pack is unpacked into the data folder and served in place of the built-in copy.
+// shellAPI is the level of /api this program offers; a content pack that needs a higher level is ignored.
+const shellAPI = 2
+const embeddedShell = "1.3.0"
 
 // Default GitHub repo ("owner/name"). Can be changed inside the launcher.
 var defaultRepo = "Arty-4/TIRIUM-Game-System"
@@ -564,6 +570,7 @@ func main() {
 	}
 	cleanOldLauncher()
 	loadState()
+	writeMarker()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		os.Exit(1)
@@ -578,18 +585,35 @@ func main() {
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		if b, ok := shellFile("ui.html"); ok {
+			w.Write(b)
+			return
+		}
 		w.Write(uiHTML)
 	})
 	mux.HandleFunc("/handbook.html", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		if b, ok := shellFile("handbook.html"); ok {
+			w.Write(b)
+			return
+		}
 		w.Write(hbHTML)
 	})
 	mux.HandleFunc("/logo.png", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/png")
+		if b, ok := shellFile("logo.png"); ok {
+			w.Write(b)
+			return
+		}
 		w.Write(logoPNG)
 	})
 	mux.HandleFunc("/bg/", func(w http.ResponseWriter, r *http.Request) {
-		b, err := bgFS.ReadFile("bg/" + path.Base(r.URL.Path))
+		b, ok := shellFile("bg/" + path.Base(r.URL.Path))
+		var err error
+		if !ok {
+			b, err = bgFS.ReadFile("bg/" + path.Base(r.URL.Path))
+		}
 		if err != nil {
 			http.NotFound(w, r)
 			return
@@ -609,7 +633,7 @@ func main() {
 		mu.Lock()
 		repo := st.Repo
 		mu.Unlock()
-		out := map[string]interface{}{"os": osKey(), "launcherVersion": launcherVersion, "repo": repo}
+		out := map[string]interface{}{"os": osKey(), "launcherVersion": launcherVersion, "repo": repo, "shell": shellVersion()}
 		mu.Lock()
 		out["afterLaunch"] = st.AfterLaunch
 		mu.Unlock()
@@ -686,6 +710,9 @@ func main() {
 			if l := m.Apps["launcher"]; l != nil && newer(l.Version, launcherVersion) {
 				out["launcherUpdate"] = l.Version
 			}
+			if sp := m.Apps["launcherui"]; sp != nil {
+				go refreshShell(sp)
+			}
 		}
 		jsonOut(w, out)
 	})
@@ -737,8 +764,58 @@ func main() {
 					}
 				}
 			})
+			if e == nil && (app == "sheet" || app == "dm") {
+				go syncAssets(false, app)
+			}
 		}()
 		jsonOut(w, map[string]string{"ok": "started"})
+	})
+	mux.HandleFunc("/api/assets", func(w http.ResponseWriter, r *http.Request) {
+		asMu.Lock()
+		out := map[string]interface{}{"busy": asBusy, "phase": asPh, "done": asDone, "total": asTot, "err": asErr, "msg": asMsg}
+		asMu.Unlock()
+		jsonOut(w, out)
+	})
+	mux.HandleFunc("/api/syncassets", func(w http.ResponseWriter, r *http.Request) {
+		go syncAssets(r.URL.Query().Get("deep") == "1", r.URL.Query().Get("app"))
+		jsonOut(w, map[string]string{"ok": "started"})
+	})
+	mux.HandleFunc("/api/running", func(w http.ResponseWriter, r *http.Request) {
+		out := map[string]bool{}
+		for _, id := range []string{"sheet", "dm"} {
+			mu.Lock()
+			ins, has := st.Installed[id]
+			mu.Unlock()
+			out[id] = has && isRunning(ins.Path)
+		}
+		jsonOut(w, out)
+	})
+	mux.HandleFunc("/api/verify", func(w http.ResponseWriter, r *http.Request) {
+		id := r.URL.Query().Get("app")
+		mu.Lock()
+		ins, has := st.Installed[id]
+		mu.Unlock()
+		if !has {
+			jsonOut(w, map[string]interface{}{"ok": false, "issues": []string{"Not installed."}})
+			return
+		}
+		var fr *fileRef
+		if m, err := getManifest(); err == nil && m.Apps[id] != nil && ins.Version == m.Apps[id].Version {
+			fr = ref(m.Apps[id])
+		}
+		issues := verifyInstall(ins.Path, fr)
+		bad := 0
+		if m, e := getAssetsManifest(); e == nil {
+			for i := range m.Packs {
+				if packWanted(&m.Packs[i], id) {
+					bad += len(packProblems(&m.Packs[i], true))
+				}
+			}
+			if bad > 0 {
+				go syncAssets(true, id)
+			}
+		}
+		jsonOut(w, map[string]interface{}{"ok": len(issues) == 0 && bad == 0, "issues": issues, "soundBad": bad, "checkedHash": fr != nil && fr.SHA256 != "" && runtime.GOOS == "windows"})
 	})
 	mux.HandleFunc("/api/progress", func(w http.ResponseWriter, r *http.Request) {
 		mu.Lock()
@@ -754,6 +831,11 @@ func main() {
 		mu.Lock()
 		ins := st.Installed[r.URL.Query().Get("app")]
 		mu.Unlock()
+		if app := r.URL.Query().Get("app"); app != "" && assetsMissingFor(app) > 0 {
+			go syncAssets(false, app)
+			jsonOut(w, map[string]string{"error": "Some sound files are missing. They are downloading now; press Launch again when it finishes."})
+			return
+		}
 		if err := launchApp(ins.Path); err != nil {
 			jsonOut(w, map[string]string{"error": err.Error()})
 			return
@@ -762,7 +844,7 @@ func main() {
 		al := st.AfterLaunch
 		mu.Unlock()
 		if al == "close" {
-			go func() { time.Sleep(900 * time.Millisecond); os.Exit(0) }()
+			go func() { time.Sleep(900 * time.Millisecond); exitClean() }()
 		} else if al == "minimize" {
 			go func() { time.Sleep(700 * time.Millisecond); minimizeUI() }()
 		}
@@ -803,7 +885,7 @@ func main() {
 	})
 	mux.HandleFunc("/api/quit", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("bye"))
-		go func() { time.Sleep(200 * time.Millisecond); os.Exit(0) }()
+		go func() { time.Sleep(200 * time.Millisecond); exitClean() }()
 	})
 	srv := &http.Server{Handler: mux}
 	go srv.Serve(ln)
@@ -823,6 +905,7 @@ func main() {
 		}
 	}()
 	runUI(fmt.Sprintf("http://127.0.0.1:%d/", port), done)
+	clearMarker()
 }
 
 // selfInstall swaps the running launcher for the freshly downloaded one and restarts it.
@@ -871,25 +954,72 @@ func selfInstall(tp string, fr *fileRef) error {
 		if err != nil {
 			return err
 		}
-		old := bundle + ".old"
-		os.RemoveAll(old)
-		if err := os.Rename(bundle, old); err != nil {
-			return fmt.Errorf("Could not replace TIRIUM.app. Download the new launcher from the README.")
+		// macOS runs a freshly downloaded app from a read-only temporary copy ("App Translocation"), and some folders are not
+		// writable. In either case the new launcher goes into ~/Applications instead of failing.
+		target := bundle
+		if strings.Contains(bundle, "/AppTranslocation/") {
+			target = userAppsBundle()
 		}
-		if err := exec.Command("ditto", nb, bundle).Run(); err != nil {
-			_ = os.Rename(old, bundle)
-			return fmt.Errorf("Could not install the new launcher.")
+		e := replaceBundle(target, nb)
+		if e != nil && target == bundle {
+			target = userAppsBundle()
+			e = replaceBundle(target, nb)
+		}
+		if e != nil {
+			os.RemoveAll(nb)
+			return fmt.Errorf("Could not install the new launcher (%v). Download it again from the README.", e)
 		}
 		os.RemoveAll(nb)
-		_ = exec.Command("xattr", "-dr", "com.apple.quarantine", bundle).Run()
-		_ = exec.Command("open", "-n", bundle).Start()
+		_ = exec.Command("open", "-n", target).Start()
 	default:
 		os.Remove(tp)
 		return fmt.Errorf("Self-update is not supported here.")
 	}
-	go func() { time.Sleep(1500 * time.Millisecond); os.Exit(0) }()
+	go func() { time.Sleep(1500 * time.Millisecond); exitClean() }()
 	return nil
 }
+
+func userAppsBundle() string {
+	h, _ := os.UserHomeDir()
+	return filepath.Join(h, "Applications", "TIRIUM.app")
+}
+
+// replaceBundle puts the new app at target, keeping the old one until the copy has worked.
+func replaceBundle(target, nb string) error {
+	_ = os.MkdirAll(filepath.Dir(target), 0755)
+	old := target + ".old"
+	os.RemoveAll(old)
+	had := false
+	if _, e := os.Stat(target); e == nil {
+		if e := os.Rename(target, old); e != nil {
+			return e
+		}
+		had = true
+	}
+	if e := exec.Command("ditto", nb, target).Run(); e != nil {
+		os.RemoveAll(target)
+		if had {
+			_ = os.Rename(old, target)
+		}
+		return e
+	}
+	_ = exec.Command("xattr", "-dr", "com.apple.quarantine", target).Run()
+	os.RemoveAll(old)
+	return nil
+}
+
+func exitClean() {
+	clearMarker()
+	os.Exit(0)
+}
+
+// crash marker: written at start, removed on a normal exit. The Mac wrapper uses a leftover one to fall back to the browser window.
+func markerPath() string { return filepath.Join(dataDir(), "running.marker") }
+func writeMarker() {
+	_ = os.MkdirAll(dataDir(), 0755)
+	_ = os.WriteFile(markerPath(), []byte(strconv.Itoa(os.Getpid())), 0644)
+}
+func clearMarker() { _ = os.Remove(markerPath()) }
 
 func cleanOldLauncher() {
 	if exe, err := os.Executable(); err == nil {

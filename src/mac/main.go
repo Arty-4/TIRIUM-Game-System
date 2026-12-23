@@ -213,6 +213,16 @@ func serve(c appCfg, page string) (string, error) {
 		w.Header().Set("Cache-Control", "no-store")
 		http.ServeFile(w, r, page)
 	})
+	// sounds and big pictures live in the TIRIUM assets folder (put there by the launcher); hand them out on request
+	mux.HandleFunc("/a/", func(w http.ResponseWriter, r *http.Request) {
+		name := filepath.Base(r.URL.Path)
+		if name == "" || name == "." || strings.ContainsAny(name, `/\`) {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "no-store")
+		http.ServeFile(w, r, filepath.Join(supportDir("TIRIUM"), "assets", "a", name))
+	})
 	go http.Serve(ln, mux)
 	return "http://" + ln.Addr().String() + "/", nil
 }
@@ -439,6 +449,7 @@ func run(c appCfg, started *bool) (err error) {
 	disk, _ := json.Marshal(readAll(dir))
 	dj, _ := json.Marshal(dir)
 	mine := `function(k){return typeof k==='string'&&k.toLowerCase().indexOf(` + strconv.Quote(c.keyPrefix) + `)===0;}`
+	w.Init("window.__ASSET_BASE=" + strconv.Quote(base) + ";")
 	w.Init(titleJS)
 	w.Init(`(function(){try{
 var t=null;

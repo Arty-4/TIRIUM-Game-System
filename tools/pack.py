@@ -5,7 +5,7 @@ Usage: python3 tools/pack.py <folder-with-whole-files> [--sheet-version 1.0.0] [
 Expected files in the folder:
   TIRIUM Character Sheet.exe, TIRIUM Character Sheet-Mac.zip,
   TIRIUM_DM_Dashboard.exe, Tirium DM Dashboard-Mac.zip,
-  TIRIUM.exe, TIRIUM-Mac.zip
+  TIRIUM.exe, TIRIUM-Mac.zip, launcher-ui.zip (optional)
 Run it from the repo root. Then commit + push (or upload) dist/ and manifest.json."""
 import sys, os, json, hashlib, argparse, datetime, shutil
 PART = 20 * 1024 * 1024
@@ -16,9 +16,11 @@ ap.add_argument('--sheet-notes', default='Tirium character sheet.'); ap.add_argu
 for k in ('sheet','dm','launcher'): ap.add_argument('--%s-log' % k, action='append', default=[], help='one changelog line (repeat the flag for more lines)')
 for k in ('sheet','dm','launcher'):  # Mac-only releases: own version + changelog, so Mac and Windows update independently
     ap.add_argument('--mac-%s-version' % k, default=None); ap.add_argument('--mac-%s-log' % k, action='append', default=[])
+ap.add_argument('--launcherui-version', default=None)  # version of launcher-ui.zip, the launcher's own pages (see src/launcher/shell.go); omitted = keep
 a = ap.parse_args()
+a.mac_launcherui_version = None; a.mac_launcherui_log = []
 _old = json.load(open('manifest.json')) if os.path.exists('manifest.json') else {'apps': {}}
-for _k in ('sheet', 'dm', 'launcher'):
+for _k in ('sheet', 'dm', 'launcher', 'launcherui'):
     if getattr(a, _k + '_version') is None:
         setattr(a, _k + '_version', _old['apps'].get(_k, {}).get('version', '1.0.0'))
 # changelog.json keeps the history: {"sheet":[{"version","date","items"}], ...}, newest first
@@ -41,6 +43,7 @@ APPS = {
  'sheet': ('Tirium Character Sheet', a.sheet_version, a.sheet_notes, 'TIRIUM Character Sheet.exe', 'TIRIUM Character Sheet-Mac.zip'),
  'dm': ('Tirium DM Dashboard', a.dm_version, a.dm_notes, 'TIRIUM_DM_Dashboard.exe', 'Tirium DM Dashboard-Mac.zip'),
  'launcher': ('TIRIUM Launcher', a.launcher_version, a.launcher_notes, 'TIRIUM.exe', 'TIRIUM-Mac.zip'),
+ 'launcherui': ('TIRIUM Launcher pages', a.launcherui_version, 'The launcher\'s own pages, handbook and backgrounds.', 'launcher-ui.zip', 'launcher-ui.zip'),
 }
 def put(src, osdir, name):
     data = open(src, 'rb').read(); h = hashlib.sha256(data).hexdigest()
