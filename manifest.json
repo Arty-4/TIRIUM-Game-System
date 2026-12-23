@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.35.1",
+      "version": "1.36.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.36.0",
+          "date": "2026-12-22",
+          "items": [
+            "ATAK now has Plan a Mission built in. The Mission Planner lives inside ATAK, and in a squad it is one shared plan that everyone sees.",
+            "Squad members can add their own markers and change or delete their own. Only the squad leader can change the leader's items, other people's markers and the AO. The leader can edit, delete and move anyone's markers.",
+            "A mission the GM sends you can be copied into your plan and edited.",
+            "Right-click markers on the ATAK map work like before."
+          ]
+        },
         {
           "version": "1.35.1",
           "date": "2026-12-22",
@@ -2023,8 +2033,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "8597fe97cf3db6b193430bc624abd46977dc49b5a180dd5e4709ebb580653edc",
-        "size": 64722432
+        "sha256": "b6183b21cab3a14dd46071bc7d7dd5b6e29628e6b3d1c309351ca4e2dd15ed24",
+        "size": 64728576
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2033,10 +2043,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "258f89a334afaad370900126472f2cb8bfb2b57a0c7d5245e216cf8f3bdbdc84",
-        "size": 45012044,
-        "version": "1.35.1",
+        "sha256": "127b93d896b4105366f9ca28cdc7798c39bd1e1a2d5845b648fcd7c38506cba3",
+        "size": 45013789,
+        "version": "1.36.0",
         "changelog": [
+          {
+            "version": "1.36.0",
+            "date": "2026-12-22",
+            "items": [
+              "ATAK now has Plan a Mission built in. The Mission Planner lives inside ATAK, and in a squad it is one shared plan that everyone sees.",
+              "Squad members can add their own markers and change or delete their own. Only the squad leader can change the leader's items, other people's markers and the AO. The leader can edit, delete and move anyone's markers.",
+              "A mission the GM sends you can be copied into your plan and edited.",
+              "Right-click markers on the ATAK map work like before."
+            ]
+          },
           {
             "version": "1.35.1",
             "date": "2026-12-22",
@@ -2617,9 +2637,24 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.32.1",
+      "version": "1.33.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.33.0",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight distance only sets how far away they sound: volume, dullness and travel time. Echo and reverb come only from the environment you pick. Close and Near are now much louder, and indoors is no longer muffled up close.",
+            "You can change the distance while a firefight is running. The Firefight loop is now just called Firefight.",
+            "Fixed firefights that went silent for long stretches: men who went down used to stay out for hours, so a side could run out of shooters.",
+            "When a side's head count hits 0 the fight now ends in a few seconds. The last man goes down with one clean death line instead of drawn-out agony.",
+            "Fading out with nobody left alive now stops at once. While a fade-out is running, a red STOP NOW button appears next to STOP ALL to cut it dead.",
+            "Enemy rockets fired at you are heard flying in, swelling and sweeping toward you before they land.",
+            "Trigger explosion on enemies is now Hit with grenade. Insults (the fight voice lines) are now about half of all shouts.",
+            "The soundboard remembers its settings: master volume, battle intensity, aircraft range, deafness time, warning time, vehicle idle, pinned sounds and the open tab.",
+            "DM side of squads: members can only change or delete markers they placed themselves."
+          ]
+        },
         {
           "version": "1.32.1",
           "date": "2026-12-22",
@@ -3333,8 +3368,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "64887f7c2021cd0ddbe1e297b3218d48ac2075f1e78b02f16a5849f0efbd12a8",
-        "size": 43622400
+        "sha256": "3ae3e7106f9a31206670db3dee8c9f8af28f7656261096781478e5009dd9daf4",
+        "size": 43627520
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3342,10 +3377,25 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "36ddc246f723caa3c5a3f020e9b830386d83bd2eecbd2bc2dc28d6e97a5d43ea",
-        "size": 30526282,
-        "version": "1.32.1",
+        "sha256": "e7a0f18a05c9c58ea7a4d4cd24ec26eb3d195b6df6bbeb09a3b25e6c66ed9be9",
+        "size": 30527888,
+        "version": "1.33.0",
         "changelog": [
+          {
+            "version": "1.33.0",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight distance only sets how far away they sound: volume, dullness and travel time. Echo and reverb come only from the environment you pick. Close and Near are now much louder, and indoors is no longer muffled up close.",
+              "You can change the distance while a firefight is running. The Firefight loop is now just called Firefight.",
+              "Fixed firefights that went silent for long stretches: men who went down used to stay out for hours, so a side could run out of shooters.",
+              "When a side's head count hits 0 the fight now ends in a few seconds. The last man goes down with one clean death line instead of drawn-out agony.",
+              "Fading out with nobody left alive now stops at once. While a fade-out is running, a red STOP NOW button appears next to STOP ALL to cut it dead.",
+              "Enemy rockets fired at you are heard flying in, swelling and sweeping toward you before they land.",
+              "Trigger explosion on enemies is now Hit with grenade. Insults (the fight voice lines) are now about half of all shouts.",
+              "The soundboard remembers its settings: master volume, battle intensity, aircraft range, deafness time, warning time, vehicle idle, pinned sounds and the open tab.",
+              "DM side of squads: members can only change or delete markers they placed themselves."
+            ]
+          },
           {
             "version": "1.32.1",
             "date": "2026-12-22",

@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.36.0",
+      "date": "2026-12-22",
+      "items": [
+        "ATAK now has Plan a Mission built in. The Mission Planner lives inside ATAK, and in a squad it is one shared plan that everyone sees.",
+        "Squad members can add their own markers and change or delete their own. Only the squad leader can change the leader's items, other people's markers and the AO. The leader can edit, delete and move anyone's markers.",
+        "A mission the GM sends you can be copied into your plan and edited.",
+        "Right-click markers on the ATAK map work like before."
+      ]
+    },
+    {
       "version": "1.35.1",
       "date": "2026-12-22",
       "items": [
@@ -2011,6 +2021,21 @@
   ],
   "dm": [
     {
+      "version": "1.33.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight distance only sets how far away they sound: volume, dullness and travel time. Echo and reverb come only from the environment you pick. Close and Near are now much louder, and indoors is no longer muffled up close.",
+        "You can change the distance while a firefight is running. The Firefight loop is now just called Firefight.",
+        "Fixed firefights that went silent for long stretches: men who went down used to stay out for hours, so a side could run out of shooters.",
+        "When a side's head count hits 0 the fight now ends in a few seconds. The last man goes down with one clean death line instead of drawn-out agony.",
+        "Fading out with nobody left alive now stops at once. While a fade-out is running, a red STOP NOW button appears next to STOP ALL to cut it dead.",
+        "Enemy rockets fired at you are heard flying in, swelling and sweeping toward you before they land.",
+        "Trigger explosion on enemies is now Hit with grenade. Insults (the fight voice lines) are now about half of all shouts.",
+        "The soundboard remembers its settings: master volume, battle intensity, aircraft range, deafness time, warning time, vehicle idle, pinned sounds and the open tab.",
+        "DM side of squads: members can only change or delete markers they placed themselves."
+      ]
+    },
+    {
       "version": "1.32.1",
       "date": "2026-12-22",
       "items": [
@@ -2813,6 +2838,16 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.36.0",
+      "date": "2026-12-22",
+      "items": [
+        "ATAK now has Plan a Mission built in. The Mission Planner lives inside ATAK, and in a squad it is one shared plan that everyone sees.",
+        "Squad members can add their own markers and change or delete their own. Only the squad leader can change the leader's items, other people's markers and the AO. The leader can edit, delete and move anyone's markers.",
+        "A mission the GM sends you can be copied into your plan and edited.",
+        "Right-click markers on the ATAK map work like before."
+      ]
+    },
+    {
       "version": "1.35.1",
       "date": "2026-12-22",
       "items": [
@@ -3389,6 +3424,21 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.33.0",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight distance only sets how far away they sound: volume, dullness and travel time. Echo and reverb come only from the environment you pick. Close and Near are now much louder, and indoors is no longer muffled up close.",
+        "You can change the distance while a firefight is running. The Firefight loop is now just called Firefight.",
+        "Fixed firefights that went silent for long stretches: men who went down used to stay out for hours, so a side could run out of shooters.",
+        "When a side's head count hits 0 the fight now ends in a few seconds. The last man goes down with one clean death line instead of drawn-out agony.",
+        "Fading out with nobody left alive now stops at once. While a fade-out is running, a red STOP NOW button appears next to STOP ALL to cut it dead.",
+        "Enemy rockets fired at you are heard flying in, swelling and sweeping toward you before they land.",
+        "Trigger explosion on enemies is now Hit with grenade. Insults (the fight voice lines) are now about half of all shouts.",
+        "The soundboard remembers its settings: master volume, battle intensity, aircraft range, deafness time, warning time, vehicle idle, pinned sounds and the open tab.",
+        "DM side of squads: members can only change or delete markers they placed themselves."
+      ]
+    },
     {
       "version": "1.32.1",
       "date": "2026-12-22",
