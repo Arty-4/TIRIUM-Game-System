@@ -2567,9 +2567,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.30.1",
+      "version": "1.30.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.30.2",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: the launcher frequency slider now reads like the grenades one, rare to constant with the seconds between each."
+          ]
+        },
         {
           "version": "1.30.1",
           "date": "2026-12-22",
@@ -3248,8 +3255,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
         ],
-        "sha256": "6d7af5b63da655be664d701a0f06eb6f79251521b4b00eb6c1b9736d89bc0311",
-        "size": 141934592
+        "sha256": "6a442129cda595a6bb662d092149fdc84f32e08f30087dbca40077f3af36335f",
+        "size": 141935104
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3260,10 +3267,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
         ],
-        "sha256": "bcd297f15e403534359a6222e00012bf999e48388e64ac864139c7dbc61a8b11",
-        "size": 98655209,
-        "version": "1.30.1",
+        "sha256": "a64ef4b841e02a2d0f65ccc72d126c31a104f9afac5d1ce1d4757de591361b55",
+        "size": 98655381,
+        "version": "1.30.2",
         "changelog": [
+          {
+            "version": "1.30.2",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: the launcher frequency slider now reads like the grenades one, rare to constant with the seconds between each."
+            ]
+          },
           {
             "version": "1.30.1",
             "date": "2026-12-22",
