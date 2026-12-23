@@ -4015,18 +4015,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "cffd0d6e6b00d1147f627d4d5ae26fd8a1b9fd1bf7842cab6d9e6a50dfa90866",
-        "size": 5072701
+        "sha256": "45d1677ddbf6011714806e401f1056e7fbbc3883d794a184fc72b057bc459599",
+        "size": 5072716
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "cffd0d6e6b00d1147f627d4d5ae26fd8a1b9fd1bf7842cab6d9e6a50dfa90866",
-        "size": 5072701
+        "sha256": "45d1677ddbf6011714806e401f1056e7fbbc3883d794a184fc72b057bc459599",
+        "size": 5072716
       }
     }
   }
