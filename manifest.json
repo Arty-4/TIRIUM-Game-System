@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.0",
+      "version": "1.37.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.1",
+          "date": "2026-12-23",
+          "items": [
+            "New website: The Brimstone Broadcast, a loud radio host with a lot to say. Find it under All sites in Oogoo."
+          ]
+        },
         {
           "version": "1.37.0",
           "date": "2026-12-23",
@@ -2086,8 +2093,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "d31603162f89bb2b792f8326775bf8c78a128f219bd8afee7fedbef117cfd1aa",
-        "size": 64753152
+        "sha256": "bb8da0379b007b5f473f8058a5e52d00706b24b3707bdee4f0003e9bb363c293",
+        "size": 64772096
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2096,10 +2103,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "fcd09ef625fe6d06548609d33d45a3232a3e51c43173f0e75e0397e9f54c8981",
-        "size": 45019891,
-        "version": "1.37.0",
+        "sha256": "abbc3e894decae64debd6c9fce630953ee987480130a16813ec128702b6e92ca",
+        "size": 45029881,
+        "version": "1.37.1",
         "changelog": [
+          {
+            "version": "1.37.1",
+            "date": "2026-12-23",
+            "items": [
+              "New website: The Brimstone Broadcast, a loud radio host with a lot to say. Find it under All sites in Oogoo."
+            ]
+          },
           {
             "version": "1.37.0",
             "date": "2026-12-23",

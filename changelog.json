@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.1",
+      "date": "2026-12-23",
+      "items": [
+        "New website: The Brimstone Broadcast, a loud radio host with a lot to say. Find it under All sites in Oogoo."
+      ]
+    },
+    {
       "version": "1.37.0",
       "date": "2026-12-23",
       "items": [
@@ -2913,6 +2920,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.37.1",
+      "date": "2026-12-23",
+      "items": [
+        "New website: The Brimstone Broadcast, a loud radio host with a lot to say. Find it under All sites in Oogoo."
+      ]
+    },
     {
       "version": "1.37.0",
       "date": "2026-12-23",
