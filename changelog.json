@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.5",
+      "date": "2026-12-23",
+      "items": [
+        "Things you store in a vest's pouch slots stay there when you take the vest off and put it back on."
+      ]
+    },
+    {
       "version": "1.37.4",
       "date": "2026-12-23",
       "items": [
@@ -2102,6 +2109,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.2",
+      "date": "2026-12-23",
+      "items": [
+        "Map markers now include tanks, IFVs, trucks, light vehicles, attack and transport helicopters, jets, transport aircraft and ships, each with an optional facing arrow, so you can place friendly and enemy vehicles and move them around. Firefight: downing an enemy plays long agony, kills are quick or silent; far shotguns no longer sound next to you; enemy grenades are heard being pinned and thrown, with a plonk at our feet; shotgun reloads load several shells; changing the distance mid-fight makes the enemy close in or fall back."
+      ]
+    },
+    {
       "version": "1.35.1",
       "date": "2026-12-23",
       "items": [
@@ -2963,6 +2977,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.37.5",
+      "date": "2026-12-23",
+      "items": [
+        "Things you store in a vest's pouch slots stay there when you take the vest off and put it back on."
+      ]
+    },
+    {
       "version": "1.37.4",
       "date": "2026-12-23",
       "items": [
@@ -3628,6 +3649,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.2",
+      "date": "2026-12-23",
+      "items": [
+        "Map markers now include tanks, IFVs, trucks, light vehicles, attack and transport helicopters, jets, transport aircraft and ships, each with an optional facing arrow, so you can place friendly and enemy vehicles and move them around. Firefight: downing an enemy plays long agony, kills are quick or silent; far shotguns no longer sound next to you; enemy grenades are heard being pinned and thrown, with a plonk at our feet; shotgun reloads load several shells; changing the distance mid-fight makes the enemy close in or fall back."
+      ]
+    },
     {
       "version": "1.35.1",
       "date": "2026-12-23",

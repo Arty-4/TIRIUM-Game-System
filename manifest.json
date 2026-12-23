@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.4",
+      "version": "1.37.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.5",
+          "date": "2026-12-23",
+          "items": [
+            "Things you store in a vest's pouch slots stay there when you take the vest off and put it back on."
+          ]
+        },
         {
           "version": "1.37.4",
           "date": "2026-12-23",
@@ -2114,8 +2121,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "25817464a2a08a8364910137426926d624af39273bb09edd80b0a7d47b227afd",
-        "size": 64778240
+        "sha256": "d360f942dc95f8689826bd2581c2dc4d2998ccbc1cfa4072d8e51eeb848f97ee",
+        "size": 64781312
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2124,10 +2131,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "6b9c9ea266542265f8b95ec051c922ec85f938d8bf8d389f0331b94fd0a7341a",
-        "size": 45031662,
-        "version": "1.37.4",
+        "sha256": "7619acc49485579869eb89028c605553abc095113766a45737178bc588370c65",
+        "size": 45032545,
+        "version": "1.37.5",
         "changelog": [
+          {
+            "version": "1.37.5",
+            "date": "2026-12-23",
+            "items": [
+              "Things you store in a vest's pouch slots stay there when you take the vest off and put it back on."
+            ]
+          },
           {
             "version": "1.37.4",
             "date": "2026-12-23",
@@ -2797,9 +2811,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.1",
+      "version": "1.35.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.2",
+          "date": "2026-12-23",
+          "items": [
+            "Map markers now include tanks, IFVs, trucks, light vehicles, attack and transport helicopters, jets, transport aircraft and ships, each with an optional facing arrow, so you can place friendly and enemy vehicles and move them around. Firefight: downing an enemy plays long agony, kills are quick or silent; far shotguns no longer sound next to you; enemy grenades are heard being pinned and thrown, with a plonk at our feet; shotgun reloads load several shells; changing the distance mid-fight makes the enemy close in or fall back."
+          ]
+        },
         {
           "version": "1.35.1",
           "date": "2026-12-23",
@@ -3572,8 +3593,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "d3cd634c639bfe8b9c3b4e955a298979f9e42e84dcea6a242d8bc525f70137c2",
-        "size": 44493312
+        "sha256": "62c297351b899f1c7cd88b4df99bd3776c9f2a4a0074b8e9cb81e5d608ad7b9f",
+        "size": 44496896
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3581,10 +3602,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "7581c3a12039ecff91425dccd4a584cb6e61981783c296bd4b104c3462f99456",
-        "size": 31018844,
-        "version": "1.35.1",
+        "sha256": "88b39adfe11077abdb888ccbe5657f5ccc82cc4daa92cb528ac9e2e2f86a5375",
+        "size": 31020366,
+        "version": "1.35.2",
         "changelog": [
+          {
+            "version": "1.35.2",
+            "date": "2026-12-23",
+            "items": [
+              "Map markers now include tanks, IFVs, trucks, light vehicles, attack and transport helicopters, jets, transport aircraft and ships, each with an optional facing arrow, so you can place friendly and enemy vehicles and move them around. Firefight: downing an enemy plays long agony, kills are quick or silent; far shotguns no longer sound next to you; enemy grenades are heard being pinned and thrown, with a plonk at our feet; shotgun reloads load several shells; changing the distance mid-fight makes the enemy close in or fall back."
+            ]
+          },
           {
             "version": "1.35.1",
             "date": "2026-12-23",
