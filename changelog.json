@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.35.1",
+      "date": "2026-12-22",
+      "items": [
+        "Fixed: using a grenade from the right-click menu now plays the pin pull, spoon and fuze sounds."
+      ]
+    },
+    {
       "version": "1.35.0",
       "date": "2026-12-22",
       "items": [
@@ -2798,6 +2805,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.35.1",
+      "date": "2026-12-22",
+      "items": [
+        "Fixed: using a grenade from the right-click menu now plays the pin pull, spoon and fuze sounds."
+      ]
+    },
     {
       "version": "1.35.0",
       "date": "2026-12-22",
