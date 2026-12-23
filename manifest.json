@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.3",
+      "version": "1.37.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.4",
+          "date": "2026-12-23",
+          "items": [
+            "Oogoo now has bookmarks: tap the star in the address bar (or next to a site in All sites) to pin it to your Oogoo home page, and the little x removes it. No sites are bookmarked by default any more. The big TERMINAL text behind the sheet is gone."
+          ]
+        },
         {
           "version": "1.37.3",
           "date": "2026-12-23",
@@ -2107,8 +2114,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "dd0475c35dab82fca8d39597f1a69cb595c579da20bbb45d1c2af468522b8f09",
-        "size": 64776192
+        "sha256": "25817464a2a08a8364910137426926d624af39273bb09edd80b0a7d47b227afd",
+        "size": 64778240
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2117,10 +2124,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "401124fd82a888e76846e8128657a1062761f57e3f4719b063c7614e623cc676",
-        "size": 45030879,
-        "version": "1.37.3",
+        "sha256": "6b9c9ea266542265f8b95ec051c922ec85f938d8bf8d389f0331b94fd0a7341a",
+        "size": 45031662,
+        "version": "1.37.4",
         "changelog": [
+          {
+            "version": "1.37.4",
+            "date": "2026-12-23",
+            "items": [
+              "Oogoo now has bookmarks: tap the star in the address bar (or next to a site in All sites) to pin it to your Oogoo home page, and the little x removes it. No sites are bookmarked by default any more. The big TERMINAL text behind the sheet is gone."
+            ]
+          },
           {
             "version": "1.37.3",
             "date": "2026-12-23",

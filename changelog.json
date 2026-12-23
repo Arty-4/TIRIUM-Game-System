@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.4",
+      "date": "2026-12-23",
+      "items": [
+        "Oogoo now has bookmarks: tap the star in the address bar (or next to a site in All sites) to pin it to your Oogoo home page, and the little x removes it. No sites are bookmarked by default any more. The big TERMINAL text behind the sheet is gone."
+      ]
+    },
+    {
       "version": "1.37.3",
       "date": "2026-12-23",
       "items": [
@@ -2948,6 +2955,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.37.4",
+      "date": "2026-12-23",
+      "items": [
+        "Oogoo now has bookmarks: tap the star in the address bar (or next to a site in All sites) to pin it to your Oogoo home page, and the little x removes it. No sites are bookmarked by default any more. The big TERMINAL text behind the sheet is gone."
+      ]
+    },
     {
       "version": "1.37.3",
       "date": "2026-12-23",
