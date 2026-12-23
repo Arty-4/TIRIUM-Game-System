@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.36.5",
+      "date": "2026-12-23",
+      "items": [
+        "Drag a loose item or a tile out of a pouch onto an empty rig or belt slot and the slot just holds that one item, like strapping it to your MOLLE. No pouch is made, and it holds a single item, not a stack.",
+        "Passive special actions with a flat skill bonus now actually add it. Always-on ones (Eagle Eye, Intimidating Presence, Navigator) are added for you. Situational ones (Helicopter Pilot, Mechanic's Hands, Scientist and more) ask you when you roll, for example whether you are flying a rotor aircraft, and add the bonus if you say yes."
+      ]
+    },
+    {
       "version": "1.36.4",
       "date": "2026-12-23",
       "items": [
@@ -2895,6 +2903,14 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.36.5",
+      "date": "2026-12-23",
+      "items": [
+        "Drag a loose item or a tile out of a pouch onto an empty rig or belt slot and the slot just holds that one item, like strapping it to your MOLLE. No pouch is made, and it holds a single item, not a stack.",
+        "Passive special actions with a flat skill bonus now actually add it. Always-on ones (Eagle Eye, Intimidating Presence, Navigator) are added for you. Situational ones (Helicopter Pilot, Mechanic's Hands, Scientist and more) ask you when you roll, for example whether you are flying a rotor aircraft, and add the bonus if you say yes."
+      ]
+    },
     {
       "version": "1.36.4",
       "date": "2026-12-23",

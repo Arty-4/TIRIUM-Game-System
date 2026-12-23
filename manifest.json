@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.36.4",
+      "version": "1.36.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.36.5",
+          "date": "2026-12-23",
+          "items": [
+            "Drag a loose item or a tile out of a pouch onto an empty rig or belt slot and the slot just holds that one item, like strapping it to your MOLLE. No pouch is made, and it holds a single item, not a stack.",
+            "Passive special actions with a flat skill bonus now actually add it. Always-on ones (Eagle Eye, Intimidating Presence, Navigator) are added for you. Situational ones (Helicopter Pilot, Mechanic's Hands, Scientist and more) ask you when you roll, for example whether you are flying a rotor aircraft, and add the bonus if you say yes."
+          ]
+        },
         {
           "version": "1.36.4",
           "date": "2026-12-23",
@@ -2068,8 +2076,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "3af3ee7f53797c86997169a9c879f2ddd16c5ffe7d403557aea2bf71e777553c",
-        "size": 64735744
+        "sha256": "8402a3f5e1ba4df3b45fef49c51cf76773f35aa47f6de0fc65618341396957e3",
+        "size": 64743936
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2078,10 +2086,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "e05c5177be1327fbbcdd7495df98ac8db84c5c4cebb35c4e0e38eead36cd8d21",
-        "size": 45014359,
-        "version": "1.36.4",
+        "sha256": "8768820a8810981be28647cbe8059ece84759a31ca68e6834deef12fc014fc6f",
+        "size": 45016308,
+        "version": "1.36.5",
         "changelog": [
+          {
+            "version": "1.36.5",
+            "date": "2026-12-23",
+            "items": [
+              "Drag a loose item or a tile out of a pouch onto an empty rig or belt slot and the slot just holds that one item, like strapping it to your MOLLE. No pouch is made, and it holds a single item, not a stack.",
+              "Passive special actions with a flat skill bonus now actually add it. Always-on ones (Eagle Eye, Intimidating Presence, Navigator) are added for you. Situational ones (Helicopter Pilot, Mechanic's Hands, Scientist and more) ask you when you roll, for example whether you are flying a rotor aircraft, and add the bonus if you say yes."
+            ]
+          },
           {
             "version": "1.36.4",
             "date": "2026-12-23",
