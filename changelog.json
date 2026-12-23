@@ -2109,6 +2109,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.5",
+      "date": "2026-12-23",
+      "items": [
+        "Soundboard and gunfights: new Scav voices (six different Scavs, with insults, combat calls, reports and injuries) as a new gunfight side, and Wedge now joins the Sable Team voices at random. Gunfight sides are simplified back to one entry per nationality (Russian, Arab, Western) plus Sable Team, Scavs and Players."
+      ]
+    },
+    {
       "version": "1.35.4",
       "date": "2026-12-23",
       "items": [
@@ -3663,6 +3670,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.5",
+      "date": "2026-12-23",
+      "items": [
+        "Soundboard and gunfights: new Scav voices (six different Scavs, with insults, combat calls, reports and injuries) as a new gunfight side, and Wedge now joins the Sable Team voices at random. Gunfight sides are simplified back to one entry per nationality (Russian, Arab, Western) plus Sable Team, Scavs and Players."
+      ]
+    },
     {
       "version": "1.35.4",
       "date": "2026-12-23",

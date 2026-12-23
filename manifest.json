@@ -2811,9 +2811,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.4",
+      "version": "1.35.5",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.5",
+          "date": "2026-12-23",
+          "items": [
+            "Soundboard and gunfights: new Scav voices (six different Scavs, with insults, combat calls, reports and injuries) as a new gunfight side, and Wedge now joins the Sable Team voices at random. Gunfight sides are simplified back to one entry per nationality (Russian, Arab, Western) plus Sable Team, Scavs and Players."
+          ]
+        },
         {
           "version": "1.35.4",
           "date": "2026-12-23",
@@ -3607,8 +3614,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "05a9e4607b9bab6d990f2d9416e7bb0cee6d4aeb433b4a840d8db625b0e69fd8",
-        "size": 44499968
+        "sha256": "0df85bc05810b9368c30cab8985b5bff3a5da6463642404c8e20fef6b75b77d1",
+        "size": 44552704
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3616,10 +3623,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "5e1d69bc824a764849e10f86a929a871e95fcb1a87c9f46afda80b7df50c119c",
-        "size": 31022018,
-        "version": "1.35.4",
+        "sha256": "a50510e0d9bb9d0a3415ba7e7eb02481d66055a2ae7c5b6ae392d6efe155c3d0",
+        "size": 31037212,
+        "version": "1.35.5",
         "changelog": [
+          {
+            "version": "1.35.5",
+            "date": "2026-12-23",
+            "items": [
+              "Soundboard and gunfights: new Scav voices (six different Scavs, with insults, combat calls, reports and injuries) as a new gunfight side, and Wedge now joins the Sable Team voices at random. Gunfight sides are simplified back to one entry per nationality (Russian, Arab, Western) plus Sable Team, Scavs and Players."
+            ]
+          },
           {
             "version": "1.35.4",
             "date": "2026-12-23",
