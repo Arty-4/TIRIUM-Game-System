@@ -1986,6 +1986,13 @@
   ],
   "dm": [
     {
+      "version": "1.30.3",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: when the players fight, enemies I down or kill stay down, and once a side has no men left the other side and its launchers stop firing."
+      ]
+    },
+    {
       "version": "1.30.2",
       "date": "2026-12-22",
       "items": [
@@ -3298,6 +3305,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.30.3",
+      "date": "2026-12-22",
+      "items": [
+        "Firefight: when the players fight, enemies I down or kill stay down, and once a side has no men left the other side and its launchers stop firing."
+      ]
+    },
     {
       "version": "1.30.2",
       "date": "2026-12-22",

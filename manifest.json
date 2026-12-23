@@ -2567,9 +2567,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.30.2",
+      "version": "1.30.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.30.3",
+          "date": "2026-12-22",
+          "items": [
+            "Firefight: when the players fight, enemies I down or kill stay down, and once a side has no men left the other side and its launchers stop firing."
+          ]
+        },
         {
           "version": "1.30.2",
           "date": "2026-12-22",
@@ -3255,7 +3262,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part7"
         ],
-        "sha256": "6a442129cda595a6bb662d092149fdc84f32e08f30087dbca40077f3af36335f",
+        "sha256": "8d767cc1a09678bf8be7f303679bacde15260a22d0772f9781a8d0dde6dfddda",
         "size": 141935104
       },
       "mac": {
@@ -3267,10 +3274,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part5"
         ],
-        "sha256": "a64ef4b841e02a2d0f65ccc72d126c31a104f9afac5d1ce1d4757de591361b55",
-        "size": 98655381,
-        "version": "1.30.2",
+        "sha256": "2ebd86a6ca0e512a6d95ebe82efc2760fd968baa7a26470a314bb1985f6e2aa7",
+        "size": 98655406,
+        "version": "1.30.3",
         "changelog": [
+          {
+            "version": "1.30.3",
+            "date": "2026-12-22",
+            "items": [
+              "Firefight: when the players fight, enemies I down or kill stay down, and once a side has no men left the other side and its launchers stop firing."
+            ]
+          },
           {
             "version": "1.30.2",
             "date": "2026-12-22",
