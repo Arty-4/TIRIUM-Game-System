@@ -2102,6 +2102,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.1",
+      "date": "2026-12-23",
+      "items": [
+        "Tirium and anomaly sounds now live in one Anomalies tab, with Tirium and Anomalies headers and separate Loops and Hits groups. They now sound like they are in the same room as the players: indoors you hear the room, not the muffling of walls. The buzzing anomaly is now a bubbling one."
+      ]
+    },
+    {
       "version": "1.35.0",
       "date": "2026-12-23",
       "items": [
@@ -3621,6 +3628,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.1",
+      "date": "2026-12-23",
+      "items": [
+        "Tirium and anomaly sounds now live in one Anomalies tab, with Tirium and Anomalies headers and separate Loops and Hits groups. They now sound like they are in the same room as the players: indoors you hear the room, not the muffling of walls. The buzzing anomaly is now a bubbling one."
+      ]
+    },
     {
       "version": "1.35.0",
       "date": "2026-12-23",

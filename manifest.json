@@ -2797,9 +2797,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.0",
+      "version": "1.35.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.1",
+          "date": "2026-12-23",
+          "items": [
+            "Tirium and anomaly sounds now live in one Anomalies tab, with Tirium and Anomalies headers and separate Loops and Hits groups. They now sound like they are in the same room as the players: indoors you hear the room, not the muffling of walls. The buzzing anomaly is now a bubbling one."
+          ]
+        },
         {
           "version": "1.35.0",
           "date": "2026-12-23",
@@ -3565,8 +3572,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "a7b360c80d0ef35ab35e092424af51afdd6acf4ac4fa435c7f2a0e6d8d950725",
-        "size": 44492800
+        "sha256": "d3cd634c639bfe8b9c3b4e955a298979f9e42e84dcea6a242d8bc525f70137c2",
+        "size": 44493312
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3574,10 +3581,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "e40e7ce123b4985f07307b1097a063729cfcaeb02ca0bde72d122a1d0bc90690",
-        "size": 31018656,
-        "version": "1.35.0",
+        "sha256": "7581c3a12039ecff91425dccd4a584cb6e61981783c296bd4b104c3462f99456",
+        "size": 31018844,
+        "version": "1.35.1",
         "changelog": [
+          {
+            "version": "1.35.1",
+            "date": "2026-12-23",
+            "items": [
+              "Tirium and anomaly sounds now live in one Anomalies tab, with Tirium and Anomalies headers and separate Loops and Hits groups. They now sound like they are in the same room as the players: indoors you hear the room, not the muffling of walls. The buzzing anomaly is now a bubbling one."
+            ]
+          },
           {
             "version": "1.35.0",
             "date": "2026-12-23",
