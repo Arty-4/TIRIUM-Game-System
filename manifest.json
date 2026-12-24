@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.7",
+      "version": "1.37.8",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.8",
+          "date": "2026-12-23",
+          "items": [
+            "Right-click, Use on a grenade now opens the throw window with its damage, blast radius and your throw range, and plays the pin and fuze sounds."
+          ]
+        },
         {
           "version": "1.37.7",
           "date": "2026-12-23",
@@ -2135,8 +2142,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "dc76cf89d17868c92c0e01a51a4de692780a00fa511605df297f3feb3674ab11",
-        "size": 64796672
+        "sha256": "908559a75044698d9f9f0f5e658371ba9406d098e0cecbd7bf0b167bb7e591e7",
+        "size": 64798720
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2145,10 +2152,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "c7437b8ba86b510d2b1f3bea84def560b44983e8a063d737fc8c9fc7c4cf2b3b",
-        "size": 45037592,
-        "version": "1.37.7",
+        "sha256": "64e564d25e1fba6243d734f1d3c3acbda910f746b33660fdda25c90be0be31d3",
+        "size": 45038018,
+        "version": "1.37.8",
         "changelog": [
+          {
+            "version": "1.37.8",
+            "date": "2026-12-23",
+            "items": [
+              "Right-click, Use on a grenade now opens the throw window with its damage, blast radius and your throw range, and plays the pin and fuze sounds."
+            ]
+          },
           {
             "version": "1.37.7",
             "date": "2026-12-23",

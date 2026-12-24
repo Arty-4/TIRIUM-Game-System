@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.8",
+      "date": "2026-12-23",
+      "items": [
+        "Right-click, Use on a grenade now opens the throw window with its damage, blast radius and your throw range, and plays the pin and fuze sounds."
+      ]
+    },
+    {
       "version": "1.37.7",
       "date": "2026-12-23",
       "items": [
@@ -3039,6 +3046,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.37.8",
+      "date": "2026-12-23",
+      "items": [
+        "Right-click, Use on a grenade now opens the throw window with its damage, blast radius and your throw range, and plays the pin and fuze sounds."
+      ]
+    },
     {
       "version": "1.37.7",
       "date": "2026-12-23",
