@@ -2839,9 +2839,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.8",
+      "version": "1.35.9",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.9",
+          "date": "2026-12-23",
+          "items": [
+            "In a gunfight, every enemy now reacts when a grenade is thrown, including player throws, and a few call for cover."
+          ]
+        },
         {
           "version": "1.35.8",
           "date": "2026-12-23",
@@ -3663,8 +3670,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "7251e8a824a955dc171b6b0f15975c77fcc4d4ee2d8b8596c03ef356ff2c6e94",
-        "size": 44705280
+        "sha256": "90bda264c836a17155d843468ce18a9e26aba3d9af87536cfdc54304a4f93555",
+        "size": 44705792
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3672,10 +3679,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "3e28ee216022c45b61494ef406e14a33e3cca7cca4f2469bce6af635a8272924",
-        "size": 31073034,
-        "version": "1.35.8",
+        "sha256": "a70a1f0de6c0d89fc323097ed6dd30db0f68b05447d7ac68699dd0243471b62e",
+        "size": 31073135,
+        "version": "1.35.9",
         "changelog": [
+          {
+            "version": "1.35.9",
+            "date": "2026-12-23",
+            "items": [
+              "In a gunfight, every enemy now reacts when a grenade is thrown, including player throws, and a few call for cover."
+            ]
+          },
           {
             "version": "1.35.8",
             "date": "2026-12-23",

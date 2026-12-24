@@ -2123,6 +2123,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.9",
+      "date": "2026-12-23",
+      "items": [
+        "In a gunfight, every enemy now reacts when a grenade is thrown, including player throws, and a few call for cover."
+      ]
+    },
+    {
       "version": "1.35.8",
       "date": "2026-12-23",
       "items": [
@@ -3719,6 +3726,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.9",
+      "date": "2026-12-23",
+      "items": [
+        "In a gunfight, every enemy now reacts when a grenade is thrown, including player throws, and a few call for cover."
+      ]
+    },
     {
       "version": "1.35.8",
       "date": "2026-12-23",
