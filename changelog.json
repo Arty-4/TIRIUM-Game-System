@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.12",
+      "date": "2026-12-25",
+      "items": [
+        "Eyewear and masks now lose protection gradually as they wear, down to nothing when broken. Arts now make a cast check using an attribute for their school. The Add to gear menu now adds plain empty pouches, and kit items such as tourniquets and splints can be added on their own."
+      ]
+    },
+    {
       "version": "1.37.11",
       "date": "2026-12-24",
       "items": [
@@ -2152,9 +2159,9 @@
   "dm": [
     {
       "version": "1.35.12",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "items": [
-        "Repair kits and spare barrels added to the item catalogue."
+        "No changes."
       ]
     },
     {
@@ -3089,6 +3096,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.37.12",
+      "date": "2026-12-25",
+      "items": [
+        "Eyewear and masks now lose protection gradually as they wear, down to nothing when broken. Arts now make a cast check using an attribute for their school. The Add to gear menu now adds plain empty pouches, and kit items such as tourniquets and splints can be added on their own."
+      ]
+    },
+    {
       "version": "1.37.11",
       "date": "2026-12-24",
       "items": [
@@ -3805,9 +3819,9 @@
   "dm-mac": [
     {
       "version": "1.35.12",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "items": [
-        "Repair kits and spare barrels added to the item catalogue."
+        "No changes."
       ]
     },
     {

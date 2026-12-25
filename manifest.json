@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.11",
+      "version": "1.37.12",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.12",
+          "date": "2026-12-25",
+          "items": [
+            "Eyewear and masks now lose protection gradually as they wear, down to nothing when broken. Arts now make a cast check using an attribute for their school. The Add to gear menu now adds plain empty pouches, and kit items such as tourniquets and splints can be added on their own."
+          ]
+        },
         {
           "version": "1.37.11",
           "date": "2026-12-24",
@@ -2163,8 +2170,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "94c5941c0b11db5e871fc1108956a6033d2bb193e72f634da8a87533b1b98412",
-        "size": 65027072
+        "sha256": "ee4d4427f09e99931672cd6bb09a66d408e8feb0c5170f39f46524243c0d270c",
+        "size": 65030656
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2173,10 +2180,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "f73b148eb42c1e907a5274a8adb9512d878bda686185e8f9e3864d3e5b43f453",
-        "size": 45170904,
-        "version": "1.37.11",
+        "sha256": "96b893dad0a59930927658e9fbb96eafeca7a72ec4a4aac4b2c804eac47d722b",
+        "size": 45172313,
+        "version": "1.37.12",
         "changelog": [
+          {
+            "version": "1.37.12",
+            "date": "2026-12-25",
+            "items": [
+              "Eyewear and masks now lose protection gradually as they wear, down to nothing when broken. Arts now make a cast check using an attribute for their school. The Add to gear menu now adds plain empty pouches, and kit items such as tourniquets and splints can be added on their own."
+            ]
+          },
           {
             "version": "1.37.11",
             "date": "2026-12-24",
@@ -2900,9 +2914,9 @@
       "changelog": [
         {
           "version": "1.35.12",
-          "date": "2026-12-24",
+          "date": "2026-12-25",
           "items": [
-            "Repair kits and spare barrels added to the item catalogue."
+            "No changes."
           ]
         },
         {
@@ -3762,9 +3776,9 @@
         "changelog": [
           {
             "version": "1.35.12",
-            "date": "2026-12-24",
+            "date": "2026-12-25",
             "items": [
-              "Repair kits and spare barrels added to the item catalogue."
+              "No changes."
             ]
           },
           {
