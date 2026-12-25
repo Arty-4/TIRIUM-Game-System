@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.9",
+      "version": "1.37.10",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.10",
+          "date": "2026-12-24",
+          "items": [
+            "Hover any gear, weapon, attachment, ammo, med or grenade in the Equipment tab, Stash and loot menu for a stat card with changes against what you have equipped; item inspect windows use the same layout and show what is attached to a weapon. Equipping swaps the old item into the spot the new one came from. New icons for attachments, batteries, tools, keys, paper items and more."
+          ]
+        },
         {
           "version": "1.37.9",
           "date": "2026-12-23",
@@ -2149,8 +2156,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "66c9f70d13dc5edd84d3c24a36bb04f62428745f25c3424f780654ba75d87815",
-        "size": 64808448
+        "sha256": "2aed699e6d37bb51bd35ceead43013b5bccbbf58f9ddfa0a4a125472dbc50096",
+        "size": 64992768
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2159,10 +2166,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "30458b46ffc1cab68a79677532009732669a6d6c91af1358555ccb3fa7ba533c",
-        "size": 45040493,
-        "version": "1.37.9",
+        "sha256": "2ceae7c9fc6157beb3b533b8854d62834bec63eef62bdcda66fb0b43afcb9aec",
+        "size": 45160305,
+        "version": "1.37.10",
         "changelog": [
+          {
+            "version": "1.37.10",
+            "date": "2026-12-24",
+            "items": [
+              "Hover any gear, weapon, attachment, ammo, med or grenade in the Equipment tab, Stash and loot menu for a stat card with changes against what you have equipped; item inspect windows use the same layout and show what is attached to a weapon. Equipping swaps the old item into the spot the new one came from. New icons for attachments, batteries, tools, keys, paper items and more."
+            ]
+          },
           {
             "version": "1.37.9",
             "date": "2026-12-23",
@@ -2867,9 +2881,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.10",
+      "version": "1.35.11",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.11",
+          "date": "2026-12-24",
+          "items": [
+            "EMP / interference lets you choose per device type (phones, watches, GPS, meters, radios, HUD, night vision) whether it is unaffected, glitching, flickering or dead."
+          ]
+        },
         {
           "version": "1.35.10",
           "date": "2026-12-23",
@@ -3705,8 +3726,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "15cef0ad0437c726369c53e295a07737430b7aed91b4c307a8739fb37e5ac13a",
-        "size": 44719104
+        "sha256": "1bea7adc3a2867b1cf2babd4a7242822613fe0e04036cf738fbd8f446404cf68",
+        "size": 44721152
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3714,10 +3735,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "8f850ac17d2103aecebf547292cc1c3a144607b3f911f3d2e41dd3632384ce83",
-        "size": 31076278,
-        "version": "1.35.10",
+        "sha256": "a09b2ba35dab534a3f0b17ac2cdf12c22d6dd3e43d0ce66e6cba268424722881",
+        "size": 31076915,
+        "version": "1.35.11",
         "changelog": [
+          {
+            "version": "1.35.11",
+            "date": "2026-12-24",
+            "items": [
+              "EMP / interference lets you choose per device type (phones, watches, GPS, meters, radios, HUD, night vision) whether it is unaffected, glitching, flickering or dead."
+            ]
+          },
           {
             "version": "1.35.10",
             "date": "2026-12-23",
