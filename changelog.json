@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.37.11",
+      "date": "2026-12-24",
+      "items": [
+        "Equipment can now wear down and be repaired: guns (receiver and barrel), helmets, vests, plates, goggles, masks and clothing. New repair kits with limited uses, spare barrels, and a Repair window (right-click Use on, drag a kit onto gear, or Repair in an item's inspect window). Shops and the FieldFinder gear finder carry them."
+      ]
+    },
+    {
       "version": "1.37.10",
       "date": "2026-12-24",
       "items": [
@@ -2144,6 +2151,13 @@
   ],
   "dm": [
     {
+      "version": "1.35.12",
+      "date": "2026-12-24",
+      "items": [
+        "Repair kits and spare barrels added to the item catalogue."
+      ]
+    },
+    {
       "version": "1.35.11",
       "date": "2026-12-24",
       "items": [
@@ -3075,6 +3089,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.37.11",
+      "date": "2026-12-24",
+      "items": [
+        "Equipment can now wear down and be repaired: guns (receiver and barrel), helmets, vests, plates, goggles, masks and clothing. New repair kits with limited uses, spare barrels, and a Repair window (right-click Use on, drag a kit onto gear, or Repair in an item's inspect window). Shops and the FieldFinder gear finder carry them."
+      ]
+    },
+    {
       "version": "1.37.10",
       "date": "2026-12-24",
       "items": [
@@ -3782,6 +3803,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.35.12",
+      "date": "2026-12-24",
+      "items": [
+        "Repair kits and spare barrels added to the item catalogue."
+      ]
+    },
     {
       "version": "1.35.11",
       "date": "2026-12-24",

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.10",
+      "version": "1.37.11",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.11",
+          "date": "2026-12-24",
+          "items": [
+            "Equipment can now wear down and be repaired: guns (receiver and barrel), helmets, vests, plates, goggles, masks and clothing. New repair kits with limited uses, spare barrels, and a Repair window (right-click Use on, drag a kit onto gear, or Repair in an item's inspect window). Shops and the FieldFinder gear finder carry them."
+          ]
+        },
         {
           "version": "1.37.10",
           "date": "2026-12-24",
@@ -2156,8 +2163,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "2aed699e6d37bb51bd35ceead43013b5bccbbf58f9ddfa0a4a125472dbc50096",
-        "size": 64992768
+        "sha256": "94c5941c0b11db5e871fc1108956a6033d2bb193e72f634da8a87533b1b98412",
+        "size": 65027072
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2166,10 +2173,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "2ceae7c9fc6157beb3b533b8854d62834bec63eef62bdcda66fb0b43afcb9aec",
-        "size": 45160305,
-        "version": "1.37.10",
+        "sha256": "f73b148eb42c1e907a5274a8adb9512d878bda686185e8f9e3864d3e5b43f453",
+        "size": 45170904,
+        "version": "1.37.11",
         "changelog": [
+          {
+            "version": "1.37.11",
+            "date": "2026-12-24",
+            "items": [
+              "Equipment can now wear down and be repaired: guns (receiver and barrel), helmets, vests, plates, goggles, masks and clothing. New repair kits with limited uses, spare barrels, and a Repair window (right-click Use on, drag a kit onto gear, or Repair in an item's inspect window). Shops and the FieldFinder gear finder carry them."
+            ]
+          },
           {
             "version": "1.37.10",
             "date": "2026-12-24",
@@ -2881,9 +2895,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.11",
+      "version": "1.35.12",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.35.12",
+          "date": "2026-12-24",
+          "items": [
+            "Repair kits and spare barrels added to the item catalogue."
+          ]
+        },
         {
           "version": "1.35.11",
           "date": "2026-12-24",
@@ -3726,8 +3747,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "1bea7adc3a2867b1cf2babd4a7242822613fe0e04036cf738fbd8f446404cf68",
-        "size": 44721152
+        "sha256": "98d22d56900233b55d0f12058ecb9e3b037858253269f10c18b531705edd1546",
+        "size": 44737536
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3735,10 +3756,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
         ],
-        "sha256": "a09b2ba35dab534a3f0b17ac2cdf12c22d6dd3e43d0ce66e6cba268424722881",
-        "size": 31076915,
-        "version": "1.35.11",
+        "sha256": "5d59e41f7522550f88e214ec74c90d13533ae7f6092049b7d936cc576b79fb7f",
+        "size": 31081172,
+        "version": "1.35.12",
         "changelog": [
+          {
+            "version": "1.35.12",
+            "date": "2026-12-24",
+            "items": [
+              "Repair kits and spare barrels added to the item catalogue."
+            ]
+          },
           {
             "version": "1.35.11",
             "date": "2026-12-24",
