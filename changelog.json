@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.38.0",
+      "date": "2026-12-26",
+      "items": [
+        "Traders and locations: the GM can place them on the map. When you are close enough, a Visit button appears at the bottom left. Shops, repairs, tasks, conversations and currency exchange, using any currency. Standing with each trader is saved on your sheet. New sounds for opening and closing devices and for notifications."
+      ]
+    },
+    {
       "version": "1.37.13",
       "date": "2026-12-26",
       "items": [
@@ -2165,6 +2172,13 @@
   ],
   "dm": [
     {
+      "version": "1.36.0",
+      "date": "2026-12-26",
+      "items": [
+        "New Traders & Locations page: build traders with their own scenes, fonts, animations and menu looks, place them live on the maps, award standing, and export or import them. New Creature tab in the soundboard with the wendigo sounds."
+      ]
+    },
+    {
       "version": "1.35.12",
       "date": "2026-12-25",
       "items": [
@@ -3103,6 +3117,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.38.0",
+      "date": "2026-12-26",
+      "items": [
+        "Traders and locations: the GM can place them on the map. When you are close enough, a Visit button appears at the bottom left. Shops, repairs, tasks, conversations and currency exchange, using any currency. Standing with each trader is saved on your sheet. New sounds for opening and closing devices and for notifications."
+      ]
+    },
+    {
       "version": "1.37.13",
       "date": "2026-12-26",
       "items": [
@@ -3831,6 +3852,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.36.0",
+      "date": "2026-12-26",
+      "items": [
+        "New Traders & Locations page: build traders with their own scenes, fonts, animations and menu looks, place them live on the maps, award standing, and export or import them. New Creature tab in the soundboard with the wendigo sounds."
+      ]
+    },
     {
       "version": "1.35.12",
       "date": "2026-12-25",

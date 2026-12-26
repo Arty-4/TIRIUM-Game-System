@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.13",
+      "version": "1.38.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.38.0",
+          "date": "2026-12-26",
+          "items": [
+            "Traders and locations: the GM can place them on the map. When you are close enough, a Visit button appears at the bottom left. Shops, repairs, tasks, conversations and currency exchange, using any currency. Standing with each trader is saved on your sheet. New sounds for opening and closing devices and for notifications."
+          ]
+        },
         {
           "version": "1.37.13",
           "date": "2026-12-26",
@@ -2177,8 +2184,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "2919fac2a916f57421aa5cb835c050933a14e7dc1ae148e59b9214760dce0815",
-        "size": 65031168
+        "sha256": "9f7f1f387c7f9d7818546b5e7de834cd2f109e5e32a7cb35a0209e87e51f2ffd",
+        "size": 68659712
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2187,10 +2194,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "0c82b52cf5fc9d298ed453c33399afa76a37a7f96544cf4f29aa4c815cb82440",
-        "size": 45172341,
-        "version": "1.37.13",
+        "sha256": "062d669aeb4a85bf883a5a6def124a85edcd42f7b51dd9b4e3209a09cd23f9d7",
+        "size": 47639985,
+        "version": "1.38.0",
         "changelog": [
+          {
+            "version": "1.38.0",
+            "date": "2026-12-26",
+            "items": [
+              "Traders and locations: the GM can place them on the map. When you are close enough, a Visit button appears at the bottom left. Shops, repairs, tasks, conversations and currency exchange, using any currency. Standing with each trader is saved on your sheet. New sounds for opening and closing devices and for notifications."
+            ]
+          },
           {
             "version": "1.37.13",
             "date": "2026-12-26",
@@ -2923,9 +2937,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.35.12",
+      "version": "1.36.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.36.0",
+          "date": "2026-12-26",
+          "items": [
+            "New Traders & Locations page: build traders with their own scenes, fonts, animations and menu looks, place them live on the maps, award standing, and export or import them. New Creature tab in the soundboard with the wendigo sounds."
+          ]
+        },
         {
           "version": "1.35.12",
           "date": "2026-12-25",
@@ -3775,19 +3796,27 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "98d22d56900233b55d0f12058ecb9e3b037858253269f10c18b531705edd1546",
-        "size": 44737536
+        "sha256": "222cd4095aff68e2620465b04d02a1651e6dd246a3b4c90d174b1cf4ec8fefbe",
+        "size": 62830592
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
         "parts": [
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part2"
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "5d59e41f7522550f88e214ec74c90d13533ae7f6092049b7d936cc576b79fb7f",
-        "size": 31081172,
-        "version": "1.35.12",
+        "sha256": "ba9b25a770b5de096c9e1e0b78591384bb0c8cbde72079b5175d75b6ac106047",
+        "size": 43773333,
+        "version": "1.36.0",
         "changelog": [
+          {
+            "version": "1.36.0",
+            "date": "2026-12-26",
+            "items": [
+              "New Traders & Locations page: build traders with their own scenes, fonts, animations and menu looks, place them live on the maps, award standing, and export or import them. New Creature tab in the soundboard with the wendigo sounds."
+            ]
+          },
           {
             "version": "1.35.12",
             "date": "2026-12-25",
