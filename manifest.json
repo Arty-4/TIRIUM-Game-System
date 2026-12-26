@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.2",
+      "version": "1.40.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.3",
+          "date": "2026-12-26",
+          "items": [
+            "Gas masks and other gear keep their real look, tooltip and full inspect window after you put them in a pouch or pack. You can drag a filter onto a mask in a pouch or your pack. Swapping gear from your pack no longer pops up 'Where do you put it?', and that prompt is gone everywhere. Fixed drag and scroll bugs with pouch items."
+          ]
+        },
         {
           "version": "1.40.2",
           "date": "2026-12-26",
@@ -2233,8 +2240,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "a7884e60f74973971917ab5736b269c9d1a3e7fd13fe785a6ddfce61013ef081",
-        "size": 68742144
+        "sha256": "ac49049773ddf483754db708068c556c29aecdae164f9f7b36055e654ffde178",
+        "size": 68744704
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2243,10 +2250,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "ace614b8601689e423e1ee0eec542604deccf9422b8fb6edfa1f771a749fe124",
-        "size": 47673043,
-        "version": "1.40.2",
+        "sha256": "888d2b57fa87ca5c6d97539c0b9d7174c467f9e916bc81f628c707547c0ae4a3",
+        "size": 47673639,
+        "version": "1.40.3",
         "changelog": [
+          {
+            "version": "1.40.3",
+            "date": "2026-12-26",
+            "items": [
+              "Gas masks and other gear keep their real look, tooltip and full inspect window after you put them in a pouch or pack. You can drag a filter onto a mask in a pouch or your pack. Swapping gear from your pack no longer pops up 'Where do you put it?', and that prompt is gone everywhere. Fixed drag and scroll bugs with pouch items."
+            ]
+          },
           {
             "version": "1.40.2",
             "date": "2026-12-26",

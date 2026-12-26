@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.3",
+      "date": "2026-12-26",
+      "items": [
+        "Gas masks and other gear keep their real look, tooltip and full inspect window after you put them in a pouch or pack. You can drag a filter onto a mask in a pouch or your pack. Swapping gear from your pack no longer pops up 'Where do you put it?', and that prompt is gone everywhere. Fixed drag and scroll bugs with pouch items."
+      ]
+    },
+    {
       "version": "1.40.2",
       "date": "2026-12-26",
       "items": [
@@ -3214,6 +3221,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.3",
+      "date": "2026-12-26",
+      "items": [
+        "Gas masks and other gear keep their real look, tooltip and full inspect window after you put them in a pouch or pack. You can drag a filter onto a mask in a pouch or your pack. Swapping gear from your pack no longer pops up 'Where do you put it?', and that prompt is gone everywhere. Fixed drag and scroll bugs with pouch items."
+      ]
+    },
     {
       "version": "1.40.2",
       "date": "2026-12-26",
