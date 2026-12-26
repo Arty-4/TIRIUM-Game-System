@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.39.0",
+      "date": "2026-12-26",
+      "items": [
+        "Custom GM maps: the GM can send a topographic map that replaces the world map for the session. It is true to scale with a 1 km lettered grid and local coordinates. The GM can also control the weather, including blizzards and dangerous wind surges. When wind turns dangerous, find shelter and turn SHELTER on."
+      ]
+    },
+    {
       "version": "1.38.1",
       "date": "2026-12-26",
       "items": [
@@ -2179,6 +2186,13 @@
   ],
   "dm": [
     {
+      "version": "1.37.0",
+      "date": "2026-12-26",
+      "items": [
+        "Added the ENVIRONMENT tab: import and send a custom map (real-scale, with measuring tool and Teleport Everyone) and a Weather tab with conditions, temperature and wind ranges, scheduled and manual wind surges, clock control and a live readout of which players are sheltered. Transfer can now also carry custom maps, weather settings and traders to your other computer."
+      ]
+    },
+    {
       "version": "1.36.1",
       "date": "2026-12-26",
       "items": [
@@ -3131,6 +3145,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.39.0",
+      "date": "2026-12-26",
+      "items": [
+        "Custom GM maps: the GM can send a topographic map that replaces the world map for the session. It is true to scale with a 1 km lettered grid and local coordinates. The GM can also control the weather, including blizzards and dangerous wind surges. When wind turns dangerous, find shelter and turn SHELTER on."
+      ]
+    },
+    {
       "version": "1.38.1",
       "date": "2026-12-26",
       "items": [
@@ -3873,6 +3894,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.37.0",
+      "date": "2026-12-26",
+      "items": [
+        "Added the ENVIRONMENT tab: import and send a custom map (real-scale, with measuring tool and Teleport Everyone) and a Weather tab with conditions, temperature and wind ranges, scheduled and manual wind surges, clock control and a live readout of which players are sheltered. Transfer can now also carry custom maps, weather settings and traders to your other computer."
+      ]
+    },
     {
       "version": "1.36.1",
       "date": "2026-12-26",
