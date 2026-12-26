@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.1",
+      "version": "1.40.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.2",
+          "date": "2026-12-26",
+          "items": [
+            "Moving a gas mask, filter or other item into a pouch keeps it exactly as it was (no more turning into a 1x1 melee item), and taking it back out returns the real item. Filters can be dragged onto gas masks in pouches, packs and storage, and onto the Face slot. Menus keep their scroll position when you drag and drop or click options, including when the surrounding column is what scrolls."
+          ]
+        },
         {
           "version": "1.40.1",
           "date": "2026-12-26",
@@ -2226,8 +2233,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "1797fa89db4b74df1174ba00d467645bfd20cbb1f464b0f7a54c26e81393c30d",
-        "size": 68733952
+        "sha256": "a7884e60f74973971917ab5736b269c9d1a3e7fd13fe785a6ddfce61013ef081",
+        "size": 68742144
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2236,10 +2243,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "28711eacea95a1ac6c3f189bb8108d2bf4134bbc29aef120b74d9b88017f43d9",
-        "size": 47671259,
-        "version": "1.40.1",
+        "sha256": "ace614b8601689e423e1ee0eec542604deccf9422b8fb6edfa1f771a749fe124",
+        "size": 47673043,
+        "version": "1.40.2",
         "changelog": [
+          {
+            "version": "1.40.2",
+            "date": "2026-12-26",
+            "items": [
+              "Moving a gas mask, filter or other item into a pouch keeps it exactly as it was (no more turning into a 1x1 melee item), and taking it back out returns the real item. Filters can be dragged onto gas masks in pouches, packs and storage, and onto the Face slot. Menus keep their scroll position when you drag and drop or click options, including when the surrounding column is what scrolls."
+            ]
+          },
           {
             "version": "1.40.1",
             "date": "2026-12-26",

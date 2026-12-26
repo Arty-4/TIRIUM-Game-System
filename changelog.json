@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.2",
+      "date": "2026-12-26",
+      "items": [
+        "Moving a gas mask, filter or other item into a pouch keeps it exactly as it was (no more turning into a 1x1 melee item), and taking it back out returns the real item. Filters can be dragged onto gas masks in pouches, packs and storage, and onto the Face slot. Menus keep their scroll position when you drag and drop or click options, including when the surrounding column is what scrolls."
+      ]
+    },
+    {
       "version": "1.40.1",
       "date": "2026-12-26",
       "items": [
@@ -3207,6 +3214,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.2",
+      "date": "2026-12-26",
+      "items": [
+        "Moving a gas mask, filter or other item into a pouch keeps it exactly as it was (no more turning into a 1x1 melee item), and taking it back out returns the real item. Filters can be dragged onto gas masks in pouches, packs and storage, and onto the Face slot. Menus keep their scroll position when you drag and drop or click options, including when the surrounding column is what scrolls."
+      ]
+    },
     {
       "version": "1.40.1",
       "date": "2026-12-26",
