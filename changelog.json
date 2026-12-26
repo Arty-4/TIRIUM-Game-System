@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.5",
+      "date": "2026-12-26",
+      "items": [
+        "Every item window now has the same Division-style stat card as the inspect popup: medical items, stims, grenades, drones, tools, ammo, cash, magazines and equipped melee weapons. Their Use, Move and Discard buttons all still work. Gas masks keep their look in pouches."
+      ]
+    },
+    {
       "version": "1.40.4",
       "date": "2026-12-26",
       "items": [
@@ -3228,6 +3235,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.5",
+      "date": "2026-12-26",
+      "items": [
+        "Every item window now has the same Division-style stat card as the inspect popup: medical items, stims, grenades, drones, tools, ammo, cash, magazines and equipped melee weapons. Their Use, Move and Discard buttons all still work. Gas masks keep their look in pouches."
+      ]
+    },
     {
       "version": "1.40.4",
       "date": "2026-12-26",

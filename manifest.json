@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.4",
+      "version": "1.40.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.5",
+          "date": "2026-12-26",
+          "items": [
+            "Every item window now has the same Division-style stat card as the inspect popup: medical items, stims, grenades, drones, tools, ammo, cash, magazines and equipped melee weapons. Their Use, Move and Discard buttons all still work. Gas masks keep their look in pouches."
+          ]
+        },
         {
           "version": "1.40.4",
           "date": "2026-12-26",
@@ -2247,8 +2254,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "ac49049773ddf483754db708068c556c29aecdae164f9f7b36055e654ffde178",
-        "size": 68744704
+        "sha256": "f9e66af470a5e710ece392cd197eb984b1e5712ea33092f1b04d3243c197dd03",
+        "size": 68746240
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2259,8 +2266,15 @@
         ],
         "sha256": "de40b197d977e61a7beeac2afec78d56363fbc7e6e823b3c4306ea17fcdbd038",
         "size": 47674576,
-        "version": "1.40.4",
+        "version": "1.40.5",
         "changelog": [
+          {
+            "version": "1.40.5",
+            "date": "2026-12-26",
+            "items": [
+              "Every item window now has the same Division-style stat card as the inspect popup: medical items, stims, grenades, drones, tools, ammo, cash, magazines and equipped melee weapons. Their Use, Move and Discard buttons all still work. Gas masks keep their look in pouches."
+            ]
+          },
           {
             "version": "1.40.4",
             "date": "2026-12-26",
