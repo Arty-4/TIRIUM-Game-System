@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.0",
+      "version": "1.40.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.1",
+          "date": "2026-12-26",
+          "items": [
+            "Items from your pack, like a gas mask or filters, can now be dragged into rig pouches. Dragging a filter onto a stored mask fits it. Inventory tooltips show on the home page again. Opening a watch no longer plays the phone open and close sounds. Weapon attachments now have proper icons (muzzle, grip, light and laser, other parts). Custom maps count as the whole area of operations in the Mission Planner."
+          ]
+        },
         {
           "version": "1.40.0",
           "date": "2026-12-26",
@@ -2219,8 +2226,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "5b08cccc07703adea512f734f9109bd9c68f827d2311736c41cab6993bbad180",
-        "size": 68719104
+        "sha256": "1797fa89db4b74df1174ba00d467645bfd20cbb1f464b0f7a54c26e81393c30d",
+        "size": 68733952
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2229,10 +2236,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "f9ae6c946a74fd594cb1c12f7dfd919667e9efd35c1841b0b64b2a2a39783cbf",
-        "size": 47659847,
-        "version": "1.40.0",
+        "sha256": "28711eacea95a1ac6c3f189bb8108d2bf4134bbc29aef120b74d9b88017f43d9",
+        "size": 47671259,
+        "version": "1.40.1",
         "changelog": [
+          {
+            "version": "1.40.1",
+            "date": "2026-12-26",
+            "items": [
+              "Items from your pack, like a gas mask or filters, can now be dragged into rig pouches. Dragging a filter onto a stored mask fits it. Inventory tooltips show on the home page again. Opening a watch no longer plays the phone open and close sounds. Weapon attachments now have proper icons (muzzle, grip, light and laser, other parts). Custom maps count as the whole area of operations in the Mission Planner."
+            ]
+          },
           {
             "version": "1.40.0",
             "date": "2026-12-26",
@@ -3007,9 +3021,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.1",
+      "version": "1.38.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.2",
+          "date": "2026-12-26",
+          "items": [
+            "The Mission Planner treats a custom map as the whole area of operations, so an AO box is optional. Trader stock generators can now exclude specific goods, for example helmets and plate carriers while still selling armor plates."
+          ]
+        },
         {
           "version": "1.38.1",
           "date": "2026-12-26",
@@ -3908,8 +3929,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "8340926ef198d5b4ec5d68405cc0628d8e752d6e486137c6668d3e55b7faafe8",
-        "size": 62902784
+        "sha256": "ac3707a6f3f918d1803059c1bb477ab22e652f010fdbdcff2aef3d28df29792d",
+        "size": 62904832
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3918,10 +3939,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "7034e16cbbd3ca15e498685ced8d6ee67e4f7d964338a8c46a827c5565d1935c",
-        "size": 43795696,
-        "version": "1.38.1",
+        "sha256": "326368d72e5edb3c5340eed14f243db265ebdbbf831959734b1ec98661e7ba8a",
+        "size": 43796646,
+        "version": "1.38.2",
         "changelog": [
+          {
+            "version": "1.38.2",
+            "date": "2026-12-26",
+            "items": [
+              "The Mission Planner treats a custom map as the whole area of operations, so an AO box is optional. Trader stock generators can now exclude specific goods, for example helmets and plate carriers while still selling armor plates."
+            ]
+          },
           {
             "version": "1.38.1",
             "date": "2026-12-26",

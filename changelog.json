@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.1",
+      "date": "2026-12-26",
+      "items": [
+        "Items from your pack, like a gas mask or filters, can now be dragged into rig pouches. Dragging a filter onto a stored mask fits it. Inventory tooltips show on the home page again. Opening a watch no longer plays the phone open and close sounds. Weapon attachments now have proper icons (muzzle, grip, light and laser, other parts). Custom maps count as the whole area of operations in the Mission Planner."
+      ]
+    },
+    {
       "version": "1.40.0",
       "date": "2026-12-26",
       "items": [
@@ -2207,6 +2214,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.2",
+      "date": "2026-12-26",
+      "items": [
+        "The Mission Planner treats a custom map as the whole area of operations, so an AO box is optional. Trader stock generators can now exclude specific goods, for example helmets and plate carriers while still selling armor plates."
+      ]
+    },
+    {
       "version": "1.38.1",
       "date": "2026-12-26",
       "items": [
@@ -3194,6 +3208,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.1",
+      "date": "2026-12-26",
+      "items": [
+        "Items from your pack, like a gas mask or filters, can now be dragged into rig pouches. Dragging a filter onto a stored mask fits it. Inventory tooltips show on the home page again. Opening a watch no longer plays the phone open and close sounds. Weapon attachments now have proper icons (muzzle, grip, light and laser, other parts). Custom maps count as the whole area of operations in the Mission Planner."
+      ]
+    },
+    {
       "version": "1.40.0",
       "date": "2026-12-26",
       "items": [
@@ -3964,6 +3985,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.2",
+      "date": "2026-12-26",
+      "items": [
+        "The Mission Planner treats a custom map as the whole area of operations, so an AO box is optional. Trader stock generators can now exclude specific goods, for example helmets and plate carriers while still selling armor plates."
+      ]
+    },
     {
       "version": "1.38.1",
       "date": "2026-12-26",
