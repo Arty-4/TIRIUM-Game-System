@@ -3007,9 +3007,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.0",
+      "version": "1.38.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.1",
+          "date": "2026-12-26",
+          "items": [
+            "The Combat tab now holds the squad page: open a squad to see each soldier's health and injuries, change stances and cover, attack, throw grenades and treat wounds. Player Combat moved there too."
+          ]
+        },
         {
           "version": "1.38.0",
           "date": "2026-12-26",
@@ -3901,7 +3908,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "c2a75d2e6cd241c30d125ee7f26d4dc7a00fe39cc5c06a8626daab223db5e850",
+        "sha256": "8340926ef198d5b4ec5d68405cc0628d8e752d6e486137c6668d3e55b7faafe8",
         "size": 62902784
       },
       "mac": {
@@ -3911,10 +3918,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "53859fab7622d58c614e00964d31c93bb4a5f43058630c205f3ffc961f377208",
-        "size": 43795653,
-        "version": "1.38.0",
+        "sha256": "7034e16cbbd3ca15e498685ced8d6ee67e4f7d964338a8c46a827c5565d1935c",
+        "size": 43795696,
+        "version": "1.38.1",
         "changelog": [
+          {
+            "version": "1.38.1",
+            "date": "2026-12-26",
+            "items": [
+              "The Combat tab now holds the squad page: open a squad to see each soldier's health and injuries, change stances and cover, attack, throw grenades and treat wounds. Player Combat moved there too."
+            ]
+          },
           {
             "version": "1.38.0",
             "date": "2026-12-26",

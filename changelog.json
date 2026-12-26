@@ -2207,6 +2207,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.1",
+      "date": "2026-12-26",
+      "items": [
+        "The Combat tab now holds the squad page: open a squad to see each soldier's health and injuries, change stances and cover, attack, throw grenades and treat wounds. Player Combat moved there too."
+      ]
+    },
+    {
       "version": "1.38.0",
       "date": "2026-12-26",
       "items": [
@@ -3957,6 +3964,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.1",
+      "date": "2026-12-26",
+      "items": [
+        "The Combat tab now holds the squad page: open a squad to see each soldier's health and injuries, change stances and cover, attack, throw grenades and treat wounds. Player Combat moved there too."
+      ]
+    },
     {
       "version": "1.38.0",
       "date": "2026-12-26",
