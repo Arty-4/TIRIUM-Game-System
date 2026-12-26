@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.6",
+      "date": "2026-12-26",
+      "items": [
+        "Moving an item from your backpack into a gear pouch now plays the drop sound and no longer pops up a redundant message."
+      ]
+    },
+    {
       "version": "1.40.5",
       "date": "2026-12-26",
       "items": [
@@ -3235,6 +3242,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.6",
+      "date": "2026-12-26",
+      "items": [
+        "Moving an item from your backpack into a gear pouch now plays the drop sound and no longer pops up a redundant message."
+      ]
+    },
     {
       "version": "1.40.5",
       "date": "2026-12-26",
