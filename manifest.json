@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.37.12",
+      "version": "1.37.13",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.37.13",
+          "date": "2026-12-26",
+          "items": [
+            "Sable Team and Helix Group can now be picked as your unit when you create a character, and their histories have been updated."
+          ]
+        },
         {
           "version": "1.37.12",
           "date": "2026-12-25",
@@ -2170,8 +2177,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "ee4d4427f09e99931672cd6bb09a66d408e8feb0c5170f39f46524243c0d270c",
-        "size": 65030656
+        "sha256": "2919fac2a916f57421aa5cb835c050933a14e7dc1ae148e59b9214760dce0815",
+        "size": 65031168
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2180,10 +2187,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "96b893dad0a59930927658e9fbb96eafeca7a72ec4a4aac4b2c804eac47d722b",
-        "size": 45172313,
-        "version": "1.37.12",
+        "sha256": "0c82b52cf5fc9d298ed453c33399afa76a37a7f96544cf4f29aa4c815cb82440",
+        "size": 45172341,
+        "version": "1.37.13",
         "changelog": [
+          {
+            "version": "1.37.13",
+            "date": "2026-12-26",
+            "items": [
+              "Sable Team and Helix Group can now be picked as your unit when you create a character, and their histories have been updated."
+            ]
+          },
           {
             "version": "1.37.12",
             "date": "2026-12-25",
