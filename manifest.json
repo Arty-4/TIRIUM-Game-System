@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.39.0",
+      "version": "1.39.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.39.1",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed the ATAK map not showing the GM's custom map. The Backpack menu's columns now scroll on their own so you can reach every slot while dragging. Treating an injury from the vitals menu now asks which medical item you are using, or lets you pick that someone else is healing you, so your supplies get used."
+          ]
+        },
         {
           "version": "1.39.0",
           "date": "2026-12-26",
@@ -2198,8 +2205,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "aabed39760d41e75ac20b9cdf77ff83477409ff095c087407f420a7efa284406",
-        "size": 68680192
+        "sha256": "99fa1a292a184b9dfbff339525ec7d23166f2836fe635dfce1c38a699dbdd942",
+        "size": 68684288
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2208,10 +2215,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "9dcb09a4c20ce1910865cb50f8f4f5e7fa151008a8f7d29de10640a6aebc4638",
-        "size": 47646709,
-        "version": "1.39.0",
+        "sha256": "e7324b78ba67edf7b253ef9ad826e2bb30886639272dfa848e8343024e1dbce4",
+        "size": 47648653,
+        "version": "1.39.1",
         "changelog": [
+          {
+            "version": "1.39.1",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed the ATAK map not showing the GM's custom map. The Backpack menu's columns now scroll on their own so you can reach every slot while dragging. Treating an injury from the vitals menu now asks which medical item you are using, or lets you pick that someone else is healing you, so your supplies get used."
+            ]
+          },
           {
             "version": "1.39.0",
             "date": "2026-12-26",
@@ -2965,9 +2979,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.37.0",
+      "version": "1.37.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.37.1",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed custom maps not appearing on some map views. Added transfer of custom maps, weather settings and traders between your Dashboards."
+          ]
+        },
         {
           "version": "1.37.0",
           "date": "2026-12-26",
@@ -3838,8 +3859,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "d2c0ba6d09951678b3b4673c60a4f54541809fcd21bbc4d02d6bdb537c8eeaa0",
-        "size": 62880256
+        "sha256": "8cdfa1e08cf9af748337d1a4ffa2a190895a38d5b5c31ea9c63990dcdc3fc2ce",
+        "size": 62880768
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3848,10 +3869,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "c1a648fba56897df967af84380af708b31fdd1be54e56d6dc8795a62c292475e",
-        "size": 43786666,
-        "version": "1.37.0",
+        "sha256": "1f5ccb4d75b7b08937fbb7ab321cbdfe6b16272476a7f36248f0b659d57a007b",
+        "size": 43786841,
+        "version": "1.37.1",
         "changelog": [
+          {
+            "version": "1.37.1",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed custom maps not appearing on some map views. Added transfer of custom maps, weather settings and traders between your Dashboards."
+            ]
+          },
           {
             "version": "1.37.0",
             "date": "2026-12-26",

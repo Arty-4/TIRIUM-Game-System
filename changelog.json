@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.39.1",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the ATAK map not showing the GM's custom map. The Backpack menu's columns now scroll on their own so you can reach every slot while dragging. Treating an injury from the vitals menu now asks which medical item you are using, or lets you pick that someone else is healing you, so your supplies get used."
+      ]
+    },
+    {
       "version": "1.39.0",
       "date": "2026-12-26",
       "items": [
@@ -2186,6 +2193,13 @@
   ],
   "dm": [
     {
+      "version": "1.37.1",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed custom maps not appearing on some map views. Added transfer of custom maps, weather settings and traders between your Dashboards."
+      ]
+    },
+    {
       "version": "1.37.0",
       "date": "2026-12-26",
       "items": [
@@ -3145,6 +3159,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.39.1",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the ATAK map not showing the GM's custom map. The Backpack menu's columns now scroll on their own so you can reach every slot while dragging. Treating an injury from the vitals menu now asks which medical item you are using, or lets you pick that someone else is healing you, so your supplies get used."
+      ]
+    },
+    {
       "version": "1.39.0",
       "date": "2026-12-26",
       "items": [
@@ -3894,6 +3915,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.37.1",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed custom maps not appearing on some map views. Added transfer of custom maps, weather settings and traders between your Dashboards."
+      ]
+    },
     {
       "version": "1.37.0",
       "date": "2026-12-26",
