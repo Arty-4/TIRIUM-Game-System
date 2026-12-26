@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.39.1",
+      "version": "1.39.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.39.2",
+          "date": "2026-12-26",
+          "items": [
+            "Smoother snow, fog and other screen effects on cards and trader visits. The trader screen's top right now shows the trader's own location instead of always St. Petersburg SEZ. The CRT menu style is easier to read, with lighter scanlines and larger small text."
+          ]
+        },
         {
           "version": "1.39.1",
           "date": "2026-12-26",
@@ -2205,8 +2212,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "99fa1a292a184b9dfbff339525ec7d23166f2836fe635dfce1c38a699dbdd942",
-        "size": 68684288
+        "sha256": "5dc94452af10ee9d86b1a597031adfa01410309516e9ff2617383f15df358b29",
+        "size": 68685824
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2215,10 +2222,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "e7324b78ba67edf7b253ef9ad826e2bb30886639272dfa848e8343024e1dbce4",
-        "size": 47648653,
-        "version": "1.39.1",
+        "sha256": "5c2735c5d34cb407ac2bbc56de086bc22df62cb7e2fde32dff58d9cbadce5c2c",
+        "size": 47648888,
+        "version": "1.39.2",
         "changelog": [
+          {
+            "version": "1.39.2",
+            "date": "2026-12-26",
+            "items": [
+              "Smoother snow, fog and other screen effects on cards and trader visits. The trader screen's top right now shows the trader's own location instead of always St. Petersburg SEZ. The CRT menu style is easier to read, with lighter scanlines and larger small text."
+            ]
+          },
           {
             "version": "1.39.1",
             "date": "2026-12-26",
@@ -2979,9 +2993,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.37.1",
+      "version": "1.37.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.37.2",
+          "date": "2026-12-26",
+          "items": [
+            "Smoother snow, fog and other screen effects in card previews. Trader screens now show the trader's own location by default. The CRT menu style is easier to read."
+          ]
+        },
         {
           "version": "1.37.1",
           "date": "2026-12-26",
@@ -3859,8 +3880,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "8cdfa1e08cf9af748337d1a4ffa2a190895a38d5b5c31ea9c63990dcdc3fc2ce",
-        "size": 62880768
+        "sha256": "932204e9d12f265c9aa4c6742333a11629cb82882ea67df11fd41b77e17e4512",
+        "size": 62882304
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3869,10 +3890,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "1f5ccb4d75b7b08937fbb7ab321cbdfe6b16272476a7f36248f0b659d57a007b",
-        "size": 43786841,
-        "version": "1.37.1",
+        "sha256": "2dec2dcb4c0132c895002e8ccedb66138f3b8524a7b5cf742eabbf234ffdc818",
+        "size": 43786995,
+        "version": "1.37.2",
         "changelog": [
+          {
+            "version": "1.37.2",
+            "date": "2026-12-26",
+            "items": [
+              "Smoother snow, fog and other screen effects in card previews. Trader screens now show the trader's own location by default. The CRT menu style is easier to read."
+            ]
+          },
           {
             "version": "1.37.1",
             "date": "2026-12-26",

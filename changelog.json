@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.39.2",
+      "date": "2026-12-26",
+      "items": [
+        "Smoother snow, fog and other screen effects on cards and trader visits. The trader screen's top right now shows the trader's own location instead of always St. Petersburg SEZ. The CRT menu style is easier to read, with lighter scanlines and larger small text."
+      ]
+    },
+    {
       "version": "1.39.1",
       "date": "2026-12-26",
       "items": [
@@ -2193,6 +2200,13 @@
   ],
   "dm": [
     {
+      "version": "1.37.2",
+      "date": "2026-12-26",
+      "items": [
+        "Smoother snow, fog and other screen effects in card previews. Trader screens now show the trader's own location by default. The CRT menu style is easier to read."
+      ]
+    },
+    {
       "version": "1.37.1",
       "date": "2026-12-26",
       "items": [
@@ -3159,6 +3173,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.39.2",
+      "date": "2026-12-26",
+      "items": [
+        "Smoother snow, fog and other screen effects on cards and trader visits. The trader screen's top right now shows the trader's own location instead of always St. Petersburg SEZ. The CRT menu style is easier to read, with lighter scanlines and larger small text."
+      ]
+    },
+    {
       "version": "1.39.1",
       "date": "2026-12-26",
       "items": [
@@ -3915,6 +3936,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.37.2",
+      "date": "2026-12-26",
+      "items": [
+        "Smoother snow, fog and other screen effects in card previews. Trader screens now show the trader's own location by default. The CRT menu style is easier to read."
+      ]
+    },
     {
       "version": "1.37.1",
       "date": "2026-12-26",
