@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.39.2",
+      "version": "1.40.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.0",
+          "date": "2026-12-26",
+          "items": [
+            "Traders can now take hard cash, bank account payments, or either, depending on the trader. New Quartermasters hand out gear against an allowance of credits instead of money. Credits can only be spent at that Quartermaster and come from tasks or from the GM. Gas masks and guns now show the filter or magazine they have in their tooltip and inspect menu. You can unload a magazine from the inspect menu, take a filter off, or fit one by button or by dragging it onto the mask in storage. A gas mask in your pack can now be put into a pouch. Menus keep their scroll position when you click an option or move an item. The Canteen has new art, and the Emergency Water Ration (five uses, water plus food per use) is in the catalogue. The level up wizard shows a simple number box for each attribute. Watches no longer play item-move sounds."
+          ]
+        },
         {
           "version": "1.39.2",
           "date": "2026-12-26",
@@ -2212,8 +2219,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "5dc94452af10ee9d86b1a597031adfa01410309516e9ff2617383f15df358b29",
-        "size": 68685824
+        "sha256": "5b08cccc07703adea512f734f9109bd9c68f827d2311736c41cab6993bbad180",
+        "size": 68719104
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2222,10 +2229,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "5c2735c5d34cb407ac2bbc56de086bc22df62cb7e2fde32dff58d9cbadce5c2c",
-        "size": 47648888,
-        "version": "1.39.2",
+        "sha256": "f9ae6c946a74fd594cb1c12f7dfd919667e9efd35c1841b0b64b2a2a39783cbf",
+        "size": 47659847,
+        "version": "1.40.0",
         "changelog": [
+          {
+            "version": "1.40.0",
+            "date": "2026-12-26",
+            "items": [
+              "Traders can now take hard cash, bank account payments, or either, depending on the trader. New Quartermasters hand out gear against an allowance of credits instead of money. Credits can only be spent at that Quartermaster and come from tasks or from the GM. Gas masks and guns now show the filter or magazine they have in their tooltip and inspect menu. You can unload a magazine from the inspect menu, take a filter off, or fit one by button or by dragging it onto the mask in storage. A gas mask in your pack can now be put into a pouch. Menus keep their scroll position when you click an option or move an item. The Canteen has new art, and the Emergency Water Ration (five uses, water plus food per use) is in the catalogue. The level up wizard shows a simple number box for each attribute. Watches no longer play item-move sounds."
+            ]
+          },
           {
             "version": "1.39.2",
             "date": "2026-12-26",
@@ -2993,9 +3007,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.37.2",
+      "version": "1.38.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.0",
+          "date": "2026-12-26",
+          "items": [
+            "Trader toolkit: choose whether a trader takes hard cash, bank payments or both, and mark a trader as a Quartermaster that gives out gear for allowance credits. Give or take allowance per player under Standing, and add allowance as a task reward."
+          ]
+        },
         {
           "version": "1.37.2",
           "date": "2026-12-26",
@@ -3880,8 +3901,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "932204e9d12f265c9aa4c6742333a11629cb82882ea67df11fd41b77e17e4512",
-        "size": 62882304
+        "sha256": "c2a75d2e6cd241c30d125ee7f26d4dc7a00fe39cc5c06a8626daab223db5e850",
+        "size": 62902784
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3890,10 +3911,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "2dec2dcb4c0132c895002e8ccedb66138f3b8524a7b5cf742eabbf234ffdc818",
-        "size": 43786995,
-        "version": "1.37.2",
+        "sha256": "53859fab7622d58c614e00964d31c93bb4a5f43058630c205f3ffc961f377208",
+        "size": 43795653,
+        "version": "1.38.0",
         "changelog": [
+          {
+            "version": "1.38.0",
+            "date": "2026-12-26",
+            "items": [
+              "Trader toolkit: choose whether a trader takes hard cash, bank payments or both, and mark a trader as a Quartermaster that gives out gear for allowance credits. Give or take allowance per player under Standing, and add allowance as a task reward."
+            ]
+          },
           {
             "version": "1.37.2",
             "date": "2026-12-26",

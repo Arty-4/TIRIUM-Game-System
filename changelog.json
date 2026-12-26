@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.0",
+      "date": "2026-12-26",
+      "items": [
+        "Traders can now take hard cash, bank account payments, or either, depending on the trader. New Quartermasters hand out gear against an allowance of credits instead of money. Credits can only be spent at that Quartermaster and come from tasks or from the GM. Gas masks and guns now show the filter or magazine they have in their tooltip and inspect menu. You can unload a magazine from the inspect menu, take a filter off, or fit one by button or by dragging it onto the mask in storage. A gas mask in your pack can now be put into a pouch. Menus keep their scroll position when you click an option or move an item. The Canteen has new art, and the Emergency Water Ration (five uses, water plus food per use) is in the catalogue. The level up wizard shows a simple number box for each attribute. Watches no longer play item-move sounds."
+      ]
+    },
+    {
       "version": "1.39.2",
       "date": "2026-12-26",
       "items": [
@@ -2200,6 +2207,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.0",
+      "date": "2026-12-26",
+      "items": [
+        "Trader toolkit: choose whether a trader takes hard cash, bank payments or both, and mark a trader as a Quartermaster that gives out gear for allowance credits. Give or take allowance per player under Standing, and add allowance as a task reward."
+      ]
+    },
+    {
       "version": "1.37.2",
       "date": "2026-12-26",
       "items": [
@@ -3173,6 +3187,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.0",
+      "date": "2026-12-26",
+      "items": [
+        "Traders can now take hard cash, bank account payments, or either, depending on the trader. New Quartermasters hand out gear against an allowance of credits instead of money. Credits can only be spent at that Quartermaster and come from tasks or from the GM. Gas masks and guns now show the filter or magazine they have in their tooltip and inspect menu. You can unload a magazine from the inspect menu, take a filter off, or fit one by button or by dragging it onto the mask in storage. A gas mask in your pack can now be put into a pouch. Menus keep their scroll position when you click an option or move an item. The Canteen has new art, and the Emergency Water Ration (five uses, water plus food per use) is in the catalogue. The level up wizard shows a simple number box for each attribute. Watches no longer play item-move sounds."
+      ]
+    },
+    {
       "version": "1.39.2",
       "date": "2026-12-26",
       "items": [
@@ -3936,6 +3957,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.0",
+      "date": "2026-12-26",
+      "items": [
+        "Trader toolkit: choose whether a trader takes hard cash, bank payments or both, and mark a trader as a Quartermaster that gives out gear for allowance credits. Give or take allowance per player under Standing, and add allowance as a task reward."
+      ]
+    },
     {
       "version": "1.37.2",
       "date": "2026-12-26",
