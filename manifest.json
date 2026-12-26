@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.38.0",
+      "version": "1.38.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.38.1",
+          "date": "2026-12-26",
+          "items": [
+            ""
+          ]
+        },
         {
           "version": "1.38.0",
           "date": "2026-12-26",
@@ -2184,8 +2191,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "9f7f1f387c7f9d7818546b5e7de834cd2f109e5e32a7cb35a0209e87e51f2ffd",
-        "size": 68659712
+        "sha256": "9950730a3f26cbe109a0e4c2176f2135b841ceba9a5b0436fb7c74b670384306",
+        "size": 68661760
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2194,10 +2201,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "062d669aeb4a85bf883a5a6def124a85edcd42f7b51dd9b4e3209a09cd23f9d7",
-        "size": 47639985,
-        "version": "1.38.0",
+        "sha256": "0b51bc416f1dc377b8b35ca6fe19111173f0151a19cdae22866e8a2783ad80a5",
+        "size": 47640446,
+        "version": "1.38.1",
         "changelog": [
+          {
+            "version": "1.38.1",
+            "date": "2026-12-26",
+            "items": [
+              ""
+            ]
+          },
           {
             "version": "1.38.0",
             "date": "2026-12-26",
@@ -2937,9 +2951,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.36.0",
+      "version": "1.36.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.36.1",
+          "date": "2026-12-26",
+          "items": [
+            ""
+          ]
+        },
         {
           "version": "1.36.0",
           "date": "2026-12-26",
@@ -3796,8 +3817,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "222cd4095aff68e2620465b04d02a1651e6dd246a3b4c90d174b1cf4ec8fefbe",
-        "size": 62830592
+        "sha256": "94932554daf0de32be8eae5de400c6d7f73f2b8927bb03293982b09eb135da13",
+        "size": 62837760
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -3806,10 +3827,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "ba9b25a770b5de096c9e1e0b78591384bb0c8cbde72079b5175d75b6ac106047",
-        "size": 43773333,
-        "version": "1.36.0",
+        "sha256": "df4d368d9b3af8fc72c47a925f66fc2b904e517f0140a193a4742db7ee92aee2",
+        "size": 43774162,
+        "version": "1.36.1",
         "changelog": [
+          {
+            "version": "1.36.1",
+            "date": "2026-12-26",
+            "items": [
+              ""
+            ]
+          },
           {
             "version": "1.36.0",
             "date": "2026-12-26",
