@@ -2312,6 +2312,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.12",
+      "date": "2026-12-26",
+      "items": [
+        "New Civilians faction for Generate a squad: Escaped Test Subjects, Civilian Survivors, Refugee Column, Angry Mob and Lab Staff. They have no armor, mostly improvised melee weapons, with the odd pistol or hunting gun."
+      ]
+    },
+    {
       "version": "1.38.11",
       "date": "2026-12-26",
       "items": [
@@ -4245,6 +4252,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.12",
+      "date": "2026-12-26",
+      "items": [
+        "New Civilians faction for Generate a squad: Escaped Test Subjects, Civilian Survivors, Refugee Column, Angry Mob and Lab Staff. They have no armor, mostly improvised melee weapons, with the odd pistol or hunting gun."
+      ]
+    },
     {
       "version": "1.38.11",
       "date": "2026-12-26",

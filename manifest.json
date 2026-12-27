@@ -3217,9 +3217,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.11",
+      "version": "1.38.12",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.12",
+          "date": "2026-12-26",
+          "items": [
+            "New Civilians faction for Generate a squad: Escaped Test Subjects, Civilian Survivors, Refugee Column, Angry Mob and Lab Staff. They have no armor, mostly improvised melee weapons, with the odd pistol or hunting gun."
+          ]
+        },
         {
           "version": "1.38.11",
           "date": "2026-12-26",
@@ -4190,8 +4197,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "9d468fb1da453a6b35266cb69a15dca7462a5c83d57827b8a7e78bd8d1d0f388",
-        "size": 62937600
+        "sha256": "18d9f495d50ee716adbe178436e706e202eceb4c527eea3e7d27d8dc3423a51f",
+        "size": 62940672
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4200,10 +4207,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "23a68fb4f0659d1574cf4e09de55403ec2e310524ee2b0f9d0bc161c413813c9",
-        "size": 43803926,
-        "version": "1.38.11",
+        "sha256": "95c4a33920ea14e1908785403b2118e2b7d3a136c5c01a27c01ff7447f86ea64",
+        "size": 43805294,
+        "version": "1.38.12",
         "changelog": [
+          {
+            "version": "1.38.12",
+            "date": "2026-12-26",
+            "items": [
+              "New Civilians faction for Generate a squad: Escaped Test Subjects, Civilian Survivors, Refugee Column, Angry Mob and Lab Staff. They have no armor, mostly improvised melee weapons, with the odd pistol or hunting gun."
+            ]
+          },
           {
             "version": "1.38.11",
             "date": "2026-12-26",
