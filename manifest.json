@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.10",
+      "version": "1.40.11",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.11",
+          "date": "2026-12-26",
+          "items": [
+            "Custom map teleports now land correctly right after your GM switches maps, and the map download is more reliable."
+          ]
+        },
         {
           "version": "1.40.10",
           "date": "2026-12-26",
@@ -2289,7 +2296,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "345fe2d545a626e547a99828c4b65d981418cc983aa516c1ca36ec722a15dbcd",
+        "sha256": "3d6010cbba9ebcee473105a5b2c69fa7ba514dbd9fa668f1610add473e34f509",
         "size": 68751360
       },
       "mac": {
@@ -2299,10 +2306,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "cf809d150f912496c1207bb7a8c3d196dc01e10f3b607ecfb1dc54de42b2990b",
-        "size": 47675712,
-        "version": "1.40.10",
+        "sha256": "9ac43b4251d1a7c005880661c1019d709106c2e7577b680d8dc5b1434cdbea85",
+        "size": 47675770,
+        "version": "1.40.11",
         "changelog": [
+          {
+            "version": "1.40.11",
+            "date": "2026-12-26",
+            "items": [
+              "Custom map teleports now land correctly right after your GM switches maps, and the map download is more reliable."
+            ]
+          },
           {
             "version": "1.40.10",
             "date": "2026-12-26",
@@ -3147,9 +3161,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.6",
+      "version": "1.38.7",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.7",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed the dashboard going offline and players not syncing: one slow player could freeze the hub for everyone. Maps also still reach players who have not updated their sheet yet."
+          ]
+        },
         {
           "version": "1.38.6",
           "date": "2026-12-26",
@@ -4081,10 +4102,11 @@
         "parts": [
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "c20733b7b17228cd161775a65b95633ee5b3cb34ab389f63178a0ab4b15e8629",
-        "size": 62914560
+        "sha256": "3296745e536bec1591cc999379c50e9b1349157e6e0ad713c3bfcbd75c2b17b5",
+        "size": 62921728
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4093,10 +4115,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "7e68d47702fccdceaf7443c4e5bba1475923feb16add88bf7bd3007b6a7782e6",
-        "size": 43799505,
-        "version": "1.38.6",
+        "sha256": "5112d251e48025dc988f83631861d4481a6508ce51c92da1c652d118e1521b5b",
+        "size": 43799841,
+        "version": "1.38.7",
         "changelog": [
+          {
+            "version": "1.38.7",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed the dashboard going offline and players not syncing: one slow player could freeze the hub for everyone. Maps also still reach players who have not updated their sheet yet."
+            ]
+          },
           {
             "version": "1.38.6",
             "date": "2026-12-26",

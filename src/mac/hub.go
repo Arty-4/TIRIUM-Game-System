@@ -115,7 +115,6 @@ func startHub(name string) error {
 		ack, _ := strconv.Atoi(q.Get("ack"))
 		h, _, _ := net.SplitHostPort(r.RemoteAddr)
 		hub.Lock()
-		defer hub.Unlock()
 		p := hub.peers[cid]
 		if p == nil {
 			p = &hubPeer{Cid: cid}
@@ -142,7 +141,22 @@ func startHub(name string) error {
 			}
 		}
 		hub.queues[cid] = keep
-		json.NewEncoder(w).Encode(map[string]any{"items": keep})
+		// Send at most about 1.5 MB per poll (always at least one item) so a slow Wi-Fi link is never stuck on one huge answer.
+		out := []hubItem{}
+		size := 0
+		for _, it := range keep {
+			if len(out) > 0 && size+len(it.Body) > 3<<19 {
+				break
+			}
+			out = append(out, it)
+			size += len(it.Body)
+		}
+		// Build the answer while holding the lock, but write it to the network after letting go,
+		// so one slow player can never block the DM Dashboard or the other players.
+		buf, _ := json.Marshal(map[string]any{"items": out})
+		hub.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(buf)
 	})
 	mux.HandleFunc("/reply", func(w http.ResponseWriter, r *http.Request) {
 		cors(w)
@@ -201,7 +215,6 @@ func startHub(name string) error {
 		ib, _ := strconv.Atoi(q.Get("inbox"))
 		dv, _ := strconv.Atoi(q.Get("deliv"))
 		hub.Lock()
-		defer hub.Unlock()
 		peers := []*hubPeer{}
 		for _, p := range hub.peers {
 			peers = append(peers, p)
@@ -218,7 +231,10 @@ func startHub(name string) error {
 		for c, qq := range hub.queues {
 			pend[c] = len(qq)
 		}
-		json.NewEncoder(w).Encode(map[string]any{"now": time.Now().UnixMilli(), "peers": peers, "inbox": inbox, "inboxN": len(hub.inbox), "deliv": dl, "delivN": len(hub.deliv), "pending": pend, "ips": localIPs(), "port": hubPort})
+		buf, _ := json.Marshal(map[string]any{"now": time.Now().UnixMilli(), "peers": peers, "inbox": inbox, "inboxN": len(hub.inbox), "deliv": dl, "delivN": len(hub.deliv), "pending": pend, "ips": localIPs(), "port": hubPort})
+		hub.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(buf)
 	})
 	mux.HandleFunc("/dm/send", func(w http.ResponseWriter, r *http.Request) {
 		cors(w)

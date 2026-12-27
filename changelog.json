@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.11",
+      "date": "2026-12-26",
+      "items": [
+        "Custom map teleports now land correctly right after your GM switches maps, and the map download is more reliable."
+      ]
+    },
+    {
       "version": "1.40.10",
       "date": "2026-12-26",
       "items": [
@@ -2277,6 +2284,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.7",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the dashboard going offline and players not syncing: one slow player could freeze the hub for everyone. Maps also still reach players who have not updated their sheet yet."
+      ]
+    },
+    {
       "version": "1.38.6",
       "date": "2026-12-26",
       "items": [
@@ -3299,6 +3313,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.11",
+      "date": "2026-12-26",
+      "items": [
+        "Custom map teleports now land correctly right after your GM switches maps, and the map download is more reliable."
+      ]
+    },
+    {
       "version": "1.40.10",
       "date": "2026-12-26",
       "items": [
@@ -4139,6 +4160,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.7",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the dashboard going offline and players not syncing: one slow player could freeze the hub for everyone. Maps also still reach players who have not updated their sheet yet."
+      ]
+    },
     {
       "version": "1.38.6",
       "date": "2026-12-26",
