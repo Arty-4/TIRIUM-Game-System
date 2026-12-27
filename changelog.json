@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.9",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the night vision toggle: the NVG button now switches your night vision on and off again with every night vision device and from every NVG button."
+      ]
+    },
+    {
       "version": "1.40.8",
       "date": "2026-12-26",
       "items": [
@@ -3277,6 +3284,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.9",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the night vision toggle: the NVG button now switches your night vision on and off again with every night vision device and from every NVG button."
+      ]
+    },
     {
       "version": "1.40.8",
       "date": "2026-12-26",

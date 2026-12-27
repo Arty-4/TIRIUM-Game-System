@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.8",
+      "version": "1.40.9",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.9",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed the night vision toggle: the NVG button now switches your night vision on and off again with every night vision device and from every NVG button."
+          ]
+        },
         {
           "version": "1.40.8",
           "date": "2026-12-26",
@@ -2275,7 +2282,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "a39b5c9fa58e88b26f74e0da7d31133587fc24a52f23b52139b829e1262d72e6",
+        "sha256": "a66e0e53739fb72f616f8d3ae02693ed4a8635fb6c9ecfc67af1dc6e6a701cb9",
         "size": 68749824
       },
       "mac": {
@@ -2285,10 +2292,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "121f34e119cd60e8f4d3e68aecb88628d9811a0d7573dc276fe403d618dbe678",
-        "size": 47675254,
-        "version": "1.40.8",
+        "sha256": "f5b9cd62456cd77e5e33847265f45d59a94c412d840ef5282ed5dc595b79a531",
+        "size": 47675280,
+        "version": "1.40.9",
         "changelog": [
+          {
+            "version": "1.40.9",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed the night vision toggle: the NVG button now switches your night vision on and off again with every night vision device and from every NVG button."
+            ]
+          },
           {
             "version": "1.40.8",
             "date": "2026-12-26",
