@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.19",
+      "date": "2026-12-27",
+      "items": [
+        "New: initiative tracker. When the GM runs combat, a small order panel shows the turn order and round, and you can end your own turn. It is display only and never blocks anything. Your initiative is d20 + DEX, rolled when the GM asks."
+      ]
+    },
+    {
       "version": "1.40.18",
       "date": "2026-12-27",
       "items": [
@@ -2333,6 +2340,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.21",
+      "date": "2026-12-27",
+      "items": [
+        "New: Initiative tab under Players. Roll everyone (players roll on their sheets, NPC squads roll here or type a number), click who acted first, then the order runs highest to lowest. You or a player end turns. Display only, gunfights do not affect it."
+      ]
+    },
+    {
       "version": "1.38.20",
       "date": "2026-12-27",
       "items": [
@@ -3455,6 +3469,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.19",
+      "date": "2026-12-27",
+      "items": [
+        "New: initiative tracker panel (turn order, End my turn). Display only."
+      ]
+    },
+    {
       "version": "1.40.18",
       "date": "2026-12-27",
       "items": [
@@ -4351,6 +4372,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.21",
+      "date": "2026-12-27",
+      "items": [
+        "New: Initiative tab under Players (display-only turn order)."
+      ]
+    },
     {
       "version": "1.38.20",
       "date": "2026-12-27",

@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.18",
+      "version": "1.40.19",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.19",
+          "date": "2026-12-27",
+          "items": [
+            "New: initiative tracker. When the GM runs combat, a small order panel shows the turn order and round, and you can end your own turn. It is display only and never blocks anything. Your initiative is d20 + DEX, rolled when the GM asks."
+          ]
+        },
         {
           "version": "1.40.18",
           "date": "2026-12-27",
@@ -2345,8 +2352,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "0d546d969e4c570e71fd7954a13446fe0e63206a5428ab899405579bdf5f4a8c",
-        "size": 68767744
+        "sha256": "ba6d57b9dcc32d16b70da9d7ab056c5ded2f4fa124d6c66d570dda57f91d0561",
+        "size": 68770816
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2355,10 +2362,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "bcba6f4abd1d0ddd65ef28dbed09a16d18993b447400238e980c27845c4b9c70",
-        "size": 47679059,
-        "version": "1.40.18",
+        "sha256": "830963f14791d41d597b84f5a7e98a6f486d877a51c64199b2453843dccfbb2c",
+        "size": 47680160,
+        "version": "1.40.19",
         "changelog": [
+          {
+            "version": "1.40.19",
+            "date": "2026-12-27",
+            "items": [
+              "New: initiative tracker panel (turn order, End my turn). Display only."
+            ]
+          },
           {
             "version": "1.40.18",
             "date": "2026-12-27",
@@ -3259,9 +3273,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.20",
+      "version": "1.38.21",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.21",
+          "date": "2026-12-27",
+          "items": [
+            "New: Initiative tab under Players. Roll everyone (players roll on their sheets, NPC squads roll here or type a number), click who acted first, then the order runs highest to lowest. You or a player end turns. Display only, gunfights do not affect it."
+          ]
+        },
         {
           "version": "1.38.20",
           "date": "2026-12-27",
@@ -4296,8 +4317,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "8ffe1ac33594ef6d2fd3b73da0b5295064dddd84efeb10553cf860a6a01da91d",
-        "size": 62968832
+        "sha256": "13041617826f6d1ab8213a1405e23a483f53ca2227e1bc10f3efe75b5a788009",
+        "size": 62974976
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4306,10 +4327,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "36d20efca7548b337e195432fd1823ddcf788d338090fe4be52abd6bcd3a40f9",
-        "size": 43816865,
-        "version": "1.38.20",
+        "sha256": "d8d49b9a323f6f086b9d886669eaccbe200cd1eb4ed2c655c971d9fe7ace46e9",
+        "size": 43818250,
+        "version": "1.38.21",
         "changelog": [
+          {
+            "version": "1.38.21",
+            "date": "2026-12-27",
+            "items": [
+              "New: Initiative tab under Players (display-only turn order)."
+            ]
+          },
           {
             "version": "1.38.20",
             "date": "2026-12-27",
