@@ -2319,6 +2319,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.17",
+      "date": "2026-12-27",
+      "items": [
+        "Squad Firefight no longer throws grenades, grenade launchers or rockets on its own. A grenade now goes off only when you throw one from that squad's menu, and it plays the throw and blast on the players."
+      ]
+    },
+    {
       "version": "1.38.16",
       "date": "2026-12-26",
       "items": [
@@ -4295,6 +4302,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.17",
+      "date": "2026-12-27",
+      "items": [
+        "Squad Firefight no longer throws grenades, grenade launchers or rockets on its own. A grenade now goes off only when you throw one from that squad's menu, and it plays the throw and blast on the players."
+      ]
+    },
     {
       "version": "1.38.16",
       "date": "2026-12-26",
