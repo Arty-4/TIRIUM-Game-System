@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.7",
+      "date": "2026-12-26",
+      "items": [
+        "Dragging an item out of a rig pouch no longer drags the whole pouch with it. You can equip gear straight from a pouch's inspect window. What you were wearing takes its place in the pouch, with no prompts."
+      ]
+    },
+    {
       "version": "1.40.6",
       "date": "2026-12-26",
       "items": [
@@ -3249,6 +3256,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.7",
+      "date": "2026-12-26",
+      "items": [
+        "Dragging an item out of a rig pouch no longer drags the whole pouch with it. You can equip gear straight from a pouch's inspect window. What you were wearing takes its place in the pouch, with no prompts."
+      ]
+    },
     {
       "version": "1.40.6",
       "date": "2026-12-26",

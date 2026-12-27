@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.6",
+      "version": "1.40.7",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.7",
+          "date": "2026-12-26",
+          "items": [
+            "Dragging an item out of a rig pouch no longer drags the whole pouch with it. You can equip gear straight from a pouch's inspect window. What you were wearing takes its place in the pouch, with no prompts."
+          ]
+        },
         {
           "version": "1.40.6",
           "date": "2026-12-26",
@@ -2261,8 +2268,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "0ba420a1df1e0dc87ba549c56db6467a3fe4e616a1dffceba672dc1327dcb4b2",
-        "size": 68746752
+        "sha256": "7b769cffb731b6a229121ea6752ccc2f2d5b701208520d36369c3b6a7f8ac82e",
+        "size": 68748800
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2271,10 +2278,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "43df92b58220e00e9113144d64f857ca456616a78ec76919159a30364d870984",
-        "size": 47674631,
-        "version": "1.40.6",
+        "sha256": "873e3039abd4e3535c704ee9bc94d573b18ef354e1befcb4b0271e217ee21149",
+        "size": 47675052,
+        "version": "1.40.7",
         "changelog": [
+          {
+            "version": "1.40.7",
+            "date": "2026-12-26",
+            "items": [
+              "Dragging an item out of a rig pouch no longer drags the whole pouch with it. You can equip gear straight from a pouch's inspect window. What you were wearing takes its place in the pouch, with no prompts."
+            ]
+          },
           {
             "version": "1.40.6",
             "date": "2026-12-26",
