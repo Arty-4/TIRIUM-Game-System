@@ -3231,9 +3231,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.13",
+      "version": "1.38.14",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.14",
+          "date": "2026-12-26",
+          "items": [
+            "Vehicles catalogue now also includes the Horizon shop vehicles (Tahoe, Police Interceptor, Hilux double cab, armored Suburban B6, both HMMWV M1152 and M1165A1), so every sheet vehicle can be added to the map in one click."
+          ]
+        },
         {
           "version": "1.38.13",
           "date": "2026-12-26",
@@ -4219,8 +4226,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "d2a7ffa82ec785c1af63da4c3e0a1cedbafef6d52a3a5744fb9a5a1b947d01de",
-        "size": 62948864
+        "sha256": "cae1082f9449d670716945cd62eea55c54c14a45619bb8d42fc71715205b9ed8",
+        "size": 62949376
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4229,10 +4236,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "596739634752db3dadf0acda1336c03b3b5b213d5ba304451973550a0b518c2a",
-        "size": 43809373,
-        "version": "1.38.13",
+        "sha256": "f4d8e5f5da5d78ce456d8ce09de56c9c47166067c24b8eba87e1c0b583de77a0",
+        "size": 43809545,
+        "version": "1.38.14",
         "changelog": [
+          {
+            "version": "1.38.14",
+            "date": "2026-12-26",
+            "items": [
+              "Vehicles catalogue now also includes the Horizon shop vehicles (Tahoe, Police Interceptor, Hilux double cab, armored Suburban B6, both HMMWV M1152 and M1165A1), so every sheet vehicle can be added to the map in one click."
+            ]
+          },
           {
             "version": "1.38.13",
             "date": "2026-12-26",

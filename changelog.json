@@ -2319,6 +2319,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.14",
+      "date": "2026-12-26",
+      "items": [
+        "Vehicles catalogue now also includes the Horizon shop vehicles (Tahoe, Police Interceptor, Hilux double cab, armored Suburban B6, both HMMWV M1152 and M1165A1), so every sheet vehicle can be added to the map in one click."
+      ]
+    },
+    {
       "version": "1.38.13",
       "date": "2026-12-26",
       "items": [
@@ -4274,6 +4281,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.14",
+      "date": "2026-12-26",
+      "items": [
+        "Vehicles catalogue now also includes the Horizon shop vehicles (Tahoe, Police Interceptor, Hilux double cab, armored Suburban B6, both HMMWV M1152 and M1165A1), so every sheet vehicle can be added to the map in one click."
+      ]
+    },
     {
       "version": "1.38.13",
       "date": "2026-12-26",
