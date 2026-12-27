@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.20",
+      "date": "2026-12-27",
+      "items": [
+        "Weapons pass: automatic firerates now come from each gun's real rate of fire over a 1.5 second action (no cap). Semi and burst are 3 rounds, and the new Rapid Semi-Auto Fire skill type raises Semi up to 6 (a bill drill). The Semi / Auto / Burst switch is on the home weapon card, in the fire window and on the weapon inspect card."
+      ]
+    },
+    {
       "version": "1.40.19",
       "date": "2026-12-27",
       "items": [
@@ -2340,6 +2347,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.23",
+      "date": "2026-12-27",
+      "items": [
+        "New CRT Terminal theme (red and black). Zombie, Stalker, Chimera and Wendigo sounds in a new Creatures soundboard tab with the voice distance and muffling sliders, in Firefight and Player Combat. New Chimera and Wendigo enemy types and squads, and a + Single Enemy button. Trader editor: move tabs left and right (or drag them) and add a whole catalogue category to a tab at once. New faction, the Cassandra Directorate, and its trader Sloane with an animated subway scene. Needs the new creature sound pack (the launcher downloads it)."
+      ]
+    },
+    {
       "version": "1.38.22",
       "date": "2026-12-27",
       "items": [
@@ -3476,6 +3490,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.20",
+      "date": "2026-12-27",
+      "items": [
+        "Weapons pass: realistic firerates, Semi / Auto / Burst switch on the weapon card, fire window and inspect card, and Rapid Semi-Auto Fire skills (Semi up to 6)."
+      ]
+    },
+    {
       "version": "1.40.19",
       "date": "2026-12-27",
       "items": [
@@ -4379,6 +4400,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.23",
+      "date": "2026-12-27",
+      "items": [
+        "CRT Terminal theme, creature sounds and enemies, single enemies, trader tab reordering and whole-category adds, and the Cassandra Directorate faction with its trader Sloane."
+      ]
+    },
     {
       "version": "1.38.22",
       "date": "2026-12-27",

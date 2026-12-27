@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.19",
+      "version": "1.40.20",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.20",
+          "date": "2026-12-27",
+          "items": [
+            "Weapons pass: automatic firerates now come from each gun's real rate of fire over a 1.5 second action (no cap). Semi and burst are 3 rounds, and the new Rapid Semi-Auto Fire skill type raises Semi up to 6 (a bill drill). The Semi / Auto / Burst switch is on the home weapon card, in the fire window and on the weapon inspect card."
+          ]
+        },
         {
           "version": "1.40.19",
           "date": "2026-12-27",
@@ -2352,8 +2359,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "ba6d57b9dcc32d16b70da9d7ab056c5ded2f4fa124d6c66d570dda57f91d0561",
-        "size": 68770816
+        "sha256": "767e248ac72e553b8dc4d63b1ddbf18b4867312c76f88bc494497587431aef12",
+        "size": 68781056
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2362,10 +2369,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "830963f14791d41d597b84f5a7e98a6f486d877a51c64199b2453843dccfbb2c",
-        "size": 47680160,
-        "version": "1.40.19",
+        "sha256": "672597cf0b0de09a0e92eff8135ef9e30cd0da4fa09a46916b22268e7445a490",
+        "size": 47684532,
+        "version": "1.40.20",
         "changelog": [
+          {
+            "version": "1.40.20",
+            "date": "2026-12-27",
+            "items": [
+              "Weapons pass: realistic firerates, Semi / Auto / Burst switch on the weapon card, fire window and inspect card, and Rapid Semi-Auto Fire skills (Semi up to 6)."
+            ]
+          },
           {
             "version": "1.40.19",
             "date": "2026-12-27",
@@ -3273,9 +3287,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.22",
+      "version": "1.38.23",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.23",
+          "date": "2026-12-27",
+          "items": [
+            "New CRT Terminal theme (red and black). Zombie, Stalker, Chimera and Wendigo sounds in a new Creatures soundboard tab with the voice distance and muffling sliders, in Firefight and Player Combat. New Chimera and Wendigo enemy types and squads, and a + Single Enemy button. Trader editor: move tabs left and right (or drag them) and add a whole catalogue category to a tab at once. New faction, the Cassandra Directorate, and its trader Sloane with an animated subway scene. Needs the new creature sound pack (the launcher downloads it)."
+          ]
+        },
         {
           "version": "1.38.22",
           "date": "2026-12-27",
@@ -4324,8 +4345,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "be603b261b1565105925569635ef33d9945dcea051dcc5108b1543d82173d621",
-        "size": 63007744
+        "sha256": "7bee372b66e8e5f9fa4ee52894fc5935b73ed2acca31be69a9dd3b5e5fede3fd",
+        "size": 66221568
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4334,10 +4355,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "393f136353023a0ddef6f8465ba07d156c1f138b169f5ba26996ccd2bafac665",
-        "size": 43823591,
-        "version": "1.38.22",
+        "sha256": "3d9d26d33119d993e0f425e2b13f02747869f7cea7273eac4309c4063dbdffe9",
+        "size": 46049183,
+        "version": "1.38.23",
         "changelog": [
+          {
+            "version": "1.38.23",
+            "date": "2026-12-27",
+            "items": [
+              "CRT Terminal theme, creature sounds and enemies, single enemies, trader tab reordering and whole-category adds, and the Cassandra Directorate faction with its trader Sloane."
+            ]
+          },
           {
             "version": "1.38.22",
             "date": "2026-12-27",
