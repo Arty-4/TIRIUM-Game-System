@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.7",
+      "version": "1.40.8",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.8",
+          "date": "2026-12-26",
+          "items": [
+            "Gun cleaning kits and repair kits now come full: a Universal Gun Cleaning Kit holds its 15 uses and repair kits hold all their charges, shown like meds and food. Kits you already had with a single charge are topped up to their full uses."
+          ]
+        },
         {
           "version": "1.40.7",
           "date": "2026-12-26",
@@ -2268,8 +2275,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "7b769cffb731b6a229121ea6752ccc2f2d5b701208520d36369c3b6a7f8ac82e",
-        "size": 68748800
+        "sha256": "a39b5c9fa58e88b26f74e0da7d31133587fc24a52f23b52139b829e1262d72e6",
+        "size": 68749824
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2278,10 +2285,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "873e3039abd4e3535c704ee9bc94d573b18ef354e1befcb4b0271e217ee21149",
-        "size": 47675052,
-        "version": "1.40.7",
+        "sha256": "121f34e119cd60e8f4d3e68aecb88628d9811a0d7573dc276fe403d618dbe678",
+        "size": 47675254,
+        "version": "1.40.8",
         "changelog": [
+          {
+            "version": "1.40.8",
+            "date": "2026-12-26",
+            "items": [
+              "Gun cleaning kits and repair kits now come full: a Universal Gun Cleaning Kit holds its 15 uses and repair kits hold all their charges, shown like meds and food. Kits you already had with a single charge are topped up to their full uses."
+            ]
+          },
           {
             "version": "1.40.7",
             "date": "2026-12-26",
@@ -3105,9 +3119,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.3",
+      "version": "1.38.4",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.4",
+          "date": "2026-12-26",
+          "items": [
+            "The hub no longer flickers offline after a single missed check. New Sync Soundboard toggle on the Weather tab: wind, rain and snow loops start, change and fade with the weather, follow indoor/outdoor, and have their own volume sliders."
+          ]
+        },
         {
           "version": "1.38.3",
           "date": "2026-12-26",
@@ -4020,8 +4041,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "19556d1f1caeaa9e26d428bde2b9fd08edf91233e2e07a6c345ed83b9ef242ac",
-        "size": 62907392
+        "sha256": "2b5c6a873dca8d53becbcd20d4936b497582d6b7cd9002d6c1b8a4c3251acd5a",
+        "size": 62912512
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4030,10 +4051,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "c1c38221d4f008fab8537a98c18fa9187928a6800c0a3c137bac451a7f2e77ca",
-        "size": 43797172,
-        "version": "1.38.3",
+        "sha256": "386bcc441bd68e0e50bfe53d845dcd4e8b567d9250b93e0b91656e385d00f9ac",
+        "size": 43798894,
+        "version": "1.38.4",
         "changelog": [
+          {
+            "version": "1.38.4",
+            "date": "2026-12-26",
+            "items": [
+              "The hub no longer flickers offline after a single missed check. New Sync Soundboard toggle on the Weather tab: wind, rain and snow loops start, change and fade with the weather, follow indoor/outdoor, and have their own volume sliders."
+            ]
+          },
           {
             "version": "1.38.3",
             "date": "2026-12-26",

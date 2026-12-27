@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.8",
+      "date": "2026-12-26",
+      "items": [
+        "Gun cleaning kits and repair kits now come full: a Universal Gun Cleaning Kit holds its 15 uses and repair kits hold all their charges, shown like meds and food. Kits you already had with a single charge are topped up to their full uses."
+      ]
+    },
+    {
       "version": "1.40.7",
       "date": "2026-12-26",
       "items": [
@@ -2256,6 +2263,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.4",
+      "date": "2026-12-26",
+      "items": [
+        "The hub no longer flickers offline after a single missed check. New Sync Soundboard toggle on the Weather tab: wind, rain and snow loops start, change and fade with the weather, follow indoor/outdoor, and have their own volume sliders."
+      ]
+    },
+    {
       "version": "1.38.3",
       "date": "2026-12-26",
       "items": [
@@ -3257,6 +3271,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.8",
+      "date": "2026-12-26",
+      "items": [
+        "Gun cleaning kits and repair kits now come full: a Universal Gun Cleaning Kit holds its 15 uses and repair kits hold all their charges, shown like meds and food. Kits you already had with a single charge are topped up to their full uses."
+      ]
+    },
+    {
       "version": "1.40.7",
       "date": "2026-12-26",
       "items": [
@@ -4076,6 +4097,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.4",
+      "date": "2026-12-26",
+      "items": [
+        "The hub no longer flickers offline after a single missed check. New Sync Soundboard toggle on the Weather tab: wind, rain and snow loops start, change and fade with the weather, follow indoor/outdoor, and have their own volume sliders."
+      ]
+    },
     {
       "version": "1.38.3",
       "date": "2026-12-26",
