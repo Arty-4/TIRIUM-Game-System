@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.11",
+      "version": "1.40.12",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.12",
+          "date": "2026-12-26",
+          "items": [
+            "Trader and map updates reach you more reliably on slow connections: big updates are given more time, and trader artwork is only re-sent when it changes."
+          ]
+        },
         {
           "version": "1.40.11",
           "date": "2026-12-26",
@@ -2296,8 +2303,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "3d6010cbba9ebcee473105a5b2c69fa7ba514dbd9fa668f1610add473e34f509",
-        "size": 68751360
+        "sha256": "6f1b93b05e7f170e488cd90a50551ebc655490889053f449957a30a9182ed5a2",
+        "size": 68751872
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2306,10 +2313,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "9ac43b4251d1a7c005880661c1019d709106c2e7577b680d8dc5b1434cdbea85",
-        "size": 47675770,
-        "version": "1.40.11",
+        "sha256": "f803881f147517984407f37e555f0a5b597eb8be457687fa99393995a5681bb4",
+        "size": 47675806,
+        "version": "1.40.12",
         "changelog": [
+          {
+            "version": "1.40.12",
+            "date": "2026-12-26",
+            "items": [
+              "Trader and map updates reach you more reliably on slow connections: big updates are given more time, and trader artwork is only re-sent when it changes."
+            ]
+          },
           {
             "version": "1.40.11",
             "date": "2026-12-26",
@@ -3161,9 +3175,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.7",
+      "version": "1.38.8",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.8",
+          "date": "2026-12-26",
+          "items": [
+            "Trader catalogue: items show their names again, and there is a new 'Add every item for a calibre' bar to add all ammo and magazines for one calibre at once. Trader updates no longer re-send their artwork each time, so they reach players faster."
+          ]
+        },
         {
           "version": "1.38.7",
           "date": "2026-12-26",
@@ -4105,8 +4126,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "3296745e536bec1591cc999379c50e9b1349157e6e0ad713c3bfcbd75c2b17b5",
-        "size": 62921728
+        "sha256": "fea56a3a04b20457009024ca3895f5491342483145095e984e39cc32e1c3472b",
+        "size": 62925312
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4115,10 +4136,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "5112d251e48025dc988f83631861d4481a6508ce51c92da1c652d118e1521b5b",
-        "size": 43799841,
-        "version": "1.38.7",
+        "sha256": "32c5659f745d12ebc31ba571f8b188df19a30e64a15ec26802257d5d6686b67b",
+        "size": 43799321,
+        "version": "1.38.8",
         "changelog": [
+          {
+            "version": "1.38.8",
+            "date": "2026-12-26",
+            "items": [
+              "Trader catalogue: items show their names again, and there is a new 'Add every item for a calibre' bar to add all ammo and magazines for one calibre at once. Trader updates no longer re-send their artwork each time, so they reach players faster."
+            ]
+          },
           {
             "version": "1.38.7",
             "date": "2026-12-26",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.12",
+      "date": "2026-12-26",
+      "items": [
+        "Trader and map updates reach you more reliably on slow connections: big updates are given more time, and trader artwork is only re-sent when it changes."
+      ]
+    },
+    {
       "version": "1.40.11",
       "date": "2026-12-26",
       "items": [
@@ -2284,6 +2291,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.8",
+      "date": "2026-12-26",
+      "items": [
+        "Trader catalogue: items show their names again, and there is a new 'Add every item for a calibre' bar to add all ammo and magazines for one calibre at once. Trader updates no longer re-send their artwork each time, so they reach players faster."
+      ]
+    },
+    {
       "version": "1.38.7",
       "date": "2026-12-26",
       "items": [
@@ -3313,6 +3327,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.12",
+      "date": "2026-12-26",
+      "items": [
+        "Trader and map updates reach you more reliably on slow connections: big updates are given more time, and trader artwork is only re-sent when it changes."
+      ]
+    },
+    {
       "version": "1.40.11",
       "date": "2026-12-26",
       "items": [
@@ -4160,6 +4181,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.8",
+      "date": "2026-12-26",
+      "items": [
+        "Trader catalogue: items show their names again, and there is a new 'Add every item for a calibre' bar to add all ammo and magazines for one calibre at once. Trader updates no longer re-send their artwork each time, so they reach players faster."
+      ]
+    },
     {
       "version": "1.38.7",
       "date": "2026-12-26",
