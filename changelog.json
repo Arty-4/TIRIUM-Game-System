@@ -2249,6 +2249,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.3",
+      "date": "2026-12-26",
+      "items": [
+        "New DM Sharing tab: send NPCs, squads, maps, weather and traders to another DM Dashboard, or export and import a file. Export and Import moved here from Tools."
+      ]
+    },
+    {
       "version": "1.38.2",
       "date": "2026-12-26",
       "items": [
@@ -4055,6 +4062,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.3",
+      "date": "2026-12-26",
+      "items": [
+        "New DM Sharing tab: send NPCs, squads, maps, weather and traders to another DM Dashboard, or export and import a file. Export and Import moved here from Tools."
+      ]
+    },
     {
       "version": "1.38.2",
       "date": "2026-12-26",

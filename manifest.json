@@ -3091,9 +3091,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.2",
+      "version": "1.38.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.3",
+          "date": "2026-12-26",
+          "items": [
+            "New DM Sharing tab: send NPCs, squads, maps, weather and traders to another DM Dashboard, or export and import a file. Export and Import moved here from Tools."
+          ]
+        },
         {
           "version": "1.38.2",
           "date": "2026-12-26",
@@ -3999,8 +4006,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "ac3707a6f3f918d1803059c1bb477ab22e652f010fdbdcff2aef3d28df29792d",
-        "size": 62904832
+        "sha256": "19556d1f1caeaa9e26d428bde2b9fd08edf91233e2e07a6c345ed83b9ef242ac",
+        "size": 62907392
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4009,10 +4016,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "326368d72e5edb3c5340eed14f243db265ebdbbf831959734b1ec98661e7ba8a",
-        "size": 43796646,
-        "version": "1.38.2",
+        "sha256": "c1c38221d4f008fab8537a98c18fa9187928a6800c0a3c137bac451a7f2e77ca",
+        "size": 43797172,
+        "version": "1.38.3",
         "changelog": [
+          {
+            "version": "1.38.3",
+            "date": "2026-12-26",
+            "items": [
+              "New DM Sharing tab: send NPCs, squads, maps, weather and traders to another DM Dashboard, or export and import a file. Export and Import moved here from Tools."
+            ]
+          },
           {
             "version": "1.38.2",
             "date": "2026-12-26",
