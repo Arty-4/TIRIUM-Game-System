@@ -2319,6 +2319,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.16",
+      "date": "2026-12-26",
+      "items": [
+        "New Firefight button in a squad's menu: one click starts a gunfight between that squad and the players, using the squad's own voices, with gunfire, reloads and yelling playing on their own. Damage you apply to the squad plays wounded and downed sounds, and the fight winds down when the squad is out."
+      ]
+    },
+    {
       "version": "1.38.15",
       "date": "2026-12-26",
       "items": [
@@ -4288,6 +4295,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.16",
+      "date": "2026-12-26",
+      "items": [
+        "New Firefight button in a squad's menu: one click starts a gunfight between that squad and the players, using the squad's own voices, with gunfire, reloads and yelling playing on their own. Damage you apply to the squad plays wounded and downed sounds, and the fight winds down when the squad is out."
+      ]
+    },
     {
       "version": "1.38.15",
       "date": "2026-12-26",

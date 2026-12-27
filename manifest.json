@@ -3231,9 +3231,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.15",
+      "version": "1.38.16",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.16",
+          "date": "2026-12-26",
+          "items": [
+            "New Firefight button in a squad's menu: one click starts a gunfight between that squad and the players, using the squad's own voices, with gunfire, reloads and yelling playing on their own. Damage you apply to the squad plays wounded and downed sounds, and the fight winds down when the squad is out."
+          ]
+        },
         {
           "version": "1.38.15",
           "date": "2026-12-26",
@@ -4233,8 +4240,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "aa45d0186c726803f3e774604b35a6e175020a340b825ccafe65b81fad618d77",
-        "size": 62950400
+        "sha256": "6bb0ef7b26417b729f4893a18cdb62d262dcbed266ce9901ace55be39da01dfe",
+        "size": 62954496
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4243,10 +4250,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "5652f3b37866fbf0fcd8c9785703a81ccd5e9398fbb09f3a9d3734e6ec5c1d4f",
-        "size": 43809954,
-        "version": "1.38.15",
+        "sha256": "88f2abf6aeab12880241beffb1c8cadbdc03025e2b150f73ed67440dd9c9a766",
+        "size": 43811708,
+        "version": "1.38.16",
         "changelog": [
+          {
+            "version": "1.38.16",
+            "date": "2026-12-26",
+            "items": [
+              "New Firefight button in a squad's menu: one click starts a gunfight between that squad and the players, using the squad's own voices, with gunfire, reloads and yelling playing on their own. Damage you apply to the squad plays wounded and downed sounds, and the fight winds down when the squad is out."
+            ]
+          },
           {
             "version": "1.38.15",
             "date": "2026-12-26",
