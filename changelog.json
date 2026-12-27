@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.18",
+      "date": "2026-12-27",
+      "items": [
+        "Traders now sell all ammo by the box: a listing's price is for one box (60 rounds for most calibres, 20 for shotgun, 10 for .50 and .338 class), bought boxes arrive as boxes, and a BOX OF tag shows on the listing. Existing listings update on their own."
+      ]
+    },
+    {
       "version": "1.40.17",
       "date": "2026-12-27",
       "items": [
@@ -2326,6 +2333,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.20",
+      "date": "2026-12-27",
+      "items": [
+        "Trader toolkit: the player credits + and Set controls work again (the panel no longer rebuilds under your hand every 4 seconds). Ammo listings are by the box."
+      ]
+    },
+    {
       "version": "1.38.19",
       "date": "2026-12-27",
       "items": [
@@ -3441,6 +3455,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.18",
+      "date": "2026-12-27",
+      "items": [
+        "Traders now sell all ammo by the box; a listing's price is for one box. Existing listings update on their own."
+      ]
+    },
+    {
       "version": "1.40.17",
       "date": "2026-12-27",
       "items": [
@@ -4330,6 +4351,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.20",
+      "date": "2026-12-27",
+      "items": [
+        "Trader toolkit: the player credits + and Set controls work again. Ammo listings are by the box."
+      ]
+    },
     {
       "version": "1.38.19",
       "date": "2026-12-27",
