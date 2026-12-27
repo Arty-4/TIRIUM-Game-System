@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.13",
+      "version": "1.40.14",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.14",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed the clock jumping back and forth when your GM controls the time: the clock now follows your GM's time smoothly and no longer flips between real-world time and the GM clock."
+          ]
+        },
         {
           "version": "1.40.13",
           "date": "2026-12-26",
@@ -2310,8 +2317,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "fc15c1bb45b3f9cc6b4f16e541fa1c15112bbcedda5ead6ad8ef288bc9d2c610",
-        "size": 68752384
+        "sha256": "48dfb71ca072b5f464c9c28cb203c4a9dd6e53717afd23a67b3e67ba12d41446",
+        "size": 68752896
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2320,10 +2327,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "306a05e3a5ca8622b3d20cea0c7d822de2dc95e9407a6e29188a39bbc6b4d95c",
-        "size": 47675920,
-        "version": "1.40.13",
+        "sha256": "4f1743eec56593f848e8f30c283231f8ca51743b0676a7769af40c12ad24a09d",
+        "size": 47676018,
+        "version": "1.40.14",
         "changelog": [
+          {
+            "version": "1.40.14",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed the clock jumping back and forth when your GM controls the time: the clock now follows your GM's time smoothly and no longer flips between real-world time and the GM clock."
+            ]
+          },
           {
             "version": "1.40.13",
             "date": "2026-12-26",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.14",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the clock jumping back and forth when your GM controls the time: the clock now follows your GM's time smoothly and no longer flips between real-world time and the GM clock."
+      ]
+    },
+    {
       "version": "1.40.13",
       "date": "2026-12-26",
       "items": [
@@ -3348,6 +3355,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.14",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed the clock jumping back and forth when your GM controls the time: the clock now follows your GM's time smoothly and no longer flips between real-world time and the GM clock."
+      ]
+    },
     {
       "version": "1.40.13",
       "date": "2026-12-26",
