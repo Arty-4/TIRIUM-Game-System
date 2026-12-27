@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.9",
+      "version": "1.40.10",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.10",
+          "date": "2026-12-26",
+          "items": [
+            "Custom maps now download reliably: the map arrives in small pieces, stalled downloads retry on their own, and a map you already downloaded is reused instead of downloaded again when your GM switches it off and on."
+          ]
+        },
         {
           "version": "1.40.9",
           "date": "2026-12-26",
@@ -2282,8 +2289,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "a66e0e53739fb72f616f8d3ae02693ed4a8635fb6c9ecfc67af1dc6e6a701cb9",
-        "size": 68749824
+        "sha256": "345fe2d545a626e547a99828c4b65d981418cc983aa516c1ca36ec722a15dbcd",
+        "size": 68751360
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2292,10 +2299,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "f5b9cd62456cd77e5e33847265f45d59a94c412d840ef5282ed5dc595b79a531",
-        "size": 47675280,
-        "version": "1.40.9",
+        "sha256": "cf809d150f912496c1207bb7a8c3d196dc01e10f3b607ecfb1dc54de42b2990b",
+        "size": 47675712,
+        "version": "1.40.10",
         "changelog": [
+          {
+            "version": "1.40.10",
+            "date": "2026-12-26",
+            "items": [
+              "Custom maps now download reliably: the map arrives in small pieces, stalled downloads retry on their own, and a map you already downloaded is reused instead of downloaded again when your GM switches it off and on."
+            ]
+          },
           {
             "version": "1.40.9",
             "date": "2026-12-26",
@@ -3133,9 +3147,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.5",
+      "version": "1.38.6",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.6",
+          "date": "2026-12-26",
+          "items": [
+            "Custom maps now reach players reliably: the map is sent in small pieces, anyone still missing it is nudged automatically, and there is a new 'Resend to players who are missing it' button on the Custom Map page."
+          ]
+        },
         {
           "version": "1.38.5",
           "date": "2026-12-26",
@@ -4062,8 +4083,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "8ad6bbb3911b538ed5e951cd40f30293cb839f06b8a34e62490df51892e7d0d7",
-        "size": 62913536
+        "sha256": "c20733b7b17228cd161775a65b95633ee5b3cb34ab389f63178a0ab4b15e8629",
+        "size": 62914560
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4072,10 +4093,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "c0033806c0582516a34a19bad925755604c20de7f641ad9ca957f45529729cfc",
-        "size": 43799155,
-        "version": "1.38.5",
+        "sha256": "7e68d47702fccdceaf7443c4e5bba1475923feb16add88bf7bd3007b6a7782e6",
+        "size": 43799505,
+        "version": "1.38.6",
         "changelog": [
+          {
+            "version": "1.38.6",
+            "date": "2026-12-26",
+            "items": [
+              "Custom maps now reach players reliably: the map is sent in small pieces, anyone still missing it is nudged automatically, and there is a new 'Resend to players who are missing it' button on the Custom Map page."
+            ]
+          },
           {
             "version": "1.38.5",
             "date": "2026-12-26",
