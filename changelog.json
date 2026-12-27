@@ -2319,6 +2319,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.18",
+      "date": "2026-12-27",
+      "items": [
+        "Squad Firefight: new Distance menu in the squad banner (close, near, far, extreme, distant) that changes how the gunfight sounds, even while it runs. Grenade launchers and RPGs fired by squad members now play their launch and blast sounds on the players."
+      ]
+    },
+    {
       "version": "1.38.17",
       "date": "2026-12-27",
       "items": [
@@ -4302,6 +4309,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.18",
+      "date": "2026-12-27",
+      "items": [
+        "Squad Firefight: new Distance menu in the squad banner (close, near, far, extreme, distant) that changes how the gunfight sounds, even while it runs. Grenade launchers and RPGs fired by squad members now play their launch and blast sounds on the players."
+      ]
+    },
     {
       "version": "1.38.17",
       "date": "2026-12-27",

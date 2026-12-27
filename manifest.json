@@ -3231,9 +3231,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.17",
+      "version": "1.38.18",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.18",
+          "date": "2026-12-27",
+          "items": [
+            "Squad Firefight: new Distance menu in the squad banner (close, near, far, extreme, distant) that changes how the gunfight sounds, even while it runs. Grenade launchers and RPGs fired by squad members now play their launch and blast sounds on the players."
+          ]
+        },
         {
           "version": "1.38.17",
           "date": "2026-12-27",
@@ -4247,8 +4254,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "855ecda66ac087fe28f12349e44fcab23c39d597a20350e78adbd33efd8a4305",
-        "size": 62954496
+        "sha256": "53b9b3e853c27e71da563f06b55106e54201fd595f7ea5b0a62f608b47c90440",
+        "size": 62955520
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4257,10 +4264,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "e3d6cf0d8071a3efd14d86a075c62303064fa4a9e4a012c025e5a2e4a731635b",
-        "size": 43811834,
-        "version": "1.38.17",
+        "sha256": "3177d824d29a181fd0b07215774bb6e1c42d64bfe4466d8862ce6012813eb861",
+        "size": 43812372,
+        "version": "1.38.18",
         "changelog": [
+          {
+            "version": "1.38.18",
+            "date": "2026-12-27",
+            "items": [
+              "Squad Firefight: new Distance menu in the squad banner (close, near, far, extreme, distant) that changes how the gunfight sounds, even while it runs. Grenade launchers and RPGs fired by squad members now play their launch and blast sounds on the players."
+            ]
+          },
           {
             "version": "1.38.17",
             "date": "2026-12-27",
