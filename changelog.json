@@ -2298,6 +2298,14 @@
   ],
   "dm": [
     {
+      "version": "1.38.10",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed Add allowance / Add standing listing the same player several times: a player now shows once, even if their sheet reconnected under a new ID.",
+        "The DM hub no longer freezes while sending to a player with a long queue, which was making the dashboard show offline on its own."
+      ]
+    },
+    {
       "version": "1.38.9",
       "date": "2026-12-26",
       "items": [
@@ -4202,6 +4210,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.10",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed Add allowance / Add standing listing the same player several times: a player now shows once, even if their sheet reconnected under a new ID.",
+        "The DM hub no longer freezes while sending to a player with a long queue, which was making the dashboard show offline on its own."
+      ]
+    },
     {
       "version": "1.38.9",
       "date": "2026-12-26",

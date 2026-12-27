@@ -32,6 +32,7 @@ type hubItem struct {
 	Seq  int             `json:"seq"`
 	Body json.RawMessage `json:"body"`
 	cid  string
+	id   string
 }
 type hubReply struct {
 	Seq  int             `json:"seq"`
@@ -131,11 +132,7 @@ func startHub(name string) error {
 		keep := hub.queues[cid][:0]
 		for _, it := range hub.queues[cid] {
 			if it.Seq <= ack {
-				var m struct {
-					Id string `json:"id"`
-				}
-				json.Unmarshal(it.Body, &m)
-				hub.deliv = append(hub.deliv, hubDeliv{Idx: len(hub.deliv) + 1, Cid: cid, Id: m.Id, Ts: time.Now().UnixMilli()})
+				hub.deliv = append(hub.deliv, hubDeliv{Idx: len(hub.deliv) + 1, Cid: cid, Id: it.id, Ts: time.Now().UnixMilli()})
 			} else {
 				keep = append(keep, it)
 			}
@@ -214,6 +211,7 @@ func startHub(name string) error {
 		q := r.URL.Query()
 		ib, _ := strconv.Atoi(q.Get("inbox"))
 		dv, _ := strconv.Atoi(q.Get("deliv"))
+		ips := localIPs()
 		hub.Lock()
 		peers := []*hubPeer{}
 		for _, p := range hub.peers {
@@ -231,7 +229,7 @@ func startHub(name string) error {
 		for c, qq := range hub.queues {
 			pend[c] = len(qq)
 		}
-		buf, _ := json.Marshal(map[string]any{"now": time.Now().UnixMilli(), "peers": peers, "inbox": inbox, "inboxN": len(hub.inbox), "deliv": dl, "delivN": len(hub.deliv), "pending": pend, "ips": localIPs(), "port": hubPort})
+		buf, _ := json.Marshal(map[string]any{"now": time.Now().UnixMilli(), "peers": peers, "inbox": inbox, "inboxN": len(hub.inbox), "deliv": dl, "delivN": len(hub.deliv), "pending": pend, "ips": ips, "port": hubPort})
 		hub.Unlock()
 		w.Header().Set("Content-Type", "application/json")
 		w.Write(buf)
@@ -253,30 +251,34 @@ func startHub(name string) error {
 			w.WriteHeader(400)
 			return
 		}
-		hub.Lock()
-		defer hub.Unlock()
-		for _, it := range req.Items {
+		// Read each message's id BEFORE taking the lock. Parsing big map or trader bodies while holding it
+		// used to freeze the hub (and make the DM Dashboard show offline) whenever a player had a long queue.
+		ids := make([]string, len(req.Items))
+		for i, it := range req.Items {
 			var m struct {
 				Id string `json:"id"`
 			}
 			json.Unmarshal(it.Body, &m)
+			ids[i] = m.Id
+		}
+		hub.Lock()
+		for i, it := range req.Items {
 			dup := false
-			for _, e := range hub.queues[it.To] {
-				var x struct {
-					Id string `json:"id"`
-				}
-				json.Unmarshal(e.Body, &x)
-				if x.Id != "" && x.Id == m.Id {
-					dup = true
-					break
+			if ids[i] != "" {
+				for _, e := range hub.queues[it.To] {
+					if e.id == ids[i] {
+						dup = true
+						break
+					}
 				}
 			}
 			if dup {
 				continue
 			}
 			hub.seq++
-			hub.queues[it.To] = append(hub.queues[it.To], hubItem{Seq: hub.seq, Body: it.Body})
+			hub.queues[it.To] = append(hub.queues[it.To], hubItem{Seq: hub.seq, Body: it.Body, id: ids[i]})
 		}
+		hub.Unlock()
 		w.Write([]byte(`{"ok":true}`))
 	})
 	xferRegister(mux, name)

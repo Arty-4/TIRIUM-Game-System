@@ -3189,9 +3189,17 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.9",
+      "version": "1.38.10",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.10",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed Add allowance / Add standing listing the same player several times: a player now shows once, even if their sheet reconnected under a new ID.",
+            "The DM hub no longer freezes while sending to a player with a long queue, which was making the dashboard show offline on its own."
+          ]
+        },
         {
           "version": "1.38.9",
           "date": "2026-12-26",
@@ -4147,8 +4155,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "37f342a5391bf828764a40840a6af9fcb178b9bcd1b5a2657e4826903eb8defe",
-        "size": 62925824
+        "sha256": "f3f4d6622776509fe15a10d8e95e9087fe4d0b0f7bdb19c4d1abed2e9e793666",
+        "size": 62922240
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4157,10 +4165,18 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "81b12d2c58ab9ba78ded9c045a961333e3e5a7334b07e7f33934517b6dd24b3b",
-        "size": 43799432,
-        "version": "1.38.9",
+        "sha256": "98d70840d54f084f24c079c11b79317a6b72341ded40bf7d816f102731a9ad8d",
+        "size": 43799834,
+        "version": "1.38.10",
         "changelog": [
+          {
+            "version": "1.38.10",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed Add allowance / Add standing listing the same player several times: a player now shows once, even if their sheet reconnected under a new ID.",
+              "The DM hub no longer freezes while sending to a player with a long queue, which was making the dashboard show offline on its own."
+            ]
+          },
           {
             "version": "1.38.9",
             "date": "2026-12-26",
