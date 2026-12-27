@@ -2263,6 +2263,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.5",
+      "date": "2026-12-26",
+      "items": [
+        "You can now send messages as any of your traders: in Messages, when starting a thread, pick a trader under 'Or as a trader'. Their name and faction logo are used, so no NPC profile is needed."
+      ]
+    },
+    {
       "version": "1.38.4",
       "date": "2026-12-26",
       "items": [
@@ -4097,6 +4104,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.5",
+      "date": "2026-12-26",
+      "items": [
+        "You can now send messages as any of your traders: in Messages, when starting a thread, pick a trader under 'Or as a trader'. Their name and faction logo are used, so no NPC profile is needed."
+      ]
+    },
     {
       "version": "1.38.4",
       "date": "2026-12-26",

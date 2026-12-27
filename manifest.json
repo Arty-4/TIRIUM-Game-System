@@ -3119,9 +3119,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.4",
+      "version": "1.38.5",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.5",
+          "date": "2026-12-26",
+          "items": [
+            "You can now send messages as any of your traders: in Messages, when starting a thread, pick a trader under 'Or as a trader'. Their name and faction logo are used, so no NPC profile is needed."
+          ]
+        },
         {
           "version": "1.38.4",
           "date": "2026-12-26",
@@ -4041,8 +4048,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3"
         ],
-        "sha256": "2b5c6a873dca8d53becbcd20d4936b497582d6b7cd9002d6c1b8a4c3251acd5a",
-        "size": 62912512
+        "sha256": "8ad6bbb3911b538ed5e951cd40f30293cb839f06b8a34e62490df51892e7d0d7",
+        "size": 62913536
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4051,10 +4058,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "386bcc441bd68e0e50bfe53d845dcd4e8b567d9250b93e0b91656e385d00f9ac",
-        "size": 43798894,
-        "version": "1.38.4",
+        "sha256": "c0033806c0582516a34a19bad925755604c20de7f641ad9ca957f45529729cfc",
+        "size": 43799155,
+        "version": "1.38.5",
         "changelog": [
+          {
+            "version": "1.38.5",
+            "date": "2026-12-26",
+            "items": [
+              "You can now send messages as any of your traders: in Messages, when starting a thread, pick a trader under 'Or as a trader'. Their name and faction logo are used, so no NPC profile is needed."
+            ]
+          },
           {
             "version": "1.38.4",
             "date": "2026-12-26",
