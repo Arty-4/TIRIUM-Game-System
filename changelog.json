@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.13",
+      "date": "2026-12-26",
+      "items": [
+        "Traders can now sell unlimited stock: your GM can set a shop tab to infinite stock, shown as \"unlimited stock\" and never running out."
+      ]
+    },
+    {
       "version": "1.40.12",
       "date": "2026-12-26",
       "items": [
@@ -2291,6 +2298,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.9",
+      "date": "2026-12-26",
+      "items": [
+        "New per-tab \"Infinite stock\" toggle in the trader editor for goods tabs: every item in that tab never runs out and purchases no longer reduce its stock."
+      ]
+    },
+    {
       "version": "1.38.8",
       "date": "2026-12-26",
       "items": [
@@ -3327,6 +3341,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.13",
+      "date": "2026-12-26",
+      "items": [
+        "Traders can now sell unlimited stock: your GM can set a shop tab to infinite stock, shown as \"unlimited stock\" and never running out."
+      ]
+    },
+    {
       "version": "1.40.12",
       "date": "2026-12-26",
       "items": [
@@ -4181,6 +4202,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.9",
+      "date": "2026-12-26",
+      "items": [
+        "New per-tab \"Infinite stock\" toggle in the trader editor for goods tabs: every item in that tab never runs out and purchases no longer reduce its stock."
+      ]
+    },
     {
       "version": "1.38.8",
       "date": "2026-12-26",
