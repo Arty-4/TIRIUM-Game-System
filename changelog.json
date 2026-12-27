@@ -2312,6 +2312,14 @@
   ],
   "dm": [
     {
+      "version": "1.38.13",
+      "date": "2026-12-26",
+      "items": [
+        "Civilians are now completely unarmed. When generating a Civilians squad you can choose how many are pre-injured, carry a concealed pistol or blade, or hold an improvised weapon.",
+        "Vehicles can now be added from the same vehicle catalogue as the character sheet, with seats, speed, tank size and fuel economy filled in automatically."
+      ]
+    },
+    {
       "version": "1.38.12",
       "date": "2026-12-26",
       "items": [
@@ -4252,6 +4260,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.13",
+      "date": "2026-12-26",
+      "items": [
+        "Civilians are now completely unarmed. When generating a Civilians squad you can choose how many are pre-injured, carry a concealed pistol or blade, or hold an improvised weapon.",
+        "Vehicles can now be added from the same vehicle catalogue as the character sheet, with seats, speed, tank size and fuel economy filled in automatically."
+      ]
+    },
     {
       "version": "1.38.12",
       "date": "2026-12-26",

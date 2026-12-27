@@ -3217,9 +3217,17 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.12",
+      "version": "1.38.13",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.13",
+          "date": "2026-12-26",
+          "items": [
+            "Civilians are now completely unarmed. When generating a Civilians squad you can choose how many are pre-injured, carry a concealed pistol or blade, or hold an improvised weapon.",
+            "Vehicles can now be added from the same vehicle catalogue as the character sheet, with seats, speed, tank size and fuel economy filled in automatically."
+          ]
+        },
         {
           "version": "1.38.12",
           "date": "2026-12-26",
@@ -4197,8 +4205,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "18d9f495d50ee716adbe178436e706e202eceb4c527eea3e7d27d8dc3423a51f",
-        "size": 62940672
+        "sha256": "d2a7ffa82ec785c1af63da4c3e0a1cedbafef6d52a3a5744fb9a5a1b947d01de",
+        "size": 62948864
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4207,10 +4215,18 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "95c4a33920ea14e1908785403b2118e2b7d3a136c5c01a27c01ff7447f86ea64",
-        "size": 43805294,
-        "version": "1.38.12",
+        "sha256": "596739634752db3dadf0acda1336c03b3b5b213d5ba304451973550a0b518c2a",
+        "size": 43809373,
+        "version": "1.38.13",
         "changelog": [
+          {
+            "version": "1.38.13",
+            "date": "2026-12-26",
+            "items": [
+              "Civilians are now completely unarmed. When generating a Civilians squad you can choose how many are pre-injured, carry a concealed pistol or blade, or hold an improvised weapon.",
+              "Vehicles can now be added from the same vehicle catalogue as the character sheet, with seats, speed, tank size and fuel economy filled in automatically."
+            ]
+          },
           {
             "version": "1.38.12",
             "date": "2026-12-26",
