@@ -2340,6 +2340,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.22",
+      "date": "2026-12-27",
+      "items": [
+        "New: dashboard themes. A tiny arrow at the far right of the top bar opens a theme menu. Added Frutiger Aero (sky, glass panels, glossy buttons) that restyles the whole dashboard including the soundboard and trader toolkit. Division stays the default."
+      ]
+    },
+    {
       "version": "1.38.21",
       "date": "2026-12-27",
       "items": [
@@ -4372,6 +4379,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.22",
+      "date": "2026-12-27",
+      "items": [
+        "New: dashboard theme menu with Frutiger Aero (restyles every page)."
+      ]
+    },
     {
       "version": "1.38.21",
       "date": "2026-12-27",
