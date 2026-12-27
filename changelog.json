@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.17",
+      "date": "2026-12-27",
+      "items": [
+        "Medics can now heal another squad member: pick Heal another player on a medical kit, choose who and which limb, and it lands on their sheet right away. Vehicle drivers can now create move markers and move their own team's token whatever their rank in the squad."
+      ]
+    },
+    {
       "version": "1.40.16",
       "date": "2026-12-26",
       "items": [
@@ -2319,6 +2326,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.19",
+      "date": "2026-12-27",
+      "items": [
+        "Squads now get ammo by faction and rank: green and poor forces carry plain or steel-core rounds, veterans mix in high-grain, elites and legendary fighters carry tungsten and armor piercing. Pick ammo for each weapon, or for a whole squad, or re-roll it by rank. Squad Firefight: reload sounds, launcher and RPG sounds, a Sound profile menu and a Distance menu. New auto-accept for squad move requests. Squad heals and driver moves are supported on the DM side."
+      ]
+    },
+    {
       "version": "1.38.18",
       "date": "2026-12-27",
       "items": [
@@ -3427,6 +3441,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.17",
+      "date": "2026-12-27",
+      "items": [
+        "Medics can now heal another squad member: pick Heal another player on a medical kit, choose who and which limb, and it lands on their sheet right away. Vehicle drivers can now create move markers and move their own team's token whatever their rank in the squad."
+      ]
+    },
+    {
       "version": "1.40.16",
       "date": "2026-12-26",
       "items": [
@@ -4309,6 +4330,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.19",
+      "date": "2026-12-27",
+      "items": [
+        "Squads now get ammo by faction and rank: green and poor forces carry plain or steel-core rounds, veterans mix in high-grain, elites and legendary fighters carry tungsten and armor piercing. Pick ammo for each weapon, or for a whole squad, or re-roll it by rank. Squad Firefight: reload sounds, launcher and RPG sounds, a Sound profile menu and a Distance menu. New auto-accept for squad move requests. Squad heals and driver moves are supported on the DM side."
+      ]
+    },
     {
       "version": "1.38.18",
       "date": "2026-12-27",

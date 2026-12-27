@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.16",
+      "version": "1.40.17",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.17",
+          "date": "2026-12-27",
+          "items": [
+            "Medics can now heal another squad member: pick Heal another player on a medical kit, choose who and which limb, and it lands on their sheet right away. Vehicle drivers can now create move markers and move their own team's token whatever their rank in the squad."
+          ]
+        },
         {
           "version": "1.40.16",
           "date": "2026-12-26",
@@ -2331,8 +2338,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "52567180e850c936bd488870146292ddd5dde717e01d223deedc50bbb2d54b72",
-        "size": 68761088
+        "sha256": "ea187e848a17c95b4e35b29e025a74868116f91de7e0fcda0c42b060caca631b",
+        "size": 68767232
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2341,10 +2348,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "53636d184607a5446fe002728f443ca7301c3031b7064dee0cfef99cbe44dcb7",
-        "size": 47677357,
-        "version": "1.40.16",
+        "sha256": "8293fce2f54655678b9bd732bd06adba159368846a9ce123335254ecacfbd21e",
+        "size": 47678427,
+        "version": "1.40.17",
         "changelog": [
+          {
+            "version": "1.40.17",
+            "date": "2026-12-27",
+            "items": [
+              "Medics can now heal another squad member: pick Heal another player on a medical kit, choose who and which limb, and it lands on their sheet right away. Vehicle drivers can now create move markers and move their own team's token whatever their rank in the squad."
+            ]
+          },
           {
             "version": "1.40.16",
             "date": "2026-12-26",
@@ -3231,9 +3245,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.18",
+      "version": "1.38.19",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.19",
+          "date": "2026-12-27",
+          "items": [
+            "Squads now get ammo by faction and rank: green and poor forces carry plain or steel-core rounds, veterans mix in high-grain, elites and legendary fighters carry tungsten and armor piercing. Pick ammo for each weapon, or for a whole squad, or re-roll it by rank. Squad Firefight: reload sounds, launcher and RPG sounds, a Sound profile menu and a Distance menu. New auto-accept for squad move requests. Squad heals and driver moves are supported on the DM side."
+          ]
+        },
         {
           "version": "1.38.18",
           "date": "2026-12-27",
@@ -4254,8 +4275,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "53b9b3e853c27e71da563f06b55106e54201fd595f7ea5b0a62f608b47c90440",
-        "size": 62955520
+        "sha256": "738ca2cd51eac2d278842233282a3c4a06916391befa6b806088371f1ddea12c",
+        "size": 62966784
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4264,10 +4285,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "3177d824d29a181fd0b07215774bb6e1c42d64bfe4466d8862ce6012813eb861",
-        "size": 43812372,
-        "version": "1.38.18",
+        "sha256": "2a7366f1212b8b3220b3e438e35f6c01696a3db962c3fc87e725a42990a86b34",
+        "size": 43816392,
+        "version": "1.38.19",
         "changelog": [
+          {
+            "version": "1.38.19",
+            "date": "2026-12-27",
+            "items": [
+              "Squads now get ammo by faction and rank: green and poor forces carry plain or steel-core rounds, veterans mix in high-grain, elites and legendary fighters carry tungsten and armor piercing. Pick ammo for each weapon, or for a whole squad, or re-roll it by rank. Squad Firefight: reload sounds, launcher and RPG sounds, a Sound profile menu and a Distance menu. New auto-accept for squad move requests. Squad heals and driver moves are supported on the DM side."
+            ]
+          },
           {
             "version": "1.38.18",
             "date": "2026-12-27",
