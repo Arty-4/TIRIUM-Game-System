@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.16",
+      "date": "2026-12-26",
+      "items": [
+        "When a swap pushes an item out of your hands (equipping a melee weapon, a gun or other gear from your backpack, a stash or a loot menu, or swapping an attachment), the old item now goes into your backpack first, into the spot the new item left if possible, and only goes to a stash if the backpack is full."
+      ]
+    },
+    {
       "version": "1.40.15",
       "date": "2026-12-26",
       "items": [
@@ -3384,6 +3391,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.16",
+      "date": "2026-12-26",
+      "items": [
+        "When a swap pushes an item out of your hands (equipping a melee weapon, a gun or other gear from your backpack, a stash or a loot menu, or swapping an attachment), the old item now goes into your backpack first, into the spot the new item left if possible, and only goes to a stash if the backpack is full."
+      ]
+    },
     {
       "version": "1.40.15",
       "date": "2026-12-26",

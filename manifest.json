@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.15",
+      "version": "1.40.16",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.16",
+          "date": "2026-12-26",
+          "items": [
+            "When a swap pushes an item out of your hands (equipping a melee weapon, a gun or other gear from your backpack, a stash or a loot menu, or swapping an attachment), the old item now goes into your backpack first, into the spot the new item left if possible, and only goes to a stash if the backpack is full."
+          ]
+        },
         {
           "version": "1.40.15",
           "date": "2026-12-26",
@@ -2324,8 +2331,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "6bca7333548739379e4a40335cd7844994868cfaead3f2a7be03f8a30ee7ce4d",
-        "size": 68759040
+        "sha256": "52567180e850c936bd488870146292ddd5dde717e01d223deedc50bbb2d54b72",
+        "size": 68761088
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2334,10 +2341,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "050a708669b57e55144d9bd537478d5973ccdb0cfc62f79cf8afc111e20abe81",
-        "size": 47677385,
-        "version": "1.40.15",
+        "sha256": "53636d184607a5446fe002728f443ca7301c3031b7064dee0cfef99cbe44dcb7",
+        "size": 47677357,
+        "version": "1.40.16",
         "changelog": [
+          {
+            "version": "1.40.16",
+            "date": "2026-12-26",
+            "items": [
+              "When a swap pushes an item out of your hands (equipping a melee weapon, a gun or other gear from your backpack, a stash or a loot menu, or swapping an attachment), the old item now goes into your backpack first, into the spot the new item left if possible, and only goes to a stash if the backpack is full."
+            ]
+          },
           {
             "version": "1.40.15",
             "date": "2026-12-26",
