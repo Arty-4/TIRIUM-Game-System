@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.14",
+      "version": "1.40.15",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.15",
+          "date": "2026-12-26",
+          "items": [
+            "Vehicles: your GM can place vehicles on the map. Walk within range, tap the vehicle marker or the Enter button, and ride as driver or passenger. The driver plans a route in ATAK, and the vehicle's speed and fuel decide how long it takes."
+          ]
+        },
         {
           "version": "1.40.14",
           "date": "2026-12-26",
@@ -2317,8 +2324,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "48dfb71ca072b5f464c9c28cb203c4a9dd6e53717afd23a67b3e67ba12d41446",
-        "size": 68752896
+        "sha256": "6bca7333548739379e4a40335cd7844994868cfaead3f2a7be03f8a30ee7ce4d",
+        "size": 68759040
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2327,10 +2334,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "4f1743eec56593f848e8f30c283231f8ca51743b0676a7769af40c12ad24a09d",
-        "size": 47676018,
-        "version": "1.40.14",
+        "sha256": "050a708669b57e55144d9bd537478d5973ccdb0cfc62f79cf8afc111e20abe81",
+        "size": 47677385,
+        "version": "1.40.15",
         "changelog": [
+          {
+            "version": "1.40.15",
+            "date": "2026-12-26",
+            "items": [
+              "Vehicles: your GM can place vehicles on the map. Walk within range, tap the vehicle marker or the Enter button, and ride as driver or passenger. The driver plans a route in ATAK, and the vehicle's speed and fuel decide how long it takes."
+            ]
+          },
           {
             "version": "1.40.14",
             "date": "2026-12-26",
@@ -3203,9 +3217,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.10",
+      "version": "1.38.11",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.11",
+          "date": "2026-12-26",
+          "items": [
+            "New Vehicles view: add vehicles with seats, speed and fuel, place them on the map (Teleport Map right-click, or at a player), and refuel or eject players. Drivers move them with ATAK routes you approve; fuel runs down with distance and a route is cut short when the tank runs dry."
+          ]
+        },
         {
           "version": "1.38.10",
           "date": "2026-12-26",
@@ -4169,8 +4190,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "f3f4d6622776509fe15a10d8e95e9087fe4d0b0f7bdb19c4d1abed2e9e793666",
-        "size": 62922240
+        "sha256": "9d468fb1da453a6b35266cb69a15dca7462a5c83d57827b8a7e78bd8d1d0f388",
+        "size": 62937600
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4179,10 +4200,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "98d70840d54f084f24c079c11b79317a6b72341ded40bf7d816f102731a9ad8d",
-        "size": 43799834,
-        "version": "1.38.10",
+        "sha256": "23a68fb4f0659d1574cf4e09de55403ec2e310524ee2b0f9d0bc161c413813c9",
+        "size": 43803926,
+        "version": "1.38.11",
         "changelog": [
+          {
+            "version": "1.38.11",
+            "date": "2026-12-26",
+            "items": [
+              "New Vehicles view: add vehicles with seats, speed and fuel, place them on the map (Teleport Map right-click, or at a player), and refuel or eject players. Drivers move them with ATAK routes you approve; fuel runs down with distance and a route is cut short when the tank runs dry."
+            ]
+          },
           {
             "version": "1.38.10",
             "date": "2026-12-26",

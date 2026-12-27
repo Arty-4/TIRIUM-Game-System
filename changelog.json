@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.15",
+      "date": "2026-12-26",
+      "items": [
+        "Vehicles: your GM can place vehicles on the map. Walk within range, tap the vehicle marker or the Enter button, and ride as driver or passenger. The driver plans a route in ATAK, and the vehicle's speed and fuel decide how long it takes."
+      ]
+    },
+    {
       "version": "1.40.14",
       "date": "2026-12-26",
       "items": [
@@ -2305,6 +2312,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.11",
+      "date": "2026-12-26",
+      "items": [
+        "New Vehicles view: add vehicles with seats, speed and fuel, place them on the map (Teleport Map right-click, or at a player), and refuel or eject players. Drivers move them with ATAK routes you approve; fuel runs down with distance and a route is cut short when the tank runs dry."
+      ]
+    },
+    {
       "version": "1.38.10",
       "date": "2026-12-26",
       "items": [
@@ -3356,6 +3370,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.15",
+      "date": "2026-12-26",
+      "items": [
+        "Vehicles: your GM can place vehicles on the map. Walk within range, tap the vehicle marker or the Enter button, and ride as driver or passenger. The driver plans a route in ATAK, and the vehicle's speed and fuel decide how long it takes."
+      ]
+    },
+    {
       "version": "1.40.14",
       "date": "2026-12-26",
       "items": [
@@ -4224,6 +4245,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.11",
+      "date": "2026-12-26",
+      "items": [
+        "New Vehicles view: add vehicles with seats, speed and fuel, place them on the map (Teleport Map right-click, or at a player), and refuel or eject players. Drivers move them with ATAK routes you approve; fuel runs down with distance and a route is cut short when the tank runs dry."
+      ]
+    },
     {
       "version": "1.38.10",
       "date": "2026-12-26",
