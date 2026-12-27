@@ -3231,9 +3231,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.14",
+      "version": "1.38.15",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.15",
+          "date": "2026-12-26",
+          "items": [
+            "Fixed forwarded enemies going stale on players' sheets: any damage, healing or bleeding the GM applies to a forwarded squad now updates players' target lists right away, so killed enemies show as down."
+          ]
+        },
         {
           "version": "1.38.14",
           "date": "2026-12-26",
@@ -4226,8 +4233,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "cae1082f9449d670716945cd62eea55c54c14a45619bb8d42fc71715205b9ed8",
-        "size": 62949376
+        "sha256": "aa45d0186c726803f3e774604b35a6e175020a340b825ccafe65b81fad618d77",
+        "size": 62950400
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4236,10 +4243,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "f4d8e5f5da5d78ce456d8ce09de56c9c47166067c24b8eba87e1c0b583de77a0",
-        "size": 43809545,
-        "version": "1.38.14",
+        "sha256": "5652f3b37866fbf0fcd8c9785703a81ccd5e9398fbb09f3a9d3734e6ec5c1d4f",
+        "size": 43809954,
+        "version": "1.38.15",
         "changelog": [
+          {
+            "version": "1.38.15",
+            "date": "2026-12-26",
+            "items": [
+              "Fixed forwarded enemies going stale on players' sheets: any damage, healing or bleeding the GM applies to a forwarded squad now updates players' target lists right away, so killed enemies show as down."
+            ]
+          },
           {
             "version": "1.38.14",
             "date": "2026-12-26",

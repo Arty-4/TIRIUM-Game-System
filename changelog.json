@@ -2319,6 +2319,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.15",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed forwarded enemies going stale on players' sheets: any damage, healing or bleeding the GM applies to a forwarded squad now updates players' target lists right away, so killed enemies show as down."
+      ]
+    },
+    {
       "version": "1.38.14",
       "date": "2026-12-26",
       "items": [
@@ -4281,6 +4288,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.15",
+      "date": "2026-12-26",
+      "items": [
+        "Fixed forwarded enemies going stale on players' sheets: any damage, healing or bleeding the GM applies to a forwarded squad now updates players' target lists right away, so killed enemies show as down."
+      ]
+    },
     {
       "version": "1.38.14",
       "date": "2026-12-26",
