@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.24",
+      "date": "2026-12-27",
+      "items": [
+        "Mixed ammo in magazines: load different ammo types into one mag (Add X on top in the magazine menu or drag ammo on). The top round fires first and the loaded ammo changes as the types run out. Unloading returns each type to its own stack."
+      ]
+    },
+    {
       "version": "1.40.23",
       "date": "2026-12-27",
       "items": [
@@ -3567,6 +3574,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.24",
+      "date": "2026-12-27",
+      "items": [
+        "Mixed ammo in magazines: load different ammo types into one mag (Add X on top in the magazine menu or drag ammo on). The top round fires first and the loaded ammo changes as the types run out. Unloading returns each type to its own stack."
+      ]
+    },
     {
       "version": "1.40.23",
       "date": "2026-12-27",

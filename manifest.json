@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.23",
+      "version": "1.40.24",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.24",
+          "date": "2026-12-27",
+          "items": [
+            "Mixed ammo in magazines: load different ammo types into one mag (Add X on top in the magazine menu or drag ammo on). The top round fires first and the loaded ammo changes as the types run out. Unloading returns each type to its own stack."
+          ]
+        },
         {
           "version": "1.40.23",
           "date": "2026-12-27",
@@ -2381,8 +2388,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "ae8e4d4ef95450e1e572544a186fc884638c5410505d69b2521f02d1daee5db5",
-        "size": 68930048
+        "sha256": "c20a25151d8f7f2bb5508122ff98d35f9b53dc6025e48b43b69c4596ba875768",
+        "size": 68936192
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2391,10 +2398,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "ba28e60b9bc0f8b9bd76a3d42ade44190203bdb25a3174f453e3f94064a5f71b",
-        "size": 47784012,
-        "version": "1.40.23",
+        "sha256": "71551b73cf1335f1e444045b951b4fad401994d02b9e600db83ad685c93fdfb1",
+        "size": 47786600,
+        "version": "1.40.24",
         "changelog": [
+          {
+            "version": "1.40.24",
+            "date": "2026-12-27",
+            "items": [
+              "Mixed ammo in magazines: load different ammo types into one mag (Add X on top in the magazine menu or drag ammo on). The top round fires first and the loaded ammo changes as the types run out. Unloading returns each type to its own stack."
+            ]
+          },
           {
             "version": "1.40.23",
             "date": "2026-12-27",
