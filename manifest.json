@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.27",
+      "version": "1.40.28",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.28",
+          "date": "2026-12-28",
+          "items": [
+            "Heal a squad mate with any medical item (surgical kits, tourniquets, blood bags, painkillers) at self-treatment cost; see their casualty states and bleeding; whole-body treatment; new Hypothermia Blanket"
+          ]
+        },
         {
           "version": "1.40.27",
           "date": "2026-12-27",
@@ -2409,8 +2416,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "1c653f778def0b0dfe1658018494fc455e20e0ea4fd4def603363c5120c32060",
-        "size": 68955136
+        "sha256": "861fc9b42bf5c576b72561747cb9236c643361375ea0ea251ed884c030aa71aa",
+        "size": 68964352
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2419,10 +2426,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "991445eb757683ece9facf9d79a0ff5619c6383cc372c1b0384e9e8223565162",
-        "size": 47792706,
-        "version": "1.40.27",
+        "sha256": "11888979b1d0383253c70b3a6a03e45acafcecf4218efdc6068d33691c4f05f8",
+        "size": 47795278,
+        "version": "1.40.28",
         "changelog": [
+          {
+            "version": "1.40.28",
+            "date": "2026-12-28",
+            "items": [
+              "Heal a squad mate with any medical item (surgical kits, tourniquets, blood bags, painkillers) at self-treatment cost; see their casualty states and bleeding; whole-body treatment; new Hypothermia Blanket"
+            ]
+          },
           {
             "version": "1.40.27",
             "date": "2026-12-27",
@@ -3387,9 +3401,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.35",
+      "version": "1.38.36",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.36",
+          "date": "2026-12-28",
+          "items": [
+            "Built-in traders (Wren, Hale, Demeter, Sloane) are restored on load if missing or deleted; squad mate vitals relay casualty states and whole-body treatment"
+          ]
+        },
         {
           "version": "1.38.35",
           "date": "2026-12-27",
@@ -4536,8 +4557,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "ff46b58206efad0f17465b0d54af5a69afbe919f2d55910fdee09c859ba504da",
-        "size": 66679808
+        "sha256": "bbdb18200740d453dc2ff32845a05adeda2359ec0be76e651af23a4dd3d38ea2",
+        "size": 66681344
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4546,10 +4567,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "3fe790404da1340d1cc3429e413e25f9d9449430e9eb15eae342bc57e57eea0d",
-        "size": 46142347,
-        "version": "1.38.35",
+        "sha256": "8c86fbfa134d6c660771307efac6e6a65b2a45c385ba2315ed74fe03e63dfe9a",
+        "size": 46142683,
+        "version": "1.38.36",
         "changelog": [
+          {
+            "version": "1.38.36",
+            "date": "2026-12-28",
+            "items": [
+              "Built-in traders (Wren, Hale, Demeter, Sloane) are restored on load if missing or deleted; squad mate vitals relay casualty states and whole-body treatment"
+            ]
+          },
           {
             "version": "1.38.35",
             "date": "2026-12-27",

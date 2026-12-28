@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.28",
+      "date": "2026-12-28",
+      "items": [
+        "Heal a squad mate with any medical item (surgical kits, tourniquets, blood bags, painkillers) at self-treatment cost; see their casualty states and bleeding; whole-body treatment; new Hypothermia Blanket"
+      ]
+    },
+    {
       "version": "1.40.27",
       "date": "2026-12-27",
       "items": [
@@ -2397,6 +2404,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.36",
+      "date": "2026-12-28",
+      "items": [
+        "Built-in traders (Wren, Hale, Demeter, Sloane) are restored on load if missing or deleted; squad mate vitals relay casualty states and whole-body treatment"
+      ]
+    },
+    {
       "version": "1.38.35",
       "date": "2026-12-27",
       "items": [
@@ -3631,6 +3645,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.28",
+      "date": "2026-12-28",
+      "items": [
+        "Heal a squad mate with any medical item (surgical kits, tourniquets, blood bags, painkillers) at self-treatment cost; see their casualty states and bleeding; whole-body treatment; new Hypothermia Blanket"
+      ]
+    },
+    {
       "version": "1.40.27",
       "date": "2026-12-27",
       "items": [
@@ -4591,6 +4612,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.36",
+      "date": "2026-12-28",
+      "items": [
+        "Built-in traders (Wren, Hale, Demeter, Sloane) are restored on load if missing or deleted; squad mate vitals relay casualty states and whole-body treatment"
+      ]
+    },
     {
       "version": "1.38.35",
       "date": "2026-12-27",
