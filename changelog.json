@@ -2362,6 +2362,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.28",
+      "date": "2026-12-27",
+      "items": [
+        "Initiative: every NPC now has their own initiative number and turn instead of one roll for the whole squad. Squads still tick in or out together, the soldiers you forwarded in Player Combat are included by default, and you can remove or add single soldiers mid-fight"
+      ]
+    },
+    {
       "version": "1.38.27",
       "date": "2026-12-27",
       "items": [
@@ -4464,6 +4471,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.28",
+      "date": "2026-12-27",
+      "items": [
+        "Initiative: each NPC soldier rolls and acts on their own"
+      ]
+    },
     {
       "version": "1.38.27",
       "date": "2026-12-27",

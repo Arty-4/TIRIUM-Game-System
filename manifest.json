@@ -3317,9 +3317,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.27",
+      "version": "1.38.28",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.28",
+          "date": "2026-12-27",
+          "items": [
+            "Initiative: every NPC now has their own initiative number and turn instead of one roll for the whole squad. Squads still tick in or out together, the soldiers you forwarded in Player Combat are included by default, and you can remove or add single soldiers mid-fight"
+          ]
+        },
         {
           "version": "1.38.27",
           "date": "2026-12-27",
@@ -4409,8 +4416,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "19b2cbd476a17733c2f3c9277d232849ec55890a928fdb169d89f32a6f3584fd",
-        "size": 66667520
+        "sha256": "9b223e44d056658c6d3e3d9d4e5fb4e9a0c97bed3dec0dce4c668659c39fefcf",
+        "size": 66670080
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4419,10 +4426,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "5e1031da2d653b0909f13b6c14ab30abcb89c8287c98f4c2423c90f5b3a37cbd",
-        "size": 46139929,
-        "version": "1.38.27",
+        "sha256": "d0bed4cfb79e206c7c56b8cd619fd3110c0a2635f5b32c9fa7455e274555dd3f",
+        "size": 46140411,
+        "version": "1.38.28",
         "changelog": [
+          {
+            "version": "1.38.28",
+            "date": "2026-12-27",
+            "items": [
+              "Initiative: each NPC soldier rolls and acts on their own"
+            ]
+          },
           {
             "version": "1.38.27",
             "date": "2026-12-27",
