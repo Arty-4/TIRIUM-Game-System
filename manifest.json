@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.25",
+      "version": "1.40.26",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.26",
+          "date": "2026-12-27",
+          "items": [
+            "Spread fire: split one burst across several forwarded enemies (machine guns 4 targets, automatic rifles/SMGs 3), -1 to hit per extra target, one GM approval for the whole burst"
+          ]
+        },
         {
           "version": "1.40.25",
           "date": "2026-12-27",
@@ -2395,8 +2402,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "75f283139fba02c7d9e31522f01786d6a91d605bf3559be6e337137592a8e269",
-        "size": 68946432
+        "sha256": "ed8a4c32bf001d53cba996a9598e09d54afba9a028a84b65e2027b56156fb065",
+        "size": 68954112
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2405,10 +2412,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "875a0dff096afa64cd41d4fb53613a4c179ab1a1967159dae7095f04d816ee60",
-        "size": 47789920,
-        "version": "1.40.25",
+        "sha256": "9fa90c374eda35d1809cc35005bd0db89ff402808cbab4606a6ba2ca9e0b6c74",
+        "size": 47792513,
+        "version": "1.40.26",
         "changelog": [
+          {
+            "version": "1.40.26",
+            "date": "2026-12-27",
+            "items": [
+              "Spread fire: split one burst across several forwarded enemies (machine guns 4 targets, automatic rifles/SMGs 3), -1 to hit per extra target, one GM approval for the whole burst"
+            ]
+          },
           {
             "version": "1.40.25",
             "date": "2026-12-27",

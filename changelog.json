@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.26",
+      "date": "2026-12-27",
+      "items": [
+        "Spread fire: split one burst across several forwarded enemies (machine guns 4 targets, automatic rifles/SMGs 3), -1 to hit per extra target, one GM approval for the whole burst"
+      ]
+    },
+    {
       "version": "1.40.25",
       "date": "2026-12-27",
       "items": [
@@ -3616,6 +3623,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.26",
+      "date": "2026-12-27",
+      "items": [
+        "Spread fire: split one burst across several forwarded enemies (machine guns 4 targets, automatic rifles/SMGs 3), -1 to hit per extra target, one GM approval for the whole burst"
+      ]
+    },
     {
       "version": "1.40.25",
       "date": "2026-12-27",
