@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.26",
+      "version": "1.40.27",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.27",
+          "date": "2026-12-27",
+          "items": [
+            "Medical tick is processed automatically when your turn starts in the initiative order"
+          ]
+        },
         {
           "version": "1.40.26",
           "date": "2026-12-27",
@@ -2402,8 +2409,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "ed8a4c32bf001d53cba996a9598e09d54afba9a028a84b65e2027b56156fb065",
-        "size": 68954112
+        "sha256": "1c653f778def0b0dfe1658018494fc455e20e0ea4fd4def603363c5120c32060",
+        "size": 68955136
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2412,10 +2419,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "9fa90c374eda35d1809cc35005bd0db89ff402808cbab4606a6ba2ca9e0b6c74",
-        "size": 47792513,
-        "version": "1.40.26",
+        "sha256": "991445eb757683ece9facf9d79a0ff5619c6383cc372c1b0384e9e8223565162",
+        "size": 47792706,
+        "version": "1.40.27",
         "changelog": [
+          {
+            "version": "1.40.27",
+            "date": "2026-12-27",
+            "items": [
+              "Medical tick is processed automatically when your turn starts in the initiative order"
+            ]
+          },
           {
             "version": "1.40.26",
             "date": "2026-12-27",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.27",
+      "date": "2026-12-27",
+      "items": [
+        "Medical tick is processed automatically when your turn starts in the initiative order"
+      ]
+    },
+    {
       "version": "1.40.26",
       "date": "2026-12-27",
       "items": [
@@ -3623,6 +3630,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.27",
+      "date": "2026-12-27",
+      "items": [
+        "Medical tick is processed automatically when your turn starts in the initiative order"
+      ]
+    },
     {
       "version": "1.40.26",
       "date": "2026-12-27",
