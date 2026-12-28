@@ -2376,6 +2376,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.31",
+      "date": "2026-12-27",
+      "items": [
+        "Enemy categories fixed: Tirium-Infected (Husks) are back as their own faction (Shambler, Runner, Crystalback, Bloat, Channeler). Zombies (Zombie, Fast Zombie, Burster, Brute Zombie) and Mutants (Stalker, Chimera, Wendigo) each get their own tab in the squad generator and solo enemy picker."
+      ]
+    },
+    {
       "version": "1.38.30",
       "date": "2026-12-27",
       "items": [
@@ -4514,6 +4521,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.31",
+      "date": "2026-12-27",
+      "items": [
+        "Enemy categories fixed: Tirium-Infected (Husks) are back as their own faction (Shambler, Runner, Crystalback, Bloat, Channeler). Zombies (Zombie, Fast Zombie, Burster, Brute Zombie) and Mutants (Stalker, Chimera, Wendigo) each get their own tab in the squad generator and solo enemy picker."
+      ]
+    },
     {
       "version": "1.38.30",
       "date": "2026-12-27",

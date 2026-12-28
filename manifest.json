@@ -3345,9 +3345,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.30",
+      "version": "1.38.31",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.31",
+          "date": "2026-12-27",
+          "items": [
+            "Enemy categories fixed: Tirium-Infected (Husks) are back as their own faction (Shambler, Runner, Crystalback, Bloat, Channeler). Zombies (Zombie, Fast Zombie, Burster, Brute Zombie) and Mutants (Stalker, Chimera, Wendigo) each get their own tab in the squad generator and solo enemy picker."
+          ]
+        },
         {
           "version": "1.38.30",
           "date": "2026-12-27",
@@ -4459,8 +4466,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "59f52224b148480364cd960139b0436f24f97ba3d98c7a72d148ae09b4c4248e",
-        "size": 66673152
+        "sha256": "dc180c432f21fdb87a5db912d41e277807c41ab7b2e42eeda31948acba943573",
+        "size": 66675200
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4469,10 +4476,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "12a35e1d01a5a6243f0ccbcbde3577480a72c9f2daea13d0b41b1721fb64721f",
-        "size": 46140683,
-        "version": "1.38.30",
+        "sha256": "233d510e6ccdb56b658375d52c1b5e894f0dc2eb8c9bc4cf5a1ff641def617b7",
+        "size": 46141009,
+        "version": "1.38.31",
         "changelog": [
+          {
+            "version": "1.38.31",
+            "date": "2026-12-27",
+            "items": [
+              "Enemy categories fixed: Tirium-Infected (Husks) are back as their own faction (Shambler, Runner, Crystalback, Bloat, Channeler). Zombies (Zombie, Fast Zombie, Burster, Brute Zombie) and Mutants (Stalker, Chimera, Wendigo) each get their own tab in the squad generator and solo enemy picker."
+            ]
+          },
           {
             "version": "1.38.30",
             "date": "2026-12-27",
