@@ -23,6 +23,9 @@ The launcher also makes desktop shortcuts, can minimize or close itself after la
 - `src/` – sheet html (split), DM dashboard html, handbook, launcher source.
 - `tools/pack.py` – packs a folder of whole release files into `dist/` and rewrites `manifest.json`.
 
+- `src/dm-workstation/` – the DM Dashboard's desktop, styles and live trader editor. `tools/build_dm.py` builds the finished DM apps from it and `src/dm`.
+- `CLAUDE.md` – how the pieces fit together, for whoever works on this next.
+
 ## Publishing an update
 1. Put the new whole files in a folder (names are listed at the top of `tools/pack.py`).
 2. From the repo root: `python3 tools/pack.py <folder> --sheet-version 1.1.0 --sheet-log "What changed"`

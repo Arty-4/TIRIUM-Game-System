@@ -2404,6 +2404,17 @@
   ],
   "dm": [
     {
+      "version": "2.0.0",
+      "date": "2026-12-28",
+      "items": [
+        "Brand new look: the DM Dashboard is now a desktop. Every tool is its own app in a window you can move, resize and leave open next to the others.",
+        "New Combat app: start a fight, turn order and gunfight sound with one button, use several squads at once, and set a different distance for each player.",
+        "Traders are now edited right on the screen players see, with drag to reorder, undo, and a Try it mode.",
+        "Pick a style in Settings: 90s Workstation, 2000s Aero, Modern, Division or CRT Terminal, and use your own desktop background.",
+        "All your squads, traders, NPCs and maps carry over."
+      ]
+    },
+    {
       "version": "1.38.36",
       "date": "2026-12-28",
       "items": [
@@ -4612,6 +4623,17 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-28",
+      "items": [
+        "Brand new look: the DM Dashboard is now a desktop. Every tool is its own app in a window you can move, resize and leave open next to the others.",
+        "New Combat app: start a fight, turn order and gunfight sound with one button, use several squads at once, and set a different distance for each player.",
+        "Traders are now edited right on the screen players see, with drag to reorder, undo, and a Try it mode.",
+        "Pick a style in Settings: 90s Workstation, 2000s Aero, Modern, Division or CRT Terminal, and use your own desktop background.",
+        "All your squads, traders, NPCs and maps carry over."
+      ]
+    },
     {
       "version": "1.38.36",
       "date": "2026-12-28",

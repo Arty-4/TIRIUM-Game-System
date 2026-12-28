@@ -1,0 +1,36 @@
+# TIRIUM: notes for Claude
+
+Read this before changing anything. The user is the GM and designer; these are his tools for running sessions.
+
+## The DM Dashboard changed in 2.0.0 (28 Dec 2026)
+It is now a desktop of apps in windows, with a live trader editor. The old look is gone, but **every old screen still runs its original code** inside those windows.
+
+The page is built from two sources:
+1. `src/dm/` : the **base page** (the 1.38.36 Dashboard, split into parts). All game logic, screens, hub messages, soundboard and trader page live here.
+2. `src/dm-workstation/` : the **shell** laid over it: windows, desktop, styles, Combat Control, live trader editor. See its README.
+
+**Never ship the base page by itself.** If you have a copy of the Dashboard html from before 2.0.0, or take `dm.html` out of an old build, publishing it would undo the whole redesign. Never patch an already built page either.
+
+### Change and release the DM Dashboard
+1. Edit `src/dm` (join the parts, edit, split again at 20 MB) or `src/dm-workstation`.
+2. `python3 tools/build_dm.py /tmp/rel` builds the page, the Windows exe and the Mac zip. If it stops with "hook changed", the base code that the shell attaches to was edited: update that line in `src/dm-workstation/patch.py`.
+3. `src/dm-workstation/tests/run.sh /tmp/rel/page` runs the tests. `upgrade.py` proves saved data survives.
+4. `python3 tools/pack.py /tmp/rel --dm-version X --dm-log "..." --mac-dm-version X --mac-dm-log "..."`, then commit and push `dist/`, `manifest.json`, `changelog.json` and the source. Launchers offer the update at once, so push only when the user says so.
+
+### Do not break
+- Saved data: page address (Mac port 47312, Windows temp file `tirium_dm_dashboard.html`), exe name, `localStorage` key `tirium_dm_v1` and the IndexedDB names. Changing any of them makes his campaign look empty. An earlier update wiped his trader setup.
+- Hub port 47300 and the message formats: player sheets depend on them.
+- `ensureDefaults()` restores the default traders on load.
+
+## Going back
+Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).
+
+## How he likes to work
+- New visual features: show a proof of concept first and build after he approves.
+- Do not draw logos for his factions; ask for his images. (He asked for the 2.0 desktop app icons himself.)
+- Changelog lines: brief and general, written as if he wrote them.
+- Anything exported must ask where to save.
+- Check that a change leaves nothing old behind in other menus or item types.
+- He tests on a Windows desktop and runs sessions on a MacBook.
+
+More background is in the claude.ai project "TIRIUM GAME SYSTEM": `dm-dashboard-beta-notes.md`, `locations-ideas.md`.

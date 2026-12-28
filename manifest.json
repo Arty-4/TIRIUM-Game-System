@@ -3401,9 +3401,20 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.36",
+      "version": "2.0.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-28",
+          "items": [
+            "Brand new look: the DM Dashboard is now a desktop. Every tool is its own app in a window you can move, resize and leave open next to the others.",
+            "New Combat app: start a fight, turn order and gunfight sound with one button, use several squads at once, and set a different distance for each player.",
+            "Traders are now edited right on the screen players see, with drag to reorder, undo, and a Try it mode.",
+            "Pick a style in Settings: 90s Workstation, 2000s Aero, Modern, Division or CRT Terminal, and use your own desktop background.",
+            "All your squads, traders, NPCs and maps carry over."
+          ]
+        },
         {
           "version": "1.38.36",
           "date": "2026-12-28",
@@ -4557,8 +4568,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "bbdb18200740d453dc2ff32845a05adeda2359ec0be76e651af23a4dd3d38ea2",
-        "size": 66681344
+        "sha256": "7c6c444438d786eb2694a54f2d5996ef16b1924e8ae2ba40795b5c813995c416",
+        "size": 65485824
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4567,10 +4578,21 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "8c86fbfa134d6c660771307efac6e6a65b2a45c385ba2315ed74fe03e63dfe9a",
-        "size": 46142683,
-        "version": "1.38.36",
+        "sha256": "9c6135ebb518622b38addf9ac25d06dd49fae93d45cfa796e36350985de9a2a9",
+        "size": 46911082,
+        "version": "2.0.0",
         "changelog": [
+          {
+            "version": "2.0.0",
+            "date": "2026-12-28",
+            "items": [
+              "Brand new look: the DM Dashboard is now a desktop. Every tool is its own app in a window you can move, resize and leave open next to the others.",
+              "New Combat app: start a fight, turn order and gunfight sound with one button, use several squads at once, and set a different distance for each player.",
+              "Traders are now edited right on the screen players see, with drag to reorder, undo, and a Try it mode.",
+              "Pick a style in Settings: 90s Workstation, 2000s Aero, Modern, Division or CRT Terminal, and use your own desktop background.",
+              "All your squads, traders, NPCs and maps carry over."
+            ]
+          },
           {
             "version": "1.38.36",
             "date": "2026-12-28",

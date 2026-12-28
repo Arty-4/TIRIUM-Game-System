@@ -1,4 +1,5 @@
 (function(){
+if(window.top!==window)return; // only the app window gets a title bar, never the framed tools
 function build(){
  if(document.getElementById('exe-titlebar'))return;
  var st=document.createElement('style');
