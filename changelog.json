@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.23",
+      "date": "2026-12-27",
+      "items": [
+        "Combat targets from the GM: an enemy that goes down or is killed disappears from your enemy list and your fire window targets, so you only see living, valid targets"
+      ]
+    },
+    {
       "version": "1.40.22",
       "date": "2026-12-27",
       "items": [
@@ -2362,6 +2369,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.30",
+      "date": "2026-12-27",
+      "items": [
+        "Player Combat: enemies that are down or dead are no longer sent to players, so their target list only holds living targets"
+      ]
+    },
+    {
       "version": "1.38.29",
       "date": "2026-12-27",
       "items": [
@@ -3554,6 +3568,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.23",
+      "date": "2026-12-27",
+      "items": [
+        "Downed or killed enemies disappear from the GM's shared target list"
+      ]
+    },
+    {
       "version": "1.40.22",
       "date": "2026-12-27",
       "items": [
@@ -4479,6 +4500,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.30",
+      "date": "2026-12-27",
+      "items": [
+        "Downed or dead enemies are no longer shared with players"
+      ]
+    },
     {
       "version": "1.38.29",
       "date": "2026-12-27",

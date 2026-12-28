@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.22",
+      "version": "1.40.23",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.23",
+          "date": "2026-12-27",
+          "items": [
+            "Combat targets from the GM: an enemy that goes down or is killed disappears from your enemy list and your fire window targets, so you only see living, valid targets"
+          ]
+        },
         {
           "version": "1.40.22",
           "date": "2026-12-27",
@@ -2374,8 +2381,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "e9cf2d6f2d1362774420ee2970369d7b7b4a0846b3719d7561f2d8a736234d34",
-        "size": 68929536
+        "sha256": "ae8e4d4ef95450e1e572544a186fc884638c5410505d69b2521f02d1daee5db5",
+        "size": 68930048
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2384,10 +2391,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "d807edfc5c9f29a05ffecaae4c77e4953775580581b9b9c7c98446e7e0f18c09",
-        "size": 47783926,
-        "version": "1.40.22",
+        "sha256": "ba28e60b9bc0f8b9bd76a3d42ade44190203bdb25a3174f453e3f94064a5f71b",
+        "size": 47784012,
+        "version": "1.40.23",
         "changelog": [
+          {
+            "version": "1.40.23",
+            "date": "2026-12-27",
+            "items": [
+              "Downed or killed enemies disappear from the GM's shared target list"
+            ]
+          },
           {
             "version": "1.40.22",
             "date": "2026-12-27",
@@ -3317,9 +3331,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.29",
+      "version": "1.38.30",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.30",
+          "date": "2026-12-27",
+          "items": [
+            "Player Combat: enemies that are down or dead are no longer sent to players, so their target list only holds living targets"
+          ]
+        },
         {
           "version": "1.38.29",
           "date": "2026-12-27",
@@ -4424,7 +4445,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "e44c82d43169a34adff183bd700607e410eef015b5471abf29c45947136efc77",
+        "sha256": "59f52224b148480364cd960139b0436f24f97ba3d98c7a72d148ae09b4c4248e",
         "size": 66673152
       },
       "mac": {
@@ -4434,10 +4455,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "fbd78551d8a24338fe981ce33760228d464ec956a4d8f96b0db15c6eaf9a7054",
-        "size": 46140671,
-        "version": "1.38.29",
+        "sha256": "12a35e1d01a5a6243f0ccbcbde3577480a72c9f2daea13d0b41b1721fb64721f",
+        "size": 46140683,
+        "version": "1.38.30",
         "changelog": [
+          {
+            "version": "1.38.30",
+            "date": "2026-12-27",
+            "items": [
+              "Downed or dead enemies are no longer shared with players"
+            ]
+          },
           {
             "version": "1.38.29",
             "date": "2026-12-27",
