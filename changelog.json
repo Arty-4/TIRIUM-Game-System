@@ -2383,6 +2383,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.33",
+      "date": "2026-12-27",
+      "items": [
+        "Initiative: the turn now stays with the same person when the order shifts (a killed NPC, a removal, a player dropping offline), so players are no longer skipped. Ties are ordered the same way every time, and the order re-checks itself when an NPC goes down."
+      ]
+    },
+    {
       "version": "1.38.32",
       "date": "2026-12-27",
       "items": [
@@ -4542,6 +4549,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.33",
+      "date": "2026-12-27",
+      "items": [
+        "Initiative: the turn now stays with the same person when the order shifts (a killed NPC, a removal, a player dropping offline), so players are no longer skipped. Ties are ordered the same way every time, and the order re-checks itself when an NPC goes down."
+      ]
+    },
     {
       "version": "1.38.32",
       "date": "2026-12-27",

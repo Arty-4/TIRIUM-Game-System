@@ -3359,9 +3359,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.32",
+      "version": "1.38.33",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.33",
+          "date": "2026-12-27",
+          "items": [
+            "Initiative: the turn now stays with the same person when the order shifts (a killed NPC, a removal, a player dropping offline), so players are no longer skipped. Ties are ordered the same way every time, and the order re-checks itself when an NPC goes down."
+          ]
+        },
         {
           "version": "1.38.32",
           "date": "2026-12-27",
@@ -4487,8 +4494,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "519e4a01d52f5ac9f2d09a117daf7ae55d261e22b6616d357dedb0dfc5bb8280",
-        "size": 66675712
+        "sha256": "515cec81a9ae48b5c106b02b63657709dab4a125b1a29c008fd3aed5cc61f547",
+        "size": 66677248
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4497,10 +4504,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "dfb798707ff9153e531348ef33599c3e6939b9de3085f5def725807e9171da74",
-        "size": 46141129,
-        "version": "1.38.32",
+        "sha256": "ff38cd01ebf3d96795900a026738b9f32150b6b427b6815849c8f0bcb0fcaed3",
+        "size": 46141520,
+        "version": "1.38.33",
         "changelog": [
+          {
+            "version": "1.38.33",
+            "date": "2026-12-27",
+            "items": [
+              "Initiative: the turn now stays with the same person when the order shifts (a killed NPC, a removal, a player dropping offline), so players are no longer skipped. Ties are ordered the same way every time, and the order re-checks itself when an NPC goes down."
+            ]
+          },
           {
             "version": "1.38.32",
             "date": "2026-12-27",
