@@ -2376,6 +2376,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.32",
+      "date": "2026-12-27",
+      "items": [
+        "Party tab Hit: the AP box is now a dropdown (not set, No-AP, AP 1 to 8, AP+) so a shotgun hit can be sent as 10 ballistic No-AP and the armor system will not let it through. Squad fire results also flag No-AP hits."
+      ]
+    },
+    {
       "version": "1.38.31",
       "date": "2026-12-27",
       "items": [
@@ -4521,6 +4528,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.32",
+      "date": "2026-12-27",
+      "items": [
+        "Party tab Hit: the AP box is now a dropdown (not set, No-AP, AP 1 to 8, AP+) so a shotgun hit can be sent as 10 ballistic No-AP and the armor system will not let it through. Squad fire results also flag No-AP hits."
+      ]
+    },
     {
       "version": "1.38.31",
       "date": "2026-12-27",
