@@ -2355,6 +2355,15 @@
   ],
   "dm": [
     {
+      "version": "1.38.25",
+      "date": "2026-12-27",
+      "items": [
+        "Fixed: the Civilians faction (escaped test subjects, survivors, refugees, mob, lab staff) was missing from the Generate a squad faction list; it shows up now",
+        "New NPC factions for the squad generator: Punished Wolves (PMC) and The Directorate (Other), with their logos",
+        "The hard copy indicator at the bottom left is now just a small, faint disk icon (hover for the last save time)"
+      ]
+    },
+    {
       "version": "1.38.24",
       "date": "2026-12-27",
       "items": [
@@ -4425,6 +4434,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.25",
+      "date": "2026-12-27",
+      "items": [
+        "Civilians faction now shows in Generate a squad; new NPC factions Punished Wolves and The Directorate",
+        "Smaller hard copy indicator"
+      ]
+    },
     {
       "version": "1.38.24",
       "date": "2026-12-27",
