@@ -2362,6 +2362,14 @@
   ],
   "dm": [
     {
+      "version": "1.38.29",
+      "date": "2026-12-27",
+      "items": [
+        "Zombies: one Zombies faction in the squad generator (no more Helix zombies). Units and their names are now simply Zombie, Fast Zombie, Brute Zombie, Burster, Crystal Zombie and Channeler, plus Stalker, Chimera and Wendigo, with all the old and new squad types in one list",
+        "Squad view: soldiers who are dead drop to the end of the soldier row so the living ones stay at the front"
+      ]
+    },
+    {
       "version": "1.38.28",
       "date": "2026-12-27",
       "items": [
@@ -4471,6 +4479,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.29",
+      "date": "2026-12-27",
+      "items": [
+        "Zombies merged into one faction with plain names; dead soldiers sort to the end of the squad row"
+      ]
+    },
     {
       "version": "1.38.28",
       "date": "2026-12-27",

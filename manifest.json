@@ -3317,9 +3317,17 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.28",
+      "version": "1.38.29",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.29",
+          "date": "2026-12-27",
+          "items": [
+            "Zombies: one Zombies faction in the squad generator (no more Helix zombies). Units and their names are now simply Zombie, Fast Zombie, Brute Zombie, Burster, Crystal Zombie and Channeler, plus Stalker, Chimera and Wendigo, with all the old and new squad types in one list",
+            "Squad view: soldiers who are dead drop to the end of the soldier row so the living ones stay at the front"
+          ]
+        },
         {
           "version": "1.38.28",
           "date": "2026-12-27",
@@ -4416,8 +4424,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "9b223e44d056658c6d3e3d9d4e5fb4e9a0c97bed3dec0dce4c668659c39fefcf",
-        "size": 66670080
+        "sha256": "e44c82d43169a34adff183bd700607e410eef015b5471abf29c45947136efc77",
+        "size": 66673152
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4426,10 +4434,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "d0bed4cfb79e206c7c56b8cd619fd3110c0a2635f5b32c9fa7455e274555dd3f",
-        "size": 46140411,
-        "version": "1.38.28",
+        "sha256": "fbd78551d8a24338fe981ce33760228d464ec956a4d8f96b0db15c6eaf9a7054",
+        "size": 46140671,
+        "version": "1.38.29",
         "changelog": [
+          {
+            "version": "1.38.29",
+            "date": "2026-12-27",
+            "items": [
+              "Zombies merged into one faction with plain names; dead soldiers sort to the end of the squad row"
+            ]
+          },
           {
             "version": "1.38.28",
             "date": "2026-12-27",
