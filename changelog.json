@@ -2383,6 +2383,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.35",
+      "date": "2026-12-27",
+      "items": [
+        "Initiative panel: while the tracker is running, a small collapsible panel in the bottom right of every DM screen shows the round, the order, who is up, and an End turn button."
+      ]
+    },
+    {
       "version": "1.38.34",
       "date": "2026-12-27",
       "items": [
@@ -4556,6 +4563,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.35",
+      "date": "2026-12-27",
+      "items": [
+        "Initiative panel: while the tracker is running, a small collapsible panel in the bottom right of every DM screen shows the round, the order, who is up, and an End turn button."
+      ]
+    },
     {
       "version": "1.38.34",
       "date": "2026-12-27",

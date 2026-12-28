@@ -3359,9 +3359,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.34",
+      "version": "1.38.35",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.35",
+          "date": "2026-12-27",
+          "items": [
+            "Initiative panel: while the tracker is running, a small collapsible panel in the bottom right of every DM screen shows the round, the order, who is up, and an End turn button."
+          ]
+        },
         {
           "version": "1.38.34",
           "date": "2026-12-27",
@@ -4501,8 +4508,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "d8d1b125a297e115b1612f3c434a08f2a2fbb75a38c479b5fe250eda9b0d7aab",
-        "size": 66677248
+        "sha256": "ff46b58206efad0f17465b0d54af5a69afbe919f2d55910fdee09c859ba504da",
+        "size": 66679808
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4511,10 +4518,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "a2aabdbc2c2de6e881acddc704bbe73466c1d604fa476f6e99004c88ea2a2576",
-        "size": 46141535,
-        "version": "1.38.34",
+        "sha256": "3fe790404da1340d1cc3429e413e25f9d9449430e9eb15eae342bc57e57eea0d",
+        "size": 46142347,
+        "version": "1.38.35",
         "changelog": [
+          {
+            "version": "1.38.35",
+            "date": "2026-12-27",
+            "items": [
+              "Initiative panel: while the tracker is running, a small collapsible panel in the bottom right of every DM screen shows the round, the order, who is up, and an End turn button."
+            ]
+          },
           {
             "version": "1.38.34",
             "date": "2026-12-27",
