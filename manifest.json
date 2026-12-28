@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.24",
+      "version": "1.40.25",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.25",
+          "date": "2026-12-27",
+          "items": [
+            "Medic menu reworked: look over a squad mate shows their casualty states and an overall status, kits as icon cards, and a preview of the item and HP used before you confirm a heal or treatment. Treating an injury now refreshes the menu quietly instead of reloading it."
+          ]
+        },
         {
           "version": "1.40.24",
           "date": "2026-12-27",
@@ -2388,8 +2395,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "c20a25151d8f7f2bb5508122ff98d35f9b53dc6025e48b43b69c4596ba875768",
-        "size": 68936192
+        "sha256": "75f283139fba02c7d9e31522f01786d6a91d605bf3559be6e337137592a8e269",
+        "size": 68946432
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2398,10 +2405,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "71551b73cf1335f1e444045b951b4fad401994d02b9e600db83ad685c93fdfb1",
-        "size": 47786600,
-        "version": "1.40.24",
+        "sha256": "875a0dff096afa64cd41d4fb53613a4c179ab1a1967159dae7095f04d816ee60",
+        "size": 47789920,
+        "version": "1.40.25",
         "changelog": [
+          {
+            "version": "1.40.25",
+            "date": "2026-12-27",
+            "items": [
+              "Medic menu reworked: look over a squad mate shows their casualty states and an overall status, kits as icon cards, and a preview of the item and HP used before you confirm a heal or treatment. Treating an injury now refreshes the menu quietly instead of reloading it."
+            ]
+          },
           {
             "version": "1.40.24",
             "date": "2026-12-27",

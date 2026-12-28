@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.40.25",
+      "date": "2026-12-27",
+      "items": [
+        "Medic menu reworked: look over a squad mate shows their casualty states and an overall status, kits as icon cards, and a preview of the item and HP used before you confirm a heal or treatment. Treating an injury now refreshes the menu quietly instead of reloading it."
+      ]
+    },
+    {
       "version": "1.40.24",
       "date": "2026-12-27",
       "items": [
@@ -3588,6 +3595,13 @@
     }
   ],
   "sheet-mac": [
+    {
+      "version": "1.40.25",
+      "date": "2026-12-27",
+      "items": [
+        "Medic menu reworked: look over a squad mate shows their casualty states and an overall status, kits as icon cards, and a preview of the item and HP used before you confirm a heal or treatment. Treating an injury now refreshes the menu quietly instead of reloading it."
+      ]
+    },
     {
       "version": "1.40.24",
       "date": "2026-12-27",
