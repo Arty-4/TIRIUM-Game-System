@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.21",
+      "version": "1.40.22",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.22",
+          "date": "2026-12-27",
+          "items": [
+            "Fixed: standing and allowance the GM gives you at a trader always land now, even when your computer's clock is ahead of the GM's"
+          ]
+        },
         {
           "version": "1.40.21",
           "date": "2026-12-27",
@@ -2367,7 +2374,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "83e3e2a927b441b3dd9fd4ff2db4beebe1be96662f8b43b2ca16b1f704bfe19e",
+        "sha256": "e9cf2d6f2d1362774420ee2970369d7b7b4a0846b3719d7561f2d8a736234d34",
         "size": 68929536
       },
       "mac": {
@@ -2377,10 +2384,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "521190cda20ce863e9b39bfc01a992934e202026f0dacdcbb529823715332b3e",
-        "size": 47783919,
-        "version": "1.40.21",
+        "sha256": "d807edfc5c9f29a05ffecaae4c77e4953775580581b9b9c7c98446e7e0f18c09",
+        "size": 47783926,
+        "version": "1.40.22",
         "changelog": [
+          {
+            "version": "1.40.22",
+            "date": "2026-12-27",
+            "items": [
+              "Fixed: standing and allowance from the GM's trader menu always land"
+            ]
+          },
           {
             "version": "1.40.21",
             "date": "2026-12-27",
@@ -3310,6 +3324,7 @@
           "version": "1.38.25",
           "date": "2026-12-27",
           "items": [
+            "Fixed: the +10 / +50 allowance and standing buttons next to players in the trader menu did not add anything when a player's clock was ahead of the GM's, and could be undone by the player's sheet. GM awards now always win, and the buttons add an amount instead of a total worked out from an old list",
             "Fixed: the Civilians faction (escaped test subjects, survivors, refugees, mob, lab staff) was missing from the Generate a squad faction list; it shows up now",
             "New NPC factions for the squad generator: Punished Wolves (PMC) and The Directorate (Other), with their logos",
             "The hard copy indicator at the bottom left is now just a small, faint disk icon (hover for the last save time)"
@@ -4379,7 +4394,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "f5f37238ba5aff0984b3df7f37ae8dac3f249410919ea81f90f1478b5b288350",
+        "sha256": "3248c3b24be8a37e3858a298e3239b80e6c04fb084d194c4ee82f08401be1701",
         "size": 66665472
       },
       "mac": {
@@ -4389,14 +4404,15 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "2e32b4f6088e75cb19d3e8835e7ac629e3e931fc839367877b4c4b65453c2fcf",
-        "size": 46139535,
+        "sha256": "fb683fd77adb4c1bf56f17d0706e8313c5701e8440ab67e89dfae5d0d7cc5b73",
+        "size": 46139602,
         "version": "1.38.25",
         "changelog": [
           {
             "version": "1.38.25",
             "date": "2026-12-27",
             "items": [
+              "Fixed: trader allowance and standing buttons now always reach the player",
               "Civilians faction now shows in Generate a squad; new NPC factions Punished Wolves and The Directorate",
               "Smaller hard copy indicator"
             ]
