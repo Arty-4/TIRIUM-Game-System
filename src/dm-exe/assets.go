@@ -54,6 +54,7 @@ func startAssets(prefPort int) string {
 		w.Header().Set("Cache-Control", "no-store")
 		http.ServeFile(w, r, filepath.Join(root, "a", name))
 	})
+	registerHard(mux, hardRoot())
 	go http.Serve(ln, mux)
 	return "http://" + ln.Addr().String() + "/"
 }

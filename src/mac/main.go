@@ -223,6 +223,9 @@ func serve(c appCfg, page string) (string, error) {
 		w.Header().Set("Cache-Control", "no-store")
 		http.ServeFile(w, r, filepath.Join(supportDir("TIRIUM"), "assets", "a", name))
 	})
+	if c.hub {
+		registerHard(mux, hardRoot()) // hard copy of the DM data as plain files
+	}
 	go http.Serve(ln, mux)
 	return "http://" + ln.Addr().String() + "/", nil
 }

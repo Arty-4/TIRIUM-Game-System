@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.20",
+      "version": "1.40.21",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.40.21",
+          "date": "2026-12-27",
+          "items": [
+            "New factions in the sheet's faction list: Punished Wolves and The Directorate, with their logos, relations and lore",
+            "Medics can look over a squad mate from their own Vitals tab: see each limb and injury, pick an injury and treat it from a medical kit, or top up HP"
+          ]
+        },
         {
           "version": "1.40.20",
           "date": "2026-12-27",
@@ -2359,8 +2367,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "767e248ac72e553b8dc4d63b1ddbf18b4867312c76f88bc494497587431aef12",
-        "size": 68781056
+        "sha256": "83e3e2a927b441b3dd9fd4ff2db4beebe1be96662f8b43b2ca16b1f704bfe19e",
+        "size": 68929536
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2369,10 +2377,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "672597cf0b0de09a0e92eff8135ef9e30cd0da4fa09a46916b22268e7445a490",
-        "size": 47684532,
-        "version": "1.40.20",
+        "sha256": "521190cda20ce863e9b39bfc01a992934e202026f0dacdcbb529823715332b3e",
+        "size": 47783919,
+        "version": "1.40.21",
         "changelog": [
+          {
+            "version": "1.40.21",
+            "date": "2026-12-27",
+            "items": [
+              "New factions: Punished Wolves and The Directorate",
+              "Medics can look over a squad mate from the Vitals tab and treat their injuries"
+            ]
+          },
           {
             "version": "1.40.20",
             "date": "2026-12-27",
@@ -3287,9 +3303,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "1.38.23",
+      "version": "1.38.24",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "1.38.24",
+          "date": "2026-12-27",
+          "items": [
+            "Hard copy: everything the Dashboard knows (NPCs, squads, traders, maps, settings) is now also saved as plain files on this computer a few seconds after every change, with older versions kept. A chip at the bottom left shows the last save; click it to restore, back up now or open the folder",
+            "If the Dashboard ever opens with its data missing, saving pauses and offers to restore the hard copy instead of overwriting it",
+            "Cassandra Directorate is now called The Directorate (trader Sloane)"
+          ]
+        },
         {
           "version": "1.38.23",
           "date": "2026-12-27",
@@ -4345,8 +4370,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "7bee372b66e8e5f9fa4ee52894fc5935b73ed2acca31be69a9dd3b5e5fede3fd",
-        "size": 66221568
+        "sha256": "f1a6256a2e5d8a41656dbcf27d67d8470d1b50e0b86718e0948390a76b2b5520",
+        "size": 66638848
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4355,10 +4380,18 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "3d9d26d33119d993e0f425e2b13f02747869f7cea7273eac4309c4063dbdffe9",
-        "size": 46049183,
-        "version": "1.38.23",
+        "sha256": "8660f29dce988469f6f1582b38d1e07b0b5c645d9f1f9bb969981e0a4a1e2dfd",
+        "size": 46118918,
+        "version": "1.38.24",
         "changelog": [
+          {
+            "version": "1.38.24",
+            "date": "2026-12-27",
+            "items": [
+              "Hard copy of the Dashboard's data as plain files, with restore and history",
+              "Cassandra Directorate is now called The Directorate"
+            ]
+          },
           {
             "version": "1.38.23",
             "date": "2026-12-27",

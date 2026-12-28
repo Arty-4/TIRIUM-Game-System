@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.40.21",
+      "date": "2026-12-27",
+      "items": [
+        "New factions in the sheet's faction list: Punished Wolves and The Directorate, with their logos, relations and lore",
+        "Medics can look over a squad mate from their own Vitals tab: see each limb and injury, pick an injury and treat it from a medical kit, or top up HP"
+      ]
+    },
+    {
       "version": "1.40.20",
       "date": "2026-12-27",
       "items": [
@@ -2347,6 +2355,15 @@
   ],
   "dm": [
     {
+      "version": "1.38.24",
+      "date": "2026-12-27",
+      "items": [
+        "Hard copy: everything the Dashboard knows (NPCs, squads, traders, maps, settings) is now also saved as plain files on this computer a few seconds after every change, with older versions kept. A chip at the bottom left shows the last save; click it to restore, back up now or open the folder",
+        "If the Dashboard ever opens with its data missing, saving pauses and offers to restore the hard copy instead of overwriting it",
+        "Cassandra Directorate is now called The Directorate (trader Sloane)"
+      ]
+    },
+    {
       "version": "1.38.23",
       "date": "2026-12-27",
       "items": [
@@ -3490,6 +3507,14 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.40.21",
+      "date": "2026-12-27",
+      "items": [
+        "New factions: Punished Wolves and The Directorate",
+        "Medics can look over a squad mate from the Vitals tab and treat their injuries"
+      ]
+    },
+    {
       "version": "1.40.20",
       "date": "2026-12-27",
       "items": [
@@ -4400,6 +4425,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.24",
+      "date": "2026-12-27",
+      "items": [
+        "Hard copy of the Dashboard's data as plain files, with restore and history",
+        "Cassandra Directorate is now called The Directorate"
+      ]
+    },
     {
       "version": "1.38.23",
       "date": "2026-12-27",
