@@ -2362,6 +2362,14 @@
   ],
   "dm": [
     {
+      "version": "1.38.27",
+      "date": "2026-12-27",
+      "items": [
+        "Wire money: new All online players, Everyone and Clear buttons, and the To line and Send button now update live as you pick players",
+        "Initiative moved to Combat, next to Player Combat. You choose which enemy squads take part; the squad forwarded in Player Combat is ticked by default, and squads can be removed or added mid-fight"
+      ]
+    },
+    {
       "version": "1.38.26",
       "date": "2026-12-27",
       "items": [
@@ -4456,6 +4464,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.27",
+      "date": "2026-12-27",
+      "items": [
+        "Wire money all-online buttons; Initiative moved under Combat with per-squad selection"
+      ]
+    },
     {
       "version": "1.38.26",
       "date": "2026-12-27",
