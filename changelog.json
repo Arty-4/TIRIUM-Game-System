@@ -2362,6 +2362,13 @@
   ],
   "dm": [
     {
+      "version": "1.38.26",
+      "date": "2026-12-27",
+      "items": [
+        "Generated squads: the Squad ammo dropdown is gone. Every unit now rolls its own ammo from its faction, its rank (green to legendary) and its role in the squad (snipers, marksmen and spotters get better rounds, gunners and medics plainer ones)"
+      ]
+    },
+    {
       "version": "1.38.25",
       "date": "2026-12-27",
       "items": [
@@ -4449,6 +4456,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "1.38.26",
+      "date": "2026-12-27",
+      "items": [
+        "Generated squads: per-unit ammo by faction, rank and role instead of the Squad ammo dropdown"
+      ]
+    },
     {
       "version": "1.38.25",
       "date": "2026-12-27",
