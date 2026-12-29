@@ -18,7 +18,7 @@ The page is built from two sources:
 4. `python3 tools/pack.py /tmp/rel --dm-version X --dm-log "..." --mac-dm-version X --mac-dm-log "..."`, then commit and push `dist/`, `manifest.json`, `changelog.json` and the source. Launchers offer the update at once, so push only when the user says so.
 
 ### Change and release the Character Sheet
-Edit `src/sheet` (up to date since Halvorsen Maritime was added), then `python3 tools/build_sheet.py /tmp/rel [launcher-ui version]`. Read that file's notes first: the page holds bytes that are not valid UTF-8, and the handbook lives in three places.
+Edit `src/sheet` (up to date since Halvorsen Logistics was added), then `python3 tools/build_sheet.py /tmp/rel [launcher-ui version]`. Read that file's notes first: the page holds bytes that are not valid UTF-8, and the handbook lives in three places.
 
 ### Adding a faction
 It goes in all of these: the sheet's `DEF_UNITS`, `DEF_REL` and `DEF_VIS`; the Dashboard's squad factions (`F.push`) and `window.__ORGS`; `FACS` in **both** copies of the trader page (base64 `UI_B64` in the sheet and in the Dashboard); and the handbooks. A new default trader goes in `D.traders`, and its scene in `LAYSETS`, in the Dashboard's trader page only: players receive both when they visit.
