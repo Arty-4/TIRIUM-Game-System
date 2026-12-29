@@ -14,7 +14,7 @@ The page is built from two sources:
 ### Change and release the DM Dashboard
 1. Edit `src/dm` (join the parts, edit, split again at 20 MB) or `src/dm-workstation`.
 2. `python3 tools/build_dm.py /tmp/rel` builds the page, the Windows exe and the Mac zip. If it stops with "hook changed", the base code that the shell attaches to was edited: update that line in `src/dm-workstation/patch.py`.
-3. `src/dm-workstation/tests/run.sh /tmp/rel/page` runs the tests. `upgrade.py` proves saved data survives.
+3. `src/dm-workstation/tests/run.sh /tmp/rel/page` runs the tests. `upgrade.py` proves saved data survives. `tests/upgrade_release.py` does the same from the version that is published now; run it before every release.
 4. `python3 tools/pack.py /tmp/rel --dm-version X --dm-log "..." --mac-dm-version X --mac-dm-log "..."`, then commit and push `dist/`, `manifest.json`, `changelog.json` and the source. Launchers offer the update at once, so push only when the user says so.
 
 ### Change and release the Character Sheet
@@ -25,7 +25,11 @@ It goes in all of these: the sheet's `DEF_UNITS`, `DEF_REL` and `DEF_VIS`; the D
 
 Trader option `cam: false` turns off the camera lines over a scene (missing means on). The desktop's own "Screen lines" effect must stay behind windows, or the trader preview stops matching what players see.
 
+A trader can also have no faction: leave `facId` empty and give it its own `fac` label and `accent` color (Kidman does this).
+
 ### Do not break
+- `ensureDefaults()` compares ids: default traders are t1 to t8. Never reuse or renumber them.
+- Open Harbour keeps the internal ids `undertow` and `pu_undertow`, and the light sheet style keeps the id `rhodes`. Players must never see "Rhodes Island".
 - Saved data: page address (Mac port 47312, Windows temp file `tirium_dm_dashboard.html`), exe name, `localStorage` key `tirium_dm_v1` and the IndexedDB names. Changing any of them makes his campaign look empty. An earlier update wiped his trader setup.
 - Hub port 47300 and the message formats: player sheets depend on them.
 - `ensureDefaults()` restores the default traders on load.
