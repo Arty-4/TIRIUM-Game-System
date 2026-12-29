@@ -110,7 +110,10 @@ const WK = (function () {
   function dialog(html) {
     const id = html.includes('data-cbroot') ? 'cb' : html.includes('data-lmroot') ? 'lm' : launching || slot || 'dlg', w = W[id] || make(id), fresh = !w.open, m = html.match(/<h2[^>]*>(.*?)<\/h2>/s);
     slots[id] = html; const st = w.b.scrollTop; w.v.innerHTML = '<div class="box">' + html + '</div>'; q('.wt b', w.e).textContent = id === 'dlg' ? (m ? m[1].replace(/<[^>]+>/g, '') : 'Dashboard') : grp(id)[1]; w.e.dataset.h = m ? '1' : '';
-    w.b.scrollTop = fresh ? 0 : st; mark(id); if (fresh || launching) { show(id); if (fresh && !P.pos[grp(id)[0]] && !setting) { const D = desk.clientHeight, need = (w.v.offsetHeight + 48 + (q('.wg', w.e) ? q('.wg', w.e).offsetHeight : 0)) / D * 100; if (need < w.r[3]) { w.r[3] = Math.max(22, need); put(id); } } } else if (cur !== id && !['cb', 'lm'].includes(id)) show(id);
+    w.b.scrollTop = fresh ? 0 : st; mark(id); if (fresh || launching) { show(id); if (fresh && !P.pos[grp(id)[0]] && !setting) { const D = desk.clientHeight, need = (w.v.offsetHeight + 48 + (q('.wg', w.e) ? q('.wg', w.e).offsetHeight : 0)) / D * 100; if (need < w.r[3]) { w.r[3] = Math.max(22, need); put(id); } } }
+    else if (cur !== id && !['cb', 'lm'].includes(id)) show(id);
+    // text that grows after opening (a longer faction description, say) must not push the buttons out of sight
+    if (!fresh && !P.pos[grp(id)[0]] && !w.max && isDlg(id) && w.b.scrollHeight > w.b.clientHeight + 1) { const D = desk.clientHeight; w.r[3] = Math.min(96 - w.r[1], w.r[3] + (w.b.scrollHeight - w.b.clientHeight + 2) / D * 100); put(id); }
     if (launching || fresh) { slot = id; }
   }
   Object.defineProperty(V, 'modal', { configurable: true, get: () => slot ? slots[slot] || null : null, set: v => { if (v == null) { if (slot && slots[slot]) close(slot); } else dialog(v); } });
