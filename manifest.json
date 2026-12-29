@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.40.28",
+      "version": "1.41.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.41.0",
+          "date": "2026-12-28",
+          "items": [
+            "New faction: Halvorsen Logistics.",
+            "New handbook pages: Punished Wolves, The Directorate, Sable Team, Crosswind Air Group and Halvorsen Logistics.",
+            "Trader screens: support for the new traders and scene options.",
+            "Fixed: Wren's scene could stay blank the first time you visited."
+          ]
+        },
         {
           "version": "1.40.28",
           "date": "2026-12-28",
@@ -2416,8 +2426,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "861fc9b42bf5c576b72561747cb9236c643361375ea0ea251ed884c030aa71aa",
-        "size": 68964352
+        "sha256": "d2630a1b49f7ab778c8a28e926f867a8d5d17326a0e99b7d88bb1fc0f489d927",
+        "size": 70605312
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2426,10 +2436,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "11888979b1d0383253c70b3a6a03e45acafcecf4218efdc6068d33691c4f05f8",
-        "size": 47795278,
-        "version": "1.40.28",
+        "sha256": "5f5752f26cd7a761b6c19d2911ce40191546f6f827725366b240c034abd9cc52",
+        "size": 48105593,
+        "version": "1.41.0",
         "changelog": [
+          {
+            "version": "1.41.0",
+            "date": "2026-12-28",
+            "items": [
+              "New faction: Halvorsen Logistics.",
+              "New handbook pages: Punished Wolves, The Directorate, Sable Team, Crosswind Air Group and Halvorsen Logistics.",
+              "Trader screens: support for the new traders and scene options.",
+              "Fixed: Wren's scene could stay blank the first time you visited."
+            ]
+          },
           {
             "version": "1.40.28",
             "date": "2026-12-28",
@@ -3401,9 +3421,20 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-28",
+          "items": [
+            "New default traders: Tangerine, Kidman, Suri and Fence, each with their own shop, jobs and scene. They stay hidden until you place them.",
+            "New faction: Halvorsen Logistics, in the squad generator and message contacts.",
+            "The camera lines over a trader's scene can be turned off.",
+            "Open Harbour now uses its current name and logo everywhere.",
+            "Fixed: windows grow with their text, so buttons are no longer cut off."
+          ]
+        },
         {
           "version": "2.0.0",
           "date": "2026-12-28",
@@ -4568,8 +4599,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "7c6c444438d786eb2694a54f2d5996ef16b1924e8ae2ba40795b5c813995c416",
-        "size": 65485824
+        "sha256": "72d573e832da29197aa4217507d9db225bba813ae8432ddfb8df6f24f09fecd8",
+        "size": 69205504
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4578,10 +4609,21 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "9c6135ebb518622b38addf9ac25d06dd49fae93d45cfa796e36350985de9a2a9",
-        "size": 46911082,
-        "version": "2.0.0",
+        "sha256": "941d8915a0a0072d8556cc1c1dea9055b0273dd557b128ee87ccf06548199491",
+        "size": 49231615,
+        "version": "2.1.0",
         "changelog": [
+          {
+            "version": "2.1.0",
+            "date": "2026-12-28",
+            "items": [
+              "New default traders: Tangerine, Kidman, Suri and Fence, each with their own shop, jobs and scene. They stay hidden until you place them.",
+              "New faction: Halvorsen Logistics, in the squad generator and message contacts.",
+              "The camera lines over a trader's scene can be turned off.",
+              "Open Harbour now uses its current name and logo everywhere.",
+              "Fixed: windows grow with their text, so buttons are no longer cut off."
+            ]
+          },
           {
             "version": "2.0.0",
             "date": "2026-12-28",
@@ -5761,18 +5803,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "45d1677ddbf6011714806e401f1056e7fbbc3883d794a184fc72b057bc459599",
-        "size": 5072716
+        "sha256": "4f3ede99fc2c3b9c6fb089c42392abafc23a7af91e691f3d76c99f75cdfa1a4e",
+        "size": 5330249
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "45d1677ddbf6011714806e401f1056e7fbbc3883d794a184fc72b057bc459599",
-        "size": 5072716
+        "sha256": "4f3ede99fc2c3b9c6fb089c42392abafc23a7af91e691f3d76c99f75cdfa1a4e",
+        "size": 5330249
       }
     }
   }

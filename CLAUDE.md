@@ -35,7 +35,7 @@ A trader can also have no faction: leave `facId` empty and give it its own `fac`
 - `ensureDefaults()` restores the default traders on load.
 
 ## Going back
-Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).
+Dashboard 2.0.0 with sheet 1.40.28 is commit `02bb236`; it opens data saved by 2.1.0 (tested). Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).
 
 ## How he likes to work
 - New visual features: show a proof of concept first and build after he approves.

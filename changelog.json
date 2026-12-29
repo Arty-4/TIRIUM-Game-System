@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.41.0",
+      "date": "2026-12-28",
+      "items": [
+        "New faction: Halvorsen Logistics.",
+        "New handbook pages: Punished Wolves, The Directorate, Sable Team, Crosswind Air Group and Halvorsen Logistics.",
+        "Trader screens: support for the new traders and scene options.",
+        "Fixed: Wren's scene could stay blank the first time you visited."
+      ]
+    },
+    {
       "version": "1.40.28",
       "date": "2026-12-28",
       "items": [
@@ -2404,6 +2414,17 @@
   ],
   "dm": [
     {
+      "version": "2.1.0",
+      "date": "2026-12-28",
+      "items": [
+        "New default traders: Tangerine, Kidman, Suri and Fence, each with their own shop, jobs and scene. They stay hidden until you place them.",
+        "New faction: Halvorsen Logistics, in the squad generator and message contacts.",
+        "The camera lines over a trader's scene can be turned off.",
+        "Open Harbour now uses its current name and logo everywhere.",
+        "Fixed: windows grow with their text, so buttons are no longer cut off."
+      ]
+    },
+    {
       "version": "2.0.0",
       "date": "2026-12-28",
       "items": [
@@ -3656,6 +3677,16 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.41.0",
+      "date": "2026-12-28",
+      "items": [
+        "New faction: Halvorsen Logistics.",
+        "New handbook pages: Punished Wolves, The Directorate, Sable Team, Crosswind Air Group and Halvorsen Logistics.",
+        "Trader screens: support for the new traders and scene options.",
+        "Fixed: Wren's scene could stay blank the first time you visited."
+      ]
+    },
+    {
       "version": "1.40.28",
       "date": "2026-12-28",
       "items": [
@@ -4623,6 +4654,17 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-28",
+      "items": [
+        "New default traders: Tangerine, Kidman, Suri and Fence, each with their own shop, jobs and scene. They stay hidden until you place them.",
+        "New faction: Halvorsen Logistics, in the squad generator and message contacts.",
+        "The camera lines over a trader's scene can be turned off.",
+        "Open Harbour now uses its current name and logo everywhere.",
+        "Fixed: windows grow with their text, so buttons are no longer cut off."
+      ]
+    },
     {
       "version": "2.0.0",
       "date": "2026-12-28",
