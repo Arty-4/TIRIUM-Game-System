@@ -41,12 +41,12 @@ const LE=(()=>{
   e.addEventListener('blur',()=>{if(!e.dataset.f)return;delete e.dataset.f;if(id==='apName')delete e.dataset.nm;texts();if(apOn)still()})}
  const CE=['apName','apU','apF','loc','sub','mn'];
  function texts(){const put=(id,v)=>{const e=$(id);if(!e.dataset.f&&e.textContent!==v)e.textContent=v};
-  put('loc',(LEon?'':'SAVED LOCATION · ')+(CUR.loc||(LEon?'Add a location':'')));put('sub',CUR.hud==null?(CUR.loc?String(CUR.loc).toUpperCase():'ST. PETERSBURG SEZ')+' · '+CUR.fac:(CUR.hud?CUR.hud+' · ':'')+CUR.fac);put('mn',CUR.name.toUpperCase());put('apF',CUR.fac);put('apU',CUR.unit||(LEon?'+ unit':''));
+  put('loc',(LEon?'':CUR.remote?'CONNECTED · ':'SAVED LOCATION · ')+(CUR.loc||(LEon?'Add a location':'')));put('sub',CUR.hud==null?(CUR.loc?String(CUR.loc).toUpperCase():'ST. PETERSBURG SEZ')+' · '+CUR.fac:(CUR.hud?CUR.hud+' · ':'')+CUR.fac);put('mn',CUR.name.toUpperCase());put('apF',CUR.fac);put('apU',CUR.unit||(LEon?'+ unit':''));
   $('mf').textContent=(CUR.unit?CUR.unit+' · ':'')+CUR.fac+' · '+CUR.loc;if(!$('apName').dataset.f)apFill();if(LEon&&!CUR.unit&&!$('apU').dataset.f)$('apU').textContent='+ unit';bar()}
  /* ---- walk-up screen, held still ---- */
  function still(){apClear();apOn=true;apLeaving=false;$('player').classList.add('apv');const a=$('ap');a.classList.remove('fade');a.classList.add('on');['apName','apLogo','apUnit'].forEach(i=>{$(i).classList.remove('hid','gi','go','tin','fin','crtp');$(i).classList.add('nin','wr')});$('apAct').classList.add('on');apFit()}
  function apOff(){apClear();apOn=false;apLeaving=false;$('player').classList.remove('apv');$('ap').classList.remove('on','fade');$('apAct').classList.remove('on');['apName','apLogo','apUnit'].forEach(i=>$(i).classList.remove('nin'))}
- function intro(){if(open){open=false;renderPlayer()}apOff();apShow()}
+ function intro(){if(open){open=false;renderPlayer()}apOff();window.__av&&__av.reset();apShow()}
  /* ---- the shop, editable ---- */
  function tabsUI(){const box=$('tabs');box.innerHTML='';if(isLoc()){box.innerHTML='<div class="a">About</div>';return}
   CUR.tabs.forEach((t,i)=>{const on=i===selTab,d=mk('div','ltab'+(on?' a':'')),g=mk('span','lgrip','⠿');g.title='Drag to reorder';d.appendChild(g);sortable(g,d,box,'.ltab',true,(a,b)=>{mvIn(CUR.tabs,a,b);selTab=CUR.tabs.indexOf(t);redraw()});
@@ -103,7 +103,7 @@ const LE=(()=>{
   b.innerHTML='';(t.type==='tasks'?tasks:t.type==='talk'?talk:goods)(b,t);payBar();b.scrollTop=y}
  /* ---- what the trader says, edited in the box where it appears ---- */
  let pi=0;
- function sayKeys(){return EVL.map(([k,l])=>[k,l]).concat(LLN.map((n,i)=>['ll'+i,'Opens, for a '+n])).concat(open&&!isLoc()?[['tab','Opens the "'+tab().name+'" tab']]:[])}
+ function sayKeys(){return evl().map(([k,l])=>[k,l]).concat(LLN.map((n,i)=>['ll'+i,'Opens, for a '+n])).concat(open&&!isLoc()?[['tab','Opens the "'+tab().name+'" tab']]:[])}
  function sayGet(){return snd==='tab'?tab().line||'':/^ll/.test(snd)?(CUR.openLL||[])[+snd[2]]||'':((CUR.lines||{})[snd]||[]).join('\n')}
  function say(){const s=$('lsay');if(s.contains(document.activeElement))return;const K=sayKeys();if(!K.some(k=>k[0]===snd))snd='open';s.innerHTML='';const h=mk('div','lsh');h.appendChild(mk('span','w',esc(CUR.name)+' says when'));const o=fld({v:snd,opts:K,set:()=>{}});o.oninput=()=>{snd=o.value;o.blur();say()};h.appendChild(o);h.appendChild(btn('▶ Hear it',()=>{const a=sayGet().split('\n').map(x=>x.trim()).filter(Boolean);if(!a.length)return toast('Nothing written for that yet');play(a[pi++%a.length])},'','Shows the line the way players see it'));s.appendChild(h);
   s.appendChild(fld({v:sayGet(),ta:1,c:'lsl',ph:/^ll/.test(snd)?'Empty: uses the ordinary opening lines':'One line per row. One is picked at random.',set:v=>{if(snd==='tab')tab().line=v;else if(/^ll/.test(snd))(CUR.openLL=CUR.openLL||['','','',''])[+snd[2]]=v.replace(/\n/g,' ');else(CUR.lines=CUR.lines||{})[snd]=v.split('\n').map(x=>x.trim()).filter(Boolean)}}))}
@@ -165,7 +165,7 @@ const LE=(()=>{
   $('lpick').onchange=e=>{const t=D.traders.find(x=>x.id===e.target.value);e.target.blur();if(t){use(t);renderPlayer();renderDM();settle()}};
   $('ladd2').onclick=e=>{const c=f=>()=>{commit();f()};ctxShow(e,[['New trader',()=>newPlace()],['New location',()=>newPlace(1)],['Duplicate '+CUR.name,c(()=>{$('dupTr').click();selTab=0;sel=null;renderPlayer()})],['Import from a file',c(()=>$('impTr').click())],['Export '+CUR.name,()=>$('expOne').click()],['Export all',()=>$('expAll').click()],['Place on the map',()=>H.send({t:'pickmap',id:CUR.id})],['Delete '+CUR.name,del]])};
   $('lun').onclick=undo;$('lre').onclick=redo;b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>go(x.dataset.m));b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>stage(x.dataset.s==='in'));
-  $('lrep').onchange=e=>{D.player.rep=LLT[+e.target.value];e.target.blur();renderPlayer()};$('llive').onclick=()=>{if(saved)return;if(!CUR.live&&CUR.lat==null){pan='map';draw();after();return toast('Put '+CUR.name+' on the map first')}CUR.live=!CUR.live;H.send({t:'live',id:CUR.id,live:CUR.live});renderDM()};
+  $('lrep').onchange=e=>{D.player.rep=LLT[+e.target.value];e.target.blur();renderPlayer()};$('llive').onclick=()=>{if(saved)return;if(!CUR.live&&CUR.lat==null&&!CUR.remote){pan='map';draw();after();return toast('Put '+CUR.name+' on the map first')}CUR.live=!CUR.live;H.send({t:'live',id:CUR.id,live:CUR.live});renderDM()};
   $('lset').onclick=()=>panel(pan||(open?'tab':'who'));$('lpen').onclick=()=>{pan='people';sel=null;draw();after()};
   ce('apName',()=>CUR.name,v=>CUR.name=v||'Unnamed','Click to rename');ce('mn',()=>CUR.name,v=>CUR.name=v||'Unnamed','Click to rename');ce('apU',()=>CUR.unit||'',v=>CUR.unit=v.trim(),'Click to set the unit');ce('loc',()=>CUR.loc||'',v=>CUR.loc=v,'Click to change the location name');ce('sub',()=>CUR.hud==null?'':CUR.hud,v=>CUR.hud=v,'Click to change this header line');
   ce('apF',()=>CUR.fac,v=>{const f=FACS.find(x=>x.name.toLowerCase()===v.trim().toLowerCase());CUR.fac=f?f.name:v;CUR.facId=f?f.id:''},'Click to change the faction');$('apF').addEventListener('mousedown',e=>{if(LEon){e.preventDefault();pan='who';sel=null;draw();after()}});

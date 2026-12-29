@@ -25,7 +25,11 @@ It goes in all of these: the sheet's `DEF_UNITS`, `DEF_REL` and `DEF_VIS`; the D
 
 Trader option `cam: false` turns off the camera lines over a scene (missing means on). The desktop's own "Screen lines" effect must stay behind windows, or the trader preview stops matching what players see.
 
-A trader can also have no faction: leave `facId` empty and give it its own `fac` label and `accent` color (Kidman does this).
+A trader can also have no faction: leave `facId` empty and give it its own `fac` label and `accent` color (Boris does this).
+
+### Traders reached online (Boris)
+`remote: 1` on a trader: no map position, players open him from an app on phones, tablets and computers (`appsAdd`, `openRemote` in the sheet's `TRD`), and an EMP cuts the connection. A scene can carry an avatar (`scene.av`: picture, box, layer); the entrances and exits are the `TX` transitions in the trader page. Extra line groups: intro, arrive, deliver, drop, idle, cut.
+Orders are never handed over on the spot. Delivery becomes an InterShip parcel in `state.gifts`. A dead drop is the same parcel with `dd` (place, hint). The player's sheet picks the spot (`ddFind`: quiet places from OpenStreetMap, 120 m to 1.2 km away, not near police, schools or busy roads, never twice in one place; without map data, a random spot on dry land). It can be collected within 75 m. The Dashboard shows them on its maps (`TRDM.T.drops`), and moves go back with the message `trdrop`.
 
 ### Traders that buy loot
 A tab of type `buyback` (settings in `tab.buy`: percent per group, loyalty bonus, condition, carried only or storage too, currency). The sheet builds the list of what a player can sell (`sellRefs` in `TRD`), and takes the items out (`sellTake`, all or nothing); the trader page only prices it. New prices come from `window.__basePrices` in the sheet, a copy of the Dashboard's `CATALOG`: when `CATALOG` changes, copy it over again. Anything not on the list falls back to a guess by type.
@@ -33,13 +37,14 @@ A tab of type `buyback` (settings in `tab.buy`: percent per group, loyalty bonus
 When a default trader changes, saved campaigns keep their own copy: add a one-time step in `ensureDefaults()` like `up22`, and only touch what he has not edited.
 
 ### Do not break
-- `ensureDefaults()` compares ids: default traders are t1 to t8. Never reuse or renumber them.
+- `ensureDefaults()` compares ids: default traders are t1 to t9. Never reuse or renumber them.
 - Open Harbour keeps the internal ids `undertow` and `pu_undertow`, and the light sheet style keeps the id `rhodes`. Players must never see "Rhodes Island".
 - Saved data: page address (Mac port 47312, Windows temp file `tirium_dm_dashboard.html`), exe name, `localStorage` key `tirium_dm_v1` and the IndexedDB names. Changing any of them makes his campaign look empty. An earlier update wiped his trader setup.
 - Hub port 47300 and the message formats: player sheets depend on them.
 - `ensureDefaults()` restores the default traders on load.
 
 ## Going back
+Dashboard 2.1.0 with sheet 1.41.0 is commit `5e1fd9f`; it opens data saved by 2.2.0 (tested).
 Dashboard 2.0.0 with sheet 1.40.28 is commit `02bb236`; it opens data saved by 2.1.0 (tested). Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).
 
 ## How he likes to work

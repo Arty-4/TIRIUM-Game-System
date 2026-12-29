@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.41.0",
+      "version": "1.42.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.42.0",
+          "date": "2026-12-28",
+          "items": [
+            "New trader: Boris, in an app on your phone and computers.",
+            "Order by delivery or dead drop. Dead drops show up on your map, and you have to go and get them.",
+            "Sell your loot to traders who buy it."
+          ]
+        },
         {
           "version": "1.41.0",
           "date": "2026-12-28",
@@ -2426,8 +2435,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4"
         ],
-        "sha256": "d2630a1b49f7ab778c8a28e926f867a8d5d17326a0e99b7d88bb1fc0f489d927",
-        "size": 70605312
+        "sha256": "d958ec945de9fb67a1f701ca30956a85984325edeafd694dba6cf66629a01bbd",
+        "size": 70607872
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2436,10 +2445,19 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "5f5752f26cd7a761b6c19d2911ce40191546f6f827725366b240c034abd9cc52",
-        "size": 48105593,
-        "version": "1.41.0",
+        "sha256": "fa9b18d9e5680256f8e300a0362bbd27f45f51b2c503f7f27080140bb8d055ed",
+        "size": 48057982,
+        "version": "1.42.0",
         "changelog": [
+          {
+            "version": "1.42.0",
+            "date": "2026-12-28",
+            "items": [
+              "New trader: Boris, in an app on your phone and computers.",
+              "Order by delivery or dead drop. Dead drops show up on your map, and you have to go and get them.",
+              "Sell your loot to traders who buy it."
+            ]
+          },
           {
             "version": "1.41.0",
             "date": "2026-12-28",
@@ -3421,9 +3439,20 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-28",
+          "items": [
+            "New trader: Boris. Players reach him from their phones and computers, and an EMP cuts him off.",
+            "Dead drops: they show up on your maps, and you can move them.",
+            "Traders can buy loot from players now. Fence already does.",
+            "Placing a trader on the map is one button now, then you pick who.",
+            "Kidman has a unit, Blacksteel has a sharper logo, and Try it works again for repairs."
+          ]
+        },
         {
           "version": "2.1.0",
           "date": "2026-12-28",
@@ -4599,8 +4628,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
         ],
-        "sha256": "72d573e832da29197aa4217507d9db225bba813ae8432ddfb8df6f24f09fecd8",
-        "size": 69205504
+        "sha256": "7ae9a05b45bc5d9e96469ada6e8eb52f8686a15534fec104e439f24833dd4561",
+        "size": 69858304
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4609,10 +4638,21 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "941d8915a0a0072d8556cc1c1dea9055b0273dd557b128ee87ccf06548199491",
-        "size": 49231615,
-        "version": "2.1.0",
+        "sha256": "434abf5da131050767836f3d0554729c7275d6c7e86347ecaa75a151128f01e8",
+        "size": 49659137,
+        "version": "2.2.0",
         "changelog": [
+          {
+            "version": "2.2.0",
+            "date": "2026-12-28",
+            "items": [
+              "New trader: Boris. Players reach him from their phones and computers, and an EMP cuts him off.",
+              "Dead drops: they show up on your maps, and you can move them.",
+              "Traders can buy loot from players now. Fence already does.",
+              "Placing a trader on the map is one button now, then you pick who.",
+              "Kidman has a unit, Blacksteel has a sharper logo, and Try it works again for repairs."
+            ]
+          },
           {
             "version": "2.1.0",
             "date": "2026-12-28",

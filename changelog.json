@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.42.0",
+      "date": "2026-12-28",
+      "items": [
+        "New trader: Boris, in an app on your phone and computers.",
+        "Order by delivery or dead drop. Dead drops show up on your map, and you have to go and get them.",
+        "Sell your loot to traders who buy it."
+      ]
+    },
+    {
       "version": "1.41.0",
       "date": "2026-12-28",
       "items": [
@@ -2414,6 +2423,17 @@
   ],
   "dm": [
     {
+      "version": "2.2.0",
+      "date": "2026-12-28",
+      "items": [
+        "New trader: Boris. Players reach him from their phones and computers, and an EMP cuts him off.",
+        "Dead drops: they show up on your maps, and you can move them.",
+        "Traders can buy loot from players now. Fence already does.",
+        "Placing a trader on the map is one button now, then you pick who.",
+        "Kidman has a unit, Blacksteel has a sharper logo, and Try it works again for repairs."
+      ]
+    },
+    {
       "version": "2.1.0",
       "date": "2026-12-28",
       "items": [
@@ -3677,6 +3697,15 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.42.0",
+      "date": "2026-12-28",
+      "items": [
+        "New trader: Boris, in an app on your phone and computers.",
+        "Order by delivery or dead drop. Dead drops show up on your map, and you have to go and get them.",
+        "Sell your loot to traders who buy it."
+      ]
+    },
+    {
       "version": "1.41.0",
       "date": "2026-12-28",
       "items": [
@@ -4654,6 +4683,17 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-28",
+      "items": [
+        "New trader: Boris. Players reach him from their phones and computers, and an EMP cuts him off.",
+        "Dead drops: they show up on your maps, and you can move them.",
+        "Traders can buy loot from players now. Fence already does.",
+        "Placing a trader on the map is one button now, then you pick who.",
+        "Kidman has a unit, Blacksteel has a sharper logo, and Try it works again for repairs."
+      ]
+    },
     {
       "version": "2.1.0",
       "date": "2026-12-28",

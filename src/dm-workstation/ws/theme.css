@@ -36,3 +36,5 @@ html[data-dmt="ws"] ::selection{background:#1b3f6b;color:#fff}
 html[data-dmt="ws"] .wkv span>b{color:inherit}
 html[data-dmt="ws"] #wk-fight .btn{font-family:Tahoma,WSUI,"Lucida Grande",sans-serif;text-transform:none;letter-spacing:0;height:26px}
 html[data-dmt="ws"] .tms-p{background:#cfcdc6!important;color:#14181c!important;border:1px solid!important;border-color:#fbfaf7 #33322e #33322e #fbfaf7!important;border-radius:0!important}html[data-dmt="ws"] .tms-p *{color:#14181c!important;border-radius:0!important}html[data-dmt="ws"] .tms-p button:hover{background:#dbe5f0!important}html[data-dmt="ws"] .tms-p :is(.on,.cur,[aria-checked=true],[aria-selected=true]){background:#c4d2e2!important}
+
+html[data-dmt] .dm-tpm button:hover *,html[data-dmt] .dm-tpm button:focus-visible *{color:inherit!important}

@@ -30569,7 +30569,8 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 const DV_APPS = {
     settings: ['⚙️', 'Settings'], files: ['📁', 'Files'], area: ['📍', 'Area'], browser: ['<b style="display:inline-grid;place-items:center;width:1.1em;height:1.1em;border-radius:26%;background:#fff;line-height:1;font-size:.9em"><span style="font:800 1em Arial,sans-serif;background:conic-gradient(from 200deg,#4285f4,#ea4335,#fbbc05,#34a853,#4285f4);-webkit-background-clip:text;background-clip:text;color:transparent">O</span></b>', 'Oogoo'], web: ['🔎', 'Web'], intership: ['📦', 'InterShip'], maps: ['🗺️', 'Maps'], atak: ['🛰️', 'ATAK'], clock: ['🕒', 'Clock'], wallet: ['👛', 'Wallet'], notes: ['📝', 'Notes'], msg: ['💬', 'Messenger'], plan: ['📐', 'Mission Map'], reports: ['📝', 'Reports'], intel: ['🗂️', 'Intel Board'], market: ['🏷️', 'TradePost']
 };
-function devAppsFor(d) { return d.key === 'phone' ? ['msg', 'area', 'browser', 'market', 'web', 'intership', 'maps', 'atak', 'notes', 'files', 'clock', 'wallet', 'settings'] : (d.net ? ['msg', 'browser', 'market', 'web', 'intership', 'maps', 'atak'].concat(d.key === 'tablet' ? ['reports', 'intel', 'notes'] : [], ['files', 'settings']) : []); }
+function devAppsFor(d) { const a = devAppsBase(d); try { return a.length ? TRD.appsAdd(a) : a; } catch (e) { return a; } }
+function devAppsBase(d) { return d.key === 'phone' ? ['msg', 'area', 'browser', 'market', 'web', 'intership', 'maps', 'atak', 'notes', 'files', 'clock', 'wallet', 'settings'] : (d.net ? ['msg', 'browser', 'market', 'web', 'intership', 'maps', 'atak'].concat(d.key === 'tablet' ? ['reports', 'intel', 'notes'] : [], ['files', 'settings']) : []); }
 
 /* ---- Wallpapers, Settings and Files for phones, tablets and computers ---- */
 const DV_WALLS = [['bg49', 'Overcast Avenue'], ['bg31', 'Old Town Street'], ['bg77', 'Pastel Boulevard'], ['bg92', 'Palm Avenue'], ['bg23', 'Whitewashed Alley'], ['bg116', 'Rooftops'], ['bg107', 'Iron Bridge'], ['bg57', 'Rainy Downtown'], ['bg11', 'Snowy Market'], ['bg03', 'Mountain Village'], ['bg109', 'Winter Square'], ['bg93', 'Night Apartments'], ['bg108', 'Bridge at Night'], ['bg85', 'Neon Rain'], ['bg41', 'Concrete Night']];
@@ -30647,6 +30648,7 @@ function lapFocusModel(w) {
     if (w && !w.min) { w.z = DV.lwz; DV.lwf = w.id; } else { const o = (DV.lw || []).filter(q => !q.min).sort((a, b) => b.z - a.z)[0]; DV.lwf = o ? o.id : null; }
 }
 function lapOpen(a, toggle) {
+    if (/^tr_/.test(a)) { TRD.openRemote(a.slice(3)); return; }
     if (a === 'market') { window.__netNext = 'tradepost'; a = 'browser'; if ((DV.lw || []).some(q => q.app === 'browser')) { try { window.__net.go('tradepost'); window.__netNext = ''; } catch (e) { } } }
     const S = devSlot(), wins = S && S.querySelector('.dk-wins'); if (!wins) return; DV.lw = DV.lw || []; DV.startOpen = false;
     let w = DV.lw.find(q => q.app === a);
@@ -30811,9 +30813,9 @@ function devShipHtml() {
         const tl = open ? `<div class="is-tl"><div><b>${done ? 'Delivered' : escapeHtml(x.status || 'Processing')}</b>${escapeHtml(x.shop || '')}</div>${cur > 2 || done ? '<div><b>Departed facility</b>InterShip sorting hub</div>' : ''}${cur > 1 || done ? '<div><b>Package packed</b>Label created, waiting for pickup</div>' : ''}<div><b>Order received</b>${escapeHtml(x.shop || '')}</div></div>` : '';
         return `<div class="is-card"><div class="is-top"><div class="is-av">${escapeHtml(String(x.shop || '?').charAt(0))}</div><div class="is-tt"><b>${escapeHtml(x.title)}</b><span>From ${escapeHtml(x.shop || 'Online shop')}</span></div><div class="is-chip ${done ? 'g' : ''}">${done ? 'Delivered' : escapeHtml(x.status || 'Processing')}</div></div>
 <div class="is-prog">${prog}</div>
-<div class="is-meta"><span>Tracking<br><b>${k}</b></span><span style="text-align:right">${done ? 'Status<br><b>Delivered</b>' : 'Estimated delivery<br><b>' + escapeHtml(x.eta || 'Awaiting update') + '</b>'}</span></div>
+<div class="is-meta"><span>Tracking<br><b>${k}</b></span><span style="text-align:right">${done ? 'Status<br><b>Delivered</b>' : (x.dd ? 'Hidden at' : 'Estimated delivery') + '<br><b>' + escapeHtml(x.eta || 'Awaiting update') + '</b>'}</span></div>
 <div class="is-items"><small style="display:block;font:700 9.5px ui-sans-serif,system-ui;letter-spacing:.06em;text-transform:uppercase;color:#68788a;margin-bottom:3px">${x.illicit ? 'Declared contents' : 'Contents'}</small>${escapeHtml(x.illicit ? isCoverSub(x) : (x.sub || 'Package'))}</div>${x.memo ? `<div class="is-items" style="margin-top:8px;border-left:3px solid #ffcc00"><small style="display:block;font:700 9.5px ui-sans-serif,system-ui;letter-spacing:.06em;text-transform:uppercase;color:#68788a;margin-bottom:3px">Note from ${escapeHtml(x.shop || 'sender')}</small>${escapeHtml(x.memo)}</div>` : ''}${tl}
-<div class="is-act"><button type="button" class="is-btn s" data-is-open="${k}">${open ? 'Hide' : 'Track'}</button>${done ? '' : `<button type="button" class="is-btn p" data-is-deliver="${i}">Mark as delivered</button>`}</div></div>`;
+<div class="is-act"><button type="button" class="is-btn s" data-is-open="${k}">${open ? 'Hide' : 'Track'}</button>${done ? '' : `<button type="button" class="is-btn p" data-is-deliver="${i}"${x.hold ? ' style="opacity:.55"' : ''}>${x.dd ? 'Pick it up' : 'Mark as delivered'}</button>`}</div></div>`;
     };
     const list = tab === 'in' ? (R.length ? R.map((x, i) => card(x, i, false)).join('') : '<div class="is-empty"><i>📭</i>No incoming orders.<br>Anything you order online will show up here.</div>')
         : (H.length ? H.slice().reverse().map((x, i) => card(x, i, true)).join('') : '<div class="is-empty"><i>📦</i>Nothing delivered yet.</div>');
@@ -30823,7 +30825,7 @@ function devShipHtml() {
 <div class="is-foot"><span class="on"><i>📦</i>Shipments</span><span><i>🔔</i>Alerts</span><span><i>📍</i>Locations</span><span><i>👤</i>Account</span></div></div>`;
 }
 function devShipDeliver(i) {
-    const R = (window.__parcel && window.__parcel.rows) ? window.__parcel.rows() : [], r = R[i]; if (!r) return;
+    const R = (window.__parcel && window.__parcel.rows) ? window.__parcel.rows() : [], r = R[i]; if (!r) return; if (r.hold) { showToast(r.hold, '📦 DEAD DROP'); return; }
     (state.shipHist = state.shipHist || []).push({ shop: r.shop, title: r.title, sub: r.sub, illicit: !!r.illicit, lines: r.lines || null, memo: r.memo || '', status: 'Delivered' }); if (state.shipHist.length > 30) state.shipHist.shift();
     try { r.collect(); } catch (e) { console.error(e); }
     try { saveAndRender(); } catch (e) { }
@@ -32112,7 +32114,7 @@ function mgHandle(b) {
     const ts = Number(b.ts) || Date.now();
     if (typeof b.type === 'string' && /^tp(sync|claimres|listed|sold|ret|bought|bidres|outbid|won|lost)$/.test(b.type)) { try { window.__tpost.recv(b); } catch (e) { console.error(e); } return; }
     if (typeof b.type === 'string' && /^vx(list|note|move)$/.test(b.type)) { try { VHX.recv(b); } catch (e) { console.error(e); } return true; }
-    if (typeof b.type === 'string' && /^tr(pkg|pos|stand|res)$/.test(b.type)) { try { TRD.recv(b); } catch (e) { console.error(e); } return true; }
+    if (typeof b.type === 'string' && /^tr(pkg|pos|stand|res|drop)$/.test(b.type)) { try { TRD.recv(b); } catch (e) { console.error(e); } return true; }
     if (typeof b.type === 'string' && /^(cmmeta|cmimg|wx)$/.test(b.type)) { try { ENVS.recv(b); } catch (e) { console.error(e); } return true; }
     if (b.type === 'dmx') return dmxHandle(b);
     if (b.type === 'emp') { try { window.devSfx('alarm'); } catch (e) { } try { empRecv(b); } catch (e) { console.error(e); } return; }
@@ -33634,7 +33636,7 @@ document.addEventListener('click', e => {
     if ((x = t.closest('[data-is-open]'))) { const k = x.getAttribute('data-is-open'); DV.isX = DV.isX || {}; DV.isX[k] = !DV.isX[k]; devPaint(); return; }
     if ((x = t.closest('[data-is-deliver]'))) { devShipDeliver(Number(x.getAttribute('data-is-deliver'))); return; }
     if ((x = t.closest('[data-dev-app]')) && lapIsComp(DV.d)) { lapOpen(x.getAttribute('data-dev-app'), !!x.closest('.dk-tasks')); return; }
-    if ((x = t.closest('[data-dev-app]'))) { let a = x.getAttribute('data-dev-app'); if (a === 'market') { window.__netNext = 'tradepost'; a = 'browser'; } DV.anim = { t: Date.now(), k: 'open' }; NAV.view = null; try { AT.view = null; AT.page = 'home'; } catch (e) { } DV.app = a; DV.startOpen = false; DV.setPg = ''; devPaint(); return; }
+    if ((x = t.closest('[data-dev-app]'))) { let a = x.getAttribute('data-dev-app'); if (/^tr_/.test(a)) { TRD.openRemote(a.slice(3)); return; } if (a === 'market') { window.__netNext = 'tradepost'; a = 'browser'; } DV.anim = { t: Date.now(), k: 'open' }; NAV.view = null; try { AT.view = null; AT.page = 'home'; } catch (e) { } DV.app = a; DV.startOpen = false; DV.setPg = ''; devPaint(); return; }
     if (t.closest('[data-dev-pay]')) { devPay(); return; }
     if (t.closest('[data-dev-go]')) { devGoWeb(); return; }
 });
@@ -35261,10 +35263,4 @@ function giftRecv(b) {
         const L = live(); if (!L.length) return '';
         const cur = window.__cbx ? window.__cbx.tgtCur().id : '';
         const sp = CB.sp && CB.sp.on, rows0 = L.map(e => `<button type="button" data-cb-pick="${esc(e.id)}" ${e.s === 'down' ? 'disabled' : ''} class="flex items-center gap-2 p-1.5 rounded border text-left w-full" style="border-color:${cur === 'cb' + e.id ? '#fbbf24' : '#2e3740'};background:${cur === 'cb' + e.id ? '#2a2410' : '#111519'};opacity:${e.s === 'down' ? .5 : 1}"><span class="flex-1 min-w-0"><span class="font-bold text-slate-100 text-[12px]">${esc(e.n)}</span> <span class="text-[10px] text-slate-400">${esc(e.f)}</span></span><span class="text-[11px] text-slate-200 font-mono">${esc(e.b)}</span><span class="text-[10px] font-bold uppercase px-1.5 rounded" style="color:#000;background:${col[e.s]}">${esc(e.s)}</span></button>`).join('');
-        return `<div class="p-2 rounded border border-amber-700/60 bg-amber-950/20 space-y-1.5"><div class="text-[10px] text-amber-300 uppercase font-bold">Enemies you can see. Pick one: the range band and evasion fill in, and the hits are rolled and sent to the GM.</div>${sp ? '' : rows0}${spreadHtml(L)}</div>`;
-    }
-
-    /* ---- spread fire: one burst split across several of the enemies the GM showed you ---- */
-    const spS = () => (CB.sp = CB.sp || { on: false, ids: [], n: {} });
-    function spCap() { try { return window.__cbx ? window.__cbx.spreadCap() : 1; } catch (e) { return 1; } }
-    function spIds() { const S = spS(), L = l
+        return `<div class="p-2 rounded border border-amber-700/60 bg-amber-950/20 space-y-1.5"><div class="text-[10px] text-amber-300 uppercase font-bold">Enemies you can see. Pick one: the range band and evasion fill in, and the hits a
