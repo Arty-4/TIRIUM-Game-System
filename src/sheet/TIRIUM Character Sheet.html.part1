@@ -1379,7 +1379,7 @@ html[data-style="rhodes"][data-theme="oberon"]{--sheet-bg:#cfcbc7;--cell-bg:#171
 html[data-style="rhodes"][data-theme="onyx"]{--sheet-bg:#d9ccd1;--cell-bg:#181517;--cell-alt:#272327;--header-bg:#181517;--banner-bg:#d4d7db;--border-color:#504a4f;--border-bright:#897e85;--text-main:#dfe1e4;--text-muted:#9ca1a8;--cell-input:#272327;--theme-primary:#ff969d;--theme-bg-soft:rgba(255,150,157,.16);--theme-border:rgba(255,150,157,.5);}
 html[data-style="rhodes"][data-theme="bastion"]{--sheet-bg:#c5cede;--cell-bg:#15161a;--cell-alt:#202329;--header-bg:#15161a;--banner-bg:#d4d7db;--border-color:#454b57;--border-bright:#778193;--text-main:#dfe1e4;--text-muted:#9ca1a8;--cell-input:#202329;--theme-primary:#6aacff;--theme-bg-soft:rgba(106,172,255,.16);--theme-border:rgba(106,172,255,.5);}
 
-/* ---------- 1. RHODES TERMINAL (Arknights-like: light panels, dark hatched banners) ---------- */
+/* ---------- 1. LIGHT TERMINAL (Arknights-like: light panels, dark hatched banners) ---------- */
 html[data-style="rhodes"]{filter:invert(1) hue-rotate(180deg)}
 html[data-style="rhodes"] canvas,html[data-style="rhodes"] img,html[data-style="rhodes"] video,html[data-style="rhodes"] svg image{filter:invert(1) hue-rotate(180deg)}
 html[data-style="rhodes"] body{background-size:100% 100%;background-attachment:fixed;background-repeat:no-repeat;background-image:radial-gradient(ellipse 60% 55% at 90% 6%,color-mix(in srgb,var(--theme-primary) 26%,transparent),transparent 70%),radial-gradient(ellipse 45% 50% at 4% 96%,color-mix(in srgb,var(--theme-primary) 14%,transparent),transparent 70%),repeating-linear-gradient(115deg,transparent 0 70px,rgba(0,0,0,.035) 70px 72px)}
@@ -1416,7 +1416,7 @@ html[data-style="rhodes"] .sheet-input{border-radius:0;border:0;border-bottom:2p
 html[data-style="rhodes"] .sheet-input:focus{border-bottom-color:var(--theme-primary);box-shadow:none}
 
 
-/* ---------- 1b. RHODES TERMINAL DARK (same look, dark panels) ---------- */
+/* ---------- 1b. LIGHT TERMINAL DARK (same look, dark panels) ---------- */
 html[data-style="rhodesdark"]{--sheet-bg:color-mix(in srgb,var(--theme-primary) 5%,#13151a);--cell-bg:color-mix(in srgb,var(--theme-primary) 3%,#1e2126);--cell-alt:#252930;--header-bg:#14161a;--banner-bg:#24272b;--border-color:rgba(233,236,239,.14);--border-bright:rgba(233,236,239,.34);--text-main:#eceff2;--text-muted:#9aa3ad;--cell-input:#14171a}
 html[data-style="rhodesdark"] body{background-size:100% 100%;background-attachment:fixed;background-repeat:no-repeat;background-image:radial-gradient(ellipse 60% 55% at 90% 6%,color-mix(in srgb,var(--theme-primary) 22%,transparent),transparent 70%),radial-gradient(ellipse 45% 50% at 4% 96%,color-mix(in srgb,var(--theme-primary) 12%,transparent),transparent 70%),repeating-linear-gradient(115deg,transparent 0 70px,rgba(255,255,255,.02) 70px 72px)}
 
@@ -35376,3 +35376,4 @@ const ENVS = (function () {
         try { showToast('Your GM is sharing a map: ' + (m.name || 'custom map') + '. It is downloading.', '🗺 MAP'); } catch (e) { }
         saveAndRender(); pump(state.cm);
     }
+ 
