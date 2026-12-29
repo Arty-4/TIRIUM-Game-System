@@ -55,7 +55,7 @@ const LE=(()=>{
     const x=mk('span','lico','✕');x.title='Remove this tab';x.onclick=()=>{if(CUR.tabs.length<2)return toast('A trader needs at least one tab');CUR.tabs.splice(i,1);selTab=Math.max(0,i-1);sel=null;redraw();toast('Tab removed. Undo brings it back.')};d.appendChild(x)}
    else{const s=mk('span');s.textContent=t.name+(needs(t)?' 🔒':'');d.appendChild(s);d.onclick=()=>pick(i)}
    box.appendChild(d)});
-  const p=mk('div','ladd','+ Tab');p.onclick=e=>{e.stopPropagation();ctxShow(e,[['Goods for sale','goods','Goods'],['Services','services','Services'],['Tasks and jobs','tasks','Work'],['Conversation','talk','Talk'],['Repair shop','repair','Repair'],['Currency exchange','exchange','Exchange']].map(([l,ty,n])=>[l,()=>{const t={id:uid(),name:n,type:ty,items:[]};if(ty==='tasks')t.quests=[];CUR.tabs.push(t);selTab=CUR.tabs.length-1;sel=null;redraw()}]))};box.appendChild(p)}
+  const p=mk('div','ladd','+ Tab');p.onclick=e=>{e.stopPropagation();ctxShow(e,[['Goods for sale','goods','Goods'],['Services','services','Services'],['Tasks and jobs','tasks','Work'],['Conversation','talk','Talk'],['Repair shop','repair','Repair'],['Buys loot from players','buyback','Sell'],['Currency exchange','exchange','Exchange']].map(([l,ty,n])=>[l,()=>{const t={id:uid(),name:n,type:ty,items:[]};if(ty==='tasks')t.quests=[];CUR.tabs.push(t);selTab=CUR.tabs.length-1;sel=null;redraw()}]))};box.appendChild(p)}
  function pick(i){commit();selTab=i;sel=null;cart={};renderPlayer();renderDM();settle()}
  function goods(b,t){const G_=t.type==='goods',L=t.items;
   L.forEach((it,i)=>{const row=mk('div','it le'),adj=CUR.markup+((t.gen&&t.gen.adj)||0),pay=mk('div','lpay');
@@ -99,7 +99,7 @@ const LE=(()=>{
   $('prompt').style.display='none';$('demoBack').style.display='none';$('speech').classList.remove('show');texts();say();
   if(!open)return;const b=$('mb'),t=tab(),y=b.scrollTop,qy=[...b.querySelectorAll('.ql,.qd')].map(e=>e.scrollTop);b.classList.remove('linert');b.querySelectorAll('.lnote').forEach(e=>e.remove());tabsUI();
   if(isLoc()){b.innerHTML='';b.appendChild(fld({v:CUR.desc,ta:1,c:'ldesc',ph:'What players read when they step inside',set:v=>CUR.desc=v}));payBar();return}
-  if(t.type==='repair'||t.type==='exchange'){const n=mk('div','lnote',t.type==='repair'?'This is what the player sees, with sample gear. ':'The exchange runs on the live rate, so there is nothing to list. ');n.appendChild(btn(t.type==='repair'?'What is repaired, and prices':'Tab settings',()=>{sel=null;panel('tab',1)}));b.prepend(n);b.classList.add('linert');payBar();return}
+  if(t.type==='repair'||t.type==='exchange'||t.type==='buyback'){const n=mk('div','lnote',t.type==='repair'?'This is what the player sees, with sample gear. ':t.type==='buyback'?'This is what the player sees, with sample loot. ':'The exchange runs on the live rate, so there is nothing to list. ');n.appendChild(btn(t.type==='repair'?'What is repaired, and prices':t.type==='buyback'?'What is bought, and prices':'Tab settings',()=>{sel=null;panel('tab',1)}));b.prepend(n);b.classList.add('linert');payBar();return}
   b.innerHTML='';(t.type==='tasks'?tasks:t.type==='talk'?talk:goods)(b,t);payBar();b.scrollTop=y}
  /* ---- what the trader says, edited in the box where it appears ---- */
  let pi=0;
@@ -155,7 +155,7 @@ const LE=(()=>{
  const KP=['name','w','q','asked','talk','items','acct','reps','repts','gear','have'];
  function enterTry(){commit();clearTimeout(H._d);H.save();saved=JSON.stringify({t:D.traders,f:D.flags,x:D.extraFlags,r:D.receipts,p:D.pending,k:KP.reduce((o,k)=>{if(D.player[k]!==undefined)o[k]=D.player[k];return o},{}),id:CUR.id})}
  function leaveTry(){if(!saved)return;const o=JSON.parse(saved);D.traders=o.t;D.flags=o.f;D.extraFlags=o.x;D.receipts=o.r;D.pending=o.p;KP.forEach(k=>{if(k in o.k)D.player[k]=o.k[k];else delete D.player[k]});CUR=D.traders.find(t=>t.id===o.id)||D.traders[0];selTab=Math.min(selTab,CUR.tabs.length-1);cart={};saved=null}
- function go(m){if(m===mode&&ready){return}const was=mode;if(was==='try')leaveTry();closeInsp();ctxHide();clearInterval(sayEv.iv);$('speech').classList.remove('show');mode=m;LEon=m==='edit';apOff();
+ function go(m){if(m===mode&&ready){return}const was=mode;if(was==='try')leaveTry();closeInsp();ctxHide();clearInterval(sayEv.iv);$('speech').classList.remove('show');mode=m;LEon=m==='edit';$('mb').classList.remove('linert');apOff();
   if(m==='try')enterTry();
   if(m==='all'){home(1);view='dm';$('dm').classList.add('on');$('player').style.visibility='hidden';edTab=selTab;after();renderDM()}else{home(0);view='player';$('dm').classList.remove('on');$('player').style.visibility='visible';apDismissed=false;if(m==='try'){open=false;selTab=0}renderPlayer();renderDM()}
   $('lside').style.display=m==='edit'?'':'none';if(m!=='try')settle();bar()}

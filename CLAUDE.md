@@ -27,6 +27,11 @@ Trader option `cam: false` turns off the camera lines over a scene (missing mean
 
 A trader can also have no faction: leave `facId` empty and give it its own `fac` label and `accent` color (Kidman does this).
 
+### Traders that buy loot
+A tab of type `buyback` (settings in `tab.buy`: percent per group, loyalty bonus, condition, carried only or storage too, currency). The sheet builds the list of what a player can sell (`sellRefs` in `TRD`), and takes the items out (`sellTake`, all or nothing); the trader page only prices it. New prices come from `window.__basePrices` in the sheet, a copy of the Dashboard's `CATALOG`: when `CATALOG` changes, copy it over again. Anything not on the list falls back to a guess by type.
+
+When a default trader changes, saved campaigns keep their own copy: add a one-time step in `ensureDefaults()` like `up22`, and only touch what he has not edited.
+
 ### Do not break
 - `ensureDefaults()` compares ids: default traders are t1 to t8. Never reuse or renumber them.
 - Open Harbour keeps the internal ids `undertow` and `pu_undertow`, and the light sheet style keeps the id `rhodes`. Players must never see "Rhodes Island".
