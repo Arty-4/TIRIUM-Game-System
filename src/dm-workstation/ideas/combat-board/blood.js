@@ -44,8 +44,8 @@ const BLOOD=(function(){
   /* every tick he stays put */
   function tick(u){const l=level(u);if(l)pool(u,[0,.05,.16,.34][l])}
   /* one square of movement. Walking drips, being dragged leaves a trail */
-  function step(u,a,b,drag){const l=level(u);if(!l||!B.blood)return;const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),mx=(a[0]+b[0])/2+.5,my=(a[1]+b[1])/2+.5,len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len>1.6)return;
-    if(drag){put(u,'smear',mx,my,1.08*len,ang).w=[0,.32,.62,1][l];return}
+  function step(u,a,b,drag){let l=level(u);/* somebody who is pulled along leaves a trail even with a bandage on, or when what brought him down does not bleed much itself */if(drag&&!u.beast&&(u.open||u.hp<=0))l=Math.max(l,u.open?2:1);if(!l||!B.blood)return;const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),mx=(a[0]+b[0])/2+.5,my=(a[1]+b[1])/2+.5,len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len>1.6)return;
+    if(drag){put(u,'smear',mx,my,1.08*len,ang).w=[0,.5,.75,1][l];if(Math.random()<.35)put(u,'drop',mx+J(.6),my+J(.6),.6,Math.random()*6);return}
     if(l===1){if(Math.random()<.6)put(u,'drop',mx+J(.5),my+J(.5),.5)}
     else if(l===2){put(u,'drop',mx+J(.4),my+J(.4),.85,Math.random()*6);if(Math.random()<.3)put(u,'drop',mx+J(.7),my+J(.7),.6,Math.random()*6)}
     else{put(u,'drop',mx+J(.3),my+J(.3),1.15,Math.random()*6);put(u,'smear',mx+J(.1),my+J(.1),.95*len,ang).w=.4;if(Math.random()<.4)put(u,'spray',mx+J(.5),my+J(.5),.9,ang+1.57*(Math.random()<.5?-1:1))}}

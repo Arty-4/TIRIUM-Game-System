@@ -13,6 +13,8 @@ def page():
     s=re.sub(r'<script src="([^"]+)"></script>',inl,s)
     v={os.path.basename(f)[:-3]:R(f) for f in sorted(glob.glob(CB+'/voice/*.js'))}
     vs=''.join('<script type="text/plain" id="voice-%s">%s</script>'%(k,re.sub(r'</script','<\\/script',t,flags=re.I)) for k,t in v.items())
+    A=sorted(glob.glob(CB+'/amb/*.js')); assert len(A)==9,'run tools/shrink_amb.py first'
+    vs+=''.join('<script type="text/plain" id="amb-%s">%s</script>'%(os.path.basename(f)[:-3],R(f)) for f in A)
     i=s.index('<script>'); s=s[:i]+vs+s[i:]
     return s
 def block(): return '<script type="text/plain" id="cb-src">'+re.sub(r'</script','<~/script',page(),flags=re.I)+'</script>'

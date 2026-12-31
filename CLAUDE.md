@@ -21,8 +21,8 @@ The page is built from two sources:
 The built page holds both: legacy is the base page exactly as it is, updated is the desktop (`src/dm-workstation/dual.py` explains how). `localStorage` key `tirium_dm_ui` decides at load. So **a change in `src/dm` shows up in both**, and a change in `src/dm-workstation` only in the updated one. Test both: `tests/legacy_switch.py`.
 Never call `location.reload()` in the Dashboard: the Mac app puts back the data it read at start-up on every page load. Use `__keepReload()`, which carries the current data across.
 
-### The Character Sheet style (staged, not released)
-Style `sheet` in Settings, in the sheet's seven colors. `src/dm-workstation/ws/make_sheet_style.py` writes `theme-sheet*.css` and `style-sheet.css`: edit that file, not the CSS. Pointers are drawn in `shell.js` (`pointers()`) and follow the color. Test: `tests/sheet_style.py`. It ships together with the combat system. Do not put attributes on `<html>` that the click handler also looks for (`data-tone` did that once and every click repainted the windows).
+### The Character Sheet style (released with 2.3.0)
+Style `sheet` in Settings, in the sheet's seven colors. `src/dm-workstation/ws/make_sheet_style.py` writes `theme-sheet*.css` and `style-sheet.css`: edit that file, not the CSS. Pointers are drawn in `shell.js` (`pointers()`) and follow the color. Test: `tests/sheet_style.py`.  Do not put attributes on `<html>` that the click handler also looks for (`data-tone` did that once and every click repainted the windows).
 
 ### Change and release the Character Sheet
 Edit `src/sheet` (up to date since Halvorsen Logistics was added), then `python3 tools/build_sheet.py /tmp/rel [launcher-ui version]`. Read that file's notes first: the page holds bytes that are not valid UTF-8, and the handbook lives in three places.
@@ -52,9 +52,12 @@ When a default trader changes, saved campaigns keep their own copy: add a one-ti
 
 ## The Combat Board (released with Dashboard 2.3.0 and sheet 1.43.0)
 Source in `src/dm-workstation/ideas/combat-board` (read its README), glue in `src/board`, put into both pages by `tools/board.py`. HTML and CSS changes go into `index.src.html`. The board runs in a sealed frame: no storage of its own, only messages. Never write a literal closing script tag in `src/board/*.js`.
-Tests: `combat_board.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
+Background sounds: after changing an `amb_*.js` file run `tools/shrink_amb.py`; only the small copies in `amb/` go into the apps. `combat_ambience.py` proves they play. The Dashboard's board always uses the Dashboard's own color (`look2` in `src/board/dash.js`), never an operator's.
+The GP-34 fires `VOG-25` rounds, every other 40mm launcher `40x46mm`.
+Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
+Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.1 (tested).
 Dashboard 2.2.0 with sheet 1.42.0 is commit `07a0b5e`; it opens data saved by 2.3.0 (tested).
 Dashboard 2.1.0 with sheet 1.41.0 is commit `5e1fd9f`; it opens data saved by 2.2.0 (tested).
 Dashboard 2.0.0 with sheet 1.40.28 is commit `02bb236`; it opens data saved by 2.1.0 (tested). Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).

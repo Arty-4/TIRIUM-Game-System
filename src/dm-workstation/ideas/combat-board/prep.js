@@ -2,7 +2,7 @@
    Works on the setup screen, and for the DM until the first turn starts. Positions survive changes that leave the map as it is ===== */
 const PREP=(function(){
   let D=null,keep=null;const setupOn=()=>!$('#setup').hidden,on=()=>!S.live&&!S.watch&&!S.busy&&(setupOn()||S.view==='dm');
-  const key=()=>JSON.stringify([S.lay,S.size,S.cover,S.seed,S.floors,B.site?S.site:0,!!S.aband]),id=u=>{const s=isPl(u)?'P':u.side,L=U.filter(x=>(isPl(x)?'P':x.side)===s);return s+L.indexOf(u)};
+  const key=()=>JSON.stringify([S.lay,S.size,S.cover,S.seed,S.floors,B.site?S.site:0,!!S.aband,S.espn||'auto']),id=u=>{const s=isPl(u)?'P':u.side,L=U.filter(x=>(isPl(x)?'P':x.side)===s);return s+L.indexOf(u)};
   const fits=(x,y,not)=>{const o=B.in(x,y)&&B.at(x,y);return B.in(x,y)&&!isVoid(x,y)&&(!o||o.pass)&&!U.some(q=>!not.includes(q)&&q.hp>0&&!q.gone&&q.x===x&&q.y===y)};
   const mark=L=>{const k=key();if(!keep||keep.k!==k)keep={k,m:{}};L.forEach(u=>keep.m[id(u)]=[u.x,u.y])};
   const settle=L=>{L.forEach(u=>{u.lean=null;u.home=[u.x,u.y];u.last=null;if(u.side==='e')u.vis=false});S.hov=null};

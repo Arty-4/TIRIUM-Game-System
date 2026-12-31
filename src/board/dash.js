@@ -25,7 +25,7 @@ WK.FN.board = (function () {
     m.onchange = e => { if (e.target.dataset.m === 'gfx') post({ op: 'set', id: 'gfx', v: e.target.value }); };
   }
   /* the board follows the Dashboard: its color in the Character Sheet style, and its pointer */
-  let lk = ''; const look2 = () => { if (!fr || !ready) return; const p = WK.P, m = { op: 'look', tone: p.style === 'sheet' ? p.tone || 'chimera' : p.style === 'div' ? 'oberon' : 'chimera', cs: +p.cs || 75, cur: +p.cur }, j = JSON.stringify(m); if (j !== lk) { lk = j; post(m); } }; setInterval(look2, 400);
+  let lk = ''; const look2 = () => { if (!fr || !ready) return; const p = WK.P, m = { op: 'look', tone: p.style === 'sheet' ? p.tone || 'chimera' : p.style === 'div' ? 'oberon' : 'chimera', /* the other styles have one color each, a little lighter here because the board is dark */col: ({ ws: '#6d9bd6', aero: '#3ea6e6', modern: '#6b96f5', crt: '#e8504c' })[p.style] || '', cs: +p.cs || 75, cur: +p.cur }, j = JSON.stringify(m); if (j !== lk) { lk = j; post(m); } }; setInterval(look2, 400);
   function sound() { const b = bar.querySelector('[data-k=snd]'), v = bar.querySelector('[data-k=vol]'); b.textContent = ui.snd ? 'Sound on' : 'Sound off'; b.classList.toggle('pri', !!ui.snd); if (document.activeElement !== v) v.value = ui.vol; }
   function recv(cid, m) { if (!m) return; if (m.k === 'char') { CH.set(cid, m.o); roster(); return; } if (fr && ready) post({ op: 'msg', m, cid }); }
   const squads = () => { if (ready && !live) post({ op: 'squads', list: S.squads.filter(q => q.members && q.members.some(m => !isOut(m))).slice(-30).map(q => ({ id: q.id, name: q.name, faction: q.faction, skill: q.skill, members: q.members.filter(m => !isOut(m)) })) }); };

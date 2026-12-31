@@ -3,9 +3,18 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.0",
+      "version": "1.43.1",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.1",
+          "date": "2026-12-31",
+          "items": [
+            "Fixed: background sounds and radios now play on the Combat Board.",
+            "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+            "People being dragged leave a blood trail."
+          ]
+        },
         {
           "version": "1.43.0",
           "date": "2026-12-31",
@@ -2446,22 +2455,33 @@
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3",
           "dist/windows/TIRIUM Character Sheet.exe.part4",
-          "dist/windows/TIRIUM Character Sheet.exe.part5"
+          "dist/windows/TIRIUM Character Sheet.exe.part5",
+          "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "17f36a5f4002beeaf9b91454ce1a383287d928fad24c01114e7cbddb1ac41447",
-        "size": 91133440
+        "sha256": "3186ab1dfdc02fbc76b960a01605d1efb5a0da8e91406d23b033a49e87003c58",
+        "size": 104972288
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
         "parts": [
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part1",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
-          "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
+          "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
+          "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "87aea4b856c6e0dabfecc3396770701760d1ad2ddd0a740819e2a0eead962d1b",
-        "size": 61114367,
-        "version": "1.43.0",
+        "sha256": "3a9c248ca728fd641d5b9aae628dc476b713547cce3cc4a6c444a6aa3531603b",
+        "size": 71110703,
+        "version": "1.43.1",
         "changelog": [
+          {
+            "version": "1.43.1",
+            "date": "2026-12-31",
+            "items": [
+              "Fixed: background sounds and radios now play on the Combat Board.",
+              "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+              "People being dragged leave a blood trail."
+            ]
+          },
           {
             "version": "1.43.0",
             "date": "2026-12-31",
@@ -3464,9 +3484,21 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.1",
+          "date": "2026-12-31",
+          "items": [
+            "Fixed: background sounds and radios now play on the Combat Board.",
+            "Choose where enemies start: spread out, far edge, all around, close, together or anywhere.",
+            "Option to always have a radio on the map.",
+            "The Combat Board follows your Dashboard color.",
+            "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+            "People being dragged leave a blood trail."
+          ]
+        },
         {
           "version": "2.3.0",
           "date": "2026-12-31",
@@ -4667,20 +4699,33 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "68049251c627a37a84736a9d1bb58578778890ce80bbf9afb826358cbf8a18be",
-        "size": 90773504
+        "sha256": "34c3c8f1f370775639649c8249fd9e58e940dae0bde2f2ee03d43dcc4971a021",
+        "size": 104619008
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
         "parts": [
           "dist/mac/Tirium DM Dashboard-Mac.zip.part1",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
-          "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
+          "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "5a14d69d3056ab2728022ba678420c065904a37e02498d1153b1efa61deb7d69",
-        "size": 62749183,
-        "version": "2.3.0",
+        "sha256": "8eefc6d7d70a5798a1b6c14c2027518f5d2cbd38572258d31afc40c3b45f4c9d",
+        "size": 72746350,
+        "version": "2.3.1",
         "changelog": [
+          {
+            "version": "2.3.1",
+            "date": "2026-12-31",
+            "items": [
+              "Fixed: background sounds and radios now play on the Combat Board.",
+              "Choose where enemies start: spread out, far edge, all around, close, together or anywhere.",
+              "Option to always have a radio on the map.",
+              "The Combat Board follows your Dashboard color.",
+              "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+              "People being dragged leave a blood trail."
+            ]
+          },
           {
             "version": "2.3.0",
             "date": "2026-12-31",

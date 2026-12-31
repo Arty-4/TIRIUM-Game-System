@@ -1,6 +1,15 @@
 {
   "sheet": [
     {
+      "version": "1.43.1",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: background sounds and radios now play on the Combat Board.",
+        "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+        "People being dragged leave a blood trail."
+      ]
+    },
+    {
       "version": "1.43.0",
       "date": "2026-12-31",
       "items": [
@@ -2435,6 +2444,18 @@
   ],
   "dm": [
     {
+      "version": "2.3.1",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: background sounds and radios now play on the Combat Board.",
+        "Choose where enemies start: spread out, far edge, all around, close, together or anywhere.",
+        "Option to always have a radio on the map.",
+        "The Combat Board follows your Dashboard color.",
+        "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+        "People being dragged leave a blood trail."
+      ]
+    },
+    {
       "version": "2.3.0",
       "date": "2026-12-31",
       "items": [
@@ -3722,6 +3743,15 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.1",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: background sounds and radios now play on the Combat Board.",
+        "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+        "People being dragged leave a blood trail."
+      ]
+    },
+    {
       "version": "1.43.0",
       "date": "2026-12-31",
       "items": [
@@ -4720,6 +4750,18 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.1",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: background sounds and radios now play on the Combat Board.",
+        "Choose where enemies start: spread out, far edge, all around, close, together or anywhere.",
+        "Option to always have a radio on the map.",
+        "The Combat Board follows your Dashboard color.",
+        "The GP-34 uses VOG-25 rounds, with the right pictures for all 40mm grenades.",
+        "People being dragged leave a blood trail."
+      ]
+    },
     {
       "version": "2.3.0",
       "date": "2026-12-31",
