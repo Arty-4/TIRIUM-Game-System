@@ -81,6 +81,8 @@ html.cbx-look #mag-modal-body button[onclick*="('act')"],html.cbx-look #tir-pop 
     function guard() {
         const A = window.tiriumApp, gate = (o, n) => { const g = o && o[n]; if (typeof g !== 'function' || g.__cb) return; const w = function () { if (!live || window.__cbInfo) return g.apply(this, arguments); shut(); show(true); showToast('During a fight you do this here, on the Combat tab.', '⚔️ COMBAT'); }; w.__cb = 1; o[n] = w; };
         ['openFireModal', 'useSupply', 'unloadMag', 'unloadPouchMags', 'reloadMagFromStack', 'fillPouchMags'].forEach(n => gate(A, n)); gate(window, '__openMeleeFire');
+        /* grenades: the sheet's own throw knows nothing about the board and the grenade would just be gone. It opens on the board instead, ready to aim. Drones are not on the board yet and keep their own window */
+        const th = window.__openThrow; if (typeof th === 'function' && !th.__cb) { const w = function (si, i) { const c = live && slotRef(si), it = c && c.supplies && c.supplies[i]; if (!it || it.kind === 'drone') return th.apply(this, arguments); shut(); try { document.getElementById('modal-inspect').classList.add('hidden'); } catch (e) { } show(true); post({ op: 'take', ref: it.id }); }; w.__cb = 1; window.__openThrow = w; }
 /* wounds may be treated on the Vitals tab too: in his own turn, for one action. The board hears about it */
         document.addEventListener('click', e => {
             if (!live) return; const b = e.target.closest && e.target.closest('button,[onclick]'); if (!b) return; const oc = b.getAttribute('onclick') || '', out = b.hasAttribute('data-ms-out'), ex = oc.match(/__exam\('(\w+)'(?:, ?'?(\w+))?/);

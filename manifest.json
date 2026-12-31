@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.3",
+      "version": "1.43.4",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.4",
+          "date": "2026-12-31",
+          "items": [
+            "Fixed: grenades and items can be used on the Combat tab again, and a thrown grenade lands on the board.",
+            "The inventory on the Combat tab opens on the left, and you can scroll through everything you carry."
+          ]
+        },
         {
           "version": "1.43.3",
           "date": "2026-12-31",
@@ -2475,8 +2483,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "dda40b2c859f541f91eee75468e39061e63df7afec14c1324775ff90ebd40793",
-        "size": 104989696
+        "sha256": "91b1b11af761aa5a35d69f870c37e4abadab3e0a2068d17afe8d8c5fa44fd189",
+        "size": 104991232
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2486,10 +2494,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "9fc5ed01b23ee36b9e75b0f8891b5f35655876d50e78273fab8767d7ea9bebbd",
-        "size": 71122933,
-        "version": "1.43.3",
+        "sha256": "5259dee3918158fd04450e66c543529484843977c6195f12eaf394fe4529cd0b",
+        "size": 71123615,
+        "version": "1.43.4",
         "changelog": [
+          {
+            "version": "1.43.4",
+            "date": "2026-12-31",
+            "items": [
+              "Fixed: grenades and items can be used on the Combat tab again, and a thrown grenade lands on the board.",
+              "The inventory on the Combat tab opens on the left, and you can scroll through everything you carry."
+            ]
+          },
           {
             "version": "1.43.3",
             "date": "2026-12-31",
@@ -3518,9 +3534,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.3",
+      "version": "2.3.4",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.4",
+          "date": "2026-12-31",
+          "items": [
+            "Fixed: grenades players throw during a fight land on the Combat Board."
+          ]
+        },
         {
           "version": "2.3.3",
           "date": "2026-12-31",
@@ -4749,8 +4772,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "26a6d22f70cf326295e13cdc1e0498c809ae58656c6c9ef8bbc5e9fd77cdf214",
-        "size": 104639488
+        "sha256": "0278cb51c60b842d0012fd1ae3ea6379cb5077ea2c0ccbfa86d762b245cfcd5e",
+        "size": 104640512
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4760,10 +4783,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "cc02d2daafb3e380e687a85fc694b41cf5ab2a3830ded1122f32556ff3c0bd36",
-        "size": 72760784,
-        "version": "2.3.3",
+        "sha256": "64f6e5f171551cf9aa077ae27da76dc63172c0585348892a710052967484c44f",
+        "size": 72761140,
+        "version": "2.3.4",
         "changelog": [
+          {
+            "version": "2.3.4",
+            "date": "2026-12-31",
+            "items": [
+              "Fixed: grenades players throw during a fight land on the Combat Board."
+            ]
+          },
           {
             "version": "2.3.3",
             "date": "2026-12-31",

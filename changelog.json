@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.43.4",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: grenades and items can be used on the Combat tab again, and a thrown grenade lands on the board.",
+        "The inventory on the Combat tab opens on the left, and you can scroll through everything you carry."
+      ]
+    },
+    {
       "version": "1.43.3",
       "date": "2026-12-31",
       "items": [
@@ -2461,6 +2469,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.4",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: grenades players throw during a fight land on the Combat Board."
+      ]
+    },
+    {
       "version": "2.3.3",
       "date": "2026-12-31",
       "items": [
@@ -3776,6 +3791,14 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.4",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: grenades and items can be used on the Combat tab again, and a thrown grenade lands on the board.",
+        "The inventory on the Combat tab opens on the left, and you can scroll through everything you carry."
+      ]
+    },
+    {
       "version": "1.43.3",
       "date": "2026-12-31",
       "items": [
@@ -4800,6 +4823,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.4",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: grenades players throw during a fight land on the Combat Board."
+      ]
+    },
     {
       "version": "2.3.3",
       "date": "2026-12-31",
