@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.4",
+      "version": "1.43.5",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.5",
+          "date": "2026-12-31",
+          "items": [
+            "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+            "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+          ]
+        },
         {
           "version": "1.43.4",
           "date": "2026-12-31",
@@ -2483,8 +2491,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "91b1b11af761aa5a35d69f870c37e4abadab3e0a2068d17afe8d8c5fa44fd189",
-        "size": 104991232
+        "sha256": "4062529276426ed72b3675608293b95d880f9357494be199803b36b7266b2ca3",
+        "size": 105228288
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2494,10 +2502,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "5259dee3918158fd04450e66c543529484843977c6195f12eaf394fe4529cd0b",
-        "size": 71123615,
-        "version": "1.43.4",
+        "sha256": "91c713c54e402ca0f52e6d3e502a12066afd92bbe309b3142dd9760c0aebe3bd",
+        "size": 71279198,
+        "version": "1.43.5",
         "changelog": [
+          {
+            "version": "1.43.5",
+            "date": "2026-12-31",
+            "items": [
+              "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+              "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+            ]
+          },
           {
             "version": "1.43.4",
             "date": "2026-12-31",
@@ -3534,9 +3550,17 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.4",
+      "version": "2.3.5",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.5",
+          "date": "2026-12-31",
+          "items": [
+            "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+            "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+          ]
+        },
         {
           "version": "2.3.4",
           "date": "2026-12-31",
@@ -4770,10 +4794,11 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "0278cb51c60b842d0012fd1ae3ea6379cb5077ea2c0ccbfa86d762b245cfcd5e",
-        "size": 104640512
+        "sha256": "f741a0c52a28999fb3521d90dbfd80e0883abab7631b29e89678b58a87e59048",
+        "size": 104886272
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4783,10 +4808,18 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "64f6e5f171551cf9aa077ae27da76dc63172c0585348892a710052967484c44f",
-        "size": 72761140,
-        "version": "2.3.4",
+        "sha256": "87108d387bba818999441d56cbd256dd373e40b573149f8095206882c43cd685",
+        "size": 72920867,
+        "version": "2.3.5",
         "changelog": [
+          {
+            "version": "2.3.5",
+            "date": "2026-12-31",
+            "items": [
+              "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+              "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+            ]
+          },
           {
             "version": "2.3.4",
             "date": "2026-12-31",

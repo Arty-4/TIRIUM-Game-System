@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.43.5",
+      "date": "2026-12-31",
+      "items": [
+        "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+        "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+      ]
+    },
+    {
       "version": "1.43.4",
       "date": "2026-12-31",
       "items": [
@@ -2469,6 +2477,14 @@
   ],
   "dm": [
     {
+      "version": "2.3.5",
+      "date": "2026-12-31",
+      "items": [
+        "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+        "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+      ]
+    },
+    {
       "version": "2.3.4",
       "date": "2026-12-31",
       "items": [
@@ -3791,6 +3807,14 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.5",
+      "date": "2026-12-31",
+      "items": [
+        "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+        "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+      ]
+    },
+    {
       "version": "1.43.4",
       "date": "2026-12-31",
       "items": [
@@ -4823,6 +4847,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.5",
+      "date": "2026-12-31",
+      "items": [
+        "Molotovs shatter and set the ground on fire. Incendiary and thermite grenades burn hot and throw sparks. Walking through any of it hurts.",
+        "New pictures for launchers, claymores, breaching charges, thermite grenades and Molotovs."
+      ]
+    },
     {
       "version": "2.3.4",
       "date": "2026-12-31",

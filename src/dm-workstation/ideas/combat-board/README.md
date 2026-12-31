@@ -225,3 +225,6 @@ Cover (31 Dec): `adj` in ai.js only counts cover that stands between him and the
 
 ## Stone walls (31 Dec)
 `wtx.js`: field stone (`cobble`), its top (`cap`), wall ends (`end`) and the holes in mud walls (`chips`) are low-poly solids with flat facets, projected the way the camera sees them (`solid`, `stone`). His rule: same plain style as the boulders. He turned down a realistic version.
+
+Fire (31 Dec): `effects.js` decides (`FIRES`: damage per turn, chance to catch fire, rounds; `cells` = the burning squares, `step` = somebody walks through, once per turn and fire), `fire.js` shows it and plays the soundboard's incendiary loops (`firesfx.js`, clips inc_*). `t` on a fire: fuel (Molotov), therm (incendiary), melt (AN-M14). `BOARD.reach` leads the computer around fire. Test: `tests/combat_fire.py`.
+Inventory: the player's INVENTORY button opens inside the rig panel. Everything thrown, placed, loaded or used is done in that panel; only magazines and things without a use open the sheet's own window. The sheet's own throw window is blocked while a fight is on (`guard` in src/board/sheet.js). Test: `tests/combat_items.py`.
