@@ -56,9 +56,10 @@ Background sounds: after changing an `amb_*.js` file run `tools/shrink_amb.py`; 
 The GP-34 fires `VOG-25` rounds, every other 40mm launcher `40x46mm`.
 **The Windows apps run their start-up scripts in every page AND every frame inside it**, so anything added with `w.Init` must begin with `if(window.top!==window)return`. Without it the board got a second title bar and its bottom was cut off. Browser tests do not show this; `combat_tab.py` adds the title bar the way the app does.
 Pages stay silent until somebody clicks in them: `PSND` in `net.js` wakes the players' sound and gives them their own button and slider. Test: `combat_sound.py`.
-Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
+Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, `combat_ask.py`, `combat_control.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
+Dashboard 2.3.5 with sheet 1.43.5 is commit `0d1b2cf`.
 Dashboard 2.3.4 with sheet 1.43.4 is commit `82757dd`.
 Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.3 (tested).
 Dashboard 2.2.0 with sheet 1.42.0 is commit `07a0b5e`; it opens data saved by 2.3.0 (tested).

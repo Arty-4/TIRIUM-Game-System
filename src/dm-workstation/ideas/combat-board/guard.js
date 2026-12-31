@@ -40,7 +40,7 @@ const GUARD=(function(){
   /* a roll would put him down. What happens instead: let, ask, graze or miss */
   function rule(t){if(DM.last&&live('p').filter(isPl).length<=1)return'miss';if(+DM.maxd&&U.filter(u=>isPl(u)&&u.hp<=0).length>=+DM.maxd)return'miss';let r=DM.down;
     if(r==='grace'){const g=gr(t),s=stage(t);if(s==='gone')r=DM.then;else{g.v=Math.max(0,g.v-COST[DM.give]);say(t.name+' would have gone down. '+(s==='miss'?'The rounds miss him':'Only a graze')+'. Protection left: '+g.v+'%.',1);return s}}
-    return r==='ask'&&S.watch?'let':r}
+    return r==='ask'&&(S.watch||DM.full)?'let':r}
   /* what he did with his turn. Good sense earns some of it back, the same mistake twice costs more each time */
   function judge(u){if(DM.down!=='grace'||!S.contact||outU(u)||u.side!=='p')return;const g=gr(u),F=live('e').filter(e=>e.g||e.beast),W=[];let c=0,open0=0;
     for(const e of F){if(!e.g)continue;const L=BOARD.look(B,e,u);if(L.expo!=='unseen'&&verdict(e,u,L)[0]==='thru')open0++}

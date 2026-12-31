@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.43.6",
+      "date": "2026-12-31",
+      "items": [
+        "Left click no longer moves you by accident. It asks first, and so do throws and Watch.",
+        "Watch costs one action. You see what you will cover before you confirm, and right click cancels.",
+        "You decide if your character fires when an enemy walks into your sights.",
+        "Molotovs only burn what the fuel can really reach.",
+        "Fixed: combat sound keeps playing after you leave, and lag on other tabs during a fight."
+      ]
+    },
+    {
       "version": "1.43.5",
       "date": "2026-12-31",
       "items": [
@@ -2477,6 +2488,16 @@
   ],
   "dm": [
     {
+      "version": "2.3.6",
+      "date": "2026-12-31",
+      "items": [
+        "Enemies can run completely automatically (Behavior tab).",
+        "Players decide themselves if their character fires in an enemy's turn.",
+        "Clicks on the Combat Board ask first. Watch costs one action.",
+        "Molotovs only burn what the fuel can really reach."
+      ]
+    },
+    {
       "version": "2.3.5",
       "date": "2026-12-31",
       "items": [
@@ -3807,6 +3828,17 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.6",
+      "date": "2026-12-31",
+      "items": [
+        "Left click no longer moves you by accident. It asks first, and so do throws and Watch.",
+        "Watch costs one action. You see what you will cover before you confirm, and right click cancels.",
+        "You decide if your character fires when an enemy walks into your sights.",
+        "Molotovs only burn what the fuel can really reach.",
+        "Fixed: combat sound keeps playing after you leave, and lag on other tabs during a fight."
+      ]
+    },
+    {
       "version": "1.43.5",
       "date": "2026-12-31",
       "items": [
@@ -4847,6 +4879,16 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.6",
+      "date": "2026-12-31",
+      "items": [
+        "Enemies can run completely automatically (Behavior tab).",
+        "Players decide themselves if their character fires in an enemy's turn.",
+        "Clicks on the Combat Board ask first. Watch costs one action.",
+        "Molotovs only burn what the fuel can really reach."
+      ]
+    },
     {
       "version": "2.3.5",
       "date": "2026-12-31",

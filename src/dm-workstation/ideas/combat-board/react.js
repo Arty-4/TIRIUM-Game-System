@@ -16,7 +16,9 @@ const RX=(function(){
     return stop}
   /* out in the open, in front of a man who can see him the whole way: after two squares of that he gets shot at. Careful movement, smoke, and somebody keeping that man's head down are the ways around it */
   const exp0=(w,u)=>{if(!w.brkN)w.brkN={};const o=BOARD.look(B,w,u).expo==='open'&&w.hushR!==S.round&&!w.sup;if(!o)w.brkN[u.id]=0;else if(w.brkN[u.id]==null)w.brkN[u.id]=0;return o},reachOf=w=>w.g?Math.min(LINK.reach(w.g)[1],200)*(w.t===0?.6:1):0;
-  async function wants(w,u,rush,brk){if(w.side==='e'||w.npc||S.watch)return true;return dialog(`<b>${esc(w.name)} sees him first</b><p>${esc(u.name)} ${brk?'runs across the open':rush?'runs right up to him':'steps into the open'}. ${esc(w.name)} can fire before he does.</p><div class="grp"><button class="pri" data-r="y">Fire a short burst</button><button data-r="n">Hold fire</button></div>`,k=>k==='y')}
+  async function wants(w,u,rush,brk){return decide(w,u,brk?'runs across the open':rush?'runs right up to '+(NET.asks(w)?'you':w.name):'steps into the open')}
+  /* a player's character never fires by himself: the question goes to the player's own screen. The DM can answer for him. Nobody at the other end: the DM is asked, or with everything automatic he just fires */
+  async function decide(w,u,what){if(w.side==='e'||!human(w)||S.watch)return true;const ax=u.ax,ay=u.ay;u.ax=u.ay=null;draw();const r=NET.asks(w)?await NET.askPl(w,u,what):DM.full&&S.view==='dm'?true:await dialog(`<b>${esc(w.name)} can fire</b><p>${esc(u.name)} ${esc(what)}.</p><div class="grp"><button class="pri" data-r="y">Fire</button><button data-r="n">Hold fire</button></div>`,k=>k==='y');u.ax=ax;u.ay=ay;if(!r){(w.rxd=w.rxd||{})[u.id]=S.round;say(w.name+' holds his fire.',!shown(w))}return r}
   async function shoot(w,u,rush,brk){const rx0=w.rx;w.rx=1;if(isPl(w))(w.rxd=w.rxd||{})[u.id]=S.round;w.brkN={};const ax=u.ax,ay=u.ay;u.ax=u.ay=null;if(shown(w)||shown(u)||u.side==='p')say((shown(w)?w.name:'Somebody')+(brk?' fires at '+u.name+' out in the open.':rush?' fires as '+u.name+' runs up to him.':' sees '+u.name+' first and fires.'));run();w.aim=u.id;const act=w.act;w.act=1;await volley(w,[u],human(w)?Math.min(3,w.g.n||3):BURST.quick(w,u));w.act=act;if(isPl(w))w.rx=rx0;
     /* the shot was in between: the turn stays with whoever is moving */
     if(S.gf&&S.now){const i=S.gf.L.indexOf(S.now.id);if(i>=0)S.gf.i=i}}
@@ -38,5 +40,5 @@ const RX=(function(){
   function plan(u,b,L){u.care=false;if(!b||u.beast||!b.path.length)return b;const foes=MIND.known(u).filter(ready),w=wise(u);if(Math.random()<w&&foes.length){for(let k=0;k<7&&b.path.length&&rush(u,b.path,foes);k++){const n=L.find(c=>!c.no&&c.v!=null&&!(c.x===b.x&&c.y===b.y));if(!n){b.path=b.path.slice(0,rush(u,b.path,foes).i);break}n.no=1;b=Object.assign({},b,{x:n.x,y:n.y,path:pathTo(b.R,n.x,n.y)})}const r=b.path.length&&rush(u,b.path,foes);if(r)b.path=b.path.slice(0,r.i)}
     if(b.path.length&&Math.random()<w){if(blind(u.x,u.y,b.path)>=0||expose(u,b.path,foes)>=0){u.care=true;let n=Math.max(1,Math.floor(u.mv/2)),c=0,q=[];let p=[u.x,u.y];for(const s of b.path){c+=s[0]!==p[0]&&s[1]!==p[1]?1.5:1;if(c>n)break;q.push(s);p=s}b.path=q}}
     while(b.path.length&&!free0(...b.path[b.path.length-1],u))b.path.pop();return b}
-  return{before,after,risk,draw,tipTxt,plan,blind,rush,ready}
+  return{decide,before,after,risk,draw,tipTxt,plan,blind,rush,ready}
 })();

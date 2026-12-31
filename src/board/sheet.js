@@ -1,6 +1,6 @@
 /* ===== COMBAT BOARD, the player's side: shows the DM's fight on the sheet, hands over this character, and takes back what happened to him ===== */
 const CBX = (function () {
-    let fr = null, box = null, ready = false, wait = [], open = false, live = false, T = 0, last = '';
+    let src1 = '', fr = null, box = null, ready = false, wait = [], open = false, live = false, T = 0, last = '';
     const LN = { 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1 }, up = m => mgFetch('/reply?cid=' + encodeURIComponent(mgCid()) + '&name=' + encodeURIComponent(mgName()), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'cbx', m }), ms: 8000 });
     /* messages leave one after the other, so an order never overtakes another */
     let chain = Promise.resolve(); const send = m => { chain = chain.then(() => up(m)).catch(() => { }); };
@@ -40,7 +40,7 @@ const CBX = (function () {
         if (d.stance) S.posture = d.stance; S.cbAwake = d.awake ? 1 : 0; try { saveAndRender(); } catch (e) { console.error(e); }
     }
     /* ---- the board is a tab of the sheet, next to Home Page. The header stays, every other tab stays open ---- */
-    const nav = () => document.getElementById('sheet-tabs-nav'); let tab = null, y0 = 0, back = 'home';
+    const nav = () => document.getElementById('sheet-tabs-nav'); let wired = false, tab = null, y0 = 0, back = 'home';
     function css() {
         const st = document.createElement('style'); st.textContent = `#cbx{display:none;flex:1 1 0;min-height:0;position:relative;background:#0b0f12}
 html.cbx-on{height:100%;overflow:hidden!important}html.cbx-on body{height:calc(100% - var(--bar-h,0px))!important;min-height:0!important;overflow:hidden!important}html.cbx-on body>main,html.cbx-on body>footer{display:none!important}html.cbx-on #cbx{display:flex}
@@ -50,17 +50,18 @@ html.cbx-look #mag-modal-body button[onclick*="('act')"],html.cbx-look #tir-pop 
 #cbx-over{position:fixed;inset:var(--bar-h,0px) 0 0 0;z-index:9700;background:rgba(6,8,10,.72);display:flex;align-items:center;justify-content:center;padding:18px}#cbx-over>div{width:min(440px,100%);padding:0 0 18px;text-align:center}#cbx-over h3{margin:0 0 14px;padding:12px;font:700 20px 'Chakra Petch',sans-serif;letter-spacing:.06em;border-bottom:1px solid #2e3740;color:#fff}#cbx-over p{margin:0 20px 18px;font-size:15px;color:#cbd5e1}`; document.head.appendChild(st);
     }
     function build() {
-        if (box) return; css(); box = document.createElement('div'); box.id = 'cbx'; const hd = document.querySelector('body>header'); hd.parentNode.insertBefore(box, hd.nextSibling);
-        const h = document.getElementById('cb-src').textContent.replace(/<~\/script/g, '</script'); fr = document.createElement('iframe'); fr.allow = 'autoplay'; fr.src = URL.createObjectURL(new Blob([h], { type: 'text/html' })); box.appendChild(fr);
+        if (box) return; if (!wired) css(); box = document.createElement('div'); box.id = 'cbx'; const hd = document.querySelector('body>header'); hd.parentNode.insertBefore(box, hd.nextSibling);
+        const h = document.getElementById('cb-src').textContent.replace(/<~\/script/g, '</script'); fr = document.createElement('iframe'); fr.allow = 'autoplay'; fr.src = src1 = URL.createObjectURL(new Blob([h], { type: 'text/html' })); box.appendChild(fr);
+        if (wired) return; wired = true;
         nav().addEventListener('click', e => { const t = e.target.closest('.sheet-tab'); if (!t) return; if (t === tab) show(true); else if (open && !/^(backpack|inventory)$/.test(t.dataset.tab || '')) show(false, 1); }, true);
-        addEventListener('message', e => { const d = e.data; if (!d || d.cb !== 1 || e.source !== fr.contentWindow) return; if (d.op === 'ready') { ready = true; let snd = null; try { snd = JSON.parse(localStorage.getItem('tirium_cb_sound') || 'null'); } catch (e) { } post({ op: 'client', id: mgCid(), snd }); wait.splice(0).forEach(m => post(m)); } else if (d.op === 'out') send(d.m); else if (d.op === 'self') self(d.d); else if (d.op === 'inspect') inspect(d); else if (d.op === 'turn') turn = d; else if (d.op === 'snd') { try { localStorage.setItem('tirium_cb_sound', JSON.stringify(d.d)); } catch (e) { } } });
+        addEventListener('message', e => { const d = e.data; if (!d || d.cb !== 1 || !fr || e.source !== fr.contentWindow) return; if (d.op === 'ready') { ready = true; if (!open) post({ op: 'hid', v: 1 }); let snd = null; try { snd = JSON.parse(localStorage.getItem('tirium_cb_sound') || 'null'); } catch (e) { } post({ op: 'client', id: mgCid(), snd }); wait.splice(0).forEach(m => post(m)); } else if (d.op === 'out') send(d.m); else if (d.op === 'self') self(d.d); else if (d.op === 'inspect') inspect(d); else if (d.op === 'attn') { if (live && !open) { shut(); show(true); } } else if (d.op === 'turn') turn = d; else if (d.op === 'snd') { try { localStorage.setItem('tirium_cb_sound', JSON.stringify(d.d)); } catch (e) { } } });
         guard();
     }
     const post = m => { try { fr.contentWindow.postMessage(Object.assign({ cb: 1 }, m), '*'); } catch (e) { } };
     /* the tab comes with the fight and goes when he leaves it */
     function tabOn(v) { if (v && !tab) { tab = document.createElement('button'); tab.type = 'button'; tab.className = 'sheet-tab'; tab.id = 'cbx-tab'; tab.innerHTML = '<span>⚔️</span> Combat'; const h = nav().querySelector('[data-tab=home]'); nav().insertBefore(tab, h ? h.nextSibling : nav().firstChild); } else if (!v && tab) { tab.remove(); tab = null; } }
     function show(v, byTab) {
-        if (v === open) return; const a = nav().querySelector('.sheet-tab.active');
+        if (v === open) return; if (live) { post({ op: 'hid', v: v ? 0 : 1 }); fast(true, !v); } const a = nav().querySelector('.sheet-tab.active');
         if (v) { back = (a && a.dataset.tab) || back; y0 = scrollY; open = true; nav().querySelectorAll('.sheet-tab').forEach(t => t.classList.toggle('active', t === tab)); document.documentElement.classList.add('cbx-on'); scrollTo(0, 0); setTimeout(() => { try { fr.focus(); } catch (e) { } }, 50); }
         else { open = false; document.documentElement.classList.remove('cbx-on'); if (tab) tab.classList.remove('active'); if (!byTab) { try { switchTab(back); } catch (e) { } scrollTo(0, y0); } }
     }
@@ -106,15 +107,17 @@ html.cbx-look #mag-modal-body button[onclick*="('act')"],html.cbx-look #tir-pop 
         overOff(); shut(); const lost = m.w === 0; ov = document.createElement('div'); ov.id = 'cbx-over'; ov.innerHTML = '<div class="sheet-card rounded" role="dialog" aria-modal="true"><h3></h3><p></p>' + (lost ? '' : '<button type="button" class="tactical-btn theme py-2 px-5 font-bold">EXIT COMBAT</button>') + '</div>';
         ov.querySelector('h3').textContent = lost ? 'EVERYONE IS DOWN' : 'COMBAT OVER'; ov.querySelector('p').textContent = lost ? 'Wait for the DM.' : m.t || 'The DM ended the fight.'; const b = ov.querySelector('button'); if (b) b.onclick = leave; document.body.appendChild(ov); if (b) b.focus();
     }
-    let left = false; function leave() { overOff(); left = true; live = false; fast(false); show(false); tabOn(false); }
+    let left = false; function leave() { overOff(); left = true; live = false; fast(false); show(false); tabOn(false); gone(); }
+    /* he is out: the board goes away completely, with its sounds and everything it was drawing. The next fight gets a fresh one */
+    function gone() { if (!box) return; box.remove(); box = fr = null; ready = false; wait = []; if (src1) URL.revokeObjectURL(src1); src1 = ''; }
     /* while a fight is on, ask the DM's hub many times a second instead of every three seconds */
-    function fast(v) { clearInterval(T); if (v) T = setInterval(() => { try { mgPoll(); } catch (e) { } }, 130); }
+    function fast(v, slow) { clearInterval(T); if (v) T = setInterval(() => { try { mgPoll(); } catch (e) { } }, slow ? 400 : 130); }
     function start() { left = false; live = true; fast(true); tabOn(true); show(true); }
     function recv(m) {
-        if (!m) return; if (m.k === 'char?') { build(); state.cbGone = {}; char().then(o => send({ k: 'char', o })).catch(e => console.error('char', e)); return; }
+        if (!m) return; if (m.k === 'char?') { left = false; build(); state.cbGone = {}; char().then(o => send({ k: 'char', o })).catch(e => console.error('char', e)); return; }
         if (m.k === 'over') { if (live) overBox(m); if (ready) post({ op: 'msg', m }); return; }
         if (m.k === 'end') { if (live && (!ov || !ov.querySelector('button'))) overBox({ w: 2 }); fast(false); state.cbGone = {}; if (ready) post({ op: 'msg', m }); return; }
-        build(); if (m.k === 'full') { overOff(); if (!live) start(); else fast(true); } else if (!live && m.k === 'up') { if (left) return; start(); } if (ready) post({ op: 'msg', m }); else if (m.k !== 'full') wait.push({ op: 'msg', m });
+        if (left && m.k !== 'full') return; build(); if (m.k === 'full') { overOff(); if (!live) start(); else fast(true, !open); } else if (!live && m.k === 'up') { start(); } if (ready) post({ op: 'msg', m }); else if (m.k !== 'full') wait.push({ op: 'msg', m });
     }
     return { recv, char, show, get live() { return live; }, get frame() { return fr; } };
 })();

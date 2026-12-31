@@ -1,7 +1,13 @@
 /* ===== WHAT THROWN THINGS LEAVE BEHIND: fire, burning people, gas, daze. The words are the item list's own (THROW_DEFS), each effect is counted here in rounds ===== */
 const FXT=(function(){
-  /* the ground a fire covers. Fuel runs out in tongues, never through a wall or a closed door; thermite stays where it lies */
-  const CE=new WeakMap();function cells(s){const hot=s.t==='therm'||s.t==='melt',P=CE.get(s)||{},src=P.src||{x:s.x,y:s.y,r:hot?s.r:s.r*1.22};const F=BOARD.fill(B,src);if(P.F===F)return P.C;const half=new Map(),sq=new Map(),W2=B.w*2,sx=Math.round(s.x)*2+.5,sy=Math.round(s.y)*2+.5;let R=0;F.half.forEach((d,k)=>{const i=k%W2,j=(k-i)/W2,a=Math.atan2(j-sy,i-sx)/6.283*9+9,q=Math.floor(a),f=a-q,h=n=>H1((n+9)%9,s.s||1,31),e=h(q)+(h(q+1)-h(q))*f*f*(3-2*f);if(!hot&&d>.8&&d>s.r*(.68+.6*e))return;half.set(k,d);R=Math.max(R,d);const n=(j>>1)*B.w+(i>>1);sq.set(n,(sq.get(n)||0)+1)});for(const[k,n]of sq)if(n<2)sq.delete(k);const C={half,sq,R:R+.3};CE.set(s,{src,F,C});return C}
+  /* the ground a fire covers: only what the splash can reach in a straight line from where it broke. Walls of any height, closed doors, windows, furniture and cars stop it, so nothing burns behind them */
+  const CE=new WeakMap();
+  const shutE=e=>!!e&&!(e.door&&e.open),blockO=(x,y)=>{if(!B.in(x,y)||isVoid(x,y))return true;const o=B.at(x,y);return!!(o&&!o.pass&&!o.pit)},gap=(a,b,c,d)=>shutE(a!==c?B.V[Math.max(a,c)+','+b]:B.H[a+','+Math.max(b,d)]);
+  function clear(x0,y0,x1,y1){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/.08));let a=Math.floor(x0),b=Math.floor(y0);const L=lv(b);for(let i=1;i<=n;i++){const c=Math.floor(x0+(x1-x0)*i/n),d=Math.floor(y0+(y1-y0)*i/n);if(c===a&&d===b)continue;if(lv(d)!==L||blockO(c,d))return false;if(c!==a&&d!==b){/* over a corner: both ways around have to be open */if(blockO(c,b)||blockO(a,d)||gap(a,b,c,b)||gap(c,b,c,d)||gap(a,b,a,d)||gap(a,d,c,d))return false}else if(gap(a,b,c,d))return false;a=c;b=d}return true}
+  const splash=(h,t)=>clear(Math.round(h[0])+.5,Math.round(h[1])+.5,t.x+.5,t.y+.5);
+  function cells(s){const k=(B.ver||0)+'|'+(B.dr?Object.values(B.dr).reduce((a,d)=>a+(d.open?1:0),0):0)+'|'+B.objs.length,c=CE.get(s);if(c&&c.k===k)return c.C;const hot=s.t==='therm'||s.t==='melt',X=Math.round(s.x),Y=Math.round(s.y),half=new Map(),sq=new Map(),W2=B.w*2,q0=Math.ceil(s.r)+1;let R=0;
+    for(let j=(Y-q0)*2;j<(Y+q0+1)*2;j++)for(let i=(X-q0)*2;i<(X+q0+1)*2;i++){if(i<0||j<0||i>=W2||j>=B.h*2)continue;const x=i/2+.25,y=j/2+.25,d=Math.hypot(x-X-.5,y-Y-.5);if(d>s.r*1.16)continue;if(hot){if(d>s.r)continue}else if(d>.8){/* it runs out in tongues, not in a neat circle */const a=Math.atan2(y-Y-.5,x-X-.5)/6.283*9+9,q=Math.floor(a),f=a-q,h=n=>H1((n+9)%9,s.s||1,31),e=h(q)+(h(q+1)-h(q))*f*f*(3-2*f);if(d>s.r*(.62+.56*e))continue}if(!clear(X+.5,Y+.5,x,y))continue;half.set(j*W2+i,d);R=Math.max(R,d);const n=(j>>1)*B.w+(i>>1);sq.set(n,(sq.get(n)||0)+1)}
+    for(const[n,m]of sq)if(m<2)sq.delete(n);const C={half,sq,R:R+.3,k};CE.set(s,{k,C:c&&c.C.half.size===half.size&&[...half.keys()].every(q=>c.C.half.has(q))?c.C:C});return CE.get(s).C}
   const inn=(s,u)=>(s.k==='gas'?BOARD.fill(B,s):cells(s)).sq.has(Math.round(u.y)*B.w+Math.round(u.x)),d4=()=>1+Math.floor(Math.random()*4),d6=()=>1+Math.floor(Math.random()*6);
   const add=(k,x,y,r,n,t)=>{const s={k,x,y,r,until:S.round+n,s:Math.round(Math.random()*9900)/100};if(t)s.t=t;(B.fire=B.fire||[]).push(s);return s};
   /* how each fire treats people. dmg: once per turn for anybody who stands in it or crosses it, p: the chance that he catches fire himself, n: rounds it burns.
@@ -30,5 +36,5 @@ const FXT=(function(){
   const round=()=>{if(S.pings)S.pings=S.pings.filter(p=>p.r>=S.round);if(B.fire){B.fire.forEach(s=>{if(s.k==='fire'&&s.until<=S.round&&B.scars)B.scars.push({x:s.x+.5,y:s.y+.5,r:s.t==='fuel'?s.r*.8:1.2,s:B.scars.length})});B.fire=B.fire.filter(s=>s.until>S.round)}};
   /* squares nobody walks into by choice */
   const bad=(x,y)=>(B.fire||[]).some(s=>lv(s.y)===lv(y)&&Math.hypot(s.x-x,s.y-y)<=s.r+.3&&(s.k==='gas'||cells(s).sq.has(Math.round(y)*B.w+Math.round(x))));
-  return{hurt,cells,step,hot,mol,fiery,FIRES,after,turn,douse,pen,round,bad}
+  return{hurt,cells,splash,step,hot,mol,fiery,FIRES,after,turn,douse,pen,round,bad}
 })();

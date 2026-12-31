@@ -3,9 +3,20 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.5",
+      "version": "1.43.6",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.6",
+          "date": "2026-12-31",
+          "items": [
+            "Left click no longer moves you by accident. It asks first, and so do throws and Watch.",
+            "Watch costs one action. You see what you will cover before you confirm, and right click cancels.",
+            "You decide if your character fires when an enemy walks into your sights.",
+            "Molotovs only burn what the fuel can really reach.",
+            "Fixed: combat sound keeps playing after you leave, and lag on other tabs during a fight."
+          ]
+        },
         {
           "version": "1.43.5",
           "date": "2026-12-31",
@@ -2491,8 +2502,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "4062529276426ed72b3675608293b95d880f9357494be199803b36b7266b2ca3",
-        "size": 105228288
+        "sha256": "98590c0c9910215afb45ff443263a0ee7f0b40856a0776ec75004ce9a5be0e8e",
+        "size": 105243136
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2502,10 +2513,21 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "91c713c54e402ca0f52e6d3e502a12066afd92bbe309b3142dd9760c0aebe3bd",
-        "size": 71279198,
-        "version": "1.43.5",
+        "sha256": "4e9c42a3810a6f710fde12f0173f8d2b484d00868ba94766e4137a6a6c2ed5bc",
+        "size": 71284555,
+        "version": "1.43.6",
         "changelog": [
+          {
+            "version": "1.43.6",
+            "date": "2026-12-31",
+            "items": [
+              "Left click no longer moves you by accident. It asks first, and so do throws and Watch.",
+              "Watch costs one action. You see what you will cover before you confirm, and right click cancels.",
+              "You decide if your character fires when an enemy walks into your sights.",
+              "Molotovs only burn what the fuel can really reach.",
+              "Fixed: combat sound keeps playing after you leave, and lag on other tabs during a fight."
+            ]
+          },
           {
             "version": "1.43.5",
             "date": "2026-12-31",
@@ -3550,9 +3572,19 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.5",
+      "version": "2.3.6",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.6",
+          "date": "2026-12-31",
+          "items": [
+            "Enemies can run completely automatically (Behavior tab).",
+            "Players decide themselves if their character fires in an enemy's turn.",
+            "Clicks on the Combat Board ask first. Watch costs one action.",
+            "Molotovs only burn what the fuel can really reach."
+          ]
+        },
         {
           "version": "2.3.5",
           "date": "2026-12-31",
@@ -4797,8 +4829,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "f741a0c52a28999fb3521d90dbfd80e0883abab7631b29e89678b58a87e59048",
-        "size": 104886272
+        "sha256": "32754f5a9b96982918706e765a322da148b686d62883bd1cda1b713d0510cca8",
+        "size": 104901120
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4808,10 +4840,20 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "87108d387bba818999441d56cbd256dd373e40b573149f8095206882c43cd685",
-        "size": 72920867,
-        "version": "2.3.5",
+        "sha256": "998f81d2daed82cf65799be9b4f2e1674621b9659229ab65ef108cadd7465cfc",
+        "size": 72927443,
+        "version": "2.3.6",
         "changelog": [
+          {
+            "version": "2.3.6",
+            "date": "2026-12-31",
+            "items": [
+              "Enemies can run completely automatically (Behavior tab).",
+              "Players decide themselves if their character fires in an enemy's turn.",
+              "Clicks on the Combat Board ask first. Watch costs one action.",
+              "Molotovs only burn what the fuel can really reach."
+            ]
+          },
           {
             "version": "2.3.5",
             "date": "2026-12-31",
