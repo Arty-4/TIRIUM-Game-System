@@ -1,0 +1,8 @@
+from playwright.sync_api import sync_playwright
+import sys
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1500,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:500]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+print(g.evaluate("""(()=>{const o=[];for(const k of Object.keys(BOARD.GEN.K).filter(k=>BOARD.GEN.K[k][2]==='site'))for(const fl of [1,2]){S.lay=k;S.site=Object.assign({},BOARD.GEN.PLACE[k]);if(fl>1&&!S.site.n)continue;S.floors=fl;let tr=0,ms=0,al=0,unr=0;for(let s=1;s<7;s++){S.seed=s;S.tries=0;const t=performance.now();newFight();ms=Math.max(ms,performance.now()-t);if(S.seed!==s)tr++;const D=BOARD.reach(B,U[0],99999,new Map());unr+=U.filter(u=>!D.has(u.y*B.w+u.x)).length;if(S.lay&&B.fh)al+=B.stairs.length}o.push([k,fl,B.w+'x'+BH(),'objs '+B.objs.length,'retries '+tr,'ms '+Math.round(ms),'cut off '+unr,'stairs '+al/6].join(' '))}return o.join('\\n')})()"""))
+for i,(lay,site,fl,seed) in enumerate([('site','{}',1,2),('houses','{}',1,3),('town','{}',1,2),('farm','{}',1,2),('wild','{}',1,1),('plant','{}',1,2),('quarry','{}',1,2),('desert','{}',1,2),('field','{}',1,3),('yardC','{}',1,3)]):
+  g.evaluate("([l,s,f,d])=>{S.lay=l;S.site=Object.assign({},BOARD.GEN.PLACE[l],JSON.parse(s));S.floors=f;S.seed=d;newFight();$('#setup').hidden=true;S.live=true;ui();document.querySelectorAll('.ov').forEach(e=>e.style.display='none');cam.z=6;fit(true)}",[lay,site,fl,seed]); g.wait_for_timeout(250); g.locator('#wrap').screenshot(path=f's{i}.png')
+print(er[:3]); b.close()

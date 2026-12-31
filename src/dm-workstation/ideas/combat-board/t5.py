@@ -1,0 +1,12 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required']); g=b.new_page(viewport={'width':1480,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:400]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+def look(f,js,ms=500): g.evaluate("(()=>{"+js+"})()"); g.wait_for_timeout(ms); g.screenshot(path=f)
+look('c1.png',"S.lay='mall';S.wx='rain';S.aband=true;S.seed=12;newFight();$('#setup').hidden=true;fit()")
+g.evaluate("(()=>{S.view='player';sndOn(true)})()"); g.wait_for_timeout(300)
+look('c2.png',"S.aband=false;S.wx='snow';S.seed=5;newFight();S.live=true;S.now=S.sel=U[0];const s=B.sky.find(s=>!s.broken)||B.sky[0];cam.z=34;const p=pr(s.x+1,s.y+1);cam.x+=p[0]-wrap.clientWidth/2;cam.y+=p[1]-wrap.clientHeight/2;ui();const N=ND(U[0],'frag');burst(N,s.x+1.5,s.y+1.5)",260)
+g.wait_for_timeout(900); g.screenshot(path='c3.png')
+look('c4.png',"S.lay='street';S.size='s';S.wx='storm';S.seed=4;newFight();S.live=true;S.now=S.sel=U[0];fit();ui()")
+look('c5.png',"S.sel=U[0];U[0].x=5;for(const h of [[6,'b'],[9,'b'],[7,'sh']]){const q=LINK.ask(U[0],[{dmg:h[0],type:h[1],expo:'open'}]);LINK.commit(q)}U[1].x=6;U[1].y=U[0].y;S.mode='med';ui()")
+look('c6.png',"document.querySelector('[data-view=dm]').click()",400)
+print(er); b.close()

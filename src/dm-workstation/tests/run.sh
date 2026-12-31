@@ -8,4 +8,4 @@ set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"; PAGE="$(cd "${1:?folder with dm.html and base.html}" && pwd)"; shift; T="$(mktemp -d)"
 cp "$HERE"/*.py "$PAGE"/dm.html "$PAGE"/base.html "$T"/; mkdir "$T/hubtest"; cp "$HERE"/hub/* "$HERE"/../../dm-exe/{assets,dmfind_sheet,dmnet,dmxfer,hard}.go "$T/hubtest/"
 (cd "$T/hubtest" && CGO_ENABLED=0 GOFLAGS=-mod=mod go build -o hub .); echo "working in $T"; cd "$T"
-for t in ${@:-upgrade session trader_editor trader_to_player styles}; do echo "== $t"; python3 $t.py; done
+for t in ${@:-upgrade session trader_editor trader_to_player styles sheet_style}; do echo "== $t"; python3 $t.py; done

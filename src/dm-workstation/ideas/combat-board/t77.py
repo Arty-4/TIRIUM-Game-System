@@ -1,0 +1,5 @@
+# both screens, every tab, every faction, no errors
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1300,'height':820}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:300])); g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(900)
+print(g.evaluate("""()=>{const bad=[];let n=0;for(const f of FACS)for(const v of['dm','player']){try{S.fac=f.id;S.type=Object.keys(f.types)[0];S.lay='store';newFight();$('#setup').hidden=true;S.live=true;S.view=v;ui();if(v==='dm')for(const t of['fight','behave','rolls','scene']){dmTab=t;ui()}setup();n++}catch(e){bad.push(f.id+' '+v+': '+e.message)}}return n+' ok, bad '+bad.slice(0,5)}"""))
+g.evaluate("S.fac='ru';S.type='patrol';S.lay='town';S.site=Object.assign({},BOARD.GEN.PLACE.town);newFight();begin(true)"); g.wait_for_timeout(15000); print(g.evaluate("'round '+S.round+' '+S.log?.length")); g.screenshot(path='/tmp/w.png'); print(er[:4]); b.close()

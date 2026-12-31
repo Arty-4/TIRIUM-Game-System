@@ -1,11 +1,23 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.42.0",
+      "version": "1.43.0",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.0",
+          "date": "2026-12-31",
+          "items": [
+            "New: Combat tab. Fight on the Combat Board from your own sheet.",
+            "Underbarrel grenade launchers: mount an M203, M320 or GP-34 under your rifle and switch to it.",
+            "A total of 20 or more is a critical hit.",
+            "Treat yourself and your teammates during a fight.",
+            "New melee window, shotgun ranges by shell, and light bleeding needs one bandage.",
+            "New pictures for grenade launchers, updated handbook."
+          ]
+        },
         {
           "version": "1.42.0",
           "date": "2026-12-28",
@@ -2433,10 +2445,11 @@
           "dist/windows/TIRIUM Character Sheet.exe.part1",
           "dist/windows/TIRIUM Character Sheet.exe.part2",
           "dist/windows/TIRIUM Character Sheet.exe.part3",
-          "dist/windows/TIRIUM Character Sheet.exe.part4"
+          "dist/windows/TIRIUM Character Sheet.exe.part4",
+          "dist/windows/TIRIUM Character Sheet.exe.part5"
         ],
-        "sha256": "d958ec945de9fb67a1f701ca30956a85984325edeafd694dba6cf66629a01bbd",
-        "size": 70607872
+        "sha256": "17f36a5f4002beeaf9b91454ce1a383287d928fad24c01114e7cbddb1ac41447",
+        "size": 91133440
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2445,10 +2458,22 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part2",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3"
         ],
-        "sha256": "fa9b18d9e5680256f8e300a0362bbd27f45f51b2c503f7f27080140bb8d055ed",
-        "size": 48057982,
-        "version": "1.42.0",
+        "sha256": "87aea4b856c6e0dabfecc3396770701760d1ad2ddd0a740819e2a0eead962d1b",
+        "size": 61114367,
+        "version": "1.43.0",
         "changelog": [
+          {
+            "version": "1.43.0",
+            "date": "2026-12-31",
+            "items": [
+              "New: Combat tab. Fight on the Combat Board from your own sheet.",
+              "Underbarrel grenade launchers: mount an M203, M320 or GP-34 under your rifle and switch to it.",
+              "A total of 20 or more is a critical hit.",
+              "Treat yourself and your teammates during a fight.",
+              "New melee window, shotgun ranges by shell, and light bleeding needs one bandage.",
+              "New pictures for grenade launchers, updated handbook."
+            ]
+          },
           {
             "version": "1.42.0",
             "date": "2026-12-28",
@@ -3439,9 +3464,22 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-31",
+          "items": [
+            "New: Combat Board. Fights play out on a generated 3D map, and players control their own characters from their sheets.",
+            "Enemies fight by faction, rank and training: cover, suppression, medics, dragging the wounded, grenades.",
+            "Import character sheets as friendly NPCs or bosses.",
+            "Behavior, difficulty and scene settings that are saved.",
+            "Loot generator after a battle: gear, mags, ammo and local cash.",
+            "New Character Sheet style, and a setting to go back to the old Dashboard.",
+            "Mouse pointer size, updated fire rates, and lots of fixes."
+          ]
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-28",
@@ -4626,10 +4664,11 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part1",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part2",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part3",
-          "dist/windows/TIRIUM_DM_Dashboard.exe.part4"
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
+          "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "7ae9a05b45bc5d9e96469ada6e8eb52f8686a15534fec104e439f24833dd4561",
-        "size": 69858304
+        "sha256": "68049251c627a37a84736a9d1bb58578778890ce80bbf9afb826358cbf8a18be",
+        "size": 90773504
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4638,10 +4677,23 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part2",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3"
         ],
-        "sha256": "434abf5da131050767836f3d0554729c7275d6c7e86347ecaa75a151128f01e8",
-        "size": 49659137,
-        "version": "2.2.0",
+        "sha256": "5a14d69d3056ab2728022ba678420c065904a37e02498d1153b1efa61deb7d69",
+        "size": 62749183,
+        "version": "2.3.0",
         "changelog": [
+          {
+            "version": "2.3.0",
+            "date": "2026-12-31",
+            "items": [
+              "New: Combat Board. Fights play out on a generated 3D map, and players control their own characters from their sheets.",
+              "Enemies fight by faction, rank and training: cover, suppression, medics, dragging the wounded, grenades.",
+              "Import character sheets as friendly NPCs or bosses.",
+              "Behavior, difficulty and scene settings that are saved.",
+              "Loot generator after a battle: gear, mags, ammo and local cash.",
+              "New Character Sheet style, and a setting to go back to the old Dashboard.",
+              "Mouse pointer size, updated fire rates, and lots of fixes."
+            ]
+          },
           {
             "version": "2.2.0",
             "date": "2026-12-28",
@@ -5843,18 +5895,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "4f3ede99fc2c3b9c6fb089c42392abafc23a7af91e691f3d76c99f75cdfa1a4e",
-        "size": 5330249
+        "sha256": "3c95f0d4ede7e0f004220b48cc3fe85072f61ffed1852f0d824769a34dd326c6",
+        "size": 5330897
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "4f3ede99fc2c3b9c6fb089c42392abafc23a7af91e691f3d76c99f75cdfa1a4e",
-        "size": 5330249
+        "sha256": "3c95f0d4ede7e0f004220b48cc3fe85072f61ffed1852f0d824769a34dd326c6",
+        "size": 5330897
       }
     }
   }

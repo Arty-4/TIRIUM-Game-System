@@ -1,0 +1,4 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1200,'height':800}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:300]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(900)
+print(g.evaluate("""async()=>{$('#setup').hidden=true;S.lay='garage';S.seed=7;newFight();S.live=true;const u=U[0],o=[];for(const s of[1,2,4]){S.watch=true;S.spd=s;const t=performance.now();await wait(600);o.push(s+'x pause '+Math.round(performance.now()-t))}for(const s of[1,2]){S.spd=s;const h=[...BOARD.reach(B,u,6,occ())].filter(e=>e[1]===6)[0][0],p=pathTo(BOARD.reach(B,u,6,occ()),h%B.w,Math.floor(h/B.w)),t=performance.now();await walk(u,p);o.push(s+'x six squares '+Math.round(performance.now()-t))}return o.join(', ')}"""));print(er[:2]);b.close()

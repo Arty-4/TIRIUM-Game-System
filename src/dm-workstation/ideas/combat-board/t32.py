@@ -1,0 +1,14 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); er=[]
+g=b.new_page(viewport={'width':1480,'height':900}); g.on('pageerror',lambda e:er.append(e.stack[:600])); g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+# ours never die
+print(g.evaluate("""(()=>{S.ally={n:4,fac:'us',rank:'regular',type:'patrol'};newFight();const P=U.filter(u=>u.side==='p'),e=U.find(u=>u.side==='e');[...P,e].forEach(t=>{for(let i=0;i<40;i++)struck(t,LINK.ask(t,[{dmg:14,type:'b',ap:9,expo:'open',mat:0}]),e)});for(let i=0;i<15;i++)P.forEach(t=>LINK.tick(t));const t=P[1],m=P[0];const o={ours:P.map(u=>[u.dead,u.rep.gone,!!u.rep.crit,u.rep.why].join()).filter((x,i,a)=>a.indexOf(x)===i),enemy:[e.dead,e.rep.why]};
+const med=P[P.length-1];let tries=[],n0=0;for(let k=0;k<200;k++){const c=JSON.parse(JSON.stringify(t.sol));m.sol.meds={cat:50};let n=0;while(t.rep.crit&&n<49){LINK.treat(m,t);n++}tries.push(n);t.sol=c;LINK.show(t)}m.sol.meds={cat:0};o.noKit=LINK.next(m,t);m.sol.meds={cat:2};o.label=LINK.next(m,t);tries.sort((a,b)=>a-b);o.triesMedian=tries[100];return JSON.stringify(o)})()"""))
+# Story: launchers
+print(g.evaluate("""async()=>{const T=window.setTimeout;window.setTimeout=(f,m)=>T(f,0);const p0=paint,s0=show,u0=ui,r0=requestAnimationFrame;window.requestAnimationFrame=f=>T(()=>f(performance.now()),0);paint=()=>{};window.NOPAINT=1;show=()=>{};ui=()=>{vis()};S.spd=9999;S.ally.n=0;const out=[];for(const diff of['story','normal']){let shots=0,down=0,hurt=0;for(let k=0;k<14;k++){Object.assign(S,{fac:'ru',rank:'veteran',type:'heavy',lay:'field',en:8,plv:'new'});S.site=Object.assign({},BOARD.GEN.PLACE.field);Object.assign(DM,{diff,down:'let',nade:'allow'});S.seed=k+1;newFight();S.watch=true;S.turn=-1;S.contact=true;const l0=lob;let i=0;while(!S.over&&i++<160){const u=step();if(!u||!startTurn(u)){over();continue}const up=U.filter(x=>isPl(x)&&x.hp>0).length,L=TACT.launcher(u),n=u.nades?u.nades.rocket:0,lg=$('#log').children.length;const D=[];const ss=struck;await turnAI(u);if(L&&u.side==='e'&&u.nades.rocket<n){shots+=n-u.nades.rocket}over()}down+=U.filter(x=>isPl(x)&&x.hp<=0).length}out.push(diff+': launcher shots '+shots+', players down '+down+' of 56')}paint=p0;show=s0;ui=u0;window.requestAnimationFrame=r0;window.setTimeout=T;return out.join(' | ')}"""))
+g.evaluate("""(()=>{Object.assign(S,{lay:'houses',watch:false,en:0,fac:'ru',type:'patrol'});S.site=Object.assign({},BOARD.GEN.PLACE.houses);S.seed=5;newFight();$('#setup').hidden=true;S.live=true;S.sel=U[0];ui();fit()})()"""); g.wait_for_timeout(300)
+for i,(k,gl) in enumerate([('rocket',1),('rocket',0),('frag',0)]):
+  g.evaluate(f"burst({{k:'{k}',gl:{gl},out:7,full:3}},U[0].x+6.5,U[0].y+2.5)")
+  for j,t in enumerate((70,230,300)): g.wait_for_timeout(t); g.locator('#wrap').screenshot(path=f'b{i}{j}.png')
+  g.wait_for_timeout(1500)
+print(er); b.close()

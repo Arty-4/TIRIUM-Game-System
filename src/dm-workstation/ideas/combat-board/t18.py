@@ -1,0 +1,8 @@
+from playwright.sync_api import sync_playwright
+import sys
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1480,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:400]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500); g.evaluate("DM.nade='never'"); g.click('[data-view=dm]')
+for i,(k,sd) in enumerate([('store',4),('store',9),('r_class',3),('hospital',3),('warehouse',3),('church',3),('house',5),('station',3)]):
+  g.evaluate(f"(()=>{{S.look='raised';S.lay='{k}';S.seed={sd};S.size='m';newFight();$('#setup').hidden=true;ui();fit(true)}})()"); g.wait_for_timeout(250); g.locator('#c').screenshot(path=f'l{i}.png')
+print(g.evaluate("""(()=>{const o={};for(const k of Object.keys(BOARD.GEN.K).filter(k=>BOARD.GEN.K[k][0])){let n=0,gl=0,bad=0;for(let s=1;s<=6;s++){S.lay=k;S.seed=s;newFight();n+=B.objs.length;gl+=[...Object.values(B.V),...Object.values(B.H)].filter(e=>e.glass).length;if(U.some(u=>{const q=B.at(u.x,u.y);return q&&!q.pass}))bad++}o[k]=Math.round(n/6)+'/'+Math.round(gl/6)+(bad?' BAD':'')}return JSON.stringify(o)})()"""))
+print(g.evaluate("""(async()=>{S.lay='store';S.seed=4;newFight();S.live=true;const k=Object.keys(B.V).find(k=>B.V[k].glass),[x,y]=k.split(',').map(Number);const a=U[0],t=U[4];B.objs.length;a.x=x-3;a.y=y;t.x=x+1;t.y=y;const L=BOARD.look(B,a,t),walk0=BOARD.reach(B,Object.assign({},a,{x:x-1}),1,new Map()).has(y*B.w+x);a.ammo=30;await volley(a,[t],3);await new Promise(r=>setTimeout(r,500));const walk1=BOARD.reach(B,Object.assign({},a,{x:x-1}),1,new Map()).has(y*B.w+x);return[L.expo,'walk through before',walk0,'after',walk1,!!B.V[k],B.shards.length]})()""")); print(er); b.close()

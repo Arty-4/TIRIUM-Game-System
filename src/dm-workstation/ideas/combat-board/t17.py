@@ -1,0 +1,6 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1200,'height':800}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:500]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+print(g.evaluate("""(()=>{const o={},pl=(...q)=>q.forEach(([i,x,y])=>{U[i].x=x;U[i].y=y});const set=()=>{S.lay='office';S.seed=5;newFight();$('#setup').hidden=true;S.live=true;U.forEach(u=>{if(u.side==='e')pl([U.indexOf(u),B.w-1,B.h-1])});pl([0,9,6],[4,13,6]);U[0].stance=U[4].stance='standing';S.order=INI.sort();S.now=U[0];S.turn=S.order.indexOf(U[0]);U[0].had=1;S.contact=true;S.gfr='';engage(U[0],[U[4]])};
+ set();o.sees=!!sees(U[0],U[4]);o.running=!gfCheck();U[4].ammo=0;gfCheck();o.ammo=S.gf===null;set();pl([4,B.w-1,B.h-1]);gfCheck();o.sight=S.gf===null;set();U[4].quit=true;gfCheck();o.quits=S.gf===null;
+ set();const seq=[];for(let i=0;i<30&&S.round<3;i++){const u=step();if(!u)break;S.now=u;u.had=S.round;if(S.gf&&S.gf.L.includes(u.id))S.gf.quiet=0;seq.push(S.round+(S.gf&&S.gf.L.includes(u.id)?'G':'')+':'+U.indexOf(u))}o.seq=seq.join(' ');return o})()""")); print(er); b.close()

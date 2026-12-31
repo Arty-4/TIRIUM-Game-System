@@ -1,0 +1,13 @@
+# the AI presses special actions; the medic's surgery; people never vanish while the map loads
+from playwright.sync_api import sync_playwright
+import time
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); er=[]; P=[]
+for l,s in(('offices',4),('site',3),('house',7),('school',2)):
+    g=b.new_page(viewport={'width':900,'height':600}); g.on('pageerror',lambda e:er.append(e.stack[:400])); g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+    g.evaluate("""([l,s])=>{window.NOPAINT=1;const st=window.setTimeout;window.setTimeout=(f,t,...a)=>st(f,Math.min(t||0,(t||0)/12),...a);S.lay=l;S.fort=false;S.site=BOARD.GEN.PLACE[l]?Object.assign({},BOARD.GEN.PLACE[l]):null;S.seed=s;newFight();S.batt=true;newFight();begin(true)}""",[l,s]); P.append((l,g))
+g=b.new_page(viewport={'width':1300,'height':800}); g.on('pageerror',lambda e:er.append(e.stack[:400])); g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+print(g.evaluate("""()=>{S.lay='house';S.seed=2;S.site=null;newFight();const u=U.find(x=>x.name==='Blackfox 2'),m=U.find(x=>x.name==='Blackfox 1');U.filter(x=>x.side==='p').forEach(x=>x.sa.length);const L=m.sol.st.limbs;L[6].inj='Arterial Spray\\nFlesh Wound';L[6].cur=30;L[10].inj='Fractured Bone';L[10].cur=5;LINK.show(m);const a=KIT.surgery(u,m),b=KIT.surgery(u,m);return U.filter(x=>x.side==='p').map(x=>x.name+' '+x.sa.length).join(', ')+' | '+a+' | '+b+' | left: '+[6,10].map(r=>L[r].inj||'nothing').join()}"""))
+print(g.evaluate("""async()=>{S.lay='field';S.wx='rain';S.site=Object.assign({},BOARD.GEN.PLACE.field);S.seed=3;newFight();$('#setup').hidden=true;S.live=true;INI.open=false;S.watch=true;S.view='dm';ui();let bad=0,n=0;const tk=token;let c=0;const u=U[0];cam.whole=0;cam.z=20;const q=pr(u.x,u.y);cam.x+=q[0]-600;cam.y+=q[1]-300;draw();await new Promise(r=>setTimeout(r,1500));const seen=()=>{const p=pr(u.x+.5,u.y+.5,.85),d=GFX.dpr(),I=cv.getContext('2d').getImageData(Math.round(p[0]*d-cam.z*.6),Math.round(p[1]*d-cam.z*.6),Math.round(cam.z*1.2),Math.round(cam.z*1.4)).data;let k=0;for(let i=0;i<I.length;i+=4)if(I[i+1]>130&&I[i]<90&&I[i+2]>80&&I[i+2]<200)k++;return k};for(let r=0;r<3;r++){for(let i=0;i<16;i++){zoom(r%2?.88:1.13,600,300);await new Promise(r=>requestAnimationFrame(r));n++;if(!seen())bad++}for(let i=0;i<25;i++){await new Promise(r=>requestAnimationFrame(r));n++;if(!seen())bad++}}return 'frames '+n+', without the token '+bad+' (zoom '+cam.z.toFixed(0)+')'}"""))
+time.sleep(38)
+for l,g in P: print(l,'round',g.evaluate("S.round"),g.evaluate("S.over"),g.evaluate("(()=>{const c={};(window.SALOG||[]).forEach(q=>c[q]=(c[q]||0)+1);return JSON.stringify(c)})()"),g.evaluate("(window.SAERR||[]).slice(0,3)"))
+print(er[:3]); b.close()

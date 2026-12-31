@@ -44,7 +44,7 @@ one("center: d.center, ao: d.ao, items: d.items }; save(); } });","center: d.cen
 cut=t.index('<script type="text/plain" id="sb-src">'); head,tail=t[:cut],t[cut:]
 head=head.replace('calc(100vh -','calc(var(--wh,100vh) -'); t=head+tail
 # --- theme registry
-one("const DMT = { list: [['default', 'Division (default)']","const DMT = { list: [['ws', 'Workstation'], ['modern', 'Modern'], ['default', 'Division']")
+one("const DMT = { list: [['default', 'Division (default)']","const DMT = { list: [['ws', 'Workstation'], ['modern', 'Modern'], ['sheet', 'Character Sheet'], ['default', 'Division']")
 one("localStorage.getItem('tirium_dm_theme') || 'default'","localStorage.getItem('tirium_dm_style') || 'ws'"); one("localStorage.setItem('tirium_dm_theme', id)","localStorage.setItem('tirium_dm_style', id)")
 one('X.open = true; modal(panel());','X.open = true; modal(panel()); WK.xoff = () => { X.open = false; };')
 # a file page cannot reach into the trader frame, so its look goes in when the frame is made
@@ -53,6 +53,8 @@ i=t.index("function menuView() {"); j=t.index("let h = '<div class=\"row\"",i); 
 # --- live trader editor: goes into the trader page itself
 m=re.search(r"const UI_B64 = '([A-Za-z0-9+/=]+)'",t); keep=t
 t=base64.b64decode(m[1]).decode('utf8')
+# added code is padded with spaces to a multiple of 3 bytes, so the unchanged rest encodes to the same text as in the base page (dual.py shares it)
+_one=one; pad=lambda a,b:b+' '*(-(len(b.encode())-len(a.encode()))%3); one=lambda a,b:_one(a,pad(a,b))
 one("const $=id=>document.getElementById(id),esc=","var LEon=false;\nconst $=id=>document.getElementById(id),esc=")
 one("function sayEv(k,own){","function sayEv(k,own){if(LEon)return;")
 one("function renderPlayer(){renderPlayer0();H.persist()}","function renderPlayer(){renderPlayer0();if(MODE==='dm'&&$('lbar'))LE.after();H.persist()}")
@@ -63,11 +65,11 @@ one("function reqOK(o){","function reqOK(o){if(LEon)return{ok:true,why:[]};")
 one("function apLeave(){","function apLeave(){if(LEon)return;")
 one("renderPlayer();renderDM();postAcc()}\n else if(m.t==='cur')","if(MODE==='dm')LE.start();else{renderPlayer();renderDM()}postAcc()}\n else if(m.t==='cur')")
 one("addEventListener('message',ev=>{const m=ev.data;if(!m||!m.tr)return;",ws('live.js')+"\naddEventListener('message',ev=>{const m=ev.data;if(!m||!m.tr)return;")
-i=t.rindex('</style>'); t=t[:i]+ws('live.css')+t[i:]
+i=t.rindex('</style>'); t=t[:i]+pad('',ws('live.css'))+t[i:]; one=_one
 t=keep[:m.start(1)]+base64.b64encode(t.encode()).decode()+keep[m.end(1):]
-themes=''.join(f'<script type="text/plain" id="dmt-src-ws{s}">{ws("theme"+s+".css")}</script>' for s in('','-fr','-trd'))+''.join(f'<script type="text/plain" id="dmt-src-modern{s}">{ws("theme-modern"+s+".css")}</script>' for s in('','-fr','-trd'))
+themes=''.join(f'<script type="text/plain" id="dmt-src-ws{s}">{ws("theme"+s+".css")}</script>' for s in('','-fr','-trd'))+''.join(f'<script type="text/plain" id="dmt-src-modern{s}">{ws("theme-modern"+s+".css")}</script>' for s in('','-fr','-trd'))+''.join(f'<script type="text/plain" id="dmt-src-sheet{s}">{ws("theme-sheet"+s+".css")}</script>' for s in('','-fr','-trd'))
 one('<script type="text/plain" id="dmt-src-aero-fr">','<script type="text/plain" id="dmt-src-aero2">'+ws('theme-aero-add.css')+'</script><script type="text/plain" id="dmt-src-aero-fr">')
-one("function dmtSrc(k) { const e = document.getElementById('dmt-src-' + k); return e ? e.textContent : ''; }","function dmtSrc(k) { const e = document.getElementById('dmt-src-' + k); return e ? e.textContent + (k === 'aero' ? document.getElementById('dmt-src-aero2').textContent : '') : ''; }")
+one("function dmtSrc(k) { const e = document.getElementById('dmt-src-' + k); return e ? e.textContent : ''; }","function dmtSrc(k) { const e = document.getElementById('dmt-src-' + k); return e ? e.textContent + (k === 'aero' ? document.getElementById('dmt-src-aero2').textContent : '') + (k.indexOf('sheet') === 0 ? WK.toneCss(k) : '') : ''; }")
 # --- leaflet travels with the app, so the map tools never wait on a download
 lf=os.path.join(here,'leaflet'); css=open(lf+'/leaflet.css').read()
 css=re.sub(r'url\(images/([\w.-]+)\)',lambda m:'url(data:image/png;base64,'+base64.b64encode(open(lf+'/images/'+m[1],'rb').read()).decode()+')',css)
@@ -96,6 +98,6 @@ one("return !!(C && C.on && C.sq === x.sq && C.mem && C.mem[x.id] != null); }","
 # the backdrop-click handlers belonged to the old overlay
 t,n=re.subn(r"\$\('#modal'\)\.addEventListener\('(mousedown|click)'.*?\n",'\n',t); assert n==2,n
 k=t.index('</head>') if '</head>' in t[:900000] else None
-BODY='<body><style id="wk-css">'+fonts+':root{--seal:url('+img('seal.webp')+')}'+ws('cursors.css')+ws('shell.css')+ws('styles.css')+'</style>'; i=t.index('<body>'); t=t[:i]+BODY+t[i+6:]
+BODY='<body><style id="wk-css">'+fonts+':root{--seal:url('+img('seal.webp')+')}'+ws('cursors.css')+ws('shell.css')+ws('styles.css')+ws('style-sheet.css')+'</style>'; i=t.index('<body>'); t=t[:i]+BODY+t[i+6:]
 i=t.rindex('</body>'); t=t[:i]+'<script>'+ws('combat.js')+'\nWK.start();</script>'+t[i:]
 open(out,'w',encoding='utf8').write(t); print('built',len(t)//1048576,'MB')

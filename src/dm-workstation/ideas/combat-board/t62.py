@@ -1,0 +1,3 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1500,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:500])); g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(800)
+g.select_option('#sL','mideast'); g.wait_for_timeout(300); g.click('text=Play it yourself'); g.wait_for_timeout(500); g.evaluate("(()=>{INI.click('rest');INI.click('all');INI.click('go')})()"); g.wait_for_timeout(800); g.click("text=DM's screen"); g.wait_for_timeout(500); g.screenshot(path='dmv.png'); print(er[:2]); b.close()

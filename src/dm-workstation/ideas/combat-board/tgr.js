@@ -1,0 +1,3 @@
+const B=require('./board.js');const b=B.base(30,10,1);b.floor=[{y:0,h:10,k:'grass'}];b.gr=new Uint8Array(300);for(let y=3;y<7;y++)for(let x=18;x<24;x++)b.gr[y*30+x]=2;for(let x=18;x<24;x++)b.gr[8*30+x]=1;
+const S={x:2,y:5,stance:'standing'},f=(x,y,st,o)=>{const L=B.look(b,Object.assign({},S,o&&o.S),Object.assign({x,y,stance:st},o));return L.expo+(L.what?' '+L.what.name:'')};
+for(const st of['standing','crouched','prone'])console.log(st,'| tall:',f(20,5,st),'| fired:',f(20,5,st,{shot:1}),'| short:',f(20,8,st),'| behind it:',f(27,5,st),'| thermal:',f(20,5,st,{S:{therm:1}}),'| 2 SP away:',f(20,5,st,{S:{x:18}}));

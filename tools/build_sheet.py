@@ -8,7 +8,7 @@ import sys,os,glob,shutil,subprocess,zipfile,io,json
 if len(sys.argv)<2: sys.exit(__doc__)
 out=os.path.abspath(sys.argv[1]); root=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root); os.makedirs(out,exist_ok=True)
 num=lambda f:int(f.rsplit('part',1)[1]); parts=lambda p:b''.join(open(f,'rb').read() for f in sorted(glob.glob(glob.escape(p)+'.part*'),key=num)) or open(p,'rb').read()
-page=parts('src/sheet/TIRIUM Character Sheet.html'); tmp=out+'/sheetexe'; shutil.rmtree(tmp,ignore_errors=True); shutil.copytree('src/sheet-exe',tmp); open(tmp+'/sheet.html','wb').write(page.rstrip(b' '))
+page=parts('src/sheet/TIRIUM Character Sheet.html'); sys.path.insert(0,root+'/tools'); import board; page=board.sheet(page.decode('utf8','surrogateescape')).encode('utf8','surrogateescape'); open(out+'/sheet.html','wb').write(page); tmp=out+'/sheetexe'; shutil.rmtree(tmp,ignore_errors=True); shutil.copytree('src/sheet-exe',tmp); open(tmp+'/sheet.html','wb').write(page.rstrip(b' '))
 subprocess.check_call(['go','build','-ldflags','-H=windowsgui','-o',out+'/TIRIUM Character Sheet.exe','.'],cwd=tmp,env=dict(os.environ,GOOS='windows',GOARCH='amd64',CGO_ENABLED='0',GOFLAGS='-mod=mod',GOPROXY='direct',GOSUMDB='off')); shutil.rmtree(tmp)
 def swap(old,new,rep):
     z=zipfile.ZipFile(io.BytesIO(old)); n=0

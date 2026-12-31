@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><body style="margin:0;display:flex;height:100vh"><iframe id=h src=index.html style="flex:1;border:0" allow=autoplay></iframe><iframe id=a src=index.html style="flex:1;border:0" allow=autoplay></iframe><iframe id=b src=index.html style="flex:1;border:0" allow=autoplay></iframe><script>
+const F={h:h,a:a,b:b};window.BY={up:0,full:0,n:0,max:0,ord:0};let late=60;
+addEventListener('message',e=>{const d=e.data;if(!d||d.cb!==1)return;const k=Object.keys(F).find(k=>F[k].contentWindow===e.source);if(d.op!=='out')return;const s=JSON.stringify(d.m);
+ if(k==='h'){const T=d.to==='*'?['a','b']:[d.to];const n=s.length;if(d.m.k==='full')BY.full=Math.max(BY.full,n);else if(d.m.k==='up'){BY.up+=n;BY.n++;BY.max=Math.max(BY.max,n)}T.forEach(t=>setTimeout(()=>F[t].contentWindow.postMessage({cb:1,op:'msg',m:JSON.parse(s)},'*'),late))}
+ else{if(d.m.k==='order')BY.ord++;setTimeout(()=>F.h.contentWindow.postMessage({cb:1,op:'msg',m:JSON.parse(s),cid:k},'*'),late)}});
+const to=(k,m)=>F[k].contentWindow.postMessage(Object.assign({cb:1},m),'*');</script>

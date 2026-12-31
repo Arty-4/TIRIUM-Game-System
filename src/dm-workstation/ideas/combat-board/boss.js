@@ -1,0 +1,37 @@
+/* ===== THE DM OVER THE AI =====
+   1. Take control: whoever the AI is playing stops where he stands, in the middle of his turn, and the DM plays the rest of it with the same moves and actions as a player.
+      "Hand back" lets the AI finish with what is left.
+   2. Ask me first: for every kind of thing the AI does the DM picks: he does it, he asks, or he never does it. The board shows what he wants to do. ===== */
+const BOSS=(function(){
+  const K=[['move','Moves'],['shoot','Shoots at somebody'],['blind','Fires blind or through walls'],['nade','Throws grenades'],['smoke','Throws smoke'],['rocket','Fires launchers'],['breach','Blows up walls and doors'],['melee','Attacks up close'],['heal','Treats or drags the wounded'],['watch','Watches an area'],['reload','Reloads'],['flee','Pulls back or gives up']],DEF={nade:'ask',rocket:'ask',breach:'ask'};
+  if(!DM.ask){DM.ask=Object.assign({},DEF);if(DM.nade&&DM.nade!=='ask'){const v=DM.nade==='never'?'never':'do';DM.ask={nade:v,rocket:v,breach:v}}}
+  const val=k=>DM.ask[k]||'do',ai=u=>u&&S.aiT===u.id,mine=u=>!!u&&S.hand===u.id&&cur()===u,off=u=>ai(u)&&S.hand===u.id;
+  /* true: go ahead. A fight that is only being watched runs by itself, unless he changed the list */
+  async function may(u,k,txt,plan){if(!ai(u))return true;if(S.hand===u.id)return false;const v=val(k);if(isPl(u)&&!u.ai||S.watch&&!DM.askOwn)return v!=='never'||isPl(u);if(v==='do')return true;if(v==='never')return false;
+    S.plan=Object.assign({u},plan||{});draw();const run=S.run,r=await dialog(`<b>Only you see this</b><p>${esc(u.name)} wants to ${txt}. Allow it?</p><div class="grp"><button class="pri" data-r="y">Let him</button><button data-r="n">No</button><button data-r="t">Take control</button><button data-r="s">Show me</button></div>`,k=>k==='s'?(lookAt(u),undefined):k);S.plan=null;draw();if(run!==S.run)return false;if(r==='t')take();return r==='y'}
+  /* stop him right there */
+  function take(){const u=cur();if(!u||S.aiT!==u.id||outU(u)){hint('Nobody is being played by the AI right now.');return}S.hand=u.id;S.pause=false;if(!$('#ask').hidden){const n=$('#ask').querySelector('[data-r="n"],[data-r="ok"]');if(n)n.click()}say('You take over '+u.name+'.',1);ui()}
+  /* his turn is yours now (fight.js, next) */
+  function yours(u){S.busy=false;S.aiT=null;if(S.watch){S.watch=false;S.handW=true;document.body.classList.remove('watching')}if(S.view!=='dm'){S.view='dm';document.body.classList.add('dm')}select(u,true);S.ctl=u.id;S.mode='move';S.fl=lv(u.y);S.cone=S.nade=null;ui();if(u.act<1&&u.mv<1)hint('He has nothing left this turn. End it, or hand him back.')}
+  function done(){S.hand=null;S.ctl=null;S.mode='move';if(S.handW){S.handW=false;S.watch=true;document.body.classList.add('watching')}}
+  function back(){const u=cur();if(!u||S.hand!==u.id||S.busy)return;done();S.cone=S.nade=null;S.hov=null;next(u)}
+  /* ---- everything the AI can do comes through here ---- */
+  const w0=walk,v0=volley,s0=spray,r0=reload,a0=aid,z0=setZone,l0=lob,m0=mayThrow,k0=marks,names=L=>L.map(t=>t.name).join(' and ');
+  walk=async function(u,p,why){if(!ai(u)||!p||!p.length||MIND.calm(u))return off(u)?undefined:w0(u,p);if(!await may(u,why||(u.drag?'heal':'move'),why==='flee'?'pull back':u.drag?'drag '+byId(u.drag).name+' away':'move here',{path:p})){return}return w0(u,p)};
+  volley=async function(a,L,n){if(ai(a)&&!await may(a,'shoot','shoot at '+names(L)+' ('+a.g.name+', '+n+(n===1?' round':' rounds')+')',{t:L})){if(!off(a))a.act=Math.max(0,a.act-1);return}return v0(a,L,n)};
+  spray=async function(u,p,n){if(ai(u)&&!await may(u,'blind','fire blind at this spot',{at:[p.x,p.y]})){if(!off(u))u.act=Math.max(0,u.act-1);return}return s0(u,p,n)};
+  reload=async function(u,m){if(ai(u)&&!await may(u,'reload','reload')){if(!off(u))u.act=Math.max(0,u.act-1);return}return r0(u,m)};
+  aid=async function(u,m,pick){if(ai(u)&&!u.pharm&&!await may(u,'heal',u===m?'treat his own wounds':'treat '+m.name,{t:u===m?[]:[m]})){if(!off(u))u.act=Math.max(0,u.act-1);return}return a0(u,m,pick)};
+  setZone=async function(u,to){if(ai(u)&&!await may(u,'watch','watch this direction',{at:[to[0]-.5,to[1]-.5]}))return;return z0(u,to)};
+  lob=async function(u,k,h){if(ai(u)&&(S.hand===u.id||k==='smoke'&&!await may(u,'smoke','throw smoke here',{at:h}))){if(!off(u))u.act=Math.max(0,u.act-1);return}return l0(u,k,h)};
+  mayThrow=async function(u,at,k){k=k||'frag';if(!ai(u))return m0(u,at,k);const c=k==='rocket'?'rocket':k==='c4'?'breach':'nade',h=live('p').filter(p=>caught(k==='c4'?{k,full:1,out:2,type:'e',ap:8}:ND(u,k),at[0],at[1],p)).map(p=>p.name);return may(u,c,({frag:'throw a grenade',conc:'throw a concussion grenade',flash:'throw a flashbang',rocket:'fire a rocket',c4:'blow the wall open'})[k]+(h.length?' that would reach '+h.join(' and '):''),{at})};
+  /* what he wants to do, on the board */
+  marks=function(){k0();const q=S.plan;if(!q||outU(q.u)||S.view==='player'&&!S.watch)return;const c='#f3c25b',ring=(x,y)=>{poly(quad(x,y,1,1),c+'44',c,2.6)};g.save();g.strokeStyle=c;g.lineWidth=Math.max(2.5,cam.z*.1);g.lineJoin=g.lineCap='round';g.setLineDash([8,7]);g.beginPath();const L=q.path?[[q.u.x,q.u.y]].concat(q.path):q.at?[[q.u.x,q.u.y],q.at]:null,ln=L=>L.forEach((p,i)=>{const z=pr(p[0]+.5,p[1]+.5,.05);i?g.lineTo(...z):g.moveTo(...z)});if(L)ln(L);(q.t||[]).forEach(t=>ln([[q.u.x,q.u.y],[t.x,t.y]]));g.stroke();g.restore();if(L)ring(Math.round(L[L.length-1][0]),Math.round(L[L.length-1][1]));(q.t||[]).forEach(t=>ring(t.x,t.y))};
+  /* ---- the DM's page ---- */
+  const html=()=>`<h3>What the AI may do on its own <small>anybody you do not play yourself</small></h3><div class="grp quick"><button data-askall="do">Everything on its own</button><button data-askall="big">Ask before the big things</button><button data-askall="ask">Ask before everything</button></div>${K.map(k=>`<label>${k[1]} ${dSel('data-ask="'+k[0]+'"',val(k[0]),[['do','On his own'],['ask','Asks me first'],['never','Never']])}</label>`).join('')}<p>You can also press Take control while he acts. He stops at once and the rest of his turn is yours.</p>`;
+  document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ask;if(!k)return;DM.ask[k]=e.target.value;DM.askOwn=1;GUARD.keep();side()});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-askall],button[data-boss]');if(!b)return;const d=b.dataset;if(d.askall){DM.ask={};K.forEach(k=>DM.ask[k[0]]=d.askall==='big'?DEF[k[0]]||'do':d.askall);DM.askOwn=1;GUARD.keep();side()}else if(d.boss==='take')take();else if(d.boss==='back')back();else if(d.boss==='pause'){S.pause=!S.pause;ui()}else if(d.boss==='again'){S.seed=1+Math.floor(Math.random()*9999);newFight();begin(true)}else if(d.boss==='setup')openSetup()});
+  /* next to the turn order: small, so the board keeps the room */
+  const strip=()=>{const c=cur(),b=(k,t,p)=>`<button class="tb ${p?'th':''}" data-boss="${k}">${t}</button>`;if(S.over&&S.watch)return b('again','WATCH ANOTHER ONE',1)+b('setup','SET UP A FIGHT');let h='';if(S.over&&!S.watch&&NET.ho)return(live('p').length?'':'<button class="tb th" data-ovr="again">RESTART THE FIGHT</button>')+'<button class="tb" data-ovr="end">EXIT COMBAT</button>';if(S.live&&!S.over&&S.view==='dm'){if(mine(c))h+=b('back','HAND BACK TO THE AI');else if(c&&S.aiT===c.id&&S.hand!==c.id)h+=b('take','TAKE CONTROL',1)}if(S.watch&&S.live)h+=b('pause',S.pause?'PLAY':'PAUSE');return h};
+  return{may,take,yours,done,back,mine,off,html,strip,K,val}
+})();

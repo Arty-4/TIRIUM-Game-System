@@ -1,0 +1,7 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1480,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:600]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+g.evaluate("""(()=>{S.lay='houses';S.site=Object.assign({},BOARD.GEN.PLACE.houses);S.floors=2;S.seed=5;newFight();$('#setup').hidden=true;S.live=true;S.order=INI.sort();S.turn=S.order.indexOf(U[0]);S.now=U[0];startTurn(U[0]);S.contact=true;U[1].hp=0;drop(U[1]);select(U[0]);ui();fit();cam.z=17;const p=pr(26,24);cam.x+=p[0]-740;cam.y+=p[1]-330;draw()})()"""); g.wait_for_timeout(2600); g.screenshot(path='z0.png')
+g.evaluate("""(()=>{const s=B.stairs[0],u=U[0];const R=BOARD.reach(B,{x:s.x,y:s.y,side:'z'},4,new Map());const k=[...R.keys()].filter(k=>Math.floor(k/B.w)<BH())[6];u.x=k%B.w;u.y=Math.floor(k/B.w);select(u);cam.z=24;const p=pr(u.x,u.y);cam.x+=p[0]-740;cam.y+=p[1]-330;draw()})()"""); g.wait_for_timeout(300); g.screenshot(path='z1.png')
+g.evaluate("""(()=>{const s=B.stairs[0],u=U[0];const R=BOARD.reach(B,{x:s.x,y:s.y+stepY(),side:'z'},6,new Map());const k=[...R.keys()].filter(k=>Math.floor(k/B.w)>=stepY())[9];u.x=k%B.w;u.y=Math.floor(k/B.w);select(u);const p=pr(u.x,u.y);cam.x+=p[0]-740;cam.y+=p[1]-330;draw()})()"""); g.wait_for_timeout(300); g.screenshot(path='z2.png')
+g.evaluate("openSetup()"); g.wait_for_timeout(400); g.screenshot(path='z3.png'); print(er); b.close()

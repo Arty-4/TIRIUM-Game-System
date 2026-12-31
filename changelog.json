@@ -1,6 +1,18 @@
 {
   "sheet": [
     {
+      "version": "1.43.0",
+      "date": "2026-12-31",
+      "items": [
+        "New: Combat tab. Fight on the Combat Board from your own sheet.",
+        "Underbarrel grenade launchers: mount an M203, M320 or GP-34 under your rifle and switch to it.",
+        "A total of 20 or more is a critical hit.",
+        "Treat yourself and your teammates during a fight.",
+        "New melee window, shotgun ranges by shell, and light bleeding needs one bandage.",
+        "New pictures for grenade launchers, updated handbook."
+      ]
+    },
+    {
       "version": "1.42.0",
       "date": "2026-12-28",
       "items": [
@@ -2423,6 +2435,19 @@
   ],
   "dm": [
     {
+      "version": "2.3.0",
+      "date": "2026-12-31",
+      "items": [
+        "New: Combat Board. Fights play out on a generated 3D map, and players control their own characters from their sheets.",
+        "Enemies fight by faction, rank and training: cover, suppression, medics, dragging the wounded, grenades.",
+        "Import character sheets as friendly NPCs or bosses.",
+        "Behavior, difficulty and scene settings that are saved.",
+        "Loot generator after a battle: gear, mags, ammo and local cash.",
+        "New Character Sheet style, and a setting to go back to the old Dashboard.",
+        "Mouse pointer size, updated fire rates, and lots of fixes."
+      ]
+    },
+    {
       "version": "2.2.0",
       "date": "2026-12-28",
       "items": [
@@ -3697,6 +3722,18 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.0",
+      "date": "2026-12-31",
+      "items": [
+        "New: Combat tab. Fight on the Combat Board from your own sheet.",
+        "Underbarrel grenade launchers: mount an M203, M320 or GP-34 under your rifle and switch to it.",
+        "A total of 20 or more is a critical hit.",
+        "Treat yourself and your teammates during a fight.",
+        "New melee window, shotgun ranges by shell, and light bleeding needs one bandage.",
+        "New pictures for grenade launchers, updated handbook."
+      ]
+    },
+    {
       "version": "1.42.0",
       "date": "2026-12-28",
       "items": [
@@ -4683,6 +4720,19 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.0",
+      "date": "2026-12-31",
+      "items": [
+        "New: Combat Board. Fights play out on a generated 3D map, and players control their own characters from their sheets.",
+        "Enemies fight by faction, rank and training: cover, suppression, medics, dragging the wounded, grenades.",
+        "Import character sheets as friendly NPCs or bosses.",
+        "Behavior, difficulty and scene settings that are saved.",
+        "Loot generator after a battle: gear, mags, ammo and local cash.",
+        "New Character Sheet style, and a setting to go back to the old Dashboard.",
+        "Mouse pointer size, updated fire rates, and lots of fixes."
+      ]
+    },
     {
       "version": "2.2.0",
       "date": "2026-12-28",

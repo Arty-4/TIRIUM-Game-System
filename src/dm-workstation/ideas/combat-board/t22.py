@@ -1,0 +1,10 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1480,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:500]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+g.evaluate("""(()=>{S.lay='mall';S.seed=3;S.floors=2;S.size='m';newFight();$('#setup').hidden=true;S.live=true;S.now=S.sel=U[0];S.order=INI.sort();S.turn=S.order.indexOf(U[0]);startTurn(U[0]);const st=stepY();const free=(x,y)=>{const o=B.at(x,y);return B.in(x,y)&&(!o||o.pass)&&!isVoid(x,y)};
+const under=[];for(let y=0;y<BH();y++)for(let x=2;x<B.w-2;x++)if(free(x,y)&&!isVoid(x,y+st))under.push([x,y]);const mid=[];for(let y=0;y<BH();y++)for(let x=0;x<B.w;x++)if(free(x,y)&&isVoid(x,y+st))mid.push([x,y]);const up=[];for(let y=st;y<st+BH();y++)for(let x=0;x<B.w;x++)if(free(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(q=>isVoid(x+q[0],y+q[1])))up.push([x,y]);
+window.PK={under,mid,up};const c=(L,x,y)=>L.slice().sort((a,b)=>Math.hypot(a[0]-x,ry(a[1])-y)-Math.hypot(b[0]-x,ry(b[1])-y))[0];const P=(i,q)=>{U[i].x=q[0];U[i].y=q[1]};P(0,c(under,12,3));P(1,c(up,14,5));P(2,c(mid,10,8));P(3,c(up,8,6));P(4,c(mid,18,9));P(5,c(up,20,5));P(6,c(under,24,15));P(7,c(under,26,2));S.contact=true;select(U[0]);ui();fit()})()"""); g.wait_for_timeout(300); g.screenshot(path='y0.png')
+g.evaluate("select(U[1]);fit()"); g.wait_for_timeout(300); g.screenshot(path='y1.png'); 
+g.evaluate("(()=>{const t=performance.now();for(let i=0;i<10;i++)paint();window.TT=(performance.now()-t)/10})()"); print('ms/frame',g.evaluate("TT"),'lit',g.evaluate("DECK.lit()&&DECK.lit().size"))
+g.evaluate("(()=>{U[2].hp=0;drop(U[2]);const e=U[4];e.hp=0;select(U[2]);U[0].x=PK.mid[60][0];U[0].y=PK.mid[60][1];select(U[0]);fit()})()"); g.wait_for_timeout(2600); g.screenshot(path='y3.png')
+g.click('[data-view=dm]'); g.wait_for_timeout(300); g.screenshot(path='y2.png'); g.click('[data-fl="0"]');g.wait_for_timeout(300);g.screenshot(path='y4.png');print(er,g.evaluate("[U.slice(0,8).map(u=>lv(u.y)),S.fl]")); b.close()

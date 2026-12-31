@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1480,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:400]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(900); g.evaluate("(()=>{S.lay='offices';S.seed=7;newFight()})()"); g.wait_for_timeout(500)
+xy=lambda js:g.evaluate("(()=>{const q=%s;const r=cv.getBoundingClientRect(),p=pr(q[0]+.5,q[1]+.5);return[p[0]+r.left,p[1]+r.top]})()"%js)
+tok=lambda i:g.evaluate("(()=>{const u=U[%d],r=cv.getBoundingClientRect(),p=pr(u.x+.5,u.y+.5);return[p[0]+r.left,p[1]-cam.z*UP[u.stance]+r.top]})()"%i)
+pos=lambda:g.evaluate("U.map(u=>u.x+','+u.y).join(' ')")
+print('all shown',g.evaluate("U.every(shown)"),pos())
+def drag(i,js,shift=False,shot=None):
+    a=tok(i);t=xy(js)
+    if shift:g.keyboard.down('Shift')
+    g.mouse.move(*a);g.mouse.down();g.mouse.move((a[0]+t[0])/2,(a[1]+t[1])/2,steps=4);g.mouse.move(*t,steps=6)
+    if shot:g.screenshot(path=shot)
+    g.mouse.up()
+    if shift:g.keyboard.up('Shift')
+tgt="(()=>{const R=[];for(let y=0;y<BH();y++)for(let x=8;x<B.w-8;x++)if(!B.at(x,y)&&free0(x,y))R.push([x,y]);window.TG=window.TG||R[Math.floor(R.length*.6)];return TG})()"
+drag(0,tgt,shot='prep.png');print('player to',g.evaluate('TG'),pos())
+drag(5,"[TG[0]+1,TG[1]+1]");print('enemy',pos())
+drag(1,"[U[1].x+2,U[1].y+1]",True);print('group',pos(),'unique',g.evaluate("new Set(U.map(u=>u.x+','+u.y)).size===U.length && U.every(u=>{const o=B.at(u.x,u.y);return !o||o.pass})"))
+a=pos();g.evaluate("(()=>{S.light='night';newFight()})()");print('kept after a light change',pos()==a)
+g.evaluate("(()=>{S.rank='elite';S.en=5;newFight()})()");print('players kept after another squad',pos().split()[:4]==a.split()[:4])
+# tap, tap
+t=tok(2);g.mouse.click(*t);q=xy("[TG[0]-1,TG[1]]");g.mouse.click(*q);print('tap',g.evaluate("[U[2].x,U[2].y,TG]"))
+a=pos().split()[:4];g.click('#play');g.wait_for_timeout(600);print('fight starts there',pos().split()[:4]==a)
+g.evaluate("(()=>{INI.click('rest');INI.click('all');INI.click('go')})()");g.wait_for_timeout(1500);u=g.evaluate("[S.live,PREP.on()]");print('live, placing off',u)
+g.evaluate("openSetup()");g.wait_for_timeout(300);print('back in setup, kept',pos().split()[:4]==a);g.screenshot(path='prep2.png');g.click('[data-act=prep0]');print('reset',pos().split()[:4]!=a);g.evaluate("S.seed=99;newFight()");print(er[:3]);b.close()

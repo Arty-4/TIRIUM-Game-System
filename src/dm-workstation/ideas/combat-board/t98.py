@@ -1,0 +1,12 @@
+# floor plans: sizes, one door between two rooms, no doors side by side, everything can be reached
+import json,sys
+from playwright.sync_api import sync_playwright
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:400])); g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(700)
+R=g.evaluate("""()=>{const G=BOARD.GEN,out={};const K=['house','r_living','flat','offices','school','hospital','police','lab','bunker','r_office','r_class','r_ward','r_lab','r_server','r_store','r_locker','warehouse','factory','hangar','station'];for(const k of K)for(const size of['s','m','l']){const q={n:0,cut:0,twin:0,near:0,rooms:0,noroom:0,A:{}};for(let seed=1;seed<=8;seed++){let B;try{B=G.make(k,seed,{size,cover:'normal'})}catch(e){return k+size+seed+e.stack}q.n++;q.w=B.w;q.h=B.h;const id=new Int16Array(B.w*B.h).fill(-1);(B.rooms||[]).forEach((r,i)=>{for(let y=r[1];y<r[1]+r[3];y++)for(let x=r[0];x<r[0]+r[2];x++)id[y*B.w+x]=i;const a=q.A[r[4]]=q.A[r[4]]||[99,0,0,0],s=r[2]*r[3];a[0]=Math.min(a[0],s);a[1]=Math.max(a[1],s);a[2]+=s;a[3]++});q.rooms+=(B.rooms||[]).length;
+ /* reach */const f=[];for(let y=0;y<B.h;y++)for(let x=0;x<B.w;x++){const o=B.at(x,y);if(!o||o.pass)f.push([x,y]);if(id[y*B.w+x]<0)q.noroom++}const D=BOARD.reach(B,{x:f[0][0],y:f[0][1],side:'z'},9999,new Map());if(D.size<f.length)q.cut++;
+ /* doors between rooms */const P={},ds=[...B.doors].map(s=>[s[0],...s.slice(1).split(',').map(Number)]).filter(d=>!(d[0]==='V'?B.V:B.H)[d[1]+','+d[2]]);const seen=new Set();for(const d of ds){const k1=d.join();if(seen.has(k1))continue;/* a wide opening counts once */let c=d.slice();while(ds.some(e=>e[0]===c[0]&&e[1]===c[1]+(c[0]==='H'?1:0)&&e[2]===c[2]+(c[0]==='V'?1:0))){seen.add(c.join());c=[c[0],c[1]+(c[0]==='H'?1:0),c[2]+(c[0]==='V'?1:0)]}seen.add(c.join());const a=d[0]==='V'?id[d[2]*B.w+d[1]-1]:id[(d[2]-1)*B.w+d[1]],b=id[d[2]*B.w+d[1]],key=[a,b].sort().join();if(P[key]){q.twin++;q.tw=[seed,key,d.join()]}P[key]=1;if(ds.some(e=>e[0]===d[0]&&(d[0]==='V'?e[1]===d[1]&&Math.abs(e[2]-c[2])===2:e[2]===d[2]&&Math.abs(e[1]-c[1])===2))){q.near++}}}
+ out[k+' '+size]=q}return out}""")
+if isinstance(R,str): print(R)
+else:
+    for k,q in R.items(): print(k,f"{q['w']}x{q['h']}",'rooms',round(q['rooms']/q['n'],1),'| cut off',q['cut'],'double doors',q['twin'],q.get('tw',''),'close doors',q['near'],'squares without a room',q['noroom'],'|',' '.join(f"{t} {a[0]}-{a[1]}" for t,a in q['A'].items()))
+print(er[:2]); b.close()

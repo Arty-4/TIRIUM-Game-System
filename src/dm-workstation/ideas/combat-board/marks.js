@@ -1,0 +1,28 @@
+/* ===== MARKS: what a bullet leaves behind depends on what it hit. Painted once per material, then laid flat on the surface ===== */
+const MARKS=(function(){
+  const N=96,V=5,SET={};
+  const kind=o=>{const s=(o.stuff||'')+' '+(o.name||'');return/glass/i.test(s)?'glass':/drywall|panel/i.test(s)?'dry':/foam|cloth|canvas|mattress|hay|leaves|plastic|fabric|wire/i.test(s)?'soft':/steel|iron|metal|engine|applianc|circuit/i.test(s)?'metal':/wood|board|cabinet|log|paper/i.test(s)?'wood':/earth|sand|soil/i.test(s)?'soft':'stone'};
+  function paint(k,seed){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),R=BOARD.rng(seed*77+k.length*13+k.charCodeAt(0)),m=N/2;x.translate(m,m);
+    const blob=(r,j,n)=>{n=Math.round(n*1.5);const p=Array.from({length:n},(_,i)=>{const a=i/n*6.2832,q=r*(1-j*.8+R()*j*1.6);return[Math.cos(a)*q,Math.sin(a)*q]}),md=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];x.beginPath();x.moveTo(...md(p[n-1],p[0]));p.forEach((c,i)=>x.quadraticCurveTo(...c,...md(c,p[(i+1)%n])));x.closePath()},rad=(r,L)=>{const G=x.createRadialGradient(0,0,0,0,0,r);L.forEach(q=>G.addColorStop(q[0],q[1]));return G},
+      cracks=(n,a,b,col,w)=>{x.strokeStyle=col;x.lineCap='round';for(let i=0;i<n;i++){let t=i/n*6.283+R()*.8,r=a,px=Math.cos(t)*r,py=Math.sin(t)*r;const end=b*(.45+R()*.6);x.lineWidth=w*(.5+R()*.7);x.beginPath();x.moveTo(px,py);while(r<end){r+=3+R()*5;t+=(R()-.5)*.38;x.lineTo(Math.cos(t)*r,Math.sin(t)*r)}x.stroke()}};
+    if(k==='stone'){/* a shallow crater: dust, pale chipped rim, lit from above, small dark core */
+      x.fillStyle=rad(44,[[0,'rgba(170,166,156,.5)'],[.55,'rgba(160,156,146,.22)'],[1,'rgba(160,156,146,0)']]);x.fillRect(-m,-m,N,N);cracks(4,14,40,'rgba(18,18,17,.55)',1.5);blob(21,.2,13);{const G=x.createLinearGradient(-6,-22,6,22);G.addColorStop(0,'#2b2926');G.addColorStop(.42,'#5d5a53');G.addColorStop(.75,'#a39f93');G.addColorStop(1,'#d8d3c5');x.fillStyle=G}x.fill();x.save();x.clip();x.fillStyle=rad(15,[[0,'rgba(5,5,4,.95)'],[1,'rgba(5,5,4,0)']]);x.fillRect(-m,-m,N,N);for(let i=0;i<9;i++){x.fillStyle=R()<.5?'rgba(60,57,52,.6)':'rgba(205,200,188,.5)';x.beginPath();x.arc((R()-.5)*34,(R()-.5)*34,1+R()*3,0,7);x.fill()}x.restore();blob(7,.25,9);x.fillStyle='#090807';x.fill();for(let i=0;i<6;i++){const a=R()*6.283,r=24+R()*13;x.fillStyle='rgba(120,116,106,.75)';x.beginPath();x.ellipse(Math.cos(a)*r,Math.sin(a)*r,1.5+R()*2.5,1+R()*1.6,a,0,7);x.fill()}}
+    else if(k==='dry'){/* clean hole, torn paper folded back around it */
+      x.fillStyle=rad(30,[[0,'rgba(235,232,222,.45)'],[1,'rgba(235,232,222,0)']]);x.fillRect(-m,-m,N,N);blob(15,.38,15);x.fillStyle='#d9d5c8';x.fill();x.strokeStyle='rgba(70,66,58,.7)';x.lineWidth=1;x.stroke();blob(9,.2,11);x.fillStyle='#0c0b0a';x.fill();x.fillStyle='rgba(250,248,240,.9)';for(let i=0;i<4;i++){const a=R()*6.283;x.beginPath();x.moveTo(Math.cos(a)*9,Math.sin(a)*9);x.lineTo(Math.cos(a+.35)*(16+R()*6),Math.sin(a+.35)*(16+R()*6));x.lineTo(Math.cos(a+.7)*10,Math.sin(a+.7)*10);x.fill()}}
+    else if(k==='wood'){/* splinters along the grain */
+      for(let i=0;i<13;i++){const s=R()<.5?-1:1,y=(R()-.5)*15,l=16+R()*24;x.fillStyle=['#c9a273','#a87f51','#e0c196','#5d4227'][Math.floor(R()*4)];x.beginPath();x.moveTo(s*4,y-1.8);x.lineTo(s*l,y+(R()-.5)*7);x.lineTo(s*4,y+1.8);x.fill()}x.beginPath();x.ellipse(0,0,12,8,0,0,7);x.fillStyle='#3a2716';x.fill();blob(6.5,.2,9);x.fillStyle='#070504';x.fill()}
+    else if(k==='metal'){/* punched through: bare bright ring, scorched paint, dented shade */
+      x.fillStyle=rad(28,[[0,'rgba(8,8,9,.75)'],[.6,'rgba(12,13,15,.4)'],[1,'rgba(12,13,15,0)']]);x.fillRect(-m,-m,N,N);blob(14,.1,14);const G=x.createLinearGradient(-10,-14,8,14);G.addColorStop(0,'#5d646b');G.addColorStop(.5,'#aeb6bd');G.addColorStop(1,'#f4f7f9');x.fillStyle=G;x.fill();blob(8.5,.12,12);x.fillStyle='#050607';x.fill();x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1.3;x.beginPath();x.arc(0,0,9.5,.5,2.3);x.stroke()}
+    else if(k==='glass'){/* a star */
+      cracks(11,6,46,'rgba(235,246,252,.85)',1.4);x.strokeStyle='rgba(225,240,248,.55)';x.lineWidth=1;for(const r of[14,25]){blob(r,.14,11);x.stroke()}x.fillStyle='rgba(240,248,252,.55)';blob(9,.25,9);x.fill();blob(5,.2,8);x.fillStyle='#07090a';x.fill()}
+    else{blob(10,.35,11);x.fillStyle='rgba(28,26,23,.75)';x.fill();blob(5.5,.25,8);x.fillStyle='#050505';x.fill();x.strokeStyle='rgba(190,184,170,.5)';x.lineWidth=1;for(let i=0;i<5;i++){const a=R()*6.283;x.beginPath();x.moveTo(Math.cos(a)*7,Math.sin(a)*7);x.lineTo(Math.cos(a)*(12+R()*5),Math.sin(a)*(12+R()*5));x.stroke()}}
+    return c}
+  const get=(k,i)=>(SET[k]=SET[k]||Array.from({length:V},(_,s)=>paint(k,s+1)))[i%V];
+  /* size on the wall, in squares: buckshot small, rifles a hand wide with the damage around it, .50 a crater */
+  const SIZE=[.13,.15,.2,.26,.44],SC={stone:1.25,dry:1,wood:1.1,metal:.72,glass:1.7,soft:.8};
+  /* axis: the way the surface runs, 'x' or 'y' */
+  function draw(o,L,ok){if(!L||!L.length||cam.z<11)return;const k=kind(o),z=cam.z;L.forEach((h,i)=>{const[x,y,q,ax,r]=h;if(ok&&!ok(h))return;const p=pr(x,y,q),s=(SIZE[r]||.2)*SC[k]*(.85+.3*((i*37%10)/10));if(z*s<3.2){g.fillStyle='#08090a';g.fillRect(p[0]-1,p[1]-1,2,2);return}
+      if(!iso()){g.fillStyle='#08090a';g.beginPath();g.arc(p[0],p[1],Math.max(1.4,z*.05),0,7);g.fill();return}
+      const u=ax==='x'?pr(x+1,y,q):pr(x,y+1,q),w=pr(x,y,q-1),a=s/N;g.save();g.transform((u[0]-p[0])*a,(u[1]-p[1])*a,(w[0]-p[0])*a,(w[1]-p[1])*a,p[0],p[1]);if(k!=='stone'&&k!=='dry'&&k!=='wood'||i%2)g.scale(i%3?1:-1,1);g.drawImage(get(k,i),-N/2,-N/2);g.restore()})}
+  return{draw,kind,get}
+})();

@@ -1,0 +1,25 @@
+/* ===== INITIATIVE: the system the sheet and the Dashboard already use =====
+   Players roll d20 + DEX on their own sheet, every enemy rolls a plain d20, the DM can type any number.
+   Highest first, ties go to the players, and whoever the DM marks as having acted first leads the order.
+   In the real build the rolls travel with the messages that exist today (inreq, inrl, inst, inend). */
+const INI=(function(){
+  const d=()=>1+Math.floor(Math.random()*20),dex=u=>(!u.npc&&u.op!=null?OPS[u.op].dex:0)+SA.ini(u);let open=false,spin=0;
+  const roll=u=>{u.d20=d();u.roll=u.d20+(u.side==='p'?dex(u):0)};
+  function sort(){const F1=u=>S.round<=1&&SA.firstR(u)?1:0,L=U.slice().sort((a,b)=>F1(b)-F1(a)||((b.roll??-99)-(a.roll??-99))||(a.side===b.side?0:a.side==='p'?-1:1)||(U.indexOf(a)-U.indexOf(b))),f=S.first&&byId(S.first);return f?[f].concat(L.filter(u=>u!==f)):L}
+  /* nobody is asked: watching, and the board behind the setup screen */
+  function auto(){S.first='';U.forEach(roll);S.order=sort()}
+  /* the order changed while the fight runs: the turn stays with the same person */
+  function again(){const c=S.live&&S.turn>=0?S.order[S.turn]:null;S.order=sort();if(c)S.turn=S.order.indexOf(c)}
+  function start(){S.first='';U.forEach(u=>{u.roll=u.d20=null});U.forEach(u=>{if(!isPl(u))roll(u)});open=true;ui()}
+  function go(){U.forEach(u=>{if(u.roll==null)roll(u)});open=false;S.order=sort();S.turn=-1;say('Initiative: '+S.order.filter(u=>u.side==='p').map(u=>u.name+' '+u.roll).join(', ')+'.');say('Initiative, enemies: '+S.order.filter(u=>u.side==='e').map(u=>u.name+' '+u.roll).join(', ')+'.',1);const f=S.first&&byId(S.first);if(f)say((shown(f)?f.name:'An enemy')+' acted first.');ui();next()}
+  const face=u=>faceOf(u)?`<img src="${faceOf(u)}" alt="">`:`<i>${esc(u.ini)}</i>`;
+  /* the player: one big button, and what everybody else rolled */
+  function pHtml(){const u=isPl(S.sel)?S.sel:U[0],P=U.filter(isPl),all=P.every(x=>x.roll!=null);return`<div class="ban"><span>INITIATIVE</span></div><div class="ib"><div class="die ${u.roll==null?'':'done'} ${spin?'spin':''}"><b>${spin?d():u.d20??'d20'}</b></div><p>${u.roll==null||spin?`d20 + DEX ${dex(u)}`:`d20 ${u.d20} + DEX ${dex(u)} = <b>${u.roll}</b>`}</p><button class="tb th go" data-ini="mine" ${u.roll!=null||spin?'disabled':''}>🎲 ROLL INITIATIVE</button><div class="il">${P.filter(x=>x!==u).map(x=>`<div>${face(x)}<span>${esc(x.name)}</span><b>${x.roll??'-'}</b></div>`).join('')}</div>${all?'':'<button class="tb" data-ini="rest">ROLL FOR THE OTHERS</button>'}<button class="tb am go" data-ini="go" ${all&&!spin?'':'disabled'}>START THE FIGHT</button><p class="note">In the real sheet each player rolls their own, and the DM starts the fight.</p></div>`}
+  /* the DM: every number, and who started it */
+  function dHtml(){const L=S.live&&S.turn>=0?S.order:U,row=u=>`<div class="ir ${outU(u)?'off':''} ${S.live&&cur()===u?'on':''}">${face(u)}<span>${esc(u.name)}<small>${isPl(u)?'Player, DEX '+dex(u):esc(u.role)+(u.npc?', friendly':'')}</small></span><input type="number" data-inr="${u.id}" value="${u.roll??''}" placeholder="-" aria-label="Initiative of ${esc(u.name)}"><button data-ini="r:${u.id}">Roll</button><button data-ini="f:${u.id}" class="${S.first===u.id?'on':''}">${S.first===u.id?'FIRST':'Acted first'}</button></div>`;
+    return`<div class="ban"><span>Initiative</span>${S.live&&S.turn>=0?'<button data-ini="close" aria-label="Close">✕</button>':''}</div><div class="ib d"><p>Players roll d20 + DEX, everybody else d20. Type over any number. Ties go to the players. Mark who acted first if somebody did.</p><div class="irs">${L.map(row).join('')}</div><div class="grp"><button data-ini="all">Roll all</button>${S.live&&S.turn>=0?'<button class="pri" data-ini="close">Done</button>':'<button class="pri" data-ini="go">Begin</button>'}</div></div>`}
+  function draw0(){const el=$('#ini');el.hidden=!open||S.watch;if(el.hidden)return;const dm=S.view==='dm';el.className=dm?'dm':'pl';const a=document.activeElement,k=a&&a.dataset&&a.dataset.inr,sc=el.querySelector('.irs')?.scrollTop||0;el.innerHTML=dm?dHtml():pHtml();const n=el.querySelector('.irs');if(n)n.scrollTop=sc;if(k){const e=el.querySelector(`[data-inr="${k}"]`);if(e)e.focus()}el.querySelectorAll('[data-inr]').forEach(e=>e.onchange=()=>{const u=byId(e.dataset.inr),v=parseInt(e.value);u.roll=isNaN(v)?null:clamp(v,-20,60);u.d20=null;if(S.live&&S.turn>=0)again();ui()})}
+  function mine(){const u=isPl(S.sel)?S.sel:U[0];if(u.roll!=null)return;if(calm){roll(u);ui();return}spin=9;const f=()=>{if(--spin<=0){spin=0;roll(u);ui();return}draw0();setTimeout(f,70)};f()}
+  function click(k){if(k==='mine')mine();else if(k==='rest'){U.forEach(u=>{if(isPl(u)&&u!==S.sel&&u.roll==null)roll(u)});ui()}else if(k==='all'){U.forEach(roll);if(S.live&&S.turn>=0)again();ui()}else if(k==='go')go();else if(k==='close'){open=false;ui()}else if(k==='open'){open=true;ui()}else if(k[1]===':'){const u=byId(k.slice(2));if(k[0]==='r')roll(u);else S.first=S.first===u.id?'':u.id;if(S.live&&S.turn>=0)again();ui()}}
+  return{auto,start,click,draw:draw0,sort,get open(){return open},shut(){open=false;spin=0}}
+})();

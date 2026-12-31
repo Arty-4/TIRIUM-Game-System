@@ -1,0 +1,12 @@
+from playwright.sync_api import sync_playwright
+import sys
+p=sync_playwright().start(); b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':1200,'height':800}); er=[]; g.on('pageerror',lambda e:er.append(e.stack[:500]))
+g.goto('file:///home/claude/cb/index.html'); g.wait_for_timeout(500)
+r=g.evaluate("""async(JOBS)=>{const T=window.setTimeout;window.setTimeout=(f,m)=>T(f,0);window.requestAnimationFrame=f=>T(()=>f(performance.now()),0);paint=()=>{};window.NOPAINT=1;show=()=>{};const ui0=ui;ui=()=>{vis()};S.spd=9999;const out=[],bad=[];$('#setup').hidden=true;
+for(const J of JOBS){Object.assign(S,{fac:J[0],rank:J[1],lay:J[2],size:J[3]||'m',light:'day',floors:J[5]||1});const f=facOf(S.fac);S.type=f.types.patrol?'patrol':Object.keys(f.types)[0];const st={pw:0,ew:0,r:0,away:0,quit:0,nade:0,aid:0,prone:0,n:0,ms:0,stuck:0};
+for(let k=0;k<J[4];k++){S.seed=1+Math.floor(Math.random()*9999);newFight();S.watch=true;const l0=lob,a0=aid;const t0=performance.now();let g=0;S.turn=-1;const lobs=U.reduce((a,u)=>a+u.nades.frag,0),KT=()=>U.reduce((a,u)=>a+(u.beast?0:LINK.kit(u)),0),aids=KT();
+ while(!S.over&&g++<700){const u=step();if(!u||!startTurn(u)){over();continue}st.t=(st.t||0)+1;if(S.gf)st.gf=(st.gf||0)+1;await turnAI(u);const o=B.at(u.x,u.y);if(o&&!o.pass)bad.push(u.name+' inside '+o.name);if(u.hp>0&&!u.gone&&!free0(u.x,u.y,u))bad.push('overlap '+S.lay);if(u.side==='e'){st.n++;if(u.stance==='prone')st.prone++}over()}
+ st.r+=S.round;st.d=(st.d||0)+U.filter(u=>u.dead).length;if(!S.over)st.stuck++;else if(live('p').length)st.pw++;else st.ew++;st.away+=U.filter(u=>u.gone).length;st.quit+=U.filter(u=>u.quit).length;st.nade+=lobs-U.reduce((a,u)=>a+u.nades.frag,0);st.aid+=aids-KT();st.ms=Math.max(st.ms,(performance.now()-t0)/Math.max(1,g))}
+ out.push(J.slice(0,4).join(' ')+' | '+doc()[0]+' | players win '+st.pw+' lose '+st.ew+' unfinished '+st.stuck+' | rounds '+(st.r/J[4]).toFixed(1)+' got away '+st.away+' gave up '+st.quit+' grenades '+st.nade+' aid '+st.aid+' dead '+(st.d||0)+' turns '+Math.round(st.t/J[4])+' in gunfights '+Math.round(100*st.gf/st.t)+'% prone '+Math.round(100*st.prone/st.n)+'% ms/turn '+Math.round(st.ms))}
+return out.join('\\n')+'\\nbad '+bad.length+' '+[...new Set(bad)].slice(0,5)}""",[['ru','regular',l,'m',4,n] for l,n in [('mall',2),('offices',2),('warehouse',2),('hospital',3),('house',2),('office',2),('hangar',2),('mall',3)]]+[['ru','regular','office','m',4,1],['infected','regular','mall','m',3,2]])
+print(r); print(er[:3]); b.close()
