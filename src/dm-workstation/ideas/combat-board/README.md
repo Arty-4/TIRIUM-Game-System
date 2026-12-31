@@ -234,3 +234,6 @@ Watch (his rule): one quick action, the turn goes on. The field follows the poin
 Players decide (his rule): a player's character never fires by himself in somebody else's turn. `RX.decide` sends the question to that player's screen (`askPl` in net.js, 20 seconds, no answer = holds fire); without a connected player the DM is asked. Behavior tab, "Run everything automatically" (`DM.full`): the DM is never asked anything.
 Other tabs: the sheet tells the board `hid` and nothing is drawn (`NET.hid`). Leaving a fight removes the whole board (`gone` in src/board/sheet.js). Test: `combat_control.py`.
 Fire: `clear` in effects.js, only what a splash reaches in a straight line. Flames are cut off by the walls and furniture in front of them (`front`, `cut` in fire.js).
+
+Speech (his rule): your own character is always "you", everybody else "they", never he or she. `speech.js` (`SP.fix`) rewrites every log line and hint on the way to the screen; "@ turns" in a text stands for the person named at the start. New texts for players: write "you".
+The question whether to fire opens the normal fire control (`PL.react`), with the rounds slider and HOLD FIRE. The answer carries the number of rounds and the mode (`w._rn`).

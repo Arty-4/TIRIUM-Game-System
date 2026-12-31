@@ -3,9 +3,17 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.6",
+      "version": "1.43.7",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.7",
+          "date": "2026-12-31",
+          "items": [
+            "When you can fire in an enemy's turn, fire control opens, so you pick how many rounds.",
+            "The game now talks to you as \"you\"."
+          ]
+        },
         {
           "version": "1.43.6",
           "date": "2026-12-31",
@@ -2502,8 +2510,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "98590c0c9910215afb45ff443263a0ee7f0b40856a0776ec75004ce9a5be0e8e",
-        "size": 105243136
+        "sha256": "445f3d8be9ba0eb4c74a49d2715a460e68c1d4fb453626efbd0fcd45a37871ca",
+        "size": 105248256
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2513,10 +2521,18 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "4e9c42a3810a6f710fde12f0173f8d2b484d00868ba94766e4137a6a6c2ed5bc",
-        "size": 71284555,
-        "version": "1.43.6",
+        "sha256": "b86cfef59ac8fc6ee248774edf440ed0dd0c92dee63b12b28f7058c774b0a5dc",
+        "size": 71286956,
+        "version": "1.43.7",
         "changelog": [
+          {
+            "version": "1.43.7",
+            "date": "2026-12-31",
+            "items": [
+              "When you can fire in an enemy's turn, fire control opens, so you pick how many rounds.",
+              "The game now talks to you as \"you\"."
+            ]
+          },
           {
             "version": "1.43.6",
             "date": "2026-12-31",
@@ -3572,9 +3588,17 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.6",
+      "version": "2.3.7",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.7",
+          "date": "2026-12-31",
+          "items": [
+            "Players pick how many rounds they fire in an enemy's turn.",
+            "Characters are called they instead of he in combat."
+          ]
+        },
         {
           "version": "2.3.6",
           "date": "2026-12-31",
@@ -4829,8 +4853,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "32754f5a9b96982918706e765a322da148b686d62883bd1cda1b713d0510cca8",
-        "size": 104901120
+        "sha256": "40e1cfb01d6606c3615f10838f5c62cf1d8276525e72a276d4d25cdd3c760163",
+        "size": 104906240
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4840,10 +4864,18 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "998f81d2daed82cf65799be9b4f2e1674621b9659229ab65ef108cadd7465cfc",
-        "size": 72927443,
-        "version": "2.3.6",
+        "sha256": "e7d5a1a904167f7394d2cc30a3168d97db52d8d67a9860df2b266ec456cf9bad",
+        "size": 72929717,
+        "version": "2.3.7",
         "changelog": [
+          {
+            "version": "2.3.7",
+            "date": "2026-12-31",
+            "items": [
+              "Players pick how many rounds they fire in an enemy's turn.",
+              "Characters are called they instead of he in combat."
+            ]
+          },
           {
             "version": "2.3.6",
             "date": "2026-12-31",

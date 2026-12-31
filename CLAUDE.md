@@ -59,6 +59,7 @@ Pages stay silent until somebody clicks in them: `PSND` in `net.js` wakes the pl
 Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, `combat_ask.py`, `combat_control.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
+Dashboard 2.3.6 with sheet 1.43.6 is commit `6fa837c`.
 Dashboard 2.3.5 with sheet 1.43.5 is commit `0d1b2cf`.
 Dashboard 2.3.4 with sheet 1.43.4 is commit `82757dd`.
 Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.3 (tested).
@@ -69,6 +70,7 @@ Dashboard 2.0.0 with sheet 1.40.28 is commit `02bb236`; it opens data saved by 2
 ## How he likes to work
 - New visual features: show a proof of concept first and build after he approves.
 - Do not draw logos for his factions; ask for his images. (He asked for the 2.0 desktop app icons himself.)
+- Texts players see: never he, she, his or her for a character. "You" for their own, "they" for others.
 - Changelog lines: brief and general, written as if he wrote them.
 - Anything exported must ask where to save.
 - Check that a change leaves nothing old behind in other menus or item types.

@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.43.7",
+      "date": "2026-12-31",
+      "items": [
+        "When you can fire in an enemy's turn, fire control opens, so you pick how many rounds.",
+        "The game now talks to you as \"you\"."
+      ]
+    },
+    {
       "version": "1.43.6",
       "date": "2026-12-31",
       "items": [
@@ -2488,6 +2496,14 @@
   ],
   "dm": [
     {
+      "version": "2.3.7",
+      "date": "2026-12-31",
+      "items": [
+        "Players pick how many rounds they fire in an enemy's turn.",
+        "Characters are called they instead of he in combat."
+      ]
+    },
+    {
       "version": "2.3.6",
       "date": "2026-12-31",
       "items": [
@@ -3828,6 +3844,14 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.7",
+      "date": "2026-12-31",
+      "items": [
+        "When you can fire in an enemy's turn, fire control opens, so you pick how many rounds.",
+        "The game now talks to you as \"you\"."
+      ]
+    },
+    {
       "version": "1.43.6",
       "date": "2026-12-31",
       "items": [
@@ -4879,6 +4903,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.7",
+      "date": "2026-12-31",
+      "items": [
+        "Players pick how many rounds they fire in an enemy's turn.",
+        "Characters are called they instead of he in combat."
+      ]
+    },
     {
       "version": "2.3.6",
       "date": "2026-12-31",

@@ -17,7 +17,7 @@ const ICO=(function(){
   let ver=0;const stale=()=>ver++;
   function cover(u){if(u.cvV===ver)return u.cv;u.cvV=ver;u.cv=-1;if(u.hp<=0||u.quit||u.beast)return-1;const me=S.view==='player'&&!S.watch&&S.sel&&isPl(S.sel)&&S.sel.hp>0?S.sel:null,F=u.side==='e'?me?[me]:live('p'):live('e').filter(shown);let c=9,any=0;for(const f of F){const L=BOARD.look(B,f,u);if(L.expo==='unseen')continue;any=1;c=Math.min(c,L.expo==='partial'||L.expo==='full'?L.mat||0:L.expo==='hides'&&L.what&&!L.what.ground?0:-1)}
     if(!any){c=-1;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]]){const o=B.in(u.x+i,u.y+j)&&B.at(u.x+i,u.y+j);if(o&&!o.void&&!o.pass)c=Math.max(c,o.mat)}}return u.cv=c}
-  const effs=u=>[u.sup&&'sup',u.stun&&'blind',u.burn&&'burn'].filter(Boolean),ENAME={sup:'Suppressed',blind:'Blinded',burn:'On fire'},EFF={sup:'Suppressed. He stays down, and will not move or shoot until it passes.',blind:'Blinded. He loses his next turn.',burn:'Burning. It hurts every turn until it is put out.'};
+  const effs=u=>[u.sup&&'sup',u.stun&&'blind',u.burn&&'burn'].filter(Boolean),ENAME={sup:'Suppressed',blind:'Blinded',burn:'On fire'},EFF={sup:'Suppressed. Stays down, and will not move or shoot until it passes.',blind:'Blinded. Loses the next turn.',burn:'Burning. It hurts every turn until it is put out.'};
   /* round a token: injuries over the health bar, cover beside it */
   function status(u,x,y,r,top){if(cam.z<17||u.quit)return;const K=conds(u),s=Math.round(clamp(r*.72,12,24)),h=s*22/24;K.forEach((k,i)=>{if(INJI[k])g.drawImage(INJI[k],x-K.length*(s+2)/2+1+i*(s+2),top-h-3,s,h)});
     /* what is being done to him right now: beside him on the left, for everybody who can see him */
