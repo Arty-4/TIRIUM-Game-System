@@ -219,3 +219,6 @@ Cover (31 Dec): `adj` in ai.js only counts cover that stands between him and the
 - On the sheet the same thing is `UBGL`: attachments with `ubgl:1` in the grip slot, made from the weapon item. `priUb` keeps the loaded round; while the launcher is up, the rifle waits in `priUb.keep`.
 - Players shoot once at **every** enemy who walks into their Watch lane or their sight, as long as they have rounds. NPCs still have one reaction.
 - Loadout panel: one tab per weapon, melee in its own tab, special actions as buttons, reactions as switches, passives folded.
+
+## Watch field (31 Dec)
+`watchField(w)` in `view.js` works out what somebody on Watch really covers: lines stop at anything tall, closed doors, smoke and the weather limit, from the spot he leans to. Cached until something changes; `gfx.js` uses its box and signature to repaint.

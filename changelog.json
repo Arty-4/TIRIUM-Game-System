@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.2",
+      "date": "2026-12-31",
+      "items": [
+        "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+      ]
+    },
+    {
       "version": "1.43.1",
       "date": "2026-12-31",
       "items": [
@@ -2444,6 +2451,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.2",
+      "date": "2026-12-31",
+      "items": [
+        "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+      ]
+    },
+    {
       "version": "2.3.1",
       "date": "2026-12-31",
       "items": [
@@ -3743,6 +3757,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.2",
+      "date": "2026-12-31",
+      "items": [
+        "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+      ]
+    },
+    {
       "version": "1.43.1",
       "date": "2026-12-31",
       "items": [
@@ -4750,6 +4771,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.2",
+      "date": "2026-12-31",
+      "items": [
+        "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+      ]
+    },
     {
       "version": "2.3.1",
       "date": "2026-12-31",

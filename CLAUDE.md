@@ -57,7 +57,7 @@ The GP-34 fires `VOG-25` rounds, every other 40mm launcher `40x46mm`.
 Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
-Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.1 (tested).
+Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.2 (tested).
 Dashboard 2.2.0 with sheet 1.42.0 is commit `07a0b5e`; it opens data saved by 2.3.0 (tested).
 Dashboard 2.1.0 with sheet 1.41.0 is commit `5e1fd9f`; it opens data saved by 2.2.0 (tested).
 Dashboard 2.0.0 with sheet 1.40.28 is commit `02bb236`; it opens data saved by 2.1.0 (tested). Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).

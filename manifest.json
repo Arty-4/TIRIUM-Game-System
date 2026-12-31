@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.1",
+      "version": "1.43.2",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.2",
+          "date": "2026-12-31",
+          "items": [
+            "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+          ]
+        },
         {
           "version": "1.43.1",
           "date": "2026-12-31",
@@ -2458,8 +2465,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "3186ab1dfdc02fbc76b960a01605d1efb5a0da8e91406d23b033a49e87003c58",
-        "size": 104972288
+        "sha256": "8b881b897b64635ee4374b6fff02e108fd6c0193c464d9f5e2e355e2dca32f7a",
+        "size": 104974336
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2469,10 +2476,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "3a9c248ca728fd641d5b9aae628dc476b713547cce3cc4a6c444a6aa3531603b",
-        "size": 71110703,
-        "version": "1.43.1",
+        "sha256": "d52e308ade38d2fc6b9cfb1d3ef830da1697a130a4e3be608d215ee8d404cc00",
+        "size": 71111279,
+        "version": "1.43.2",
         "changelog": [
+          {
+            "version": "1.43.2",
+            "date": "2026-12-31",
+            "items": [
+              "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+            ]
+          },
           {
             "version": "1.43.1",
             "date": "2026-12-31",
@@ -3484,9 +3498,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.1",
+      "version": "2.3.2",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.2",
+          "date": "2026-12-31",
+          "items": [
+            "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+          ]
+        },
         {
           "version": "2.3.1",
           "date": "2026-12-31",
@@ -4699,8 +4720,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "34c3c8f1f370775639649c8249fd9e58e940dae0bde2f2ee03d43dcc4971a021",
-        "size": 104619008
+        "sha256": "31718a54933cdef0139b3192dafcb40a7b76b19fe7a008ab88f523507cbfd9dc",
+        "size": 104621056
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4710,10 +4731,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "8eefc6d7d70a5798a1b6c14c2027518f5d2cbd38572258d31afc40c3b45f4c9d",
-        "size": 72746350,
-        "version": "2.3.1",
+        "sha256": "0169a6483bbfdc89f7b81d73f7b740ed3df493a01a6d9696be7b51b612b6ddad",
+        "size": 72746787,
+        "version": "2.3.2",
         "changelog": [
+          {
+            "version": "2.3.2",
+            "date": "2026-12-31",
+            "items": [
+              "On Watch, the field you see now stops where walls, cars, trees or smoke block your view."
+            ]
+          },
           {
             "version": "2.3.1",
             "date": "2026-12-31",
