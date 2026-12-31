@@ -1,4 +1,5 @@
 (function(){
+if(window.top!==window)return; // only the app window gets a title bar, never the combat board inside it
 function build(){
  if(document.getElementById('exe-titlebar'))return;
  var st=document.createElement('style');

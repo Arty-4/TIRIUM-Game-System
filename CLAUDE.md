@@ -54,10 +54,12 @@ When a default trader changes, saved campaigns keep their own copy: add a one-ti
 Source in `src/dm-workstation/ideas/combat-board` (read its README), glue in `src/board`, put into both pages by `tools/board.py`. HTML and CSS changes go into `index.src.html`. The board runs in a sealed frame: no storage of its own, only messages. Never write a literal closing script tag in `src/board/*.js`.
 Background sounds: after changing an `amb_*.js` file run `tools/shrink_amb.py`; only the small copies in `amb/` go into the apps. `combat_ambience.py` proves they play. The Dashboard's board always uses the Dashboard's own color (`look2` in `src/board/dash.js`), never an operator's.
 The GP-34 fires `VOG-25` rounds, every other 40mm launcher `40x46mm`.
+**The Windows apps run their start-up scripts in every page AND every frame inside it**, so anything added with `w.Init` must begin with `if(window.top!==window)return`. Without it the board got a second title bar and its bottom was cut off. Browser tests do not show this; `combat_tab.py` adds the title bar the way the app does.
+Pages stay silent until somebody clicks in them: `PSND` in `net.js` wakes the players' sound and gives them their own button and slider. Test: `combat_sound.py`.
 Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
-Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.2 (tested).
+Dashboard 2.3.0 with sheet 1.43.0 is commit `116d146`; it opens data saved by 2.3.3 (tested).
 Dashboard 2.2.0 with sheet 1.42.0 is commit `07a0b5e`; it opens data saved by 2.3.0 (tested).
 Dashboard 2.1.0 with sheet 1.41.0 is commit `5e1fd9f`; it opens data saved by 2.2.0 (tested).
 Dashboard 2.0.0 with sheet 1.40.28 is commit `02bb236`; it opens data saved by 2.1.0 (tested). Dashboard 1.38.36 is commit `3929e33`. It opens data saved by 2.0.0 (tested).

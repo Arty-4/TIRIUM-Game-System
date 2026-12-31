@@ -222,3 +222,6 @@ Cover (31 Dec): `adj` in ai.js only counts cover that stands between him and the
 
 ## Watch field (31 Dec)
 `watchField(w)` in `view.js` works out what somebody on Watch really covers: lines stop at anything tall, closed doors, smoke and the weather limit, from the spot he leans to. Cached until something changes; `gfx.js` uses its box and signature to repaint.
+
+## Stone walls (31 Dec)
+`wtx.js`: field stone (`cobble`), its top (`cap`), wall ends (`end`) and the holes in mud walls (`chips`) are low-poly solids with flat facets, projected the way the camera sees them (`solid`, `stone`). His rule: same plain style as the boulders. He turned down a realistic version.

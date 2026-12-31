@@ -20,7 +20,7 @@ import (
 //go:embed sheet.html
 var page []byte
 
-const titleJS = `(function(){function s(){try{window.__setTitle(document.title||'Tirium Character Sheet')}catch(e){}}
+const titleJS = `(function(){if(window.top!==window)return;function s(){try{window.__setTitle(document.title||'Tirium Character Sheet')}catch(e){}}
 document.addEventListener('DOMContentLoaded',function(){s();var t=document.querySelector('title');
 if(t)new MutationObserver(s).observe(t,{childList:true,characterData:true,subtree:true});});})();`
 
@@ -400,7 +400,7 @@ func main() {
 	w.Init(fmt.Sprintf("window.__ASSET_BASE=%q;", startAssets(47311)))
 	w.Init(titleJS)
 	installFrame(w)
-	w.Init(`(function(){try{
+	w.Init(`(function(){if(window.top!==window)return;try{
 var D=` + string(disk) + `, ls=window.localStorage;
 var mine=function(k){return typeof k==='string'&&k.toLowerCase().indexOf('tir')===0;};
 Object.keys(D).forEach(function(k){try{if(ls.getItem(k)!==D[k])ls.setItem(k,D[k]);}catch(e){}});

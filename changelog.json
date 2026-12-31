@@ -1,6 +1,16 @@
 {
   "sheet": [
     {
+      "version": "1.43.3",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: the Combat tab had an extra title bar and parts of it were cut off.",
+        "New sound button and volume slider in combat, and combat sound now works for players.",
+        "Stone walls are built from real 3D stones.",
+        "New picture for the RPG-7."
+      ]
+    },
+    {
       "version": "1.43.2",
       "date": "2026-12-31",
       "items": [
@@ -2451,6 +2461,15 @@
   ],
   "dm": [
     {
+      "version": "2.3.3",
+      "date": "2026-12-31",
+      "items": [
+        "Combat sound now works for players, with their own button and volume slider.",
+        "Stone walls are built from real 3D stones.",
+        "New picture for the RPG-7, and enemies can drop spare rockets."
+      ]
+    },
+    {
       "version": "2.3.2",
       "date": "2026-12-31",
       "items": [
@@ -3757,6 +3776,16 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.3",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: the Combat tab had an extra title bar and parts of it were cut off.",
+        "New sound button and volume slider in combat, and combat sound now works for players.",
+        "Stone walls are built from real 3D stones.",
+        "New picture for the RPG-7."
+      ]
+    },
+    {
       "version": "1.43.2",
       "date": "2026-12-31",
       "items": [
@@ -4771,6 +4800,15 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.3",
+      "date": "2026-12-31",
+      "items": [
+        "Combat sound now works for players, with their own button and volume slider.",
+        "Stone walls are built from real 3D stones.",
+        "New picture for the RPG-7, and enemies can drop spare rockets."
+      ]
+    },
     {
       "version": "2.3.2",
       "date": "2026-12-31",

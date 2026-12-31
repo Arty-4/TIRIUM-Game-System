@@ -13,7 +13,7 @@ import (
 //go:embed dm.html
 var page []byte
 
-const titleJS = `(function(){function s(){try{window.__setTitle(document.title||'Tirium DM Dashboard')}catch(e){}}
+const titleJS = `(function(){if(window.top!==window)return;function s(){try{window.__setTitle(document.title||'Tirium DM Dashboard')}catch(e){}}
 s();window.addEventListener('DOMContentLoaded',s);setInterval(s,2000);})();`
 
 func main() {

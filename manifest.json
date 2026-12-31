@@ -3,9 +3,19 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.2",
+      "version": "1.43.3",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.3",
+          "date": "2026-12-31",
+          "items": [
+            "Fixed: the Combat tab had an extra title bar and parts of it were cut off.",
+            "New sound button and volume slider in combat, and combat sound now works for players.",
+            "Stone walls are built from real 3D stones.",
+            "New picture for the RPG-7."
+          ]
+        },
         {
           "version": "1.43.2",
           "date": "2026-12-31",
@@ -2465,8 +2475,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "8b881b897b64635ee4374b6fff02e108fd6c0193c464d9f5e2e355e2dca32f7a",
-        "size": 104974336
+        "sha256": "dda40b2c859f541f91eee75468e39061e63df7afec14c1324775ff90ebd40793",
+        "size": 104989696
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2476,10 +2486,20 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "d52e308ade38d2fc6b9cfb1d3ef830da1697a130a4e3be608d215ee8d404cc00",
-        "size": 71111279,
-        "version": "1.43.2",
+        "sha256": "9fc5ed01b23ee36b9e75b0f8891b5f35655876d50e78273fab8767d7ea9bebbd",
+        "size": 71122933,
+        "version": "1.43.3",
         "changelog": [
+          {
+            "version": "1.43.3",
+            "date": "2026-12-31",
+            "items": [
+              "Fixed: the Combat tab had an extra title bar and parts of it were cut off.",
+              "New sound button and volume slider in combat, and combat sound now works for players.",
+              "Stone walls are built from real 3D stones.",
+              "New picture for the RPG-7."
+            ]
+          },
           {
             "version": "1.43.2",
             "date": "2026-12-31",
@@ -3498,9 +3518,18 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.2",
+      "version": "2.3.3",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.3",
+          "date": "2026-12-31",
+          "items": [
+            "Combat sound now works for players, with their own button and volume slider.",
+            "Stone walls are built from real 3D stones.",
+            "New picture for the RPG-7, and enemies can drop spare rockets."
+          ]
+        },
         {
           "version": "2.3.2",
           "date": "2026-12-31",
@@ -4720,8 +4749,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part4",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5"
         ],
-        "sha256": "31718a54933cdef0139b3192dafcb40a7b76b19fe7a008ab88f523507cbfd9dc",
-        "size": 104621056
+        "sha256": "26a6d22f70cf326295e13cdc1e0498c809ae58656c6c9ef8bbc5e9fd77cdf214",
+        "size": 104639488
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4731,10 +4760,19 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "0169a6483bbfdc89f7b81d73f7b740ed3df493a01a6d9696be7b51b612b6ddad",
-        "size": 72746787,
-        "version": "2.3.2",
+        "sha256": "cc02d2daafb3e380e687a85fc694b41cf5ab2a3830ded1122f32556ff3c0bd36",
+        "size": 72760784,
+        "version": "2.3.3",
         "changelog": [
+          {
+            "version": "2.3.3",
+            "date": "2026-12-31",
+            "items": [
+              "Combat sound now works for players, with their own button and volume slider.",
+              "Stone walls are built from real 3D stones.",
+              "New picture for the RPG-7, and enemies can drop spare rockets."
+            ]
+          },
           {
             "version": "2.3.2",
             "date": "2026-12-31",
