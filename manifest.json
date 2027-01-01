@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.16",
+      "version": "1.43.17",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.17",
+          "date": "2027-01-01",
+          "items": [
+            "Downed enemies now mix different death, pain and agony sounds."
+          ]
+        },
         {
           "version": "1.43.16",
           "date": "2027-01-01",
@@ -2579,8 +2586,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "8524a28ce1d4980f6e4d460f52adaa9418effbbb7c7868d287f282e101bf3ab2",
-        "size": 105346560
+        "sha256": "2c37af4623a57a51671d128a2f30704d1a9a55fb9fa29ec80751b7976442d3f6",
+        "size": 105347584
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2590,10 +2597,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "1068deb3e8030481bba1495e2c84f3e9b372a940362e505532095998e9319c98",
-        "size": 71324694,
-        "version": "1.43.16",
+        "sha256": "13d6af974e48fdaaceea0830b5e3536cbc71fb74ff7c212b804648007f0a2106",
+        "size": 71325175,
+        "version": "1.43.17",
         "changelog": [
+          {
+            "version": "1.43.17",
+            "date": "2027-01-01",
+            "items": [
+              "Downed enemies now mix different death, pain and agony sounds."
+            ]
+          },
           {
             "version": "1.43.16",
             "date": "2027-01-01",
@@ -3726,9 +3740,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.16",
+      "version": "2.3.17",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.17",
+          "date": "2027-01-01",
+          "items": [
+            "Downed enemies now mix different death, pain and agony sounds."
+          ]
+        },
         {
           "version": "2.3.16",
           "date": "2027-01-01",
@@ -5060,8 +5081,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "e7a0d6ef80b57024f377a4b0e3cc7e4d4d0d5a39560119b7456d528cc3a88f4f",
-        "size": 104986624
+        "sha256": "decd76ce67a772a9c5b7804d0ca800edf2963a0544c3f1ce47a751cdc9a954c3",
+        "size": 104987648
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5071,10 +5092,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "d411f696cee06175fe25f54e4c33db8984cf20ddf3e9b55907f999b5860afa23",
-        "size": 72955925,
-        "version": "2.3.16",
+        "sha256": "9e39a5dca510ba453c8827d679714707d1e9b1fadd8432560b889fdd86619d60",
+        "size": 72956417,
+        "version": "2.3.17",
         "changelog": [
+          {
+            "version": "2.3.17",
+            "date": "2027-01-01",
+            "items": [
+              "Downed enemies now mix different death, pain and agony sounds."
+            ]
+          },
           {
             "version": "2.3.16",
             "date": "2027-01-01",

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.17",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies now mix different death, pain and agony sounds."
+      ]
+    },
+    {
       "version": "1.43.16",
       "date": "2027-01-01",
       "items": [
@@ -2565,6 +2572,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.17",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies now mix different death, pain and agony sounds."
+      ]
+    },
+    {
       "version": "2.3.16",
       "date": "2027-01-01",
       "items": [
@@ -3982,6 +3996,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.17",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies now mix different death, pain and agony sounds."
+      ]
+    },
+    {
       "version": "1.43.16",
       "date": "2027-01-01",
       "items": [
@@ -5110,6 +5131,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.17",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies now mix different death, pain and agony sounds."
+      ]
+    },
     {
       "version": "2.3.16",
       "date": "2027-01-01",
