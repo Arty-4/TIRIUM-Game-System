@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.21",
+      "version": "1.43.22",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.22",
+          "date": "2027-01-01",
+          "items": [
+            "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+          ]
+        },
         {
           "version": "1.43.21",
           "date": "2027-01-01",
@@ -2614,7 +2621,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "e7b2cf667abbab78e955bb07266b8b85c685806429005aa26c516a0e5c16e1eb",
+        "sha256": "70bf3d985258d0b1fda862592705f19990c29ebd71eabeb2a7780f47913f7168",
         "size": 105361408
       },
       "mac": {
@@ -2625,10 +2632,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "7141972480b7b742f1ebf0d8e9b2ac0ad51c620c4729084c8e12b8e1c82010a4",
-        "size": 71330723,
-        "version": "1.43.21",
+        "sha256": "95d89b3cb1db7e2c4c2767b4c47d290afd63b076aa9f534424cb2a31feb60516",
+        "size": 71330881,
+        "version": "1.43.22",
         "changelog": [
+          {
+            "version": "1.43.22",
+            "date": "2027-01-01",
+            "items": [
+              "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+            ]
+          },
           {
             "version": "1.43.21",
             "date": "2027-01-01",
@@ -3796,9 +3810,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.21",
+      "version": "2.3.22",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.22",
+          "date": "2027-01-01",
+          "items": [
+            "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+          ]
+        },
         {
           "version": "2.3.21",
           "date": "2027-01-01",
@@ -5165,8 +5186,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "8ffee3fbdab981bf73204c8b8c063cff097c0eb14160174076322f423a8f51cc",
-        "size": 104995328
+        "sha256": "35d406cb824576df028f5b3453dd5f38d83de074abf120ab8fd9802243df85a9",
+        "size": 104995840
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5176,10 +5197,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "c42fa9527bb468ae535703a1b69d5236aeb45f849e9174064814057950477032",
-        "size": 72959416,
-        "version": "2.3.21",
+        "sha256": "5e23699266bbba1c2373677ef8782c69c90de84c51787af63de743fb0b6f9619",
+        "size": 72959573,
+        "version": "2.3.22",
         "changelog": [
+          {
+            "version": "2.3.22",
+            "date": "2027-01-01",
+            "items": [
+              "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+            ]
+          },
           {
             "version": "2.3.21",
             "date": "2027-01-01",
@@ -6559,18 +6587,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "69a305bd8031a122b26226c01fc852075dc8383df3cb33031a85c98d1dfb95ee",
-        "size": 5331383
+        "sha256": "e3c35149ce4963d8e08df9cabbb2ffd47b52bcc98c38139016a48c1bb52bf9de",
+        "size": 5331434
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "69a305bd8031a122b26226c01fc852075dc8383df3cb33031a85c98d1dfb95ee",
-        "size": 5331383
+        "sha256": "e3c35149ce4963d8e08df9cabbb2ffd47b52bcc98c38139016a48c1bb52bf9de",
+        "size": 5331434
       }
     }
   }

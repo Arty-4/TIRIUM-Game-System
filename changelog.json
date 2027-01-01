@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.22",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+      ]
+    },
+    {
       "version": "1.43.21",
       "date": "2027-01-01",
       "items": [
@@ -2600,6 +2607,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.22",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+      ]
+    },
+    {
       "version": "2.3.21",
       "date": "2027-01-01",
       "items": [
@@ -4052,6 +4066,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.22",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+      ]
+    },
+    {
       "version": "1.43.21",
       "date": "2027-01-01",
       "items": [
@@ -5215,6 +5236,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.22",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades hit most of your body at once instead of one body part, and do their old damage again. Armor and helmets protect what they cover."
+      ]
+    },
     {
       "version": "2.3.21",
       "date": "2027-01-01",
