@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.23",
+      "version": "1.43.24",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.24",
+          "date": "2027-01-01",
+          "items": [
+            "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+          ]
+        },
         {
           "version": "1.43.23",
           "date": "2027-01-01",
@@ -2628,8 +2635,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "950d82b3857b628778eba4fd8bfe77f3177f55de8891382aa19248fc44880b38",
-        "size": 105362944
+        "sha256": "5756a4ef4d44e64fa0c1ee39c2d29f2c06596b21bfc835534130c5165465d07d",
+        "size": 105370624
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2639,10 +2646,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "4398c0aa4a41b116f9d9d9704e58dec0e220cfccd92e34f6ce6a762c35862f8d",
-        "size": 71331577,
-        "version": "1.43.23",
+        "sha256": "af4f397f541962bace6e03c2e10354bcdf4cc8e4da007396278ddae8089cab5d",
+        "size": 71334750,
+        "version": "1.43.24",
         "changelog": [
+          {
+            "version": "1.43.24",
+            "date": "2027-01-01",
+            "items": [
+              "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+            ]
+          },
           {
             "version": "1.43.23",
             "date": "2027-01-01",
@@ -3824,9 +3838,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.23",
+      "version": "2.3.24",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.24",
+          "date": "2027-01-01",
+          "items": [
+            "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+          ]
+        },
         {
           "version": "2.3.23",
           "date": "2027-01-01",
@@ -5207,8 +5228,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "a36a22bb829bff0b60d2b0c8c84276ac8ba10c62fdab5ac2e1817a5c91dcc1a1",
-        "size": 104997376
+        "sha256": "ecb0105a98a8799c7c77858195e9dd33d36e80b28862dea908b8b73b74570daf",
+        "size": 105003520
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5218,10 +5239,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "a65fdccbe62bdaa949b48c19d405a856fd381a4d122908498d8f29288d0a98a8",
-        "size": 72960356,
-        "version": "2.3.23",
+        "sha256": "2ecb8f03cc3d9464c97f05784401326b01d054a663d18bd156445413bc6e5c60",
+        "size": 72963378,
+        "version": "2.3.24",
         "changelog": [
+          {
+            "version": "2.3.24",
+            "date": "2027-01-01",
+            "items": [
+              "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+            ]
+          },
           {
             "version": "2.3.23",
             "date": "2027-01-01",
@@ -6615,18 +6643,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "bbaf4a3c04af83b730e30a7cf0fe0f3ff664047487d67b4086598676306b716d",
-        "size": 5331443
+        "sha256": "b3374771cd52c65525c8116280a742e5866bc70c2ee5349c2ccc9b5171fd5573",
+        "size": 5331479
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "bbaf4a3c04af83b730e30a7cf0fe0f3ff664047487d67b4086598676306b716d",
-        "size": 5331443
+        "sha256": "b3374771cd52c65525c8116280a742e5866bc70c2ee5349c2ccc9b5171fd5573",
+        "size": 5331479
       }
     }
   }

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.24",
+      "date": "2027-01-01",
+      "items": [
+        "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+      ]
+    },
+    {
       "version": "1.43.23",
       "date": "2027-01-01",
       "items": [
@@ -2614,6 +2621,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.24",
+      "date": "2027-01-01",
+      "items": [
+        "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+      ]
+    },
+    {
       "version": "2.3.23",
       "date": "2027-01-01",
       "items": [
@@ -4080,6 +4094,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.24",
+      "date": "2027-01-01",
+      "items": [
+        "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+      ]
+    },
+    {
       "version": "1.43.23",
       "date": "2027-01-01",
       "items": [
@@ -5257,6 +5278,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.24",
+      "date": "2027-01-01",
+      "items": [
+        "New special action: Well Oiled Machine. Breach & Clear Reflex reworked. Shots at enemies in the open now use fire control. Shotguns go through drywall. You stand up by yourself when a move needs it, and your Move matches your sheet. Bolt and pump sounds fixed."
+      ]
+    },
     {
       "version": "2.3.23",
       "date": "2027-01-01",

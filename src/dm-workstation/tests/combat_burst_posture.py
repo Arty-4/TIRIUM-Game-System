@@ -19,7 +19,7 @@ try:
     dm=page('dm','file://'+os.path.abspath(rel+'/page/dm.html'))  # as a file, like the Windows app: there the board is sealed off from the Dashboard; dm.wait_for_timeout(2500); dm.keyboard.press('x'); dm.wait_for_timeout(2500)
     SH=[]
     for i in(2,5):
-        g=page('sheet%d'%i,'file://'+T+'/sheet.html'); g.wait_for_timeout(2500); g.evaluate("d=>{window.__d=d}",R[i]['data']); g.evaluate("c=>__E(c)","(()=>{switchCharacter(libAddRaw(window.__d));const c=mgCfg();c.addr='http://127.0.0.1:47300';c.auto=0;mgSetCfg(c);MG.net='ok'})();0"); g.wait_for_timeout(600); g.evaluate("c=>__E(c)","state.priName='Colt M16A4';state.priFirerate='Burst (3)';state.priAmmoCur=30;state.priAmmoMax=30;state.priMods={};state.priGroup='rifles';state.priRange='Close - Far';state.posture='standing';saveAndRender();0") if i==2 else 0; SH.append(g)
+        g=page('sheet%d'%i,'file://'+T+'/sheet.html'); g.wait_for_timeout(2500); g.evaluate("d=>{window.__d=d}",R[i]['data']); g.evaluate("c=>__E(c)","(()=>{switchCharacter(libAddRaw(window.__d));state.baseMovementSpaces=8;const c=mgCfg();c.addr='http://127.0.0.1:47300';c.auto=0;mgSetCfg(c);MG.net='ok'})();0"); g.wait_for_timeout(600); g.evaluate("c=>__E(c)","state.priName='Colt M16A4';state.priFirerate='Burst (3)';state.priAmmoCur=30;state.priAmmoMax=30;state.priMods={};state.priGroup='rifles';state.priRange='Close - Far';state.posture='standing';saveAndRender();0") if i==2 else 0; SH.append(g)
     E=lambda g,c:g.evaluate('c=>__E(c)',c); dm.wait_for_timeout(5000)
     print('connected',dm.evaluate("MG.peers.map(p=>p.name+' '+mgOnline(p))"),[E(g,"MG.net") for g in SH])
     if '--own' in sys.argv: dm.evaluate("WK.open('gen')"); dm.wait_for_timeout(500); dm.click('#modal [data-act=dogen]'); dm.wait_for_timeout(700)
@@ -73,6 +73,8 @@ try:
     def setup(st):
         r=H.evaluate("([a,st])=>{const u=byId(a);window.__p=window.__p||[u.x,u.y];[u.x,u.y]=__p;U.filter(e=>e.side==='e').forEach((e,i)=>{e.x=B.w-1;e.y=i});u.act=2;u.dash=0;u.care=false;u.drag=null;u.sup=0;u.pnd=0;S.contact=true;u.stance=st;u.mv=mvMax(u);S.mode='move';S.busy=false;S.zoning=S.nade=S.cone=null;S.gf=null;vis();ui();NET.tick&&NET.tick(1);return[mvMax(u),stand(u),farthest(u)]}",[ids[0],st])
         g.wait_for_timeout(900); F0.evaluate("()=>{if(document.querySelector('#fc [data-fcx]'))document.querySelector('#fc [data-fcx]').click();S.mode='move';vis();draw()}"); return r
+    must('Move as on the sheet',E(SH[0],"(()=>{const p=state.posture;state.posture='standing';saveAndRender();const n=+document.getElementById('effective-move-spaces').textContent;state.posture=p;saveAndRender();return n})()"),H.evaluate("a=>stand(byId(a))",ids[0]))
+    setup('crouched'); print('after a dash',H.evaluate("a=>{const u=byId(a),o=[mvMax(u),stand(u)];dash(u);o.push(u.mv,getsUp(u));return o}",ids[0]))
     for st in('prone','crouched'):
         lo,hi,far=setup(st); g.wait_for_timeout(1500); print(st,'own',lo,'standing',hi,'farthest',far)
         must('shown on the player screen',F0.evaluate("()=>{const u=S.sel,o=[0,0,0];RCH.forEach((d,k)=>{if(d)o[band(u,d)]=Math.max(o[band(u,d)],d)});return o}")[0],hi)

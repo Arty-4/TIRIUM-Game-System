@@ -15,6 +15,7 @@ const LINK=(function(){
   const copy=o=>JSON.parse(JSON.stringify(o)),COV=['none','light','cover','hard'],CARM=[0,2,5,9],CNUM=[0,4,16,26],MIT=['b','p','sh'];
   /* one entry, exactly what a player would type: "6b ap 2". Cover is checked first, the way each side does it today */
   function enter(sol,h){const o={dmg:h.dmg,k:'hit',lines:[],loss:0},ap=h.noap?'no':h.ap==='+'?'+':h.ap||null,apn=ap==='+'?6:ap==='no'?0:Number(ap)||0;let d=h.dmg;
+    /* a shotgun through drywall: nothing stops it, it only loses force */if(h.dry){if(h.expo==='full'||h.expo==='partial'&&Math.random()<.5){d=Math.max(1,Math.floor(d/2));o.k='slow'}h=Object.assign({},h,{mat:0})}
     if(h.mat>0&&(h.expo==='partial'||h.expo==='full')&&(MIT.includes(h.type)||h.type==='e'&&ap!=null)){
       if(sol.player){if(h.expo==='full'||Math.random()<.5){const a=Math.max(0,CARM[h.mat]-apn);if(ap==='no'||h.solid||Math.random()>=T.armorPenetrationChance(d,a))return Object.assign(o,{k:'stop'});const k=Math.max(0,Math.min(d-1,Math.round(a*(h.type==='p'?.25:.5))));d-=k;o.k='slow';o.soak=k}}
       else if(h.d!==20&&(h.expo==='full'||Math.random()<.5)){if(h.solid||h.noap||1+Math.floor(Math.random()*20)+apn<CNUM[h.mat])return Object.assign(o,{k:'stop'});d=Math.max(1,Math.floor(d/2));o.k='slow'}}
@@ -68,6 +69,8 @@ const LINK=(function(){
   const thru=(g,b,mat,player)=>memo('t|'+g.w.id+'|'+g.w.ammo+'|'+b+'|'+mat+'|'+!!player,()=>S0(g,b).reduce((a,h)=>a+(player?h.noap?0:T.armorPenetrationChance(h.dmg,Math.max(0,CARM[mat]-h.ap)):Math.max(0,Math.min(1,(21-CNUM[mat]+h.ap)/20))),0)/160);
   const bite=(g,b,arm)=>memo('b|'+g.w.id+'|'+g.w.ammo+'|'+b+'|'+arm,()=>S0(g,b).reduce((a,h)=>{const r=Math.max(0,arm-h.ap),p=h.noap&&r?0:T.armorPenetrationChance(h.dmg,r);return a+p*h.dmg+(1-p)*Math.min(h.dmg*.7,h.dmg*h.dmg/16)},0)/160);
   const rec=(g,i,prone,mit)=>T.computeGradualRecoilPenalty(i+1,g.ref||g.rof,prone,mit||0);
+  /* drywall does not stop a shotgun, whatever it fires (burning pellets aside). Other guns roll against light cover */
+  const DRY=o=>!!o&&/drywall/i.test(o.stuff||'')&&!o.solid,dry=(g,o)=>{const s=shell(g);return!!s&&s.n!=='Magnesium'&&(o===true||DRY(o))};
   const word=p=>p<.1?'stop':p<.55?'slow':'thru';
-  return{fading,shell,far,reach,inBand,bandG,brace,steady,spend,T,LV,soldier,report,ask,commit,tick,next,treat,kit,show,off,dN,dmgOf,thru,bite,rec,word,COV,CARM,CNUM,move:u=>u.rep?u.rep.move:0,throwDef:n=>T.nadeDef(n)}
+  return{DRY,dry,fading,shell,far,reach,inBand,bandG,brace,steady,spend,T,LV,soldier,report,ask,commit,tick,next,treat,kit,show,off,dN,dmgOf,thru,bite,rec,word,COV,CARM,CNUM,move:u=>u.rep?u.rep.move:0,throwDef:n=>T.nadeDef(n)}
 })();
