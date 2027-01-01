@@ -24,7 +24,9 @@ const LINK=(function(){
   function take(u,sol){u.sol=sol;show(u)}
   /* nobody on the players' side is ever dead. What would kill an enemy leaves them in critical condition: still down, still possible to bring back, very hard to do */
   const ours=(u,r)=>{if((u.side==='p'||u.fate&&u.fate.a)&&r.gone){r.gone=false;r.crit=true;r.why='In critical condition.'}return r};
-  function show(u){const r=u.rep=ours(u,report(u.sol));if(u.wake&&r.out){r.out=false;r.f=Math.max(r.f,.12)}u.max=r.vit;u.hp=r.out?0:Math.max(.1,r.vit*r.f);u.dead=r.gone}
+  /* a limb at 0 HP is destroyed: one word for it, also for characters saved with the old ones */
+  const words=sol=>{for(let r=5;r<=11;r++){const l=sol.st.limbs[r],t=String(l&&l.inj||'');if(!/disabled|limb destroyed/i.test(t))continue;const out=[];t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const y=/^disabled$/i.test(x)?'Destroyed':/^limb destroyed$/i.test(x)?l.cur>0?'Mangled Limb':'Destroyed':x;if(y!=='Destroyed'||!out.includes(y))out.push(y)});l.inj=out.join('\n')}};
+  function show(u){words(u.sol);const r=u.rep=ours(u,report(u.sol));if(u.wake&&r.out){r.out=false;r.f=Math.max(r.f,.12)}u.max=r.vit;u.hp=r.out?0:Math.max(.1,r.vit*r.f);u.dead=r.gone}
   const isMed=m=>!!m.sol.med||/medic/i.test(m.sol.label||m.role||'');
   /* an enemy who takes a killing hit is not always dead: often he lies there in critical condition, and his friends can still save him. Heads, blasts and the heaviest rounds leave little hope, and whoever is shot again on the ground is gone */
   function fate(q){const u=q.u;if(u.side!=='e'||u.beast)return;const hit=q.out.some(o=>o.loss>0);if(!hit)return;if(u.fate&&u.fate.a&&u.rep&&u.rep.out){if(Math.random()<.75)u.fate.a=0;return}if(u.fate)return;const r=report(q.s);if(!r.gone)return;const L=q.s.st.limbs,H=q.hits||[];let c=L[5].cur<=0?.5:.74;if(H.some(h=>h.type==='e'))c-=.22;if(H.some(h=>h.dmg>=15))c-=.15;if(q.heavy)c-=.4;if(H.length>6)c-=.1;if(u.up1)c*=.55;u.fate={a:Math.random()<c?1:0,n:3+Math.floor(Math.random()*4)}}

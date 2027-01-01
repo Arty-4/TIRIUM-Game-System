@@ -11,15 +11,15 @@ const ASK=(function(){
     if(NET.cl&&NET.rp||SA.pend)return own||!pl?{k:'sa',t:'USE IT HERE'}:null;
     const o=U.find(x=>x.hp>0&&!x.gone&&x.x===h[0]&&x.y===h[1]&&shown(x));
     if(S.cone)return{k:'cone',t:'FIRE',c:1};
-    if(S.nade){const N=ND(u,S.nade),q=B.at(...h);if(!N||BOARD.dist(u,{x:h[0],y:h[1]})>N.rng||q&&!q.pass||!open(u,...h))return null;return{k:'nade',t:N.k==='rocket'?'FIRE HERE':'THROW HERE',c:1}}
+    if(S.nade){const N=ND(u,S.nade),q=B.at(...h);if(!N||BOARD.dist(u,{x:h[0],y:h[1]})>N.rng||q&&!q.pass||!canThrow(u,...h,N))return null;return{k:'nade',t:N.k==='rocket'?'FIRE HERE':'THROW HERE',c:1}}
     if(S.zoning==='fire'){if(lv(h[1])!==lv(u.y)||h[0]===u.x&&h[1]===u.y||AREA.no(u))return null;const F=AREA.friends(u,h);return{k:'zone',t:AT(u,own),c:1,n:AREA.max(u),warn:F.length?esc(F.map(f=>f.name).join(' and '))+(F.length>1?' are':' is')+' in the cone':''}}
     if(S.zoning)return lv(h[1])!==lv(u.y)||h[0]===u.x&&h[1]===u.y?null:{k:'zone',t:'WATCH HERE'+(own?', 1 ACTION':'')};
     if(S.chg)return{k:'chg',t:'PLACE CHARGE HERE'};
     if(ev&&ev.shiftKey||o||S.goto)return null;
     if(own&&pl){const k=PL.doorAt(u,p);if(k){const d=B.dr[k];return d.locked||u.act<1?null:{k:'door',t:(d.open?'CLOSE':'OPEN')+' THE DOOR, 1 ACTION'}}if(U.some(x=>x.side==='p'&&x!==u&&x.hp<=0&&!x.gone&&x.x===h[0]&&x.y===h[1]))return null}
     if(!own)return pl||block(h,u)?null:{k:'put',t:'PUT '+u.name.toUpperCase()+' HERE'};
-    if(S.mode!=='move')return null;const K=moveKind(u,h);if(!K)return null;const hot=B.fire&&B.fire.length?FXT.hot():null,burn=hot&&routeTo(h).some(q=>hot.has(q[1]*B.w+q[0]));
-    return{k:'move',t:({careful:'MOVE CAREFULLY, '+K.c+' SP',dash:'DASH HERE, 1 ACTION',sprint:'SPRINT HERE, WHOLE TURN'})[K.k]||(K.up?'STAND UP AND MOVE HERE, ':'MOVE HERE, ')+K.c+' SP',warn:burn?'The way leads through fire':'',info:coverTxt(h)}}
+    if(S.mode!=='move')return null;const K=moveKind(u,h);if(!K)return null;const hot=B.fire&&B.fire.length?FXT.hot():null,burn=hot&&routeTo(h).some(q=>hot.has(q[1]*B.w+q[0])),gls=glassOn(u,routeTo(h));
+    return{k:'move',t:({careful:'MOVE CAREFULLY, '+K.c+' SP',dash:'DASH HERE, 1 ACTION',sprint:'SPRINT HERE, WHOLE TURN'})[K.k]||(K.up?'STAND UP AND MOVE HERE, ':'MOVE HERE, ')+K.c+' SP',warn:[burn?'The way leads through fire':'',gls?'You break '+(gls>1?gls+' windows':'a window')+' on the way':''].filter(Boolean).join('. '),info:coverTxt(h)}}
   function want(h,p,ev){if(A&&A.go)return false;off();if(PL.open()){/* clicking yourself again closes the wheel */const r=PL.ring&&S.sel&&h[0]===S.sel.x&&h[1]===S.sel.y;PL.close();ui();if(r)return true}const q=what(h,p,ev);if(!q)return false;const u=S.sel;
     if(!el){el=document.createElement('div');el.id='askq';wrap.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.onclick=e=>{const b=e.target.closest('[data-ask]');if(!b)return;e.stopPropagation();b.dataset.ask==='y'?yes():no()}}
     A={h:h.slice(),p,ev,u,kind:q.k,run:S.run,c:cur(),r:S.round,mode:S.mode,nade:S.nade,view:S.view,x:u.x,y:u.y,to:S.cone&&S.cone.to&&S.cone.to.slice()};if(q.k!=='cone')S.hov=h.slice();

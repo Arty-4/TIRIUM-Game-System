@@ -1,4 +1,4 @@
-/* ===== WINDOWS: you see and shoot through them, nobody walks through them, and they break ===== */
+/* ===== WINDOWS: you see and shoot through them, whoever is steered by hand can go through them, and they break ===== */
 const GLASS=(function(){
   /* outside windows for buildings that would have them. Underground and storage places have none */
   const NONE=/^(bunker|station|cave|garage|mall|warehouse|r_server|r_store|r_locker|store|yardC)$|tunnel/,get=k=>k[0]==='V'?B.V[k.slice(1)]:B.H[k.slice(1)],set=(k,o)=>{const M=k[0]==='V'?B.V:B.H;if(o)M[k.slice(1)]=o;else delete M[k.slice(1)]};

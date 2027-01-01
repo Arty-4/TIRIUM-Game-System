@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.18",
+      "version": "1.43.19",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.19",
+          "date": "2027-01-01",
+          "items": [
+            "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+          ]
+        },
         {
           "version": "1.43.18",
           "date": "2027-01-01",
@@ -2593,8 +2600,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "e8e8b272cc87aff4c37f32b9f1a29574c55b3e461f48c5d87dd619ae303b7a42",
-        "size": 105348096
+        "sha256": "0e4b63021b34cc759c40000d5a9decc2fae28943fc9401a972483f5e2deacbc1",
+        "size": 105359872
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2604,10 +2611,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "7522374c6b57dd1406eb354f38ef51e6ae19e175975a420a0ae782829f32e85d",
-        "size": 71325349,
-        "version": "1.43.18",
+        "sha256": "71cf91a6b4a0bbd6e84762d0e8b18b2a0929083883b48af0c0087b1f59e2704f",
+        "size": 71329962,
+        "version": "1.43.19",
         "changelog": [
+          {
+            "version": "1.43.19",
+            "date": "2027-01-01",
+            "items": [
+              "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+            ]
+          },
           {
             "version": "1.43.18",
             "date": "2027-01-01",
@@ -3754,9 +3768,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.18",
+      "version": "2.3.19",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.19",
+          "date": "2027-01-01",
+          "items": [
+            "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+          ]
+        },
         {
           "version": "2.3.18",
           "date": "2027-01-01",
@@ -5102,8 +5123,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "43031490c35a3155ca6c77341da324eb4b64ad09b0ab1b6bdb5b4b8e38444b55",
-        "size": 104988160
+        "sha256": "158e034e273ef645be4a3eefa5422a60738bf03f4485dd4940dcbe236f567fa7",
+        "size": 104993792
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5113,10 +5134,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "99a6ae2ff9fa554ef856e5aeaf046ca69a29b995370ac943ec61f9fee50823ef",
-        "size": 72956582,
-        "version": "2.3.18",
+        "sha256": "c0b0698d466f184f9c1e1dcd136ca6804fcbf5764db6a748088e3eb80bfc9cbb",
+        "size": 72958771,
+        "version": "2.3.19",
         "changelog": [
+          {
+            "version": "2.3.19",
+            "date": "2027-01-01",
+            "items": [
+              "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+            ]
+          },
           {
             "version": "2.3.18",
             "date": "2027-01-01",
@@ -6475,18 +6503,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.8",
+      "version": "1.3.9",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "53f3d3262fd9e43abec064a861de8c025d70e0a6aad84edc1c25bb329935be17",
-        "size": 5331257
+        "sha256": "9270b7cf62ccb15a2dcf9401b53c3d7884e18a81f5f3662f9741b2d20955291c",
+        "size": 5331324
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "53f3d3262fd9e43abec064a861de8c025d70e0a6aad84edc1c25bb329935be17",
-        "size": 5331257
+        "sha256": "9270b7cf62ccb15a2dcf9401b53c3d7884e18a81f5f3662f9741b2d20955291c",
+        "size": 5331324
       }
     }
   }

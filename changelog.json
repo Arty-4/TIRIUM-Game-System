@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.19",
+      "date": "2027-01-01",
+      "items": [
+        "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+      ]
+    },
+    {
       "version": "1.43.18",
       "date": "2027-01-01",
       "items": [
@@ -2579,6 +2586,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.19",
+      "date": "2027-01-01",
+      "items": [
+        "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+      ]
+    },
+    {
       "version": "2.3.18",
       "date": "2027-01-01",
       "items": [
@@ -4010,6 +4024,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.19",
+      "date": "2027-01-01",
+      "items": [
+        "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+      ]
+    },
+    {
       "version": "1.43.18",
       "date": "2027-01-01",
       "items": [
@@ -5152,6 +5173,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.19",
+      "date": "2027-01-01",
+      "items": [
+        "Your own vitals are on the Combat Board's wheel. A limb at 0 HP is simply Destroyed: surgery first, then treat its wounds. Treating a whole limb costs 1 action. Surv12 has 10 uses, the CMS Surgical Kit has 4. You can go through windows and throw grenades around door frames."
+      ]
+    },
     {
       "version": "2.3.18",
       "date": "2027-01-01",

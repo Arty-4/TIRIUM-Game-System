@@ -93,7 +93,9 @@ const seen=e=>live('p').some(p=>BOARD.look(B,p,e).expo!=='unseen'),shown=u=>!u.g
    move: within his Move. careful: a blind corner on the way and enough Move to take it slowly. dash: one quick action. sprint: the whole turn */
 /* route points: shift+click puts one down, and the way to wherever he goes next runs through all of them, in order */
 function wayOk(u){const w=S.way;if(w&&(w.id!==u.id||w.at!==u.x+','+u.y||w.r!==S.run+':'+S.round||cur()!==u))S.way=null;return S.way}
-function wayMap(u){const far=farthest(u),w=wayOk(u);if(!w)return BOARD.reach(B,u,far,occ());const l=w.pts[w.pts.length-1],R=BOARD.reach(B,{x:l[0],y:l[1],side:u.side},Math.max(0,far-w.d),occ()),M=new Map();R.forEach((d,k)=>M.set(k,d+w.d));M.prev=R.prev;return M}
+function wayMap(u){const far=farthest(u),w=wayOk(u);if(!w)return BOARD.reach(B,u,far,occ(),1);const l=w.pts[w.pts.length-1],R=BOARD.reach(B,{x:l[0],y:l[1],side:u.side},Math.max(0,far-w.d),occ(),1),M=new Map();R.forEach((d,k)=>M.set(k,d+w.d));M.prev=R.prev;return M}
+/* windows on the way that are still whole */
+const glassOn=(u,P)=>{let c=[u.x,u.y],n=0;P.forEach(q=>{const k=(q[0]===c[0]||q[1]===c[1])&&lv(q[1])===lv(c[1])&&WRECK.between(c,q),o=k&&(k[0]==='V'?B.V:B.H)[k.slice(1)];if(o&&o.glass)n++;c=q});return n};
 const routeTo=h=>(S.way&&S.sel&&S.way.id===S.sel.id?S.way.path:[]).concat(pathTo(RCH,h[0],h[1]));
 function addWay(u,h){const d=RCH.get(h[1]*B.w+h[0]);if(!d||cur()!==u||S.busy)return false;const w=S.way,l=w&&w.pts[w.pts.length-1];if(l&&l[0]===h[0]&&l[1]===h[1])return false;const path=routeTo(h);S.way={id:u.id,at:u.x+','+u.y,r:S.run+':'+S.round,pts:(w?w.pts:[]).concat([[h[0],h[1]]]),path,d};ui();return true}
 const stand=u=>mvMax(Object.assign(Object.create(u),{stance:'standing'})),slow1=u=>hauling(u)&&!u.fast&&!SA.has(u,'Mule')&&!EF.has(u,'fastdrag')?2:1;

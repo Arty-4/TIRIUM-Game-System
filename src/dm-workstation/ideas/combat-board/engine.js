@@ -308,7 +308,7 @@ const injuries = {
                 ballistic: {
                     5: { mod: ["Grazed Temple", "Scalp Laceration"], sev: ["Skull Fracture", "Ocular Trauma", "Maxillofacial Trauma"], crit: ["Brain Hemorrhage", "Cerebral Contusion", "Crushed Cranium"] },
                     6: { mod: ["Rib Fracture", "Through-and-Through"], sev: ["Sucking Chest Wound", "Pneumothorax"], crit: ["Collapsed Lung", "Heart Contusion", "Spinal Hit"] },
-                    default: { mod: ["Deep Laceration", "Flesh Pierced"], sev: ["Fractured Bone", "Arterial Spray"], crit: ["Compound Fracture", "Severed Artery", "Limb Destroyed"] }
+                    default: { mod: ["Deep Laceration", "Flesh Pierced"], sev: ["Fractured Bone", "Arterial Spray"], crit: ["Compound Fracture", "Severed Artery", "Mangled Limb"] }
                 },
                 piercing: {
                     5: { mod: ["Cheek Puncture", "Ear Torn"], sev: ["Orbit Penetration", "Jaw Puncture", "Throat Puncture"], crit: ["Brain Stem Puncture", "Transorbital Penetration", "Tracheal Penetration"] },
@@ -386,7 +386,7 @@ const injuryDamageOverrides = {
                 "agony": 0,
                 "shock risk": 0,
                 "burn scarring": 0,
-                "disabled": 0,
+                "disabled": 0, "destroyed": 0,
                 "unresponsive": 0
             };
 const medicalStatusRanks = {
@@ -658,7 +658,7 @@ function generateToast(inj, limb) {
                 if (!inj) return `Took a hit to the ${limb}.`;
                 let lowerInj = inj.toLowerCase();
 
-                if (lowerInj.includes("disabled") || lowerInj.includes("unresponsive")) return `My ${limb} is numb.`;
+                if (lowerInj.includes("disabled") || lowerInj.includes("destroyed") || lowerInj.includes("unresponsive")) return `My ${limb} is numb.`;
                 if (lowerInj.includes("gas") || lowerInj.includes("chemical") || lowerInj.includes("radiation")) return `My lungs burn.`;
                 if (lowerInj.includes("lung") || lowerInj.includes("chest") || lowerInj.includes("breath") || lowerInj.includes("asphyxiation")) return `I can't breathe.`;
                 if (lowerInj.includes("fracture") || lowerInj.includes("bone") || lowerInj.includes("rib") || lowerInj.includes("skull") || lowerInj.includes("crushed")) return `A bone broke in my ${limb}.`;
@@ -690,7 +690,7 @@ function getPainStatusFromInjury(inj) {
                     return "";
                 }
 
-                if (lower === "disabled") return "Severe Pain";
+                if (lower === "disabled" || lower === "destroyed") return "Severe Pain";
 
                 if (
                     lower.includes("destroyed") ||
@@ -877,7 +877,7 @@ function getCasualtyTrigger(row, injuryName) {
                 if (!injuryName) return null;
                 let key = injuryName.toString().trim().toLowerCase();
 
-                if (key === "disabled") {
+                if (key === "disabled" || key === "destroyed") {
                     if (row === 7) return { effects: { breathing: "Respiratory Distress" } };
                     if (row >= 8 && row <= 11) return { effects: { circulation: "Blood Loss" } };
                     return null;
@@ -905,10 +905,10 @@ function applyCasualtyEffects(row, injuryText) {
 function blackOut(row, w) { const L = state.limbs[row]; if (!state.kp) { L.inj = w; return; } const a = String(L.inj || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean); if (!a.includes(w)) a.push(w); L.inj = a.join("\n"); }
 function handleDisabledBodyPart(row) {
                 if (row < 7 || row > 11) return;
-                blackOut(row, "Disabled");
-                applyCasualtyEffects(row, "Disabled");
+                blackOut(row, "Destroyed");
+                applyCasualtyEffects(row, "Destroyed");
                 if (row >= 8 && row <= 11) {
-                    tryAddPainFromInjury("Disabled");
+                    tryAddPainFromInjury("Destroyed");
                 }
             }
 function applyInjuryDamage(row, inj) {
@@ -1215,14 +1215,14 @@ function updateTrackersLogicD() {
                         let limb = limbNames[row] || "body";
 
                         if (row === 10 || row === 11) {
-                            if (inj === "Disabled") totalMovePenalty += 2;
+                            if (inj === "Disabled" || inj === "Destroyed") totalMovePenalty += 2;
                             else if (lowerInj.includes("fracture") || lowerInj.includes("shattered") || lowerInj.includes("severed") || lowerInj.includes("torn")) totalMovePenalty += 2;
                             else if (!["flesh wound", "pain", "severe bruising", "minor laceration", "burn scarring"].includes(lowerInj)) totalMovePenalty += 1;
                         }
 
                         if (!["flesh wound", "pain", "severe bruising", "minor laceration", "burn scarring"].includes(lowerInj)) {
                             let icon = "⚠️";
-                            if (inj === "Disabled" || inj === "Unresponsive") icon = "💀";
+                            if (inj === "Disabled" || inj === "Destroyed" || inj === "Unresponsive") icon = "💀";
                             else if (isBleeding(inj)) icon = "🩸";
                             else if (lowerInj.includes("fracture") || lowerInj.includes("bone") || lowerInj.includes("rib") || lowerInj.includes("skull") || lowerInj.includes("crushed")) icon = "🦴";
                             else if (lowerInj.includes("lung") || lowerInj.includes("chest") || lowerInj.includes("breath") || lowerInj.includes("asphyxiation")) icon = "🫁";
@@ -2082,7 +2082,7 @@ function medsOf(m) { if (!m.meds) m.meds = medKit(m); return m.meds; }
 const aidLines = L => (L.inj || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 function aidKind(inj) {
     const low = inj.toLowerCase();
-    if (['crippled', 'lasting trauma', 'reconstructed', 'disabled', 'unresponsive'].includes(low)) return 'skip';
+    if (['crippled', 'lasting trauma', 'reconstructed', 'disabled', 'destroyed', 'unresponsive'].includes(low)) return 'skip';
     if (low.includes('sucking') || low.includes('pneumothorax') || low.includes('hemothorax') || low.includes('lung') || low.includes('open chest')) return 'chest';
     if (low === 'light bleeding') return 'minor';
     if (isBleeding(inj)) return 'bleed';
@@ -2179,7 +2179,7 @@ function kitDo(sol, c, name, medic) {
     if (c.strip) return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row]; (c.all ? aidLines(L) : c.inj ? [c.inj] : []).forEach(x => { if (L.stages) delete L.stages[x]; let d = false; L.inj = aidLines(L).filter(y => !(!d && y === x && (d = true))).join('\n'); reconcileCasualtyStatesAfterHealing(c.row, x); });
         if (c.pct) L.cur = Math.max(L.cur, Math.round(L.max * c.pct)); if (c.plus) L.cur = Math.min(L.max, L.cur + c.plus);
         sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); });
-    if (c.surg) return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row], gone = /^(disabled|unresponsive|crippled|lasting trauma)$/i; const was = aidLines(L).filter(x => gone.test(x)); if (L.stages) was.forEach(x => delete L.stages[x]); L.inj = aidLines(L).filter(x => !gone.test(x)).join('\n');
+    if (c.surg) return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row], gone = /^(disabled|destroyed|unresponsive|crippled|lasting trauma)$/i; const was = aidLines(L).filter(x => gone.test(x)); if (L.stages) was.forEach(x => delete L.stages[x]); L.inj = aidLines(L).filter(x => !gone.test(x)).join('\n');
         L.cur = Math.max(1, Math.min(L.max, Math.max(Number(L.cur) || 0, Math.round(L.max * (c.surg < 1 ? c.surg : 0.10))))); was.forEach(x => reconcileCasualtyStatesAfterHealing(c.row, x));
         sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); });
     if (!c.heal && !c.clot) { const k0 = MED_BY.kit, m0 = medsOf(sol), md = sol.med; MED_BY.kit = { k: 'kit', n: name }; m0.kit = 1; sol.med = !!medic; const L = sol.st.limbs[c.row], low = c.inj.toLowerCase(); try { return aidDo(sol, 'kit', { row: c.row, inj: c.inj, act: c.act, kind: 'kit' }); } finally { delete m0.kit; sol.med = md; if (k0) MED_BY.kit = k0; else delete MED_BY.kit; } }
