@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.9",
+      "date": "2026-12-31",
+      "items": [
+        "Small sound fixes in combat."
+      ]
+    },
+    {
       "version": "1.43.8",
       "date": "2026-12-31",
       "items": [
@@ -2504,6 +2511,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.9",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: combat sound played even with the sound switched off."
+      ]
+    },
+    {
       "version": "2.3.8",
       "date": "2026-12-31",
       "items": [
@@ -3861,6 +3875,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.9",
+      "date": "2026-12-31",
+      "items": [
+        "Small sound fixes in combat."
+      ]
+    },
+    {
       "version": "1.43.8",
       "date": "2026-12-31",
       "items": [
@@ -4928,6 +4949,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.9",
+      "date": "2026-12-31",
+      "items": [
+        "Fixed: combat sound played even with the sound switched off."
+      ]
+    },
     {
       "version": "2.3.8",
       "date": "2026-12-31",

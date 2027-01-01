@@ -240,4 +240,4 @@ The question whether to fire opens the normal fire control (`PL.react`), with th
 
 Small screens (31 Dec): `fitUI` in ui.js sets `--uz`, the panels around the map use it as `zoom`. The canvas itself is never zoomed (mouse positions). While setting up, the DM panel hides on narrow windows. Check with a 1280x720 window.
 Speed: high-density screens (Retina) start one detail level lower and draw 1.75/1.5/1.25/1 pixels per point instead of 2 (`dpr` in gfx.js), "Full detail" still draws all. `GFX.pace()` limits pictures per second while things move.
-Sound: only one board on the Dashboard may be heard. The player-view board (`SPY`) never plays anything, and a closed Combat Board window is cut off (`cutSnd`).
+Sound: `route()` in snd.js is the only place that connects the board to the speakers; off means disconnected. On the Dashboard the sound stays off until the DM presses the button, in every new fight. Only one board on the Dashboard may be heard. The player-view board (`SPY`) never plays anything, and a closed Combat Board window is cut off (`cutSnd`).

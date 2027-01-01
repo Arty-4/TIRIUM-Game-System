@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.8",
+      "version": "1.43.9",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.9",
+          "date": "2026-12-31",
+          "items": [
+            "Small sound fixes in combat."
+          ]
+        },
         {
           "version": "1.43.8",
           "date": "2026-12-31",
@@ -2518,8 +2525,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "796314236b1b9f14fca9865dc28d7cab2f7711b67af7bcb72c43cee9d09f43d8",
-        "size": 105250816
+        "sha256": "71554df283645d69df9768ad7f21b45757589c2f6b76a0ebc4425ad5182a45f2",
+        "size": 105251328
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2529,10 +2536,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "72c6344f24d0e18e0d2d6588ee81947a90ed2017e96fb12d64bafa63dca73bf3",
-        "size": 71288003,
-        "version": "1.43.8",
+        "sha256": "9da13f879bc593b0867a3f77737eff769228f6f28a8710895b0b217774b58b41",
+        "size": 71288286,
+        "version": "1.43.9",
         "changelog": [
+          {
+            "version": "1.43.9",
+            "date": "2026-12-31",
+            "items": [
+              "Small sound fixes in combat."
+            ]
+          },
           {
             "version": "1.43.8",
             "date": "2026-12-31",
@@ -3604,9 +3618,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.8",
+      "version": "2.3.9",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.9",
+          "date": "2026-12-31",
+          "items": [
+            "Fixed: combat sound played even with the sound switched off."
+          ]
+        },
         {
           "version": "2.3.8",
           "date": "2026-12-31",
@@ -4878,8 +4899,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "c1d922efee81b6999fdfc28d9cb7eaf160f42c46ac827da6ca9f6614026a2243",
-        "size": 104908800
+        "sha256": "d50066e6a593fe593051ca16ce7ed8aa736c571ed42f860029ecefc29c4d06f7",
+        "size": 104909824
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4889,10 +4910,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "930c5d441f58ec54eb55b3eeb952cd7bf37dafb6af327884092f202965c97071",
-        "size": 72930847,
-        "version": "2.3.8",
+        "sha256": "bca23ba5e11b02d6d0d301884ba8d6655c34620f26a39f6a3f74f45910aa1175",
+        "size": 72931157,
+        "version": "2.3.9",
         "changelog": [
+          {
+            "version": "2.3.9",
+            "date": "2026-12-31",
+            "items": [
+              "Fixed: combat sound played even with the sound switched off."
+            ]
+          },
           {
             "version": "2.3.8",
             "date": "2026-12-31",

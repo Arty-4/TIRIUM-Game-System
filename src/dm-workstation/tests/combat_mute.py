@@ -1,0 +1,14 @@
+# the DM's sound button: off is off when opening, starting, loading, moving the slider and after a fight. usage: combat_mute.py (pages in /tmp/rel)
+from playwright.sync_api import sync_playwright
+PATCH="(()=>{const c=AudioNode.prototype.connect,d=AudioNode.prototype.disconnect;window.__out=new Set();AudioNode.prototype.connect=function(t,...a){if(t instanceof AudioDestinationNode)__out.add(this);return c.call(this,t,...a)};AudioNode.prototype.disconnect=function(...a){__out.delete(this);return d.apply(this,a)}})()"
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-proxy-server','--autoplay-policy=no-user-gesture-required']); c=b.new_context(viewport={'width':1440,'height':820}); c.add_init_script(PATCH); g=c.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:200])); g.route(lambda u:u.startswith('http'),lambda r:r.abort()); g.goto('file:///tmp/rel/page/dm.html',wait_until='domcontentloaded',timeout=120000); g.wait_for_timeout(2500); g.keyboard.press('x'); g.wait_for_timeout(1500); g.evaluate("WK.open('board')"); g.wait_for_timeout(5000)
+    H=[f for f in g.frames if f.url.startswith('blob:')][-1]
+    def st(n): print(n.ljust(34),'button',g.evaluate("document.querySelector('[data-w=board] [data-k=snd]').textContent"),'| to speakers',H.evaluate("()=>__out.size"),'| gain',H.evaluate("()=>BUS&&BUS.o.gain.value"),'| page',g.evaluate("()=>__out.size"))
+    snd=lambda:(g.click('[data-w=board] [data-k=snd]'),g.wait_for_timeout(700))
+    st('opened'); H.evaluate("()=>{S.en=5;S.rad=true;newFight();$('#play').click()}"); g.wait_for_timeout(500); st('starting, off'); g.wait_for_timeout(5000); H.evaluate("()=>INI.click('go')"); g.wait_for_timeout(2500); st('fight, off')
+    g.evaluate("()=>{const v=document.querySelector('[data-w=board] [data-k=vol]');v.value=55;v.dispatchEvent(new Event('input'))}"); g.wait_for_timeout(500); st('slider moved, off'); H.evaluate("()=>{PSND.wake()}"); g.wait_for_timeout(1800); st('clicks, off')
+    snd(); st('pressed: on'); snd(); st('pressed: off'); snd(); st('on'); H.evaluate("()=>{NET.cancelT=1}"); g.once('dialog',lambda d:d.accept()); g.on('dialog',lambda d:d.accept()); g.click('[data-w=board] [data-k=end]'); g.wait_for_timeout(1500); st('fight ended')
+    H.evaluate("()=>{$('#play').click()}"); g.wait_for_timeout(4000); st('next fight')
+    # on and off again while everything is still loading
+    g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); g.keyboard.press('x'); g.wait_for_timeout(1500); g.evaluate("WK.open('board')"); g.wait_for_timeout(4000); H=[f for f in g.frames if f.url.startswith('blob:')][-1]; H.evaluate("()=>{$('#snd').click();$('#snd').click()}"); g.wait_for_timeout(5000); st('on and off at once'); print(H.evaluate("()=>AC&&AC.state"),er)
