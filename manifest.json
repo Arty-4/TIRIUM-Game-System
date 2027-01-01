@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.9",
+      "version": "1.43.10",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.10",
+          "date": "2026-12-31",
+          "items": [
+            "Night vision can be switched on and off in the Combat tab, at any time, also when it is not your turn."
+          ]
+        },
         {
           "version": "1.43.9",
           "date": "2026-12-31",
@@ -2525,8 +2532,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "71554df283645d69df9768ad7f21b45757589c2f6b76a0ebc4425ad5182a45f2",
-        "size": 105251328
+        "sha256": "7a292922e7217e87883e04d07225f055f9188b38d3799f47ad874352d4fd5c71",
+        "size": 105251840
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2536,10 +2543,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "9da13f879bc593b0867a3f77737eff769228f6f28a8710895b0b217774b58b41",
-        "size": 71288286,
-        "version": "1.43.9",
+        "sha256": "916e1a770ca8a395a458bf02604569883e8e6da57a210bfbb8d1e2cb4de53940",
+        "size": 71288589,
+        "version": "1.43.10",
         "changelog": [
+          {
+            "version": "1.43.10",
+            "date": "2026-12-31",
+            "items": [
+              "Night vision can be switched on and off in the Combat tab, at any time, also when it is not your turn."
+            ]
+          },
           {
             "version": "1.43.9",
             "date": "2026-12-31",
@@ -3618,9 +3632,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.9",
+      "version": "2.3.10",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.10",
+          "date": "2026-12-31",
+          "items": [
+            "Night vision can be switched in the Combat tab at any time. End combat works on the Mac."
+          ]
+        },
         {
           "version": "2.3.9",
           "date": "2026-12-31",
@@ -4899,8 +4920,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "d50066e6a593fe593051ca16ce7ed8aa736c571ed42f860029ecefc29c4d06f7",
-        "size": 104909824
+        "sha256": "e5179a33cb87aa5d1ef24467601bfedab1ca0ea28e0de4823eda4bc162b736b2",
+        "size": 104910848
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4910,10 +4931,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "bca23ba5e11b02d6d0d301884ba8d6655c34620f26a39f6a3f74f45910aa1175",
-        "size": 72931157,
-        "version": "2.3.9",
+        "sha256": "9838f7de2152c0d345bc8502546ae735f38f9a0299d2f7d51286f7d0f1f45a14",
+        "size": 72931602,
+        "version": "2.3.10",
         "changelog": [
+          {
+            "version": "2.3.10",
+            "date": "2026-12-31",
+            "items": [
+              "Night vision can be switched in the Combat tab at any time. End combat works on the Mac."
+            ]
+          },
           {
             "version": "2.3.9",
             "date": "2026-12-31",

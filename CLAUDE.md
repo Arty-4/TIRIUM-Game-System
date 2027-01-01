@@ -19,6 +19,7 @@ The page is built from two sources:
 
 ### Legacy and updated in one page
 The built page holds both: legacy is the base page exactly as it is, updated is the desktop (`src/dm-workstation/dual.py` explains how). `localStorage` key `tirium_dm_ui` decides at load. So **a change in `src/dm` shows up in both**, and a change in `src/dm-workstation` only in the updated one. Test both: `tests/legacy_switch.py`.
+Never use `confirm()`, `alert()` or `prompt()`: the Mac app has no such boxes and `confirm()` always answers no. Ask in the page (`sure()` in `src/board/dash.js`).
 Never call `location.reload()` in the Dashboard: the Mac app puts back the data it read at start-up on every page load. Use `__keepReload()`, which carries the current data across.
 
 ### The Character Sheet style (released with 2.3.0)
@@ -56,9 +57,10 @@ Background sounds: after changing an `amb_*.js` file run `tools/shrink_amb.py`; 
 The GP-34 fires `VOG-25` rounds, every other 40mm launcher `40x46mm`.
 **The Windows apps run their start-up scripts in every page AND every frame inside it**, so anything added with `w.Init` must begin with `if(window.top!==window)return`. Without it the board got a second title bar and its bottom was cut off. Browser tests do not show this; `combat_tab.py` adds the title bar the way the app does.
 Pages stay silent until somebody clicks in them: `PSND` in `net.js` wakes the players' sound and gives them their own button and slider. Test: `combat_sound.py`.
-Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, `combat_ask.py`, `combat_control.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
+Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, `combat_ask.py`, `combat_control.py`, `combat_nvg.py`, one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
+Dashboard 2.3.9 with sheet 1.43.9 is commit `af3dcce`.
 Dashboard 2.3.8 with sheet 1.43.8 is commit `d19acbc`.
 Dashboard 2.3.7 with sheet 1.43.7 is commit `680b183`.
 Dashboard 2.3.6 with sheet 1.43.6 is commit `6fa837c`.

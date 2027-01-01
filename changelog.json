@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.10",
+      "date": "2026-12-31",
+      "items": [
+        "Night vision can be switched on and off in the Combat tab, at any time, also when it is not your turn."
+      ]
+    },
+    {
       "version": "1.43.9",
       "date": "2026-12-31",
       "items": [
@@ -2511,6 +2518,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.10",
+      "date": "2026-12-31",
+      "items": [
+        "Night vision can be switched in the Combat tab at any time. End combat works on the Mac."
+      ]
+    },
+    {
       "version": "2.3.9",
       "date": "2026-12-31",
       "items": [
@@ -3875,6 +3889,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.10",
+      "date": "2026-12-31",
+      "items": [
+        "Night vision can be switched on and off in the Combat tab, at any time, also when it is not your turn."
+      ]
+    },
+    {
       "version": "1.43.9",
       "date": "2026-12-31",
       "items": [
@@ -4949,6 +4970,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.10",
+      "date": "2026-12-31",
+      "items": [
+        "Night vision can be switched in the Combat tab at any time. End combat works on the Mac."
+      ]
+    },
     {
       "version": "2.3.9",
       "date": "2026-12-31",
