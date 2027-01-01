@@ -109,7 +109,7 @@ html.cbx-look #mag-modal-body button[onclick*="('act')"],html.cbx-look #tir-pop 
     }
     let left = false; function leave() { overOff(); left = true; live = false; fast(false); show(false); tabOn(false); gone(); }
     /* he is out: the board goes away completely, with its sounds and everything it was drawing. The next fight gets a fresh one */
-    function gone() { if (!box) return; box.remove(); box = fr = null; ready = false; wait = []; if (src1) URL.revokeObjectURL(src1); src1 = ''; }
+    function gone() { if (!box) return; post({ op: 'mute', v: 1 }); box.style.display = 'none'; const b0 = box; b0.id = ''; setTimeout(() => b0.remove(), 80); box = fr = null; ready = false; wait = []; if (src1) URL.revokeObjectURL(src1); src1 = ''; }
     /* while a fight is on, ask the DM's hub many times a second instead of every three seconds */
     function fast(v, slow) { clearInterval(T); if (v) T = setInterval(() => { try { mgPoll(); } catch (e) { } }, slow ? 400 : 130); }
     function start() { left = false; live = true; fast(true); tabOn(true); show(true); }

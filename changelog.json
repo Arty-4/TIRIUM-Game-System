@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.43.8",
+      "date": "2026-12-31",
+      "items": [
+        "The Combat Board fits smaller laptop screens.",
+        "Smoother animations on laptops."
+      ]
+    },
+    {
       "version": "1.43.7",
       "date": "2026-12-31",
       "items": [
@@ -2496,6 +2504,15 @@
   ],
   "dm": [
     {
+      "version": "2.3.8",
+      "date": "2026-12-31",
+      "items": [
+        "The Combat Board fits smaller laptop screens.",
+        "Smoother animations on laptops.",
+        "Fixed: combat sound played twice, or kept playing while muted."
+      ]
+    },
+    {
       "version": "2.3.7",
       "date": "2026-12-31",
       "items": [
@@ -3844,6 +3861,14 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.8",
+      "date": "2026-12-31",
+      "items": [
+        "The Combat Board fits smaller laptop screens.",
+        "Smoother animations on laptops."
+      ]
+    },
+    {
       "version": "1.43.7",
       "date": "2026-12-31",
       "items": [
@@ -4903,6 +4928,15 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.8",
+      "date": "2026-12-31",
+      "items": [
+        "The Combat Board fits smaller laptop screens.",
+        "Smoother animations on laptops.",
+        "Fixed: combat sound played twice, or kept playing while muted."
+      ]
+    },
     {
       "version": "2.3.7",
       "date": "2026-12-31",

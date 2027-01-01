@@ -9,16 +9,19 @@
       When something on the map changes (a hole, a door, blood, a wall), only that spot is painted again, on the screen and in the pieces. New zoom levels are filled in while nothing else happens.
    5. Lines of sight are remembered until something on the map changes (board.js, look) ===== */
 const GFX=(function(){
-  const nat=()=>window.devicePixelRatio||1;let q=0,mode='auto',ema=0,lastT=0,bad=0,good=0,still=true,stT=0,D=[],back=0,cost=0,L=null,ZB=null,zt=0,full0=0,stat={full:0,part:0,skip:0,zoom:0};
+  const nat=()=>window.devicePixelRatio||1;let q=(window.devicePixelRatio||1)>1.4?1:0,mode='auto',ema=0,lastT=0,bad=0,good=0,still=true,stT=0,D=[],back=0,cost=0,L=null,ZB=null,zt=0,full0=0,stat={full:0,part:0,skip:0,zoom:0};
   try{mode=localStorage.getItem('cb_gfx')||'auto'}catch(e){}
-  const level=()=>mode==='full'?0:mode==='fast'?2:q,dpr=()=>nat()*(mode==='fast'?.75:level()>2&&!still?.8:1);
+  const level=()=>mode==='full'?0:mode==='fast'?2:q,/* high-density laptop screens have four times the pixels. Nobody sees all of them while things move, but every picture has to fill them: automatic uses fewer, "Full detail" all */
+    dpr=()=>nat()>1.4?mode==='full'?nat():Math.min(nat(),mode==='fast'?1:[1.75,1.5,1.25,1][level()]):nat()*(mode==='fast'?.75:level()>2&&!still?.8:1);
+  /* no more pictures a second than the machine keeps up with */
+  let shT=0;const pace=()=>{const t=performance.now(),m=level()>1?30:level()?21:0;if(t-shT<m)return true;shT=t;return false};
   const mark=()=>{document.body.dataset.gfx=level();draw();badge()};
   function setQ(v){v=clamp(v,0,3);if(v===q)return;q=v;D=[];bad=good=0;still=true;L=null;mark()}
-  function setMode(m){mode=m;try{localStorage.setItem('cb_gfx',m)}catch(e){}q=0;D=[];bad=good=back=0;still=true;L=null;mark()}
+  function setMode(m){mode=m;try{localStorage.setItem('cb_gfx',m)}catch(e){}q=nat()>1.4?1:0;D=[];bad=good=back=0;still=true;L=null;mark()}
   const badge=()=>{const e=$('#gfx');if(e){e.value=mode;e.title=mode==='auto'?['Full detail','Simpler grass','Least detail, full sharpness','Least detail, softer while things move'][q]+' right now':''}};
   /* called for every frame that is shown. Only frames that follow each other count. The middle one of the last 60 decides, so a single hitch changes nothing, and it has to stay slow for a few seconds */
   function tick(T){const d=T-lastT;lastT=T;if(d>=400||d<2||document.hidden)return;if(level()>2){if(still){still=false;L=null}clearTimeout(stT);stT=setTimeout(()=>{if(level()>2&&!still){still=true;L=null;draw()}},260)}
-    if(mode!=='auto')return;D.push(d);if(D.length<60)return;ema=D.sort((a,b)=>a-b)[30];D=[];if(ema>(q>1?55:36)){good=0;if(q<3&&++bad>=3){if(back)back=2;setQ(q+1)}}else{bad=0;if(ema<(q>1?40:21)&&q&&back<2){if(++good>=6){back=1;setQ(q-1)}}else good=0}}
+    if(mode!=='auto')return;D.push(d);if(D.length<40)return;ema=D.sort((a,b)=>a-b)[20];D=[];if(ema>(q>1?46:q?34:28)){good=0;if(q<3&&++bad>=2){if(back)back=2;setQ(q+1)}}else{bad=0;if(ema<(q>1?33:23)&&q&&back<2){if(++good>=6){back=1;setQ(q-1)}}else good=0}}
   /* on slow machines the weather moves in every second picture */
   let hf=0;const half=()=>level()>1&&(hf^=1)===1;
   /* ---- what is on the picture right now ---- */
@@ -41,7 +44,7 @@ const GFX=(function(){
   const since=v=>{if(v<FL)return null;const R=[];for(let i=LOG.length-1;i>=0&&LOG[i][0]>v;i--)R.push(LOG[i]);return R};
   const spotBox=e=>box([[e[1],e[2]],[e[3],e[4]],[e[1],e[4]],[e[3],e[2]]],cam.z*2,cam.z*2.9).map((v,i)=>i===3?v+cam.z*.8:v);
   /* ---- the pieces of the whole map ---- */
-  const TL=new Map(),CAP=()=>(mode==='fast'?24e6:nat()>1?72e6:48e6);let area=0,TS=0,bake1=0;const size=()=>{const d=dpr();return Math.round(256*d)/d};
+  const TL=new Map(),CAP=()=>(mode==='fast'||level()>1?24e6:48e6);let area=0,TS=0,bake1=0;const size=()=>{const d=dpr();return Math.round(256*d)/d};
   const pic=(x,y,T)=>[hard(),cam.z,T,x,y].join('|');
   /* paint without anybody: no people, no markers, no cut-away floors */
   function bare(t,rects){const k=[U,RCH,S.hov,S.way,cam.x,cam.y,cam.z,TGT],dk=DECK.bare();U=[];RCH=new Map();S.hov=S.way=null;cam.x=t.x*t.T;cam.y=t.y*t.T;TGT=t.g;try{rects.forEach(r=>paintAll(r))}finally{[U,RCH,S.hov,S.way,cam.x,cam.y,cam.z,TGT]=k;DECK.back(dk)}stat.tile=(stat.tile||0)+rects.length}
@@ -120,7 +123,7 @@ const GFX=(function(){
   /* the painted picture onto the screen */
   let ZC=null;function put(c,sh){const d=dpr();if(cv.width!==scene.width){cv.width=scene.width;cv.height=scene.height}if(!ZB||!L){c.drawImage(scene,sh[0],sh[1]);return}if(L&&L.z>0&&!window.OLDZ){/* the weather draws pictures of its own in between: always go by where the camera is right now */ZB.s=cam.z/L.z;ZB.x=L.x*ZB.s-cam.x;ZB.y=L.y*ZB.s-cam.y}c.fillStyle=mix('#101316',EP,.03);c.fillRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=true;if(!ZC)ZC=document.createElement('canvas');const zk=[cam.x,cam.y,cam.z,cv.width,cv.height,L.x,L.y,L.z,ZB.ok].join();if(ZC.k!==zk){ZC.k=zk;if(ZC.width!==cv.width||ZC.height!==cv.height){ZC.width=cv.width;ZC.height=cv.height}const z=ZC.getContext('2d');z.fillStyle=mix('#101316',EP,.03);z.fillRect(0,0,cv.width,cv.height);rough(z,0,0,cv.width,cv.height,d);/* nobody moved: the last picture fits. Otherwise people are put on the map where they are now */if(ZB.ok)z.drawImage(scene,ZB.x*d,ZB.y*d,scene.width*ZB.s,scene.height*ZB.s)}c.drawImage(ZC,sh[0],sh[1]);
     const x0=ZB.x,y0=ZB.y,x1=x0+scene.width/d*ZB.s,y1=y0+scene.height/d*ZB.s;const E=U.filter(u=>{if(!shown(u))return false;const p=pr(px(u)+.5,py(u)+.5);return(!ZB.ok||p[0]<x0||p[1]<y0||p[0]>x1||p[1]>y1)&&p[0]>-40&&p[1]>-40&&p[0]<cv.width/d+40&&p[1]<cv.height/d+40});if(E.length){c.save();c.setTransform(d,0,0,d,sh[0],sh[1]);g=c;E.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(token);c.restore()}}
-  return{dpr,q:level,half,tick,paint,whole,put,setMode,badge,redo(all){L=null;if(all){TL.clear();LS={}}},get tiles(){return TL.size},load,get stat(){return stat},get cost(){return cost},get ema(){return ema},get mode(){return mode},_set:setQ}
+  return{dpr,q:level,half,pace,tick,paint,whole,put,setMode,badge,redo(all){L=null;if(all){TL.clear();LS={}}},get tiles(){return TL.size},load,get stat(){return stat},get cost(){return cost},get ema(){return ema},get mode(){return mode},_set:setQ}
 })();
 /* everything, at once */
 function paint(){raf=0;ears();GFX.whole()}

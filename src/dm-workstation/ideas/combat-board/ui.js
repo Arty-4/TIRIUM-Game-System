@@ -119,3 +119,7 @@ S.en=0;S.ally={n:0,fac:'us',rank:'regular',type:'patrol'};S.site=Object.assign({
 
 /* pick who plays: one to eight of the roster */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ro]');if(!b)return;const i=+b.dataset.ro;let L=squadOf().slice();if(L.includes(i)){if(L.length<2){$('#rn').textContent='At least one.';return}L=L.filter(k=>k!==i)}else{if(L.length>7){$('#rn').textContent='Eight at most.';return}L.push(i)}S.squad=L.sort((a,b)=>a-b);try{localStorage.setItem('cb_squad',JSON.stringify(S.squad))}catch(e){}b.setAttribute('aria-pressed',L.includes(i));$('#rn').textContent=L.length+' picked.'});
+
+/* small screens: the panels around the map shrink with the window, the map gets the room */
+const fitUI=()=>{const w=innerWidth,h=innerHeight,k=w<=900?1:Math.max(.78,Math.min(1,w/1360,h/760));document.documentElement.style.setProperty('--uz',k.toFixed(3));document.body.classList.toggle('tight',w<1280)};
+fitUI();addEventListener('resize',fitUI);
