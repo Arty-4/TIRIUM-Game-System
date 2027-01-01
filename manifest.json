@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.15",
+      "version": "1.43.16",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.16",
+          "date": "2027-01-01",
+          "items": [
+            "Medical kits from traders and loot arrive full and no longer stack into one. Burst weapons fire up to three bursts. Fire at an area in combat, posture synced with the board, and easier movement."
+          ]
+        },
         {
           "version": "1.43.15",
           "date": "2026-12-31",
@@ -2572,8 +2579,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "e4f4382e4962980e0f8667106d507a1112757f3cc5efd4795a0639a3f5dfbb42",
-        "size": 105330688
+        "sha256": "8524a28ce1d4980f6e4d460f52adaa9418effbbb7c7868d287f282e101bf3ab2",
+        "size": 105346560
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2583,10 +2590,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "cb720e06c3049824a53ec8f3dc102330562e2e148686336f06b9078eda85c087",
-        "size": 71317523,
-        "version": "1.43.15",
+        "sha256": "1068deb3e8030481bba1495e2c84f3e9b372a940362e505532095998e9319c98",
+        "size": 71324694,
+        "version": "1.43.16",
         "changelog": [
+          {
+            "version": "1.43.16",
+            "date": "2027-01-01",
+            "items": [
+              "Medical kits from traders and loot arrive full and no longer stack into one. Burst weapons fire up to three bursts. Fire at an area in combat, posture synced with the board, and easier movement."
+            ]
+          },
           {
             "version": "1.43.15",
             "date": "2026-12-31",
@@ -3712,9 +3726,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.15",
+      "version": "2.3.16",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.16",
+          "date": "2027-01-01",
+          "items": [
+            "Combat Board: fire at an area, aim markers, burst fire in real bursts, posture synced with the sheet, and moving stands you up when needed. Medical resets reach the board. Player lists no longer jump around."
+          ]
+        },
         {
           "version": "2.3.15",
           "date": "2026-12-31",
@@ -5039,8 +5060,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "e895b25abde649b52d064a17a21904e37986f681a9c6af96a306b08f93a41e4d",
-        "size": 104976384
+        "sha256": "e7a0d6ef80b57024f377a4b0e3cc7e4d4d0d5a39560119b7456d528cc3a88f4f",
+        "size": 104986624
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5050,10 +5071,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "a85044c3bdd95387606726198301940adad69fe6713edd00f6de4d9f39506ec3",
-        "size": 72952027,
-        "version": "2.3.15",
+        "sha256": "d411f696cee06175fe25f54e4c33db8984cf20ddf3e9b55907f999b5860afa23",
+        "size": 72955925,
+        "version": "2.3.16",
         "changelog": [
+          {
+            "version": "2.3.16",
+            "date": "2027-01-01",
+            "items": [
+              "Combat Board: fire at an area, aim markers, burst fire in real bursts, posture synced with the sheet, and moving stands you up when needed. Medical resets reach the board. Player lists no longer jump around."
+            ]
+          },
           {
             "version": "2.3.15",
             "date": "2026-12-31",

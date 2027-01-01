@@ -6637,7 +6637,7 @@ var SCN = [
                 const str = String(firerateStr || "").trim();
                 if (/bolt|pump|single/i.test(str)) return 1; // one round per attack
                 const m = str.match(/(\d+)/);
-                if (m) { const n = Math.max(1, parseInt(m[1], 10)); return /^semi/i.test(str) ? frSemiCap(n) : n; }
+                if (m) { const n = Math.max(1, parseInt(m[1], 10)); return /^semi/i.test(str) ? frSemiCap(n) : /^burst/i.test(str) ? n * 3 : n; /* up to three bursts */ }
                 if (str.toLowerCase().includes("semi")) return frSemiCap(3);
                 return Math.min(10, Number(maxMag) || 10);
             }
@@ -6770,11 +6770,14 @@ var SCN = [
 
                 const slider = document.getElementById('fire-modal-slider');
                 const maxPossible = Math.max(1, Math.min(fireModalState.maxRof, curAmmo || 1));
-                slider.max = maxPossible;
+                /* burst fire: the slider counts bursts, not rounds */
+                const b3 = fireModalState.b3 = /^\s*burst/i.test(String((isPri ? state.priFirerate : state.secFirerate) || '')), bursts = b3 ? Math.min(Math.ceil(maxPossible / 3), Math.max(1, Math.ceil(fireModalState.rounds / 3))) : 0;
+                if (b3) fireModalState.rounds = bursts * 3;
+                slider.max = b3 ? Math.ceil(maxPossible / 3) : maxPossible;
                 if (fireModalState.rounds > maxPossible) fireModalState.rounds = maxPossible;
-                slider.value = fireModalState.rounds;
+                slider.value = b3 ? bursts : fireModalState.rounds;
 
-                document.getElementById('fire-modal-rounds-val').textContent = fireModalState.rounds;
+                document.getElementById('fire-modal-rounds-val').textContent = b3 ? bursts + (bursts === 1 ? ' burst, ' : ' bursts, ') + fireModalState.rounds : fireModalState.rounds;
                 document.getElementById('fire-modal-max-rof').textContent = fireModalState.maxRof; try { frModalUI(); } catch (e) { }
 
                 document.querySelectorAll('#fire-modal-range-btns button').forEach(btn => {
@@ -9296,7 +9299,10 @@ function renderTirIcons() {
                 showToast(`${what} doesn't fit in ${g.item || 'this pouch'} (${c}×${r}, ${gtUsed(g)}/${c * r} cells used). Make the grid bigger in the pouch details, or use another pouch.`, '📦 POUCH FULL');
                 return true;
             }
-            function gtSupplyFp(g, name, kind) { return (g.supplies || []).some(x => x.name === name && x.kind === kind) ? [] : [{ w: 1, h: 1, t: 's' }]; }
+            /* a kit, a bottle or a repair item is one thing with its own contents: two of them never melt into one. Bandages and the like still stack */
+            function soloItem(n) { n = String(n || ''); if (n === 'Ibuprofen') return false; try { return !!(MEDHP_BY[n] || SURG_BY[n] || ONE_ITEM_RX.test(n) || window.__kitCharges && window.__kitCharges(n) > 1); } catch (e) { return false; } }
+            function soloFp(name, kind) { try { if (soloItem(name)) { const f = supFp({ name, kind: 'supply', data: { kind, n: 1 } }); if (f && f.w) return { w: f.w, h: f.h }; } } catch (e) { } return { w: 1, h: 1 }; }
+            function gtSupplyFp(g, name, kind) { return !soloItem(name) && (g.supplies || []).some(x => x.name === name && x.kind === kind) ? [] : [Object.assign(soloFp(name, kind), { t: 's' })]; }
             function gtGridHtml(g, idx, cell, interactive) {
                 const [cols, rows] = gtSize(g, idx);
                 const pos = gtPack(cols, rows, gtFootprints(g)) || [];
@@ -9605,7 +9611,7 @@ function renderTirIcons() {
             }
 
             function renderSkillsModule() {
-                if (!Array.isArray(state.skills)) state.skills = []; try { window.__saRefresh && window.__saRefresh(); } catch (e) { }
+                if (!Array.isArray(state.skills)) state.skills = []; try { window.__saRefresh && window.__saRefresh(); window.__kitRepair && window.__kitRepair(); } catch (e) { }
                 const pools = getProgressionPools();
 
                 const numHome = document.getElementById('pool-numeric-home');
@@ -10617,7 +10623,7 @@ function artsSlotMax() {
                         const gen = !/^(magazine|melee|supply|throwable|gearitem)$/.test(it.kind); if (gen && slot !== PACK_MAIN) return null;
                         let gfp = null; if (gen) { gfp = (window.__wfOne && window.__wfOne(it)) ? [1, 1] : gtCarriedFp(it); if (it.rot && gfp[0] !== gfp[1]) gfp = [gfp[1], gfp[0]]; try { const pd = packGridDims(); if (pd && gfp[0] > pd[0] && gfp[1] <= pd[0]) gfp = [gfp[1], gfp[0]]; } catch (er) { } }
                         const fp = gen ? { w: gfp[0], h: gfp[1] } : mm ? carryFootprints(it)[0] : supFp(it); if (!fp) return null; const w = fp.w, h = fp.h;
-                        if (!mm && !gen && (g.supplies || []).some(x => x.name === it.name) && !(it.data && it.data.sx)) return { grid, slot, c: 0, r: 0, w: 0, h: 0, cell: 0, ok: !wrongPouch, why: wrongPouch ? pouchWhy(g) : '', stack: true };
+                        if (!mm && !gen && !soloItem(it.name) && (g.supplies || []).some(x => x.name === it.name) && !(it.data && it.data.sx)) return { grid, slot, c: 0, r: 0, w: 0, h: 0, cell: 0, ok: !wrongPouch, why: wrongPouch ? pouchWhy(g) : '', stack: true };
                         const rect = grid.getBoundingClientRect(), cell = cellOf(grid);
                         const c = Math.round((ev.clientX - w * cell / 2 - rect.left - 1) / cell) || 0, r = Math.round((ev.clientY - h * cell / 2 - rect.top - 1) / cell) || 0;
                         const [cols, rows] = gtSize(g, slot); let ok = !(c < 0 || r < 0 || c + w > cols || r + h > rows), why = '';
@@ -11306,7 +11312,7 @@ function skillLinkHtml(sk) {
                 });
 
                 document.getElementById('fire-modal-slider').addEventListener('input', (e) => {
-                    fireModalState.rounds = parseInt(e.target.value, 10) || 1;
+                    fireModalState.rounds = (parseInt(e.target.value, 10) || 1) * (fireModalState.b3 ? 3 : 1);
                     updateFireModalUI();
                 });
                 document.querySelectorAll('#fire-modal-range-btns button').forEach(btn => {
@@ -12002,14 +12008,14 @@ function skillLinkHtml(sk) {
                     else { st = supplyStashItem({ kind, name, qty: 1 }); st.data.n = q; if (it.cur || it.cards || it.cash || it.nbid || it.paper || it.nbk) st.data.sx = jclone({ cur: it.cur, cards: it.cards, cash: it.cash, nbid: it.nbid, paper: it.paper, nbk: it.nbk }); st.desc = (supplyDescOf(name) ? supplyDescOf(name) + ' ' : '') + (SUPPLY_KINDS[kind] || SUPPLY_KINDS.other).label + (q > 1 ? '. Bundle of ' + q + '.' : '.'); }
                     st.cost = 0; st.location = dropLocAsk(); if (it.ico) { st.ico = it.ico; st.data.sx = Object.assign(st.data.sx || {}, { ico: it.ico }); }
                     if (st.kind === 'throwable') { const ex = state.stash.find(x => x.kind === 'throwable' && x.name === st.name && !x.ico && !st.ico && sameLocStr(x.location, st.location)); if (ex) ex.qty = (Number(ex.qty) || 1) + q; else state.stash.push(st); }
-                    else { if (st.qty === undefined) st.qty = 1; const ex = st.data.sx ? null : state.stash.find(x => x.kind === 'supply' && x.name === st.name && x.data && x.data.kind === kind && Number(x.qty) === 1 && !x.data.sx && sameLocStr(x.location, st.location)); if (ex) ex.data.n = (Number(ex.data.n) || 1) + q; else state.stash.push(st); }
+                    else { if (st.qty === undefined) st.qty = 1; const ex = st.data.sx || soloItem(st.name) ? null : state.stash.find(x => x.kind === 'supply' && x.name === st.name && x.data && x.data.kind === kind && Number(x.qty) === 1 && !x.data.sx && sameLocStr(x.location, st.location)); if (ex) ex.data.n = (Number(ex.data.n) || 1) + q; else state.stash.push(st); }
                 } else {
                     const di = Number(key.slice(1)); let dst = slotRef(di);
                     if (!dst || di === slotIdx) return;
                     if (di < PACK_MAIN && isSlotEmpty(dst)) { dst = { item: looseSlotName(kind), contents: '', mags: [], supplies: [] }; setSlotRef(di, dst); }
                     if (!Array.isArray(dst.supplies)) dst.supplies = [];
-                    const have = dst.supplies.find(x => x.name === name && x.kind === kind);
-                    if (!have && gtRefuse(di, [{ w: 1, h: 1, t: 's', cls: clsOfKind(kind) }], name)) return;
+                    const have = soloItem(name) ? null : dst.supplies.find(x => x.name === name && x.kind === kind);
+                    if (!have && gtRefuse(di, [Object.assign(soloFp(name, kind), { t: 's', cls: clsOfKind(kind) })], name)) return;
                     if (have) { have.current = (Number(have.current) || 0) + q; have.max = Math.max(Number(have.max) || 1, have.current); }
                     else dst.supplies.push({ id: 's_' + Date.now() + '_' + Math.floor(Math.random() * 1000), kind, name, current: q, max: Math.max(q, Number(it.max) || q) });
                 }
@@ -15303,7 +15309,7 @@ function frToggle(pre) {
 /* how many rounds the shooter can hold on target before recoil is at its worst: auto guns up to 12 keep their old scale, faster ones are judged on 8 to 12, semi and burst have room to spare */
 /* rounds one semi-auto action can hold: 3 for anyone, up to 6 (a bill drill) with Rapid Semi-Auto Fire skills */
 function frSemiCap(n) { let b = 0; try { b = getSkillBonus('semi_rof'); } catch (e) { } return b > 0 ? Math.max(n, Math.min(6, n + b)) : n; }
-function frRef(str, n) { const t = String(str || ''); n = Math.max(1, Number(n) || 1); if (/^(semi|burst)/i.test(t)) return Math.max(2, n * 2); if (n <= 12) return n; return Math.max(8, Math.min(12, Math.round(n / 4))); }
+function frRef(str, n) { const t = String(str || ''); n = Math.max(1, Number(n) || 1); if (/^burst/i.test(t)) return Math.max(2, Math.round(n * 2 / 3)); /* worst from the end of the second burst on */ if (/^semi/i.test(t)) return Math.max(2, n * 2); if (n <= 12) return n; return Math.max(8, Math.min(12, Math.round(n / 4))); }
 function frRefresh() {
     ['pri', 'sec'].forEach(pre => document.querySelectorAll('[data-frmode="' + pre + '"]').forEach(b => { const m = frModesFor(pre); b.classList.toggle('hidden', m.length < 2); if (m.length > 1) { const w = String(state[pre + 'Firerate'] || '').trim().split(/[\s(]/)[0].toUpperCase() || 'MODE'; b.textContent = 'MODE: ' + w + ' \u21C4'; b.title = 'Switch fire mode: ' + m.join(' / '); } }));
 }
@@ -16189,8 +16195,8 @@ function ensureInvModel() { try { frMigrate(); } catch (e) { }
                 ensurePackModel(); padGear();
                 if (isPack) {
                     if (!packGridDims()) { showToast('You have no pack. Equip one first.', '🎒 INVENTORY'); return; }
-                    const m = ensurePackMain(), have = m.supplies.find(x => x.name === it.name);
-                    if (!have && !gtRoomFor(m, PACK_MAIN, [{ w: 1, h: 1, t: 's' }])) { showToast('Your pack is full.', '🎒 INVENTORY'); if (window.__packFull && !window.__pfQuiet) window.__packFull(i); return; }
+                    const m = ensurePackMain(), have = soloItem(it.name) ? null : m.supplies.find(x => x.name === it.name);
+                    if (!have && !gtRoomFor(m, PACK_MAIN, [Object.assign(soloFp(it.name, kind), { t: 's' })])) { showToast('Your pack is full.', '🎒 INVENTORY'); if (window.__packFull && !window.__pfQuiet) window.__packFull(i); return; }
                     if (have) { have.current = (Number(have.current) || 0) + n; have.max = Math.max(Number(have.max) || 1, have.current); }
                     else m.supplies.push(Object.assign({ id: 's_' + Date.now() + '_' + Math.floor(Math.random() * 1000), kind, name: it.name, current: n, max: n }, jclone((it.data && it.data.sx) || {}), it.ico ? { ico: it.ico } : {}));
                     takeFromStash(i);
@@ -16200,14 +16206,14 @@ function ensureInvModel() { try { frMigrate(); } catch (e) { }
                 const base = isPack ? PACK_OFFSET : 0, cap = isPack ? packCap() : getMaxGearSlots();
                 if (cap === 0) { showToast('You have no pack slots. Equip a pack first.', '🎒 INVENTORY'); return; }
                 let target = -1;
-                for (let j = 0; j < cap && target < 0; j++) { const g = slotRef(base + j); if (g && !isSlotEmpty(g) && (g.supplies || []).some(x => x.name === it.name)) target = j; }
+                for (let j = 0; j < cap && target < 0; j++) { const g = slotRef(base + j); if (g && !isSlotEmpty(g) && !soloItem(it.name) && (g.supplies || []).some(x => x.name === it.name)) target = j; }
                 for (let j = 0; j < cap && target < 0; j++) if (thrPouchOk(slotRef(base + j), kind) && gtFitsSupply(base + j, it.name, kind)) target = j;
                 if (target < 0 && isPack) for (let j = 0; j < cap && target < 0; j++) if (isSlotEmpty(slotRef(base + j))) target = j;
                 if (target < 0) { showToast(isPack ? 'Your pack is full.' : 'No matching pouch with room on your rig for ' + ((SUPPLY_KINDS[kind] || SUPPLY_KINDS.other).label.toLowerCase()) + ' items. Put a matching pouch on first, or use your pack.', '🎒 INVENTORY'); return; }
                 let g = slotRef(base + target);
                 if (isSlotEmpty(g)) { g = { item: 'Loose ' + (kind === 'drone' ? 'Drones' : kind === 'grenade' ? 'Grenades' : kind === 'med' ? 'Medical Supplies' : kind === 'stim' ? 'Stims' : kind === 'explosive' ? 'Explosives' : kind === 'tool' ? 'Tools' : 'Supplies'), contents: '', mags: [], supplies: [] }; setSlotRef(base + target, g); }
                 if (!Array.isArray(g.supplies)) g.supplies = [];
-                const have = g.supplies.find(x => x.name === it.name);
+                const have = soloItem(it.name) ? null : g.supplies.find(x => x.name === it.name);
                 if (have) { have.current = (Number(have.current) || 0) + n; have.max = Math.max(Number(have.max) || 1, have.current); }
                 else g.supplies.push(Object.assign({ id: 's_' + Date.now() + '_' + Math.floor(Math.random() * 1000), kind, name: it.name, current: n, max: n }, jclone((it.data && it.data.sx) || {}), it.ico ? { ico: it.ico } : {}));
                 takeFromStash(i);
@@ -16523,7 +16529,7 @@ function ensureInvModel() { try { frMigrate(); } catch (e) { }
                 const it = state.stash[i]; if (!it) return; const dst = slotRef(di); if (!dst) return;
                 const kind = thrKind(it), n = Math.max(1, Number(it.data && it.data.n) || 1);
                 if (di >= PACK_MAIN && di < 7000 && !packGridDims()) { showToast('You have no pack. Equip one first.', '🎒 INVENTORY'); return; }
-                const have = (dst.supplies || []).find(x => x.name === it.name && x.kind === kind && !(it.data && it.data.sx));
+                const have = soloItem(it.name) ? null : (dst.supplies || []).find(x => x.name === it.name && x.kind === kind && !(it.data && it.data.sx));
                 if (!have && gtRefuse(di, [{ w: supFp(it).w, h: supFp(it).h, t: 's', cls: clsOfStash(it) }], it.name)) return;
                 if (!Array.isArray(dst.supplies)) dst.supplies = [];
                 if (have) { have.current = (Number(have.current) || 0) + n; have.max = Math.max(Number(have.max) || 1, have.current); }
@@ -26410,12 +26416,35 @@ function lootResolve(spec) {
     if (spec.x && spec.x.loaded != null && m.data && m.kind === 'weapon') m.data.AmmoCur = Math.max(0, Math.min(Number(m.data.AmmoMax) || 0, Number(spec.x.loaded) || 0)); if (spec.x && spec.x.wr && typeof spec.x.wr === 'object' && m.data) { m.data.wr = JSON.parse(JSON.stringify(spec.x.wr)); if (spec.x.wr.main && (m.kind === 'helmet' || m.kind === 'carrier')) m.data.dur = Number(spec.x.wr.main.c); }
     return m;
 }
+/* medical kits and everything else with a pool of uses come full. The quantity says how many of them, never how much is left in one. Something a player hands over (raw, custom) keeps what it has */
+const KIT_ONE = /Water Bottle|Canteen|Hydration|Bladder|Flask|Thermos|Jerry ?can|Fuel Can|Water Jug|^Ibuprofen$/i;
+function kitFull(name, n) { if (MEDHP_BY[name]) return MEDHP_BY[name].hp; if (SURG_BY[name]) return SURG_BY[name].n; let k = 0; try { k = window.__kitCharges ? window.__kitCharges(name) : 0; } catch (e) { } return k > 1 ? k : KIT_ONE.test(name) && n > 1 ? n : 0; }
+function lootUnits(spec, m) {
+    const q = lootQty(spec, m), sup = (m.kind === 'supply' || m.kind === 'throwable') && m.data, full = sup && !spec.raw && spec.c !== 'custom' ? kitFull(m.name, Number(m.data.n) || 1) : 0;
+    if (full) { const many = q > 20 && full > 20 ? 1 : Math.min(q, 40); return Array.from({ length: many }, () => { const c = JSON.parse(JSON.stringify(m)); c.data.n = full; return Object.assign({ qty: 1 }, c, { qty: 1 }); }); }
+    if (sup) m.data.n = q; return [Object.assign({ qty: sup ? 1 : q }, m)];
+}
+/* once for every character: kits that came from a trader or the loot menu with a single point in them are filled up */
+function kitRepair() {
+    if (!state || state.kitFix) return; state.kitFix = 1; let k = 0;
+    const low = (name, n) => { const f = kitFull(name, 0); return f && (f > 20 ? n <= 20 : n <= 1) ? f : 0; };
+    const walk = (o, d) => { if (!o || typeof o !== 'object' || d > 14) return; if (Array.isArray(o)) { o.forEach(x => walk(x, d + 1)); return; }
+        if (typeof o.name === 'string') { if (o.kind === 'supply' && o.data && /^(med|tool)$/.test(o.data.kind || '')) { const f = low(o.name, Number(o.data.n) || 1); if (f) { o.data.n = f; k++; } } else if (/^(med|tool)$/.test(o.kind || '') && o.max != null && Number(o.max) <= 20 && Number(o.current) > 0) { const f = low(o.name, Number(o.max)); if (f) { o.current = o.max = f; k++; } } }
+        for (const x in o) if (o[x] && typeof o[x] === 'object') walk(o[x], d + 1); };
+    const apart = (name, n) => { const f = MEDHP_BY[name] ? MEDHP_BY[name].hp : SURG_BY[name] ? SURG_BY[name].n : 0; if (!f || n <= f) return 0; let left = n - f; while (left > 0) { const x = supplyStashItem({ kind: 'med', name, qty: f }); x.data.n = Math.min(f, left); extra.push(Object.assign({ cost: 0, location: dropLoc() }, x, { qty: 1 })); left -= f; } return f; }, extra = [];
+    (state.stash || []).forEach(x => { if (x && x.kind === 'supply' && x.data && x.data.kind === 'med') { const f = apart(x.name, Number(x.data.n) || 1); if (f) x.data.n = f; } });
+    [].concat(state.gearSlots || [], (state.front || {}).grids || [], state.pockets || [], state.packItems || [], state.packMain || []).forEach(g => ((g && g.supplies) || []).forEach(x => { if (x && x.kind === 'med') { const f = apart(x.name, Number(x.current) || 1); if (f) { x.current = x.max = f; } } }));
+    if (extra.length) { state.stash = (state.stash || []).concat(extra); try { showToast('Medical kits that had run together are separate again: ' + extra.length + ' more in your storage.', '🩹 MEDICAL'); } catch (e) { } }
+    ['stash', 'gearSlots', 'front', 'pockets', 'packMain', 'packItems', 'props', 'vehicles'].forEach(x => walk(state[x], 0));
+    if (k) { try { showToast(k + (k === 1 ? ' medical kit was' : ' medical kits were') + ' empty by mistake and ' + (k === 1 ? 'is' : 'are') + ' full now.', '🩹 MEDICAL'); } catch (e) { } }
+}
+window.__kitRepair = kitRepair;
 function lootQty(spec, m) { return Math.max(1, Number(spec.q) || (m && m.qty) || 1); }
 function lootLabel(spec) { if (spec.raw) return spec.raw.name || 'Item'; if (spec.c === 'ammo') return (spec.cal || '') + ' ' + (spec.t || 'ammo'); return spec.n || 'Item'; }
 function lootAddAll(parsed, sel, dest) {
     ensureStash0();
     const added = [], issues = [];
-    parsed.items.forEach((spec, i) => { if (!sel[i]) return; const m = lootResolve(spec); if (!m) { issues.push(lootLabel(spec) + ' (not in this sheet\'s item list)'); return; } const q = lootQty(spec, m); if ((m.kind === 'supply' || m.kind === 'throwable') && m.data) m.data.n = q; added.push(Object.assign({ qty: (m.kind === 'supply' || m.kind === 'throwable') ? 1 : q, cost: 0, location: dropLoc() }, m)); });
+    parsed.items.forEach((spec, i) => { if (!sel[i]) return; const m = lootResolve(spec); if (!m) { issues.push(lootLabel(spec) + ' (not in this sheet\'s item list)'); return; } const loc = dropLoc(); lootUnits(spec, m).forEach(u => added.push(Object.assign({ cost: 0, location: loc }, u))); });
     const base = state.stash.length; added.forEach(a => state.stash.push(a));
     let inPack = 0;
     if (dest === 'pack') {
@@ -29563,9 +29592,10 @@ const GUN=(()=>{
     if(p.pump)need.push('sg_pump_1','sg_pump_2');
     const names=need.filter(have);if(!names.length)return;
     Promise.all(names.map(SND.load)).then(()=>{
-      const list=[],V={vol:1,g:'gun'};let t=0,last='';
+      const list=[],V={vol:1,g:'gun'},b3=/^burst/.test(rate(state[pre+'Firerate'])),PAUSE=.26;let t=0,last='';/* burst fire: three rounds, a moment, three rounds */
       if(p.set){const M=GUNM[p.set],P=M.P;
-        if(p.auto&&n>1){for(let k=0;k<n;k++)list.push(['u_'+p.set,k*P,V]);list.push(['t_'+p.set,n*P,V]);t=n*P+.1}
+        if(b3){for(let k=0;k<n;k++){const at=k*P+Math.floor(k/3)*PAUSE;list.push(['u_'+p.set,at,V]);t=at+P;if(k%3===2||k===n-1)list.push(['t_'+p.set,t,V])}}
+        else if(p.auto&&n>1){for(let k=0;k<n;k++)list.push(['u_'+p.set,k*P,V]);list.push(['t_'+p.set,n*P,V]);t=n*P+.1}
         else{for(let k=0;k<n;k++){list.push(['u_'+p.set,k*p.gap,V]);list.push(['t_'+p.set,k*p.gap+P,V])}t=n*p.gap}}
       else{
         for(let k=0;k<n;k++){
@@ -29573,7 +29603,7 @@ const GUN=(()=>{
           list.push([s,t,V]);
           if(p.bolt){let bt=t+.5;BOLT.forEach(b=>{list.push([b,bt,{vol:.9,g:'gun'}]);bt+=Math.max(.1,SND.dur(b)-.03)});t=bt+.3}
           else if(p.pump){let bt=t+.55;['sg_pump_1','sg_pump_2'].forEach(b=>{list.push([b,bt,{vol:.9,g:'gun'}]);bt+=Math.max(.1,SND.dur(b)-.03)});t=bt+.15}
-          else t+=p.gap}}
+          else t+=p.gap+(b3&&k%3===2?PAUSE:0)}}
       /* belt-fed: the links and spent belt spill out while it fires, one clip after another */
       if(p.belt){let bt=.1,lb='';const endT=Math.max(t,.3);
         while(bt<endT-.05){let b=rnd(BELT);let g=0;while(b===lb&&g++<9)b=rnd(BELT);lb=b;list.push([b,bt,{vol:.5,g:'gun'}]);bt+=Math.max(.15,SND.dur(b)*.9)}}
@@ -30488,7 +30518,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
         try { lootAddAll({ items: [o.spec] }, [true], 'stash'); } catch (e) { console.error(e); }
         try { /* put a split stack back together */
             const n = state.stash.length - 1, add = state.stash[n];
-            if (add && add.kind === 'supply' && add.data && !add.data.sx) { const ex = state.stash.find((x, i) => i !== n && x && x.kind === 'supply' && x.name === add.name && x.data && x.data.kind === add.data.kind && !x.data.sx && String(x.location || '') === String(add.location || '')); if (ex) { ex.data.n = (Number(ex.data.n) || 1) + (Number(add.data.n) || 1); state.stash.splice(n, 1); } }
+            if (add && add.kind === 'supply' && add.data && !add.data.sx) { const ex = state.stash.find((x, i) => i !== n && x && x.kind === 'supply' && x.name === add.name && x.data && x.data.kind === add.data.kind && !x.data.sx && String(x.location || '') === String(add.location || '')); if (ex && (!soloItem(add.name) || (Number(ex.data.n) || 1) + (Number(add.data.n) || 1) <= (kitFull(add.name, 0) || 0))) { ex.data.n = (Number(ex.data.n) || 1) + (Number(add.data.n) || 1); state.stash.splice(n, 1); } }
         } catch (e) { }
         toast((why === 'declined' ? o.to + ' turned it down. ' : 'It was not delivered. ') + 'The item is back in your storage.');
     }
@@ -30644,7 +30674,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
         const b = t.closest('[data-pp-share]'); if (!b) return;
         const id = b.getAttribute('data-pp-share'), p = (state.props || []).find(x => x.id === id); if (p) { e.stopPropagation(); shareDialog(p); }
     }, true);
-    window.__hand = { units: idx => { const x = srcOf({ t: 'stash', idx }); return x ? { name: x.name, n: x.n, it: x.it } : null; }, pull: (idx, k) => { const x = srcOf({ t: 'stash', idx }); if (!x) return null; k = Math.max(1, Math.min(x.n, Math.floor(Number(k) || 1))); const spec = makeSpec(x, k), name = x.name; takeAway(x, k); return { spec, name }; }, putBack: spec => { try { lootAddAll({ items: [spec] }, [true], 'stash'); } catch (e) { console.error(e); } try { const n = state.stash.length - 1, add = state.stash[n]; if (add && add.kind === 'supply' && add.data && !add.data.sx) { const ex = state.stash.find((x, i) => i !== n && x && x.kind === 'supply' && x.name === add.name && x.data && x.data.kind === add.data.kind && !x.data.sx && String(x.location || '') === String(add.location || '')); if (ex) { ex.data.n = (Number(ex.data.n) || 1) + (Number(add.data.n) || 1); state.stash.splice(n, 1); } } } catch (e) { } }, stash: idx => handDialog({ t: 'stash', idx }), sup: (slot, i) => handDialog({ t: 'sup', slot, i }), recv: handRecv, res: handRes, restore: handRestore, ack: handAck, decline: handDecline };
+    window.__hand = { units: idx => { const x = srcOf({ t: 'stash', idx }); return x ? { name: x.name, n: x.n, it: x.it } : null; }, pull: (idx, k) => { const x = srcOf({ t: 'stash', idx }); if (!x) return null; k = Math.max(1, Math.min(x.n, Math.floor(Number(k) || 1))); const spec = makeSpec(x, k), name = x.name; takeAway(x, k); return { spec, name }; }, putBack: spec => { try { lootAddAll({ items: [spec] }, [true], 'stash'); } catch (e) { console.error(e); } try { const n = state.stash.length - 1, add = state.stash[n]; if (add && add.kind === 'supply' && add.data && !add.data.sx) { const ex = state.stash.find((x, i) => i !== n && x && x.kind === 'supply' && x.name === add.name && x.data && x.data.kind === add.data.kind && !x.data.sx && String(x.location || '') === String(add.location || '')); if (ex && (!soloItem(add.name) || (Number(ex.data.n) || 1) + (Number(add.data.n) || 1) <= (kitFull(add.name, 0) || 0))) { ex.data.n = (Number(ex.data.n) || 1) + (Number(add.data.n) || 1); state.stash.splice(n, 1); } } } catch (e) { } }, stash: idx => handDialog({ t: 'stash', idx }), sup: (slot, i) => handDialog({ t: 'sup', slot, i }), recv: handRecv, res: handRes, restore: handRestore, ack: handAck, decline: handDecline };
     window.__shl = { recv, tick, dialog: shareDialog, state: SH };
 })();
 
@@ -33370,67 +33400,4 @@ function devAnimAfter(kind, S) {
         S.insertAdjacentHTML('beforeend', '<div class="dev-boot" style="--bo:' + (lead - el0) + 'ms;--bl:-' + el0 + 'ms"><div class="db-pin">' + (bootLogo ? '<img class="db-lw" alt="" src="' + String(bootLogo).replace(/"/g, '%22') + '">' : '') + '<small>Enter PIN</small><div class="db-dots"><i></i><i></i><i></i><i></i></div><div class="db-keys">' + keys + '</div></div><div class="db-lock"><b>' + String(hm[0]).padStart(2, '0') + ':' + String(hm[1]).padStart(2, '0') + '</b><span>Locked</span><em>&#8963;<br>Swipe up to unlock</em>' + (bootLogo ? '<img class="db-lw" alt="" src="' + String(bootLogo).replace(/"/g, '%22') + '">' : '') + '</div></div>');
     } else if (DV.anim && now - DV.anim.t < 240) {
         S.style.setProperty('--ad', '-' + (now - DV.anim.t) + 'ms'); S.classList.add(DV.anim.k === 'home' ? 'dev-ah' : 'dev-ao');
-        const g = window.__devGhost; if (DV.anim.k === 'home' && g && !DV.anim.gd) { DV.anim.gd = 1; window.__devGhost = null; g.className = 'dev-ghost'; S.appendChild(g); setTimeout(() => { try { g.remove(); } catch (e) { } }, 260); }
-        clearTimeout(DV.__at); DV.__at = setTimeout(() => { S.classList.remove('dev-ao', 'dev-ah'); }, 260);
-    }
-}
-function devPwrToggle() {
-    const w = DW.cur; if (!w || DV.off) return;
-    if (DV.pwr) { DV.pwrO = Date.now(); devPaint(); setTimeout(() => { if (DW.cur === w) { DV.pwr = false; DV.pwrO = 0; devPaint(); } }, 210); }
-    else { DV.pwr = true; DV.pwrO = 0; DV.pwrT = Date.now(); devPaint(); }
-}
-function devPowerOff(kind) {
-    const w = DW.cur; if (!w || DV.off) return; const pc = kind === 'pc', dur = pc ? 2000 : 1500;
-    DV.pwr = false; DV.off = { t: Date.now(), d: dur, k: pc ? 'pc' : 'ph' }; devPaint();
-    setTimeout(() => {
-        try {
-            const F = w.el.querySelector('.dev-frame'); if (F) F.classList.add('dev-away');
-            setTimeout(() => { try { if (DW.cur !== w) dwActivate(w, true); devClose(); } catch (e) { } }, 260);
-        } catch (e) { }
-    }, dur);
-}
-function devPaint0() {
-    const m = devEnsureWin(), d = DV.d, F = document.getElementById('dev-frame'), S = devSlot(); if (!d) return;
-    const _nb = document.getElementById('net-browser'); const keep = !!(DV.app === 'browser' && _nb && _nb.__dph && S && S.contains(_nb));
-    const isComp = lapIsComp(d);
-    if (!keep && !isComp) devRestoreBrowser();
-    const kind = (d.win === 'watch' && !DV.navView) ? 'watchonly' : d.win === 'gps' ? 'gpsbody' : (d.win === 'map' || d.win === 'gps') ? 'wide' : (d.win === 'phone' ? 'phone' : (d.win === 'wide' ? 'wide' : 'small'));
-    const mapApp = kind === 'small' && (DV.app === 'maps' || DV.app === 'plan' || DV.app === 'atak' || (d.win === 'watch' && DV.navView));
-    const rug = kind === 'phone' && /rugged/i.test(DV.name || '');
-    F.className = 'dev-frame ' + kind + (rug ? (DV.land ? ' rport' : ' rland') : (kind === 'phone' && DV.land ? ' land' : '')) + (mapApp ? ' mapapp' : '')
-    if (kind === 'wide' && (d.key === 'laptop' || d.key === 'desktop')) F.classList.add('lap');
-    if (kind === 'wide' && d.key === 'tablet') { F.classList.add('tabcase'); if (!F.querySelector('.tbtns')) F.insertAdjacentHTML('beforeend', TBTN_HTML); }
-    try { const k0 = devSzKey(F); if (F.__szk !== k0) { F.__szk = k0; const sv = devSzStore()[k0]; if (sv) F.__sz = sv; } devSzApply(F); } catch (e) { }
-    const rb = document.getElementById('dev-rot'); if (rb) rb.style.display = kind === 'phone' && !DV.fs ? '' : 'none'; const fb = document.getElementById('dev-fs'); if (fb) fb.style.display = (kind === 'phone' || kind === 'wide') ? '' : 'none';
-    document.getElementById('dev-homebar').style.display = (DV.app === 'home' || !devAppsFor(d).length) ? 'none' : '';
-    const apps = devAppsFor(d);
-    document.getElementById('dev-title').textContent = (d.icon + ' ' + (DV.name || d.label)).toUpperCase() + (DV.app !== 'home' && DV_APPS[DV.app] ? ' · ' + DV_APPS[DV.app][1].toUpperCase() : '');
-    if (isComp) { lapPaint(d, S); try { devAnimAfter(kind, S); } catch (e) { } return; }
-    if (keep) return;
-    if (DV.app === 'atak' && AT.host && AT.host.isConnected && S && S.contains(AT.host)) { try { atkDraw(); } catch (e) { } return; } // ATAK keeps its own map: repaints must not rebuild it
-    let html = '';
-    if (apps.length) {
-        if (DV.app === 'home' && (d.key === 'laptop' || d.key === 'desktop')) html = devDesktopHtml(d, apps);
-        else if (DV.app === 'settings') html = devSettingsHtml(d);
-        else if (DV.app === 'files') html = devFilesHtml(d);
-        else if (DV.app === 'home') html = (d.win === 'phone' ? `<div style="padding:16px 18px 0;font:800 36px ui-sans-serif,system-ui">${String(dvHM()[0]).padStart(2, '0')}:${String(dvHM()[1]).padStart(2, '0')}</div><div style="padding:0 18px;color:#94a3b8;font-size:12px">${escapeHtml(dvGeneral())}</div>` : '') + `<div class="dev-grid">${apps.map(a => `<button class="dev-app" data-dev-app="${a}"><i>${DV_APPS[a][0]}</i>${DV_APPS[a][1]}</button>`).join('')}</div>`;
-        if (DV.app === 'home' && d.key !== 'laptop' && d.key !== 'desktop') html = devWallWrap(d, html);
-        else if (DV.app === 'area') html = devAreaHtml();
-        else if (DV.app === 'maps') html = devMapsHtml(!d.gps);
-        else if (DV.app === 'plan') html = '<div id="tm-host" style="height:100%;min-height:0"></div>';
-        else if (DV.app === 'atak') html = '<div id="atak-host" style="height:100%;min-height:0"></div>';
-        else if (DV.app === 'reports' && d.key === 'tablet') html = tbxReportsHtml();
-        else if (DV.app === 'intel' && d.key === 'tablet') html = tbxIntelHtml();
-        else if (DV.app === 'clock') html = devClockHtml();
-        else if (DV.app === 'wallet') html = devWalletHtml();
-        else if (DV.app === 'notes') html = window.__nbk.notesHtml();
-        else if (DV.app === 'msg') html = mgHtml();
-        else if (DV.app === 'web') html = devWebHtml();
-        else if (DV.app === 'intership') html = devShipHtml();
-        else if (DV.app === 'browser') html = '';
-    } else if (d.win === 'meter') html = devMeterHtml();
-    else if (d.win === 'det') html = devDetHtml(d.key);
-    else if (d.win === 'gps') html = devGpsHtml();
-    else if (d.win === 'map') html = devMapsHtml(true);
-    else if (d.win === 'watch') html = (DV.navView && DV.watch && DV.watch.gps) ? navHtml('paper', true) : (kind === 'watchonly' ? devWatchOnlyHtml(DV.watch) : devWatchHtml(DV.watch));
-    if (DV.ed) { try {
+        const g = window.__devGhost; if (DV.anim.k === 'h

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.16",
+      "date": "2027-01-01",
+      "items": [
+        "Medical kits from traders and loot arrive full and no longer stack into one. Burst weapons fire up to three bursts. Fire at an area in combat, posture synced with the board, and easier movement."
+      ]
+    },
+    {
       "version": "1.43.15",
       "date": "2026-12-31",
       "items": [
@@ -2558,6 +2565,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.16",
+      "date": "2027-01-01",
+      "items": [
+        "Combat Board: fire at an area, aim markers, burst fire in real bursts, posture synced with the sheet, and moving stands you up when needed. Medical resets reach the board. Player lists no longer jump around."
+      ]
+    },
+    {
       "version": "2.3.15",
       "date": "2026-12-31",
       "items": [
@@ -3968,6 +3982,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.16",
+      "date": "2027-01-01",
+      "items": [
+        "Medical kits from traders and loot arrive full and no longer stack into one. Burst weapons fire up to three bursts. Fire at an area in combat, posture synced with the board, and easier movement."
+      ]
+    },
+    {
       "version": "1.43.15",
       "date": "2026-12-31",
       "items": [
@@ -5089,6 +5110,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.16",
+      "date": "2027-01-01",
+      "items": [
+        "Combat Board: fire at an area, aim markers, burst fire in real bursts, posture synced with the sheet, and moving stands you up when needed. Medical resets reach the board. Player lists no longer jump around."
+      ]
+    },
     {
       "version": "2.3.15",
       "date": "2026-12-31",

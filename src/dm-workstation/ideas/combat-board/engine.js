@@ -1291,7 +1291,7 @@ function parseMaxRoF(firerateStr, maxMag) {
                 const str = String(firerateStr || "").trim();
                 if (/bolt|pump|single/i.test(str)) return 1; // one round per attack
                 const m = str.match(/(\d+)/);
-                if (m) return Math.max(1, parseInt(m[1], 10));
+                if (m) return Math.max(1, parseInt(m[1], 10)) * (/^burst/i.test(str) ? 3 : 1); /* up to three bursts */
                 if (str.toLowerCase().includes("semi")) return 3;
                 return Math.min(10, Number(maxMag) || 10);
             }
@@ -1965,7 +1965,7 @@ function solCoverText(m) { const e = rowOf(CAT.TGT_EXPO, solExpo(m)) || CAT.TGT_
 function solBadge(m) { const s = solStance(m), x = solExpo(m); return (m.stance && m.stance !== 'standing' ? ' <span title="' + s.n + '">' + s.ic + '</span>' : '') + (x !== 'exposed' ? ' <span title="' + esc(solCoverText(m)) + '">&#9635;</span>' : ''); }
 /* o: {slot:'pri'|'sec'|'melee'|'nade'|'claw', burst, band, eva, cover:'none'|'light'|'cover'|'hard', moving} */
 /* the sheet's own rule: from how many rounds on recoil is at its worst. Fast guns do not get easier to hold because they fire more */
-function frRef(str, n) { const t = String(str || ''); n = Math.max(1, Number(n) || 1); if (/^(semi|burst)/i.test(t)) return Math.max(2, n * 2); if (n <= 12) return n; return Math.max(8, Math.min(12, Math.round(n / 4))); }
+function frRef(str, n) { const t = String(str || ''); n = Math.max(1, Number(n) || 1); if (/^burst/i.test(t)) return Math.max(2, Math.round(n * 2 / 3)); /* worst from the end of the second burst on */ if (/^semi/i.test(t)) return Math.max(2, n * 2); if (n <= 12) return n; return Math.max(8, Math.min(12, Math.round(n / 4))); }
 function solFire(sol, o) {
     const ATK = solAtk(sol), res = { rows: [], enter: [], text: '' }; const eva = Number(o.eva) || 12;
     if (sol.infected) {
@@ -1982,7 +1982,7 @@ function solFire(sol, o) {
     }
     const g = o.slot === 'sec' ? sol.sec : (o.slot === 'sling' ? sol.sling : sol.pri); if (!g) return { rows: [], enter: [], text: 'No weapon.' };
     if (g.loaded <= 0) { sbNpc({ k: 'dry' }); return { rows: [], enter: [], text: g.name + ' is empty. Reload.', empty: true }; }
-    const maxRof = parseMaxRoF(g.firerate, g.magMax), n = Math.max(1, Math.min(o.burst || 1, maxRof, g.loaded));
+    const maxRof = parseMaxRoF(g.firerate, g.magMax), n = Math.max(1, Math.min(/^\s*burst/i.test(g.firerate) ? Math.max(3, Math.round((o.burst || 1) / 3) * 3) : o.burst || 1, maxRof, g.loaded)); /* a burst is always three rounds */
     const dis = computeRangeDisadvantageSteps(g.range, o.band || 'Near'), dis6 = dis + (o.moving ? 1 : 0), bandName = o.band || 'Near';
     g.loaded -= n; if (ffqHas(sol) && (g.cls === 'rocket' || g.cls === 'gl')) sbNpc({ k: 'ffsquad', op: 'act', a: g.cls === 'rocket' ? 'rpgus' : 'glus' }); else sbNpc(sbGunMsg(g, n, bandName, undefined, o));
     if (g.cls === 'rocket' || g.cls === 'gl') {

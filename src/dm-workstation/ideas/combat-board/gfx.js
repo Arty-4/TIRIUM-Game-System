@@ -83,7 +83,7 @@ const GFX=(function(){
     const t=performance.now();if(!hasO()){const Q=small(1);if(Q.length){for(const q of Q){smallDo(q,1);if(performance.now()-t>12)break}return again(2)}}const A=todo(),V=A.filter(seen0),wait1=ZB||RGH;/* what he is looking at comes first, then the small map, then the rest */if(V.length){const m=wait1?11:5;for(const q of V){tile(...q,1);if(performance.now()-t>m)break}return again(4)}
     if(wait1){RGH=0;ZB=null;L.z=-1;/* the map is in, but the people did not fit in: paint everything before it is shown, or they would be gone for a moment */if(!part())whole();show(now());return again(20)}
     for(const n of[1,2]){const Q=small(n);if(Q.length){for(const q of Q){smallDo(q,n);if(performance.now()-t>(lvl(2)?4:9))break}return again(lvl(2)?14:6)}}if(A.length){for(const q of A){tile(...q,1);if(performance.now()-t>4)break}again(14)}});
-  const ukey=u=>shown(u)?[Math.round(apart(u)/3),px(u),py(u),u.az||0,u.stance,u.hp>0,u.hp>0?Math.round(u.rep.f*30):0,u.quit,u.sup,u.stun,u.burn,u===S.sel,cur()===u,cam.z>=17?ICO.cover(u)+ICO.conds(u).join():''].join():ghostOn(u)?'g'+u.last.x+','+u.last.y:'';
+  const ukey=u=>shown(u)?[Math.round(apart(u)/3),px(u),py(u),u.az||0,u.stance,u.hp>0,u.hp>0?Math.round(u.rep.f*30):0,u.quit,u.sup,u.stun,u.burn,u===S.sel,cur()===u,FACE.key(u),cam.z>=17?ICO.cover(u)+ICO.conds(u).join():''].join():ghostOn(u)?'g'+u.last.x+','+u.last.y:'';
   const ghostOn=u=>S.view==='player'&&u.side==='e'&&u.last&&(u.hp>0||u.gone);
   const upos=u=>shown(u)?[px(u),py(u),u.az||0]:ghostOn(u)?[u.last.x,u.last.y,0]:null;
   const hkey=()=>S.hov&&!S.busy&&(S.view==='player'||BOSS.mine(S.sel))&&S.sel&&S.mode==='move'?S.hov.join():S.hov?S.hov.join():'';

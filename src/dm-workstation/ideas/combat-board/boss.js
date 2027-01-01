@@ -19,7 +19,7 @@ const BOSS=(function(){
   const w0=walk,v0=volley,s0=spray,r0=reload,a0=aid,z0=setZone,l0=lob,m0=mayThrow,k0=marks,names=L=>L.map(t=>t.name).join(' and ');
   walk=async function(u,p,why){if(!ai(u)||!p||!p.length||MIND.calm(u))return off(u)?undefined:w0(u,p);if(!await may(u,why||(u.drag?'heal':'move'),why==='flee'?'pull back':u.drag?'drag '+byId(u.drag).name+' away':'move here',{path:p})){return}return w0(u,p)};
   volley=async function(a,L,n){if(ai(a)&&!await may(a,'shoot','shoot at '+names(L)+' ('+a.g.name+', '+n+(n===1?' round':' rounds')+')',{t:L})){if(!off(a))a.act=Math.max(0,a.act-1);return}return v0(a,L,n)};
-  spray=async function(u,p,n){if(ai(u)&&!await may(u,'blind','fire blind at this spot',{at:[p.x,p.y]})){if(!off(u))u.act=Math.max(0,u.act-1);return}return s0(u,p,n)};
+  spray=async function(u,p,n,c){if(ai(u)&&!await may(u,'blind','fire blind at this spot',{at:[p.x,p.y]})){if(!off(u))u.act=Math.max(0,u.act-1);return}return s0(u,p,n,c)};
   reload=async function(u,m){if(ai(u)&&!await may(u,'reload','reload')){if(!off(u))u.act=Math.max(0,u.act-1);return}return r0(u,m)};
   aid=async function(u,m,pick){if(ai(u)&&!u.pharm&&!await may(u,'heal',u===m?'treat his own wounds':'treat '+m.name,{t:u===m?[]:[m]})){if(!off(u))u.act=Math.max(0,u.act-1);return}return a0(u,m,pick)};
   setZone=async function(u,to){if(ai(u)&&!await may(u,'watch','watch this direction',{at:[to[0]-.5,to[1]-.5]}))return;return z0(u,to)};
