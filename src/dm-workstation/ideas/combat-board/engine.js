@@ -2093,6 +2093,7 @@ function aidPick(sol, key, row) {
                 else if (key === 'splint' && k === 'frac') c.act = 'downgrade';
                 else if (key === 'burn' && k === 'burn') c.act = 'scar';
                 else if (key === 'dress' && k === 'minor') c.act = 'cure';
+                else if (key === 'dress' && k === 'bleed' && !stab && globalThis.MEDW && globalThis.MEDW('Wound Packing')) c.act = 'stabilize';
                 else if (key === 'dress' && k === 'generic' && !stab) c.act = 'stabilize';
                 else if (key === 'suture' && stab && (k === 'bleed' || k === 'chest' || k === 'generic' || k === 'cold')) c.act = 'downgrade';
                 else if (key === 'suture' && k === 'minor') c.act = 'cure';
@@ -2122,11 +2123,11 @@ function aidDo(sol, key, c) {
                 const boost = Math.round(L.max * 0.10); L.stages[c.inj] = 'Stabilized'; L.cur = Math.min(L.max, L.cur + boost);
                 line = it.n + ' on the ' + nm + ': ' + c.inj + ' stabilized (+' + boost + ' HP).';
             } else if (c.act === 'downgrade' || c.act === 'scar') {
-                const rep = c.act === 'scar' ? 'Burn Scarring' : 'Flesh Wound'; delete L.stages[c.inj];
+                const rep = c.act === 'scar' ? 'Burn Scarring' : 'Flesh Wound', none = rep === 'Flesh Wound' && !!globalThis.MEDW && globalThis.MEDW('Wound Control'); delete L.stages[c.inj];
                 const lines = aidLines(L); let done = false, nl = [];
-                lines.forEach(x => { if (!done && x === c.inj) { if (!lines.includes(rep)) nl.push(rep); done = true; } else nl.push(x); });
+                lines.forEach(x => { if (!done && x === c.inj) { if (!none && !lines.includes(rep)) nl.push(rep); done = true; } else nl.push(x); });
                 L.inj = nl.join('\n'); const heal = Math.round(L.max * (0.20 + medic * 0.05)); L.cur = Math.min(L.max, L.cur + heal);
-                reconcileCasualtyStatesAfterHealing(c.row, c.inj); line = it.n + ' on the ' + nm + ': ' + c.inj + ' now ' + rep + ' (+' + heal + ' HP).';
+                reconcileCasualtyStatesAfterHealing(c.row, c.inj); line = it.n + ' on the ' + nm + ': ' + c.inj + (none ? ' closed' : ' now ' + rep) + ' (+' + heal + ' HP).';
             } else if (c.act === 'cure') {
                 delete L.stages[c.inj]; L.inj = aidLines(L).filter(x => x !== c.inj).join('\n');
                 if (!L.inj) { L.cur = L.max; line = it.n + ' on the ' + nm + ': ' + c.inj + ' closed, ' + nm + ' back to full HP.'; }
@@ -2158,8 +2159,12 @@ function aidNeeds(sol) { return !sol.infected && (MED_ORDER.some(k => aidPick(so
 /* PREVIEW ONLY: a medical kit's treatment, and a bleed that clots by itself. Same results as aidDo */
 function kitDo(sol, c, name, medic) {
     /* surgery, the sheet's rule: one use and the limb works again at 10%. What it had before (bleeds, fractures) stays */
+    /* one injury taken away completely, and some health back: pct at least that share of the limb, plus that many HP */
+    if (c.strip) return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row]; (c.all ? aidLines(L) : c.inj ? [c.inj] : []).forEach(x => { if (L.stages) delete L.stages[x]; let d = false; L.inj = aidLines(L).filter(y => !(!d && y === x && (d = true))).join('\n'); reconcileCasualtyStatesAfterHealing(c.row, x); });
+        if (c.pct) L.cur = Math.max(L.cur, Math.round(L.max * c.pct)); if (c.plus) L.cur = Math.min(L.max, L.cur + c.plus);
+        sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); });
     if (c.surg) return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row], gone = /^(disabled|unresponsive|crippled|lasting trauma)$/i; const was = aidLines(L).filter(x => gone.test(x)); if (L.stages) was.forEach(x => delete L.stages[x]); L.inj = aidLines(L).filter(x => !gone.test(x)).join('\n');
-        L.cur = Math.max(1, Math.min(L.max, Math.max(Number(L.cur) || 0, Math.round(L.max * 0.10)))); was.forEach(x => reconcileCasualtyStatesAfterHealing(c.row, x));
+        L.cur = Math.max(1, Math.min(L.max, Math.max(Number(L.cur) || 0, Math.round(L.max * (c.surg < 1 ? c.surg : 0.10))))); was.forEach(x => reconcileCasualtyStatesAfterHealing(c.row, x));
         sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); });
     if (!c.heal && !c.clot) { const k0 = MED_BY.kit, m0 = medsOf(sol), md = sol.med; MED_BY.kit = { k: 'kit', n: name }; m0.kit = 1; sol.med = !!medic; const L = sol.st.limbs[c.row], low = c.inj.toLowerCase(); try { return aidDo(sol, 'kit', { row: c.row, inj: c.inj, act: c.act, kind: 'kit' }); } finally { delete m0.kit; sol.med = md; if (k0) MED_BY.kit = k0; else delete MED_BY.kit; } }
     return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row];
@@ -2172,7 +2177,7 @@ function kitDo(sol, c, name, medic) {
 function drugDo(sol, d) { return withSt(sol.st, () => { requiresPenaltyUpdate = true; let line = '';
     if (d.pain) { const e = rollPainkillerEffect(); sol.st.e13_pain = e; line = 'The pain fades. Now: ' + e + '.'; }
     else if (d.mental) { sol.st.e14_mental = ''; line = 'The mental distortion is gone.'; }
-    else if (d.sys) { let c = getMedicalStatus(d.sys); for (let i = 0; i < d.n; i++) c = d.sys === 'circulation' ? stepDownCirculation(c) : stepDownHypothermia(c); setMedicalStatus(d.sys, c); line = d.sys.charAt(0).toUpperCase() + d.sys.slice(1) + ': ' + c + '.'; }
+    else if (d.sys) { let c = getMedicalStatus(d.sys); for (let i = 0; i < d.n; i++) c = d.sys === 'airway' ? stepDownAirway(c) : d.sys === 'breathing' ? stepDownBreathing(c) : d.sys === 'circulation' ? stepDownCirculation(c) : stepDownHypothermia(c); setMedicalStatus(d.sys, c); line = d.sys.charAt(0).toUpperCase() + d.sys.slice(1) + ': ' + c + '.'; }
     else if (d.heal) { let left = d.heal; const H = []; [5, 6, 7, 8, 9, 10, 11].map(r => [r, sol.st.limbs[r]]).filter(q => q[1].cur > 0 && q[1].cur < q[1].max).sort((a, b) => (b[1].max - b[1].cur) - (a[1].max - a[1].cur)).forEach(q => { const t = Math.min(left, q[1].max - q[1].cur); if (t > 0) { q[1].cur += t; left -= t; H.push(limbNames[q[0]] + ' +' + t); } }); line = H.length ? H.join(', ') + ' HP.' : 'Nothing to heal.'; }
     else line = 'Taken. The DM decides what it does.';
     sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); return line; }); }

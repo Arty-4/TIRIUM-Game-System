@@ -110,14 +110,18 @@ html.cbx-look #mag-modal-body button[onclick*="('act')"],html.cbx-look #tir-pop 
         overOff(); shut(); const lost = m.w === 0; ov = document.createElement('div'); ov.id = 'cbx-over'; ov.innerHTML = '<div class="sheet-card rounded" role="dialog" aria-modal="true"><h3></h3><p></p>' + (lost ? '' : '<button type="button" class="tactical-btn theme py-2 px-5 font-bold">EXIT COMBAT</button>') + '</div>';
         ov.querySelector('h3').textContent = lost ? 'EVERYONE IS DOWN' : 'COMBAT OVER'; ov.querySelector('p').textContent = lost ? 'Wait for the DM.' : m.t || 'The DM ended the fight.'; const b = ov.querySelector('button'); if (b) b.onclick = leave; document.body.appendChild(ov); if (b) b.focus();
     }
+    /* level, traits, special actions and the like go to the board as soon as they change on the sheet */
+    const SIG = ['name', 'callsignTitle', 'subHeaderTitle', 'level', 'totalVitality', 'evasion', 'str', 'dex', 'con', 'int', 'wis', 'cha', 'skills', 'profRanks', 'skillRanks', 'android', 'priAttachBonus', 'secAttachBonus', 'priGroup', 'secGroup']; let sg = '', sg1 = '', sgT = 0;
+    const sign = () => JSON.stringify(SIG.map(k => state[k])) + Object.values(state.limbs || {}).map(l => l && l.max).join();
+    function follow() { if (sgT) return; sg = sg1 = sign(); sgT = setInterval(() => { if (left) return; try { const q = sign(); if (q === sg) { sg1 = q; return; } if (q !== sg1) { sg1 = q; return; } sg = q; /* settled for a moment: nobody is typing in it */ char().then(o => { const d = { lm: {} }; ['call', 'role', 'lvl', 'vit', 'eva', 'str', 'dex', 'con', 'int', 'wis', 'cha', 'sa', 'tr', 'pr', 'sk'].forEach(k => d[k] = o[k]); d.guns = (o.guns || []).map(g => ({ name: g.name, slot: g.slot, bon: g.bon })); for (const r in o.st.limbs) d.lm[r] = Number(o.st.limbs[r].max) || 0; send({ k: 'charup', d }); }).catch(e => console.error('charup', e)); } catch (e) { console.error(e); } }, 500); }
     let left = false; function leave() { overOff(); left = true; live = false; fast(false); show(false); tabOn(false); gone(); }
     /* he is out: the board goes away completely, with its sounds and everything it was drawing. The next fight gets a fresh one */
     function gone() { if (!box) return; post({ op: 'mute', v: 1 }); box.style.display = 'none'; const b0 = box; b0.id = ''; setTimeout(() => b0.remove(), 80); box = fr = null; ready = false; wait = []; if (src1) URL.revokeObjectURL(src1); src1 = ''; }
     /* while a fight is on, ask the DM's hub many times a second instead of every three seconds */
     function fast(v, slow) { clearInterval(T); if (v) T = setInterval(() => { try { mgPoll(); } catch (e) { } }, slow ? 400 : 130); }
-    function start() { left = false; live = true; fast(true); tabOn(true); show(true); }
+    function start() { follow(); left = false; live = true; fast(true); tabOn(true); show(true); }
     function recv(m) {
-        if (!m) return; if (m.k === 'char?') { left = false; build(); state.cbGone = {}; char().then(o => send({ k: 'char', o })).catch(e => console.error('char', e)); return; }
+        if (!m) return; if (m.k === 'char?') { left = false; build(); state.cbGone = {}; follow(); sg = sg1 = sign(); char().then(o => send({ k: 'char', o })).catch(e => console.error('char', e)); return; }
         if (m.k === 'over') { if (live) overBox(m); if (ready) post({ op: 'msg', m }); return; }
         if (m.k === 'end') { if (live && (!ov || !ov.querySelector('button'))) overBox({ w: 2 }); fast(false); state.cbGone = {}; if (ready) post({ op: 'msg', m }); return; }
         if (left && m.k !== 'full') return; build(); if (m.k === 'full') { overOff(); if (!live) start(); else fast(true, !open); } else if (!live && m.k === 'up') { start(); } if (ready) post({ op: 'msg', m }); else if (m.k !== 'full') wait.push({ op: 'msg', m });

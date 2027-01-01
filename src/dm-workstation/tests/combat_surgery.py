@@ -70,6 +70,12 @@ try:
         L=f.locator('#medw [data-kx]:not([disabled]),#medw [data-kone]:not([disabled])'); n=L.all_inner_texts(); print('   free',n)
         if not n: break
         L.first.click(); g.wait_for_timeout(1900); print('   after',H.evaluate(ST,ids[1]))
+    # the DM's switch, and a fight saved before the rule
+    MB="()=>[...document.querySelectorAll('#bar [data-medic]')].map(b=>b.textContent)"
+    H.evaluate("b=>{S.view='dm';const p=byId(b);S.sel=p;S.ctl=null;S.mode='move';S.busy=false;ui()}",ids[1]); dm.wait_for_timeout(500); print('dm switch',H.evaluate(MB),H.evaluate("b=>KIT.medic(byId(b))",ids[1])); dm.screenshot(path='/tmp/cb_dmmed.png')
+    H.click('#bar [data-medic]'); g.wait_for_timeout(1200); print('   pressed',H.evaluate(MB),'on the player\'s screen',F[1].evaluate("()=>KIT.medic(S.sel)"),'kept',H.evaluate("()=>localStorage.getItem('cb_medics')"))
+    print('   next fight',H.evaluate("b=>{const o=OPS[byId(b).op];return PL.isMedic(o)}",ids[1])); H.evaluate("b=>PL.setMedic(byId(b),false)",ids[1])
+    print('old fight',H.evaluate("a=>{const u=byId(a);u.sol.med=false;u.sol.label='';const w=KIT.medic(u);PL.remed(u);return[w,KIT.medic(u)]}",ids[0]))
     # the same on the sheet itself, outside a fight
     print('sheet rule',E(SH[1],"(()=>{const L=state.limbs[11];L.cur=0;L.inj='Comminuted Fracture\\nDisabled\\nCrippled';L.stages={Disabled:'Stabilized'};const p=getProceduresForInjury(11,'Disabled',true).map(x=>x.action);executeLimbMedicalProcedure(11,'Disabled',p[0]);return JSON.stringify([p,L.cur,L.max,L.inj,L.stages])})()"))
     print('errors',er)

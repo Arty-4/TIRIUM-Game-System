@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.14",
+      "date": "2026-12-31",
+      "items": [
+        "Reworked the special action library. No more redundant skills, and medics have a lot more to work with. Character sheet changes like level-ups, traits and special actions show up on the combat board right away."
+      ]
+    },
+    {
       "version": "1.43.13",
       "date": "2026-12-31",
       "items": [
@@ -2544,6 +2551,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.14",
+      "date": "2026-12-31",
+      "items": [
+        "Reworked the special action library. No more redundant skills, and medics have a lot more to work with. Character sheet changes like level-ups, traits and special actions show up on the combat board right away. Medics are recognized properly, and the DM can make anyone a medic with one button."
+      ]
+    },
+    {
       "version": "2.3.13",
       "date": "2026-12-31",
       "items": [
@@ -3940,6 +3954,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.14",
+      "date": "2026-12-31",
+      "items": [
+        "Reworked the special action library. No more redundant skills, and medics have a lot more to work with. Character sheet changes like level-ups, traits and special actions show up on the combat board right away."
+      ]
+    },
+    {
       "version": "1.43.13",
       "date": "2026-12-31",
       "items": [
@@ -5047,6 +5068,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.14",
+      "date": "2026-12-31",
+      "items": [
+        "Reworked the special action library. No more redundant skills, and medics have a lot more to work with. Character sheet changes like level-ups, traits and special actions show up on the combat board right away. Medics are recognized properly, and the DM can make anyone a medic with one button."
+      ]
+    },
     {
       "version": "2.3.13",
       "date": "2026-12-31",
