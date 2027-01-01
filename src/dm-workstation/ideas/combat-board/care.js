@@ -4,7 +4,7 @@ const CARE=(function(){
   const D8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
   /* everybody who could hit him there: who he sees, and who was there a moment ago */
   const guns=u=>{const K=MIND.known(u).slice();MIND.recall(u).forEach(p=>{if(p.sure&&!K.some(k=>k.id===p.id))K.push(p)});return K.filter(p=>(p.g||p.beast)&&!p.stun)},sees1=(p,x,y,st)=>/open|partial/.test(BOARD.look(B,p,{x,y,stance:st||'crouched',lean:null}).expo),hot=(u,x,y,st,G)=>(G||guns(u)).filter(p=>sees1(p,x,y,st));
-  const T=()=>LINK.T,opn=m=>['tq','gauze'].some(k=>{const p=T().aidPick(m.sol,k);return p&&(p.act==='tourniquet'||p.act==='stabilize')});
+  const T=()=>LINK.T,opn=m=>['tq','gauze'].some(k=>{const p=T().aidPick(m.sol,k);return p&&p.act==='treat'});
   /* 0 nothing urgent, 1 a wound, 2 bleeding, 3 bleeding badly or down */
   function need(m){if(m.gone||m.quit||m.stab)return 0;if(m.hp<=0)return LINK.kit(m)||live(m.side).some(q=>LINK.kit(q)&&LINK.next(q,m))?3:0;const b=opn(m);if(b&&(BLOOD.level(m)>=2||m.rep.sys.some(s=>s[0]==='Circulation')))return 3;return b?2:m.hp<m.max*.6?1:0}
   const fit=(q,m)=>q!==m&&!q.beast&&q.hp>q.max*.35&&!q.quit&&LINK.kit(q)>0&&LINK.next(q,m)&&need(q)<3&&!(q.ord==='hold'||q.ord==='goto');

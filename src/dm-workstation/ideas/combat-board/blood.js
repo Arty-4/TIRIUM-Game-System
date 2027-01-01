@@ -5,7 +5,7 @@ const BLOOD=(function(){
   const internal=/internal|brain|pulmonary rupture|bruis|contusion|cracked|fracture|sprain|concussion|stabilized/i;
   /* 0 nothing, 1 drips, 2 bleeds, 3 pours */
   const grade=s=>/, stabilized/.test(s)?0:/^light bleeding/i.test(s)?1:/arterial|sever|exsang|amput|catastroph/i.test(s)?3:internal.test(s)?0:/sucking|shredded|deep shrapnel|lacerat.*(deep|severe)|hemorrhag|blood loss|bleed/i.test(s)?2:/lacerat|gash|shrapnel|flesh wound|punctur|torn|graze|cut|hemothorax/i.test(s)?1:0;
-  const level=u=>{if(u.blv!=null)return u.blv;if(!u.rep||u.dead&&u.dry)return 0;const I=u.rep.zones.flatMap(z=>z.inj);let m=Math.max(0,...I.map(grade));const c=(u.rep.sys.find(s=>s[0]==='Circulation')||[])[1]||'';if(u.open&&/blood loss|shock|collapse/i.test(c)&&!(I.length&&I.every(s=>/, stabilized/.test(s))))m=Math.max(m,/^Blood Loss/i.test(c)?1:2);return m};
+  const level=u=>{if(u.blv!=null)return u.blv;if(!u.rep||u.dead&&u.dry)return 0;const I=u.rep.zones.flatMap(z=>z.inj);let m=Math.max(0,...I.map(grade));const c=(u.rep.sys.find(s=>s[0]==='Circulation')||[])[1]||'';if(u.open&&/blood loss|shock|collapse/i.test(c)&&I.some(s=>grade(s)>0))m=Math.max(m,/^Blood Loss/i.test(c)?1:2);return m};
   function paint(k,seed){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),R=BOARD.rng(seed*91+k.length*17+k.charCodeAt(1)),m=N/2;x.translate(m,m);
     const COL=['#7d0f10','#8f1414','#6a0b0c'],col=()=>COL[Math.floor(R()*3)],
       dot=(px,py,r,a,len)=>{x.fillStyle=col();x.beginPath();x.ellipse(px,py,r*(len||1),r,a||0,0,7);x.fill()},

@@ -60,7 +60,7 @@ const FLOOT = (function () {
     /* what he built by hand stays. What this made last time goes */
     M.fields = M.fields.filter(f => !f.gen && M.items.some(o => o.f === f.id)); const keep = new Set(M.fields.map(f => f.id)); M.items = M.items.filter(o => keep.has(o.f)); let y0 = M.fields.length ? Math.max(...M.fields.map(f => f.y + f.h)) + 2 : 0; const col = [y0, y0];
     F.forEach(([n, it], i) => { while (it.length) { const cut = it.splice(0, 60), p = pack(cut, W); if (p.H > 20) { const over = p.L.filter(x => x.y + x.h > 20); p.L = p.L.filter(x => x.y + x.h <= 20); p.H = 20; it.push(...over); } const c = col[1] < col[0] ? 1 : 0, id = 'g' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5); M.fields.push({ id, n, w: W, h: p.H, x: c * (W + 1), y: col[c], gen: 1 }); col[c] += p.H + 1; p.L.forEach(x => M.items.push({ id: uidl(), f: id, x: x.x, y: x.y, w: x.w, h: x.h, lbl: x.lbl, spec: x.spec })); if (M.fields.length >= 20) return; } });
-    if (!M.fields.length) M.fields.push({ id: 'f1', n: 'Field 1', w: 6, h: 4, x: 0, y: 0 }); if (!M.title || M.title === 'Loot' || M.gen) { M.title = B.place ? 'After the fight: ' + B.place : 'After the fight'; M.gen = 1; } M.sel = null; if (!Object.keys(M.to).length) (MG.peers || []).filter(mgOnline).forEach(p => { M.to[p.cid] = 1; });
+    if (!M.fields.length) M.fields.push({ id: 'f1', n: 'Field 1', w: 6, h: 4, x: 0, y: 0 }); if (!M.title || M.title === 'Loot' || M.gen) { M.title = B.place ? 'After the fight: ' + B.place : 'After the fight'; M.gen = 1; } M.sel = null; lmSync();
     save(); return true;
   }
   function got(d) { const old = S.boardLoot; S.boardLoot = { list: d.list || [], place: String(d.place || '').slice(0, 40), amt: old && old.amt || 'normal' }; save(); }

@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.15",
+      "date": "2026-12-31",
+      "items": [
+        "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Blood loss no longer hangs around without a bleeding wound, and the icons match the vitals. Grenades land exactly where you aim."
+      ]
+    },
+    {
       "version": "1.43.14",
       "date": "2026-12-31",
       "items": [
@@ -2551,6 +2558,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.15",
+      "date": "2026-12-31",
+      "items": [
+        "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Grenades land exactly where you aim. Zooming the battle map no longer jumps between sizes, and the bottom bar can be hidden. The loot menu finds and selects everyone who is online."
+      ]
+    },
+    {
       "version": "2.3.14",
       "date": "2026-12-31",
       "items": [
@@ -3954,6 +3968,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.15",
+      "date": "2026-12-31",
+      "items": [
+        "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Blood loss no longer hangs around without a bleeding wound, and the icons match the vitals. Grenades land exactly where you aim."
+      ]
+    },
+    {
       "version": "1.43.14",
       "date": "2026-12-31",
       "items": [
@@ -5068,6 +5089,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.15",
+      "date": "2026-12-31",
+      "items": [
+        "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Grenades land exactly where you aim. Zooming the battle map no longer jumps between sizes, and the bottom bar can be hidden. The loot menu finds and selects everyone who is online."
+      ]
+    },
     {
       "version": "2.3.14",
       "date": "2026-12-31",

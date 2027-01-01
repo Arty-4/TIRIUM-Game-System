@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.14",
+      "version": "1.43.15",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.15",
+          "date": "2026-12-31",
+          "items": [
+            "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Blood loss no longer hangs around without a bleeding wound, and the icons match the vitals. Grenades land exactly where you aim."
+          ]
+        },
         {
           "version": "1.43.14",
           "date": "2026-12-31",
@@ -2565,8 +2572,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "7c14534485186ea077bcf872f4d98fcabd0b24e286db83c2b462d90419e2c50a",
-        "size": 105317888
+        "sha256": "e4f4382e4962980e0f8667106d507a1112757f3cc5efd4795a0639a3f5dfbb42",
+        "size": 105330688
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2576,10 +2583,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "9a8957920fd4d7e48887eef2c35ec0856a71e26c44779b0e02f480ee60fc537c",
-        "size": 71314445,
-        "version": "1.43.14",
+        "sha256": "cb720e06c3049824a53ec8f3dc102330562e2e148686336f06b9078eda85c087",
+        "size": 71317523,
+        "version": "1.43.15",
         "changelog": [
+          {
+            "version": "1.43.15",
+            "date": "2026-12-31",
+            "items": [
+              "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Blood loss no longer hangs around without a bleeding wound, and the icons match the vitals. Grenades land exactly where you aim."
+            ]
+          },
           {
             "version": "1.43.14",
             "date": "2026-12-31",
@@ -3698,9 +3712,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.14",
+      "version": "2.3.15",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.15",
+          "date": "2026-12-31",
+          "items": [
+            "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Grenades land exactly where you aim. Zooming the battle map no longer jumps between sizes, and the bottom bar can be hidden. The loot menu finds and selects everyone who is online."
+          ]
+        },
         {
           "version": "2.3.14",
           "date": "2026-12-31",
@@ -5018,8 +5039,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "d4f5da212d870f2fc759ce7b079a10ee7d07d0fc48e2fd2db9ed5f7471a90ec2",
-        "size": 104961536
+        "sha256": "e895b25abde649b52d064a17a21904e37986f681a9c6af96a306b08f93a41e4d",
+        "size": 104976384
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5029,10 +5050,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "921641478335ba877213f52ca411b6321c119a31b095bf69bf56a06f2dadd733",
-        "size": 72947081,
-        "version": "2.3.14",
+        "sha256": "a85044c3bdd95387606726198301940adad69fe6713edd00f6de4d9f39506ec3",
+        "size": 72952027,
+        "version": "2.3.15",
         "changelog": [
+          {
+            "version": "2.3.15",
+            "date": "2026-12-31",
+            "items": [
+              "Medical skills now live in the vitals menu. They show up when you can use them, work by themselves when they fit, and disappear once used. Injuries are simpler: one item treats one injury. Healing kits use HP for injuries or to heal a body part. Grenades land exactly where you aim. Zooming the battle map no longer jumps between sizes, and the bottom bar can be hidden. The loot menu finds and selects everyone who is online."
+            ]
+          },
           {
             "version": "2.3.14",
             "date": "2026-12-31",
@@ -6363,18 +6391,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.7",
+      "version": "1.3.8",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "d451c87842ea35cf41a3ba841269ed2d0e5a88dc4bed2f9eb2efaf7050d88f37",
-        "size": 5331102
+        "sha256": "53f3d3262fd9e43abec064a861de8c025d70e0a6aad84edc1c25bb329935be17",
+        "size": 5331257
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "d451c87842ea35cf41a3ba841269ed2d0e5a88dc4bed2f9eb2efaf7050d88f37",
-        "size": 5331102
+        "sha256": "53f3d3262fd9e43abec064a861de8c025d70e0a6aad84edc1c25bb329935be17",
+        "size": 5331257
       }
     }
   }

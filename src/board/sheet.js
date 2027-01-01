@@ -91,7 +91,7 @@ html.cbx-look #mag-modal-body button[onclick*="('act')"],html.cbx-look #tir-pop 
         document.addEventListener('click', e => {
             if (!live) return; const b = e.target.closest && e.target.closest('button,[onclick]'); if (!b) return; const oc = b.getAttribute('onclick') || '', out = b.hasAttribute('data-ms-out'), ex = oc.match(/__exam\('(\w+)'(?:, ?'?(\w+))?/);
             const stop = t => { e.preventDefault(); e.stopImmediatePropagation(); showToast(t, '⚔️ COMBAT'); };
-            if (out || ex && ex[1] === 'mode' && ex[2] === 'other') return stop('In a fight, a teammate treats somebody else by standing next to him and right-clicking him on the board.');
+            if (out || ex && ex[1] === 'mode' && ex[2] === 'other') { e.preventDefault(); e.stopImmediatePropagation(); shut(); show(true); post({ op: 'vit' }); return; } /* the same menu, for a teammate, with everything the character has learned */
             if (!(b.hasAttribute('data-ms-item') || ex && !/^(mode|who|limb|add|max)$/.test(ex[1]) || /runMedProc|restoreLimbFullHP|applySystemicTreatment|takePainkillersC2/.test(oc))) return;
             if (!turn.my) return stop('Treating wounds takes an action. Wait for your turn.'); if (turn.act < 1) return stop('No actions left this turn.'); if (sent) return stop('One moment.'); healing = Date.now();
         }, true);

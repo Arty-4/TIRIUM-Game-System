@@ -961,6 +961,7 @@ function reconcileCasualtyStatesAfterHealing(row, healedInjury) {
 function getSystemicCasualtyHealthDrainRate() {
                 let totalRate = 0;
                 for (const [system, rateTable] of Object.entries(casualtyHealthDrainRates)) {
+                    if (system === "circulation" && !openBleed()) continue;
                     let status = getMedicalStatus(system);
                     totalRate += rateTable[status] || 0;
                 }
@@ -1062,10 +1063,29 @@ function processTemperatureTick() {
                 setMedicalStatus("temperature", nextStatus);
                 if (!toastMsg) toastMsg = "I'm getting dangerously cold.";
             }
+/* is anything bleeding right now? Without an open wound the bleed timer stands still and the body recovers */
+            function openBleed() {
+                for (let row = 5; row <= 11; row++) {
+                    const limb = state.limbs[row] || {};
+                    for (const injury of String(limb.inj || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+                        if (limb.stages && limb.stages[injury]) continue;
+                        const trigger = getCasualtyTrigger(row, injury);
+                        if (isBleeding(injury) || trigger && trigger.effects && trigger.effects.circulation) return true;
+                    }
+                }
+                return false;
+            }
+
 function processCirculationTick() {
                 let status = getMedicalStatus("circulation");
                 if (!status || status === HEALTHY_MEDICAL_STATUS) {
                     setCirculationProgress(0);
+                    return;
+                }
+                if (!openBleed()) {
+                    setCirculationProgress(0);
+                    setMedicalStatus("circulation", stepDownCirculation(status));
+                    if (!toastMsg) toastMsg = "The bleeding has stopped. I'm recovering.";
                     return;
                 }
                 if (status === "Circulatory Collapse") return;
@@ -2084,19 +2104,12 @@ function aidPick(sol, key, row) {
         for (let r = 5; r <= 11; r++) {
             if (row && r !== row) continue;
             const L = sol.st.limbs[r], lines = aidLines(L);
-            if (!lines.length) { if (key === 'dress' && L.cur < L.max && L.cur > 0) out.push({ row: r, kind: 'restore', ratio: L.cur / L.max }); continue; }
+            if (!lines.length) { continue; }
             lines.forEach(inj => {
                 const k = aidKind(inj), stab = !!(L.stages && L.stages[inj]), c = { row: r, inj, kind: k, stab, ratio: L.cur / L.max };
-                if (key === 'tq' && k === 'bleed' && !stab && r >= 8) c.act = 'tourniquet';
-                else if (key === 'gauze' && k === 'bleed' && !stab) c.act = 'stabilize';
-                else if (key === 'seal' && k === 'chest' && !stab) c.act = 'stabilize';
-                else if (key === 'splint' && k === 'frac') c.act = 'downgrade';
-                else if (key === 'burn' && k === 'burn') c.act = 'scar';
-                else if (key === 'dress' && k === 'minor') c.act = 'cure';
-                else if (key === 'dress' && k === 'bleed' && !stab && globalThis.MEDW && globalThis.MEDW('Wound Packing')) c.act = 'stabilize';
-                else if (key === 'dress' && k === 'generic' && !stab) c.act = 'stabilize';
-                else if (key === 'suture' && stab && (k === 'bleed' || k === 'chest' || k === 'generic' || k === 'cold')) c.act = 'downgrade';
-                else if (key === 'suture' && k === 'minor') c.act = 'cure';
+                /* one item, one injury: whatever it covers is gone after it */
+                if (key === 'tq' && k === 'bleed' && r >= 8 || key === 'gauze' && k === 'bleed' || key === 'seal' && k === 'chest' || key === 'splint' && k === 'frac' || key === 'burn' && k === 'burn'
+                    || key === 'dress' && (k === 'minor' || k === 'generic' || k === 'cold' || k === 'bleed' && globalThis.MEDW && globalThis.MEDW('Wound Packing')) || key === 'suture' && /^(bleed|chest|generic|cold|minor)$/.test(k)) c.act = 'treat';
                 if (c.act) out.push(c);
             });
         }
@@ -2116,7 +2129,10 @@ function aidDo(sol, key, c) {
             const L = sol.st.limbs[c.row]; L.cur = L.max; line = it.n + ': dressed bruising on the ' + limbNames[c.row] + ', back to full HP.';
         } else {
             const L = sol.st.limbs[c.row], nm = limbNames[c.row]; if (!L.stages) L.stages = {};
-            if (c.act === 'tourniquet') {
+            if (c.act === 'treat') {
+                const more = !!globalThis.MEDW && globalThis.MEDW('Wound Control'), heal = L.cur > 0 ? Math.min(L.max - L.cur, Math.round(L.max * (more ? 0.25 : 0.10))) : 0; delete L.stages[c.inj]; let d = false; L.inj = aidLines(L).filter(x => !(!d && x === c.inj && (d = true))).join('\n'); L.cur += heal;
+                reconcileCasualtyStatesAfterHealing(c.row, c.inj); line = it.n + ' on the ' + nm + ': ' + c.inj + ' treated' + (heal > 0 ? ' (+' + heal + ' HP)' : '') + '.';
+            } else if (c.act === 'tourniquet') {
                 if (Math.random() < (medic ? 0.02 : 0.15)) { const loss = Math.min(L.cur, 4); L.cur = Math.max(0, L.cur - loss); line = it.n + ' slipped on the ' + nm + ' (-' + loss + ' HP). ' + c.inj + ' keeps bleeding.'; }
                 else { L.stages[c.inj] = 'Stabilized (Tourniquet)'; line = it.n + ' on the ' + nm + ': ' + c.inj + ' stabilized.'; }
             } else if (c.act === 'stabilize') {

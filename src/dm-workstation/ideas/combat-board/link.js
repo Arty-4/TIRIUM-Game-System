@@ -35,7 +35,7 @@ const LINK=(function(){
   function tick(u){if(u.stab)return{L:[],fell:false,died:false};const b=u.rep;T.tickSoldier(u.sol);show(u);const a=u.rep,L=[];a.sys.forEach(s=>{const o=b.sys.find(x=>x[0]===s[0]);if(!o||o[1]!==s[1])L.push(s[0].toLowerCase()+': '+s[1].toLowerCase())});return{L,fell:!b.out&&a.out,died:b.out&&!b.gone&&a.gone}}
   /* one action, one item, the item his injuries need first */
   function withKit(m,p,f){if(m===p)return f(p.sol);const a=p.sol.meds,b=p.sol.med;p.sol.meds=T.medsOf(m.sol);p.sol.med=m.sol.med||/medic/i.test(m.sol.label||'');try{return f(p.sol)}finally{m.sol.meds=p.sol.meds;p.sol.meds=a;p.sol.med=b}}
-  /* Bringing somebody back is never a roll. Items stabilize what is wrong with him, and when he is stable he comes back. No classes: whoever has the item can use it */
+  /* Bringing somebody back is never a roll. Items take away what is wrong with him, and when he is stable he comes back. No classes: whoever has the item can use it */
   const LAST=[['npa',/airway/i],['needle',/respir|breath/i],['txa',/circul/i],['blanket',/hypotherm/i]],LIFE=['gauze','seal','tq','burn','dress','suture','splint'],SUB=['dress','gauze','seal','suture','burn'],core=(s,k)=>{const c=T.aidPick(s,k);return c&&(c.row===5||c.row===6)&&!c.stab&&/bleed|chest|generic|burn/.test(c.kind||'')?c:null};
   const next=(m,p)=>{if(p.beast||p.rep.gone||!p.rep.hurt||p.rep.crit&&m===p&&p.rep.out)return null;const b=typeof KIT!=='undefined'&&KIT.best(m,p);if(b&&b.v>=6)return{k:'kit',n:b.x.name,x:b.x,o:b.o};const q=next0(m,p);return q||(b?{k:'kit',n:b.x.name,x:b.x,o:b.o}:null)};
   const next0=(m,p)=>withKit(m,p,s=>{const M=T.medsOf(s),has=k=>(M[k]||0)>0;let k=null;
@@ -46,7 +46,7 @@ const LINK=(function(){
     /* nothing left on the head or chest that would kill him: he is stable */
     if(crit){if(p.fate)p.fate.n+=2;if(!LIFE.some(k=>core(p.sol,k))){steady(p);if(p.fate){p.fate=null;p.up1=1}}show(p);if(!p.rep.crit)line+=' He is stable.'}show(p);return{item:n.n,line}}
   const steady=p=>{for(const l of[5,6]){const z=p.sol.st.limbs[l];if(z.cur<=0)z.cur=1}};
-  const spend=u=>{const M=T.medsOf(u.sol),k=Object.keys(M).filter(k=>M[k]>0)[0];if(k)u.sol.meds=Object.assign({},M,{[k]:M[k]-1})};
+  const spend=u=>{/* whatever there is most of */const M=T.medsOf(u.sol),k=Object.keys(M).filter(k=>M[k]>0).sort((a,b)=>M[b]-M[a])[0];if(k)u.sol.meds=Object.assign({},M,{[k]:M[k]-1})};
   const kit=u=>Object.values(T.medsOf(u.sol)).reduce((a,b)=>a+b,0)+(typeof KIT!=='undefined'?KIT.list(u).length:0);
   /* ---- shooting: the attack roll from the handbook, one line per round ---- */
   /* SHOTGUNS: how far they reach depends on the shell. Ideal bands (0 contact, 1 close, 2 near), and the distance in meters where it stops doing anything. 20 gauge carries a little less far, 23 mm further */
