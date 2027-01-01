@@ -101,6 +101,8 @@ NEXT (he asked): a preview of the real thing, wired to the Dashboard's squad gen
 
 ## Special actions, teamwork and the rest (29 Dec, late)
 - **Effects** (`EF` in `sa.js`): one list per person for anything temporary (to hit, Evasion, dice, movement, armor, held, marked and so on), with how long it lasts. Special actions use it, Arts must use it too.
+- **Medics** (`PL.isMedic`): 1 rank in Medicine, or 2 medical traits and special actions together. The title on the sheet does not count.
+- **20 special actions made for this board** (from 'Limb Saver' on, also in the sheet's `SA_LIB`; keep both lists the same). Test: `combat_actions.py`.
 - **All 515 special actions** (`salib.js`, copied from the released sheet): every one falls into a group (`SAX.kindOf`): 177 are pressed and work on the board (`SAX.T`), 40 are reactions that happen by themselves (can be switched off per person), 84 are always on and counted, 109 roll the sheet's check and the DM decides, 105 are always on outside gunfights. Turn order: Ambush Trigger, Quick Orders (`SAX.lend`: a teammate acts at once, then the turn goes back), Dead Man's Dose, Room Domination, Aggressive Initiative, Squad Leader, Immediate Action. Number traits use the sheet's own attack formula (`traitAtk`). Library button on the loadout panel gives any of them to a test character. Tests: `t72.py`, `t73.py`, `t76.py`.
 - **Jams, heat, fouling, wear** (`gun.js`): the sheet's own numbers. Enemies clear a jam with their whole turn. Test: `t70.py`.
 - **Lasers** (`LZ` in `fx.js`): sway, more when walking, sweep between targets. Test: `t71.py`.

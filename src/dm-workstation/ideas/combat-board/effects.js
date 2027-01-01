@@ -29,7 +29,7 @@ const FXT=(function(){
   const light=t=>{if(!t.burn){t.burn=1;if(shown(t)){HITFX.pop(t,'burn',now()+200);say(t.name+' is on fire.')}}};
   /* his turn starts: he burns, chokes, or shakes it off */
   function turn(u){if(outU(u))return;MEL.bleed(u);if(outU(u))return;const F=(B.fire||[]).filter(s=>inn(s,u));for(const s of F)if(s.k==='fire'){touch(u,s,'stands in the fire');if(outU(u))return}if(u.burn){hurt(u,SA.has(u,'Firefighter')?Math.ceil(d6()/2):d6(),'f','burns');if(outU(u))return}if(F.some(s=>s.k==='gas')){hurt(u,d4(),'g','chokes on the gas');if(outU(u))return}
-    if((u.daze||u.slow)&&SA.has(u,'Iron Nerve'))u.daze=u.slow=0;if(u.daze){u.daze=0;u.act=Math.max(0,u.act-1);if(shown(u))say(u.name+' is still dazed and loses an action.')}if(u.slow){u.slow=0;u.act=Math.max(0,u.act-1);u.mv=Math.floor(u.mv/2);if(shown(u))say(u.name+' is slow and clumsy this turn.')}
+    if((u.daze||u.slow)&&SA.has(u,'Iron Nerve'))u.daze=u.slow=0;if(u.daze&&[u].concat(SA.near(u)).some(m=>m.hp>0&&SA.has(m,'Calm Under Fire'))){u.daze=0;say(u.name+': Calm Under Fire. The blast does not cost an action.')}if(u.daze){u.daze=0;u.act=Math.max(0,u.act-1);if(shown(u))say(u.name+' is still dazed and loses an action.')}if(u.slow){u.slow=0;u.act=Math.max(0,u.act-1);u.mv=Math.floor(u.mv/2);if(shown(u))say(u.name+' is slow and clumsy this turn.')}
     if(u.burn&&(u.side==='e'||u.npc||S.watch)&&u.act>0)douse(u)}
   function douse(u){if(!u.burn||u.act<1)return;u.act--;u.burn=0;if(shown(u))say(u.name+' puts the flames out.')}
   const pen=u=>((B.fire||[]).some(s=>s.k==='gas'&&inn(s,u))?1:0)+(u.ache>=S.round?1:0);

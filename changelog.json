@@ -1,6 +1,14 @@
 {
   "sheet": [
     {
+      "version": "1.43.13",
+      "date": "2026-12-31",
+      "items": [
+        "20 new special actions made for combat, and some older ones now work there too.",
+        "You count as a medic if you have a rank in Medicine, or two medical traits or special actions."
+      ]
+    },
+    {
       "version": "1.43.12",
       "date": "2026-12-31",
       "items": [
@@ -2536,6 +2544,14 @@
   ],
   "dm": [
     {
+      "version": "2.3.13",
+      "date": "2026-12-31",
+      "items": [
+        "20 new special actions made for combat, and some older ones now work there too.",
+        "You count as a medic if you have a rank in Medicine, or two medical traits or special actions."
+      ]
+    },
+    {
       "version": "2.3.12",
       "date": "2026-12-31",
       "items": [
@@ -3924,6 +3940,14 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.13",
+      "date": "2026-12-31",
+      "items": [
+        "20 new special actions made for combat, and some older ones now work there too.",
+        "You count as a medic if you have a rank in Medicine, or two medical traits or special actions."
+      ]
+    },
+    {
       "version": "1.43.12",
       "date": "2026-12-31",
       "items": [
@@ -5023,6 +5047,14 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.13",
+      "date": "2026-12-31",
+      "items": [
+        "20 new special actions made for combat, and some older ones now work there too.",
+        "You count as a medic if you have a rank in Medicine, or two medical traits or special actions."
+      ]
+    },
     {
       "version": "2.3.12",
       "date": "2026-12-31",

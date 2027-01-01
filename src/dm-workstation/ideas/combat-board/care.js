@@ -8,7 +8,7 @@ const CARE=(function(){
   /* 0 nothing urgent, 1 a wound, 2 bleeding, 3 bleeding badly or down */
   function need(m){if(m.gone||m.quit||m.stab)return 0;if(m.hp<=0)return LINK.kit(m)||live(m.side).some(q=>LINK.kit(q)&&LINK.next(q,m))?3:0;const b=opn(m);if(b&&(BLOOD.level(m)>=2||m.rep.sys.some(s=>s[0]==='Circulation')))return 3;return b?2:m.hp<m.max*.6?1:0}
   const fit=(q,m)=>q!==m&&!q.beast&&q.hp>q.max*.35&&!q.quit&&LINK.kit(q)>0&&LINK.next(q,m)&&need(q)<3&&!(q.ord==='hold'||q.ord==='goto');
-  const medic=q=>!!(q.med||/medic|corpsman|doctor/i.test(q.role||'')||q.rk==='medic');
+  const medic=q=>OPS[q.op]&&OPS[q.op].real&&q.rig?!!(q.sol&&q.sol.med):!!(q.med||/medic|corpsman|doctor/i.test(q.role||'')||q.rk==='medic');
   /* who goes: the closest one who is not under fire himself. Everybody comes to the same answer, so only one goes */
   function helper(m){const R=BOARD.reach(B,{x:m.x,y:m.y,side:m.side,sa:[]},60,new Map());let b=null;live(m.side).forEach(q=>{if(!fit(q,m))return;const n=R.get(q.y*B.w+q.x);if(n==null)return;/* the medic goes, from wherever he is. Without one, whoever is closest. And it stays the same man until it is done */const s=n+hot(q,q.x,q.y,'crouched').length*(medic(q)?2:5)-(medic(q)?30:0)-((S.casH||{})[m.id]===q.id?7:0);if(!b||s<b[0])b=[s,q]});if(b)(S.casH=S.casH&&S.casH.run===S.run?S.casH:{run:S.run})[m.id]=b[1].id;return b&&b[1]}
   /* one man looks after the two of them: close by, out of sight himself, gun towards where they are */

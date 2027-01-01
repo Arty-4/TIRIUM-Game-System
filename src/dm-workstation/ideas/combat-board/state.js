@@ -87,7 +87,7 @@ function espawn(ok,rr){const A=[...ok.keys()].map(k=>[k%B.w,Math.floor(k/B.w)]),
 /* pulling somebody who is down along with you. Half speed: every square costs double */
 const hauling=u=>{const d=u&&u.drag&&byId(u.drag);if(!d)return null;if(d.hp>0||d.gone||u.hp<=0||lv(d.y)!==lv(u.y)||Math.max(Math.abs(d.x-u.x),Math.abs(d.y-u.y))>1){u.drag=null;return null}return d};
 /* every square costs double when you drag somebody or move carefully, triple for both */
-const pace=u=>1+(hauling(u)&&!u.fast?1:0)+(u.care?1:0);
+const pace=u=>1+(hauling(u)&&!u.fast&&!SA.has(u,'Mule')?1:0)+(u.care?1:0);
 const seen=e=>live('p').some(p=>BOARD.look(B,p,e).expo!=='unseen'),shown=u=>!u.gone&&(u.side==='p'||S.view==='dm'||u.vis||!$('#setup').hidden);
 /* how he gets to a square d away. He does not have to pick: the distance decides.
    move: within his Move. careful: a blind corner on the way and enough Move to take it slowly. dash: one quick action. sprint: the whole turn */
@@ -96,7 +96,7 @@ function wayOk(u){const w=S.way;if(w&&(w.id!==u.id||w.at!==u.x+','+u.y||w.r!==S.
 function wayMap(u){const far=farthest(u),w=wayOk(u);if(!w)return BOARD.reach(B,u,far,occ());const l=w.pts[w.pts.length-1],R=BOARD.reach(B,{x:l[0],y:l[1],side:u.side},Math.max(0,far-w.d),occ()),M=new Map();R.forEach((d,k)=>M.set(k,d+w.d));M.prev=R.prev;return M}
 const routeTo=h=>(S.way&&S.sel&&S.way.id===S.sel.id?S.way.path:[]).concat(pathTo(RCH,h[0],h[1]));
 function addWay(u,h){const d=RCH.get(h[1]*B.w+h[0]);if(!d||cur()!==u||S.busy)return false;const w=S.way,l=w&&w.pts[w.pts.length-1];if(l&&l[0]===h[0]&&l[1]===h[1])return false;const path=routeTo(h);S.way={id:u.id,at:u.x+','+u.y,r:S.run+':'+S.round,pts:(w?w.pts:[]).concat([[h[0],h[1]]]),path,d};ui();return true}
-const stand=u=>mvMax(Object.assign(Object.create(u),{stance:'standing'})),slow1=u=>hauling(u)&&!u.fast&&!EF.has(u,'fastdrag')?2:1;
+const stand=u=>mvMax(Object.assign(Object.create(u),{stance:'standing'})),slow1=u=>hauling(u)&&!u.fast&&!SA.has(u,'Mule')&&!EF.has(u,'fastdrag')?2:1;
 function farthest(u){if(u.care||cur()!==u||!S.live)return Math.floor(u.mv/pace(u));const k=slow1(u);return Math.floor((canSprint(u)?stand(u)*4:u.act>0&&!u.dash?u.mv+mvMax(u):u.mv)/k)}
 function moveKind(u,h){const d=RCH.get(h[1]*B.w+h[0]);if(!d)return null;const c=d*slow1(u);if(u.care)return{k:'careful',c:d*pace(u),d};if(c<=u.mv){if(!u.nocare&&c+d<=u.mv&&cur()===u){const r=RX.risk(u,h);if(r&&r.blind)return{k:'careful',c:c+d,d,auto:1}}return{k:'move',c,d}}if(u.act>0&&!u.dash&&c<=u.mv+mvMax(u))return{k:'dash',c,d};return{k:'sprint',c,d}}
 const band=(u,d)=>{const c=d*pace(u);return c<=u.mv?0:u.act>0&&!u.dash&&c<=u.mv+mvMax(u)?1:2},MOVEC={move:'#78bef5',careful:'#56d3b0',dash:'#f3b63f',sprint:'#ff7352'};
