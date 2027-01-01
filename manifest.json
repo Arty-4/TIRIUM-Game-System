@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.11",
+      "version": "1.43.12",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.12",
+          "date": "2026-12-31",
+          "items": [
+            "Medics treat everything on one limb with a single action. Treating the whole body, like an IV or painkillers, is free for them."
+          ]
+        },
         {
           "version": "1.43.11",
           "date": "2026-12-31",
@@ -2543,8 +2550,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "464251731157b07f16c1377f7963b3136b69a9473725a648d46beeb26ffcbfbe",
-        "size": 105265664
+        "sha256": "7eed049609d09edce52e78bfac483bcc8feff69c002dca39e1f0177983c18d37",
+        "size": 105268736
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2554,10 +2561,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "e3b974981d04ea360255da2f713f36c438ca01bb320af318f6d4a9a68a55bc52",
-        "size": 71294742,
-        "version": "1.43.11",
+        "sha256": "2b3832799609be863195fd7bcee8e1119cc94cf05998a6fc654679a6e8a9d34b",
+        "size": 71296029,
+        "version": "1.43.12",
         "changelog": [
+          {
+            "version": "1.43.12",
+            "date": "2026-12-31",
+            "items": [
+              "Medics treat everything on one limb with a single action. Treating the whole body, like an IV or painkillers, is free for them."
+            ]
+          },
           {
             "version": "1.43.11",
             "date": "2026-12-31",
@@ -3654,9 +3668,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.11",
+      "version": "2.3.12",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.12",
+          "date": "2026-12-31",
+          "items": [
+            "Medics treat everything on one limb with a single action. Treating the whole body, like an IV or painkillers, is free for them."
+          ]
+        },
         {
           "version": "2.3.11",
           "date": "2026-12-31",
@@ -4952,8 +4973,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "8b18d2cf5d3f7d9722e946a63f61427db6b2fd93d02c3ef3d3c242974528e9d7",
-        "size": 104924672
+        "sha256": "f5488ba17f732f632fc3342f7d5248dbae9fd557af03f6dda35be58394239aca",
+        "size": 104927232
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -4963,10 +4984,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "b9dbbea6edf9d79b53095ef54fb78edb7e2ef6a61c8291d60d73dfbece246392",
-        "size": 72937644,
-        "version": "2.3.11",
+        "sha256": "58ebcb634f5f0a8208213ba8acbb4b6764696934aa9846a8919313cdf6c33567",
+        "size": 72938727,
+        "version": "2.3.12",
         "changelog": [
+          {
+            "version": "2.3.12",
+            "date": "2026-12-31",
+            "items": [
+              "Medics treat everything on one limb with a single action. Treating the whole body, like an IV or painkillers, is free for them."
+            ]
+          },
           {
             "version": "2.3.11",
             "date": "2026-12-31",
@@ -6275,18 +6303,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "1b6cf645d6189caafdbd40a81fcfe9148bd3d7096dd6bfbc83699845e9a2291c",
-        "size": 5330860
+        "sha256": "a50a8761db757aad21fb7636d79ec38e654955690f6cf7edb86eb35b1a6164c2",
+        "size": 5330959
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "1b6cf645d6189caafdbd40a81fcfe9148bd3d7096dd6bfbc83699845e9a2291c",
-        "size": 5330860
+        "sha256": "a50a8761db757aad21fb7636d79ec38e654955690f6cf7edb86eb35b1a6164c2",
+        "size": 5330959
       }
     }
   }

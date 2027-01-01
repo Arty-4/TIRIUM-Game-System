@@ -62,6 +62,14 @@ try:
         L=f.locator('#medw [data-kx]:not([disabled]),#medw [data-kone]:not([disabled])'); print('   buttons',L.all_inner_texts()); L.first.click(); g.wait_for_timeout(1900)
         print('   after',H.evaluate("b=>{const s=byId(b).sol.st;return[s.e13_pain,s.g15_circulation,s.limbs[8].stages,s.limbs[11].cur,'left '+SRC.n]}",ids[1]),'their sheet',E(SH[1],"JSON.stringify([state.e13_pain,state.g15_circulation,state.limbs[11].cur])"))
     g.screenshot(path='/tmp/cb_surg.png')
+    # a medic: everything on one limb for one action, with surgery, bleeding, fracture and HP; whole-body items free, also without actions
+    print('medic',H.evaluate("([a,b])=>{const u=byId(a),p=byId(b),s=p.sol.st,I=PL.items(u).filter(x=>x!==SRC);SRC.name='Surv12 Field Surgical Kit';SRC.n=6;SRC.max=6;const k=I.find(x=>x.k==='s')||I[0];k.k='s';k.name='Grizzly First Aid Kit';k.n=k.max=2000;window.KK=k;const q=I.find(x=>x!==k);q.k='s';q.name='Painkillers';q.n=5;u.sol.meds.tq=0;u.sol.meds.txa=2;q.max=5;const t=I.find(x=>x!==k&&x!==q);t.k='s';t.name='TXA + Saline IV';t.n=t.max=2;s.limbs[10].inj='Comminuted Fracture\\nArterial Bleed\\nDisabled';s.limbs[10].cur=0;s.limbs[10].stages={};s.g15_circulation='Blood Loss';s.e13_pain='Severe Pain';LINK.show(p);u.act=1;u.mf=0;S.busy=false;ui();return[KIT.medic(u),KIT.medic(p),u.role]}",[ids[0],ids[1]])); g.wait_for_timeout(1000)
+    f.evaluate("b=>{if($('#medw').hidden)press({insp:b},{})}",ids[1]); g.wait_for_timeout(500); g.screenshot(path='/tmp/cb_surg.png'); ST="b=>{const s=byId(b).sol.st,L=s.limbs[10];return[L.cur,L.max,L.inj,s.g15_circulation,s.e13_pain,'kit '+KK.n,'surgical '+SRC.n,'actions '+S.now.act]}"
+    f.click('#medw [data-klimb="10"]'); g.wait_for_timeout(2200); print('   limb',H.evaluate(ST,ids[1]),f.evaluate("()=>$('#medw .note').textContent"))
+    for _ in range(3):
+        L=f.locator('#medw [data-kx]:not([disabled]),#medw [data-kone]:not([disabled])'); n=L.all_inner_texts(); print('   free',n)
+        if not n: break
+        L.first.click(); g.wait_for_timeout(1900); print('   after',H.evaluate(ST,ids[1]))
     # the same on the sheet itself, outside a fight
     print('sheet rule',E(SH[1],"(()=>{const L=state.limbs[11];L.cur=0;L.inj='Comminuted Fracture\\nDisabled\\nCrippled';L.stages={Disabled:'Stabilized'};const p=getProceduresForInjury(11,'Disabled',true).map(x=>x.action);executeLimbMedicalProcedure(11,'Disabled',p[0]);return JSON.stringify([p,L.cur,L.max,L.inj,L.stages])})()"))
     print('errors',er)

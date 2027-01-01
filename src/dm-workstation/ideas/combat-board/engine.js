@@ -2074,12 +2074,15 @@ function aidKind(inj) {
     return 'generic';
 }
 /* the next thing this item can do for this soldier, or null */
-function aidPick(sol, key) {
+/* row: only this part of the body */
+function aidPick(sol, key, row) {
+    if (row && MED_SYS[key]) return null;
     if (sol.infected) return null;
     return withSt(sol.st, () => {
         if (MED_SYS[key]) { const s = getMedicalStatus(MED_SYS[key]); return s && s !== HEALTHY_MEDICAL_STATUS ? { sys: MED_SYS[key], from: s } : null; }
         const out = [];
         for (let r = 5; r <= 11; r++) {
+            if (row && r !== row) continue;
             const L = sol.st.limbs[r], lines = aidLines(L);
             if (!lines.length) { if (key === 'dress' && L.cur < L.max && L.cur > 0) out.push({ row: r, kind: 'restore', ratio: L.cur / L.max }); continue; }
             lines.forEach(inj => {
@@ -2135,10 +2138,10 @@ function aidDo(sol, key, c) {
         return line;
     });
 }
-function aidUse(sol, key) {
+function aidUse(sol, key, row) {
     const it = MED_BY[key];
     if ((medsOf(sol)[key] || 0) <= 0) return { ok: false, line: 'Out of ' + it.n + '.' };
-    const c = aidPick(sol, key); if (!c) return { ok: false, line: 'Nothing to treat with ' + it.n + '.' };
+    const c = aidPick(sol, key, row); if (!c) return { ok: false, line: 'Nothing to treat with ' + it.n + '.' };
     return { ok: true, line: aidDo(sol, key, c) };
 }
 function aidAuto(sol) {

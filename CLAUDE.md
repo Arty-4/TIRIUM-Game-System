@@ -61,6 +61,7 @@ Pages stay silent until somebody clicks in them: `PSND` in `net.js` wakes the pl
 Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, `combat_ask.py`, `combat_control.py`, `combat_nvg.py`, `combat_keys.py`, `combat_surgery.py`, `combat_speed.py` (how fast the enemies play on a slow computer), one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
+Dashboard 2.3.11 with sheet 1.43.11 is commit `c9b3d5e`.
 Dashboard 2.3.10 with sheet 1.43.10 is commit `307b11e`.
 Dashboard 2.3.9 with sheet 1.43.9 is commit `af3dcce`.
 Dashboard 2.3.8 with sheet 1.43.8 is commit `d19acbc`.
