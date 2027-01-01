@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.22",
+      "version": "1.43.23",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.23",
+          "date": "2027-01-01",
+          "items": [
+            "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them."
+          ]
+        },
         {
           "version": "1.43.22",
           "date": "2027-01-01",
@@ -2621,8 +2628,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "70bf3d985258d0b1fda862592705f19990c29ebd71eabeb2a7780f47913f7168",
-        "size": 105361408
+        "sha256": "950d82b3857b628778eba4fd8bfe77f3177f55de8891382aa19248fc44880b38",
+        "size": 105362944
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2632,10 +2639,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "95d89b3cb1db7e2c4c2767b4c47d290afd63b076aa9f534424cb2a31feb60516",
-        "size": 71330881,
-        "version": "1.43.22",
+        "sha256": "4398c0aa4a41b116f9d9d9704e58dec0e220cfccd92e34f6ce6a762c35862f8d",
+        "size": 71331577,
+        "version": "1.43.23",
         "changelog": [
+          {
+            "version": "1.43.23",
+            "date": "2027-01-01",
+            "items": [
+              "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them."
+            ]
+          },
           {
             "version": "1.43.22",
             "date": "2027-01-01",
@@ -3810,9 +3824,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.22",
+      "version": "2.3.23",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.23",
+          "date": "2027-01-01",
+          "items": [
+            "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them. Player protection now covers every blast, also from their own side."
+          ]
+        },
         {
           "version": "2.3.22",
           "date": "2027-01-01",
@@ -5186,8 +5207,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "35d406cb824576df028f5b3453dd5f38d83de074abf120ab8fd9802243df85a9",
-        "size": 104995840
+        "sha256": "a36a22bb829bff0b60d2b0c8c84276ac8ba10c62fdab5ac2e1817a5c91dcc1a1",
+        "size": 104997376
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5197,10 +5218,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "5e23699266bbba1c2373677ef8782c69c90de84c51787af63de743fb0b6f9619",
-        "size": 72959573,
-        "version": "2.3.22",
+        "sha256": "a65fdccbe62bdaa949b48c19d405a856fd381a4d122908498d8f29288d0a98a8",
+        "size": 72960356,
+        "version": "2.3.23",
         "changelog": [
+          {
+            "version": "2.3.23",
+            "date": "2027-01-01",
+            "items": [
+              "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them. Player protection now covers every blast, also from their own side."
+            ]
+          },
           {
             "version": "2.3.22",
             "date": "2027-01-01",
@@ -6587,18 +6615,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "e3c35149ce4963d8e08df9cabbb2ffd47b52bcc98c38139016a48c1bb52bf9de",
-        "size": 5331434
+        "sha256": "bbaf4a3c04af83b730e30a7cf0fe0f3ff664047487d67b4086598676306b716d",
+        "size": 5331443
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "e3c35149ce4963d8e08df9cabbb2ffd47b52bcc98c38139016a48c1bb52bf9de",
-        "size": 5331434
+        "sha256": "bbaf4a3c04af83b730e30a7cf0fe0f3ff664047487d67b4086598676306b716d",
+        "size": 5331443
       }
     }
   }

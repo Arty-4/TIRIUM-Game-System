@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.23",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them."
+      ]
+    },
+    {
       "version": "1.43.22",
       "date": "2027-01-01",
       "items": [
@@ -2607,6 +2614,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.23",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them. Player protection now covers every blast, also from their own side."
+      ]
+    },
+    {
       "version": "2.3.22",
       "date": "2027-01-01",
       "items": [
@@ -4066,6 +4080,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.23",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them."
+      ]
+    },
+    {
       "version": "1.43.22",
       "date": "2027-01-01",
       "items": [
@@ -5236,6 +5257,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.23",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are less predictable: a few pieces of shrapnel can hit you, or a lot of them. Player protection now covers every blast, also from their own side."
+      ]
+    },
     {
       "version": "2.3.22",
       "date": "2027-01-01",

@@ -38,8 +38,8 @@ const GUARD=(function(){
   try{const q=JSON.parse(localStorage.getItem('cb_dm')||'{}');if(!q.v2){delete q.gfmax;q.v2=1}Object.assign(DM,q)}catch(e){}
   const keep=()=>{try{localStorage.setItem('cb_dm',JSON.stringify(DM))}catch(e){}},gr=u=>u.gr=u.gr||full(),stage=u=>{const v=gr(u).v;return v>60?'miss':v>20?'graze':'gone'};
   /* a roll would put him down. What happens instead: let, ask, graze or miss */
-  function rule(t){if(DM.last&&live('p').filter(isPl).length<=1)return'miss';if(+DM.maxd&&U.filter(u=>isPl(u)&&u.hp<=0).length>=+DM.maxd)return'miss';let r=DM.down;
-    if(r==='grace'){const g=gr(t),s=stage(t);if(s==='gone')r=DM.then;else{g.v=Math.max(0,g.v-COST[DM.give]);say(t.name+' would have gone down. '+(s==='miss'?'The rounds miss him':'Only a graze')+'. Protection left: '+g.v+'%.',1);return s}}
+  function rule(t,hurt){if(DM.last&&live('p').filter(isPl).length<=1)return'miss';if(+DM.maxd&&U.filter(u=>isPl(u)&&u.hp<=0).length>=+DM.maxd)return'miss';let r=DM.down;
+    if(r==='grace'){const g=gr(t),s=stage(t);if(s==='gone')r=DM.then;else{g.v=Math.max(0,g.v-COST[DM.give]);say(t.name+' would '+(hurt||'have gone down')+'. '+(s==='miss'?'Most of it misses':'Only some of it hits')+'. Protection left: '+g.v+'%.',1);return s}}
     return r==='ask'&&(S.watch||DM.full)?'let':r}
   /* what he did with his turn. Good sense earns some of it back, the same mistake twice costs more each time */
   function judge(u){if(DM.down!=='grace'||!S.contact||outU(u)||u.side!=='p')return;const g=gr(u),F=live('e').filter(e=>e.g||e.beast),W=[];let c=0,open0=0;
@@ -61,6 +61,11 @@ const GUARD=(function(){
   function tick(u){if(waits(u))return{L:[]};if(u.side!=='p'||DM.ticks==='let')return LINK.tick(u);const was=JSON.parse(JSON.stringify(u.sol)),k=LINK.tick(u);if(k.died||k.fell&&DM.ticks==='hold'){u.sol=was;LINK.show(u);say(u.name+(k.died?' would have died of his wounds. He hangs on.':' would have collapsed. He stays up.'),1);return{L:[]}}return k}
   /* leave out only the rounds that would put him down */
   function dodge(r){for(let n=r.hits.length-1;n>0;n--){const H=r.hits.slice(0,n),q=LINK.ask(r.t,H);if(q.rep.out)continue;r.at.slice(n).forEach(i=>r.out[i]='miss');r.hits=H;r.at=r.at.slice(0,n);r.q=q;q.out.forEach((o,j)=>r.out[r.at[j]]=o.k);r.dmg=q.out.reduce((s,o)=>s+(o.k==='stop'?0:o.dmg),0);return r}return miss(r)}
+  /* a blast: how many parts of his body it would take */
+  const lost=(t,q)=>{const a=t.sol.st.limbs,b=q.s.st.limbs;let n=0;for(let r=5;r<=11;r++)if(a[r].cur>0&&b[r].cur<=0)n++;return n},
+    maimed=(t,q)=>DM.down==='grace'&&stage(t)!=='gone'&&lost(t,q)>1;
+  /* only some of the pieces hit: up to 2 with plenty of protection, and none that takes a part of his body. Up to 3 with little, and he stays on his feet */
+  function spare(t,q0,s){const H=q0.hits,n=s==='miss'?2:3,ok=q=>!q.rep.out&&lost(t,q)<=(s==='miss'?0:1);for(const w of[1,.5,.25])/* too heavy for him: smaller pieces */for(let k=Math.min(n,H.length);k>0;k--)for(let i=0;i<3;i++){const q=LINK.ask(t,H.slice().sort(()=>Math.random()-.5).slice(0,k).map(h=>Object.assign({},h,{dmg:Math.max(1,Math.round(h.dmg*w))})));if(ok(q))return q}return LINK.ask(t,[])}
   const WORD={miss:'Rounds that would drop him miss',graze:'Only grazes him',gone:'Used up'};
   const row=u=>{const g=gr(u),s=stage(u);return`<div class="gr"><b>${esc(u.name)}</b><span class="bar"><b style="width:${g.v}%" class="${s==='gone'?'bad':s==='graze'?'mid':''}"></b></span><em>${g.v}%</em><small>${WORD[s]}.${grace()&&u.wt>0&&open1(u)?' His wounds wait '+u.wt+(u.wt>1?' more turns.':' more turn.'):''}${g.why?' '+esc(g.why):''}</small><span class="grp"><button data-gr="${u.id}:-25">Take some</button><button data-gr="${u.id}:25">Give some</button></span></div>`};
   function panel(){const s=(k,L)=>dSel('data-dmset="'+k+'"',String(DM[k]),L),yn=[['1','Yes'],['','No']];
@@ -70,5 +75,5 @@ const GUARD=(function(){
     <label>Last one standing cannot drop ${s('last',yn)}</label><label>Players down at once ${s('maxd',[['0','No limit'],['1','1 at most'],['2','2 at most'],['3','3 at most']])}</label>${DM.down==='grace'||DM.diff==='story'?`<label title="Up to 3 of his turns with plenty of protection, 2 with little, none when it is used up. Heavy bleeding comes in as light bleeding as long as he has plenty.">Wounds wait before they get worse ${s('wait',yn)}</label>`:''}<label>Untreated wounds ${s('ticks',[['let','Can drop and kill'],['nodie','Can drop, not kill'],['hold','Neither']])}</label>
     <label>Free shots at whoever is seen first ${s('opp',yn)}</label><label>Longest gunfight ${s('gfmax',[['2','2 times round'],['3','3 times round'],['5','5 times round'],['0','No limit']])}</label><label>Downed enemies go quiet after ${s('quiet',[['1','1 round'],['2','2 rounds'],['3','3 rounds'],['5','5 rounds'],['0','Never']])}</label><h3>Their rolls</h3><label>Each shot ${s('auto',[['auto','Rolls by itself'],['each','Asks me first']])}</label><label>Enemy aim ${s('aim',[['-5','Very easy, -5'],['-2','Easy, -2'],['0','As rolled'],['2','Hard, +2']])}</label>`}
   function click(d){if(d.dif){DM.diff=d.dif;keep();side();return true}if(d.gr){if(d.gr==='all')U.forEach(u=>{if(isPl(u))u.gr=full()});else{const[i,n]=d.gr.split(':'),g=gr(byId(i));g.v=clamp(g.v+ +n,0,100)}side();return true}return false}
-  return{hold,soften,left,rule,judge,tick,dodge,panel,click,keep,stage,gr}
+  return{hold,soften,left,maimed,spare,rule,judge,tick,dodge,panel,click,keep,stage,gr}
 })();

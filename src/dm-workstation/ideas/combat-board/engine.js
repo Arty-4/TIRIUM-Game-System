@@ -2028,7 +2028,7 @@ function throwNade(m, name, dist, room) {
         if (d.type === 'conc' && room) { const ex = rollDiceExpr('1d6'); total += ex.total; extra = ' + closed room 1d6(' + ex.total + ')'; }
         const half = Math.max(1, Math.floor(total / 2));
         res.lines.push('Damage ' + total + ' (' + dr.text + extra + ').');
-        const nearBy = /^(frag|conc|at)$/.test(d.type); if (nearBy) res.lines.push('It hits many body parts at once, this much each: all of them within 1 space, 4 within ' + d.full + ', 2 farther out.');
+        const nearBy = /^(frag|conc|at)$/.test(d.type); if (nearBy) res.lines.push('Each piece that hits does this much, to another body part: '+[2+Math.floor(Math.random()*6)+' within 1 space (1d6+1)',1+Math.floor(Math.random()*4)+' within '+d.full+' (1d4)',Math.floor(Math.random()*4)+' farther out (1d4-1)'].join(', ')+'. Roll again for everybody else.');
         res.lines.push('Full damage ' + total + ' within ' + d.full + ' space' + (d.full === 1 ? '' : 's') + ' of where it lands' + (d.out > d.full ? '; half (' + half + ') out to ' + d.out + ' spaces.' : '.'));
         res.lines.push('Solid cover halves or stops it.' + (d.ap ? ' Armor pierce ' + d.ap + '.' : ''));
         res.enter.push(total + type + apTxt); if (d.out > d.full) res.enter.push(half + type + apTxt);
