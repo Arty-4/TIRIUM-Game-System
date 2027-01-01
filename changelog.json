@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.20",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are deadlier, up close and at a distance."
+      ]
+    },
+    {
       "version": "1.43.19",
       "date": "2027-01-01",
       "items": [
@@ -2586,6 +2593,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.20",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are deadlier, up close and at a distance."
+      ]
+    },
+    {
       "version": "2.3.19",
       "date": "2027-01-01",
       "items": [
@@ -4024,6 +4038,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.20",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are deadlier, up close and at a distance."
+      ]
+    },
+    {
       "version": "1.43.19",
       "date": "2027-01-01",
       "items": [
@@ -5173,6 +5194,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.20",
+      "date": "2027-01-01",
+      "items": [
+        "Grenades are deadlier, up close and at a distance."
+      ]
+    },
     {
       "version": "2.3.19",
       "date": "2027-01-01",

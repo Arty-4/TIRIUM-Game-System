@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.19",
+      "version": "1.43.20",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.20",
+          "date": "2027-01-01",
+          "items": [
+            "Grenades are deadlier, up close and at a distance."
+          ]
+        },
         {
           "version": "1.43.19",
           "date": "2027-01-01",
@@ -2600,7 +2607,7 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "0e4b63021b34cc759c40000d5a9decc2fae28943fc9401a972483f5e2deacbc1",
+        "sha256": "210a9f3b91742491a7581458bbfb4c38e9062e9076c05f158146e24940f56db4",
         "size": 105359872
       },
       "mac": {
@@ -2611,10 +2618,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "71cf91a6b4a0bbd6e84762d0e8b18b2a0929083883b48af0c0087b1f59e2704f",
-        "size": 71329962,
-        "version": "1.43.19",
+        "sha256": "f585d00bb3fad1abaee8dfa68bb9871eaa0da7c9167549e4fa5e88670e6183f7",
+        "size": 71329964,
+        "version": "1.43.20",
         "changelog": [
+          {
+            "version": "1.43.20",
+            "date": "2027-01-01",
+            "items": [
+              "Grenades are deadlier, up close and at a distance."
+            ]
+          },
           {
             "version": "1.43.19",
             "date": "2027-01-01",
@@ -3768,9 +3782,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.19",
+      "version": "2.3.20",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.20",
+          "date": "2027-01-01",
+          "items": [
+            "Grenades are deadlier, up close and at a distance."
+          ]
+        },
         {
           "version": "2.3.19",
           "date": "2027-01-01",
@@ -5123,7 +5144,7 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "158e034e273ef645be4a3eefa5422a60738bf03f4485dd4940dcbe236f567fa7",
+        "sha256": "4e3fa0cc325b29cb756c456fcc4ee66fbc40c3712cc9ad7070ea77e247dc3985",
         "size": 104993792
       },
       "mac": {
@@ -5134,10 +5155,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "c0b0698d466f184f9c1e1dcd136ca6804fcbf5764db6a748088e3eb80bfc9cbb",
-        "size": 72958771,
-        "version": "2.3.19",
+        "sha256": "879f231c35da0477dac8a0ee162912c1fe6a9dde555986f41bf0f124b9b9206f",
+        "size": 72958826,
+        "version": "2.3.20",
         "changelog": [
+          {
+            "version": "2.3.20",
+            "date": "2027-01-01",
+            "items": [
+              "Grenades are deadlier, up close and at a distance."
+            ]
+          },
           {
             "version": "2.3.19",
             "date": "2027-01-01",
@@ -6503,18 +6531,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.3.9",
+      "version": "1.4.0",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "9270b7cf62ccb15a2dcf9401b53c3d7884e18a81f5f3662f9741b2d20955291c",
-        "size": 5331324
+        "sha256": "7397dbdf1d298cedba69eb16bd8f5399879b1e31e241bcf5f42e01cb16f30f1a",
+        "size": 5331328
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "9270b7cf62ccb15a2dcf9401b53c3d7884e18a81f5f3662f9741b2d20955291c",
-        "size": 5331324
+        "sha256": "7397dbdf1d298cedba69eb16bd8f5399879b1e31e241bcf5f42e01cb16f30f1a",
+        "size": 5331328
       }
     }
   }
