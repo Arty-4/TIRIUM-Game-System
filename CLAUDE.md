@@ -63,6 +63,8 @@ Burst fire: `parseMaxRoF` gives 9 for `Burst (3)` (three bursts) in the sheet, t
 Fire at an area (`AREA`, `areaFire` in `fight.js`, preview `areaPrev` in `view.js`) is Watch's picking mode with `S.zoning='fire'`. `boss.js` wraps `volley`, `spray` and others: pass new parameters through there too.
 Throws by players start at the hand (`handAt` in `fx.js`): up to 2 SP beside them when there is no way from the body, so round door frames and corners. Ask `canThrow`, not `open`, for a player's grenade. Enemies and launchers do not get it. Test: `combat_throw.py`.
 Grenade damage (`THROW_DEFS`, and the two grenades in `LAUNCH_AMMO`) got +2d4 in 2.3.20; at a distance half the roll counts, so about +1d4 there. The numbers stand in the sheet, the Dashboard, `engine.js` and the three handbooks.
+A hit only ever reaches one body part, and only the head or chest kills: more damage alone never makes anything deadlier. So within 1 SP (`atFeet` in `fx.js`) frag, concussion, anti-tank and 40mm grenades do double damage to the chest and one more body part.
+Treating, waking and grabbing somebody asks `HANDS` (`ui.js`): right next to them, with no wall, door or pane between. This goes for the AI and the players.
 Voices (`snd.js`): `hit` and the like are for enemies still up. Whoever goes down or lies there uses the role `downed` (`downLine`), which takes turns between death, pain and dying, and goes quiet after `DM.quiet` rounds. Test: `combat_voices.py`.
 Movement is always shown as if standing (`getsUp`, `standUp`, `moveKind` in `state.js`): a move the current stance cannot make without a dash makes the character stand up, a shorter one keeps the stance.
 Special actions must never only repeat a rule everybody has. When one gets a new text, add the old text to `SA_OLD` in the sheet so characters who own it get the new one; when one gets a new name, add it to `SA_REN` in the sheet and `SANAME` in `salib.js`.
@@ -74,6 +76,7 @@ Pages stay silent until somebody clicks in them: `PSND` in `net.js` wakes the pl
 Tests: `combat_board.py`, `combat_ambience.py`, `combat_tab.py`, `combat_care.py`, `combat_look.py`, `combat_loot.py`, `combat_items.py`, `combat_fire.py`, `combat_ask.py`, `combat_control.py`, `combat_nvg.py`, `combat_keys.py`, `combat_surgery.py`, `combat_actions.py`, `combat_rework.py` (every special action with a new effect), `combat_live_sheet.py` (sheet changes during a fight), `combat_vitals_skills.py` (skills in the vitals menu, folding bar), `combat_zoom.py`, `combat_facing.py` (the aim arrow on tokens), `combat_reset.py` (healing on the sheet between fights), `combat_area.py` (fire at an area), `combat_burst_posture.py` (burst fire, and posture on the sheet and the board), `loot_players.py` (who the loot goes to), `combat_aim.py` (grenades land where the mouse is), `combat_limbs.py` (destroyed limbs, vitals in the wheel, windows), `combat_voices.py`, `combat_speed.py` (how fast the enemies play on a slow computer), one at a time. They use `Roster test operators.json`, which is not in the repo (it is public): ask him for it, or use Blackfox.
 
 ## Going back
+Dashboard 2.3.20 with sheet 1.43.20 is commit `6898ce6`.
 Dashboard 2.3.19 with sheet 1.43.19 is commit `a13cccf`.
 Dashboard 2.3.18 with sheet 1.43.18 is commit `78598b7`.
 Dashboard 2.3.17 with sheet 1.43.17 is commit `cac1766`.

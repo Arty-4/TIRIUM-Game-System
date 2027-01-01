@@ -3,9 +3,16 @@
   "apps": {
     "sheet": {
       "name": "Tirium Character Sheet",
-      "version": "1.43.20",
+      "version": "1.43.21",
       "notes": "Tirium character sheet.",
       "changelog": [
+        {
+          "version": "1.43.21",
+          "date": "2027-01-01",
+          "items": [
+            "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+          ]
+        },
         {
           "version": "1.43.20",
           "date": "2027-01-01",
@@ -2607,8 +2614,8 @@
           "dist/windows/TIRIUM Character Sheet.exe.part5",
           "dist/windows/TIRIUM Character Sheet.exe.part6"
         ],
-        "sha256": "210a9f3b91742491a7581458bbfb4c38e9062e9076c05f158146e24940f56db4",
-        "size": 105359872
+        "sha256": "e7b2cf667abbab78e955bb07266b8b85c685806429005aa26c516a0e5c16e1eb",
+        "size": 105361408
       },
       "mac": {
         "path": "dist/mac/TIRIUM Character Sheet-Mac.zip",
@@ -2618,10 +2625,17 @@
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part3",
           "dist/mac/TIRIUM Character Sheet-Mac.zip.part4"
         ],
-        "sha256": "f585d00bb3fad1abaee8dfa68bb9871eaa0da7c9167549e4fa5e88670e6183f7",
-        "size": 71329964,
-        "version": "1.43.20",
+        "sha256": "7141972480b7b742f1ebf0d8e9b2ac0ad51c620c4729084c8e12b8e1c82010a4",
+        "size": 71330723,
+        "version": "1.43.21",
         "changelog": [
+          {
+            "version": "1.43.21",
+            "date": "2027-01-01",
+            "items": [
+              "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+            ]
+          },
           {
             "version": "1.43.20",
             "date": "2027-01-01",
@@ -3782,9 +3796,16 @@
     },
     "dm": {
       "name": "Tirium DM Dashboard",
-      "version": "2.3.20",
+      "version": "2.3.21",
       "notes": "GM command dashboard.",
       "changelog": [
+        {
+          "version": "2.3.21",
+          "date": "2027-01-01",
+          "items": [
+            "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+          ]
+        },
         {
           "version": "2.3.20",
           "date": "2027-01-01",
@@ -5144,8 +5165,8 @@
           "dist/windows/TIRIUM_DM_Dashboard.exe.part5",
           "dist/windows/TIRIUM_DM_Dashboard.exe.part6"
         ],
-        "sha256": "4e3fa0cc325b29cb756c456fcc4ee66fbc40c3712cc9ad7070ea77e247dc3985",
-        "size": 104993792
+        "sha256": "8ffee3fbdab981bf73204c8b8c063cff097c0eb14160174076322f423a8f51cc",
+        "size": 104995328
       },
       "mac": {
         "path": "dist/mac/Tirium DM Dashboard-Mac.zip",
@@ -5155,10 +5176,17 @@
           "dist/mac/Tirium DM Dashboard-Mac.zip.part3",
           "dist/mac/Tirium DM Dashboard-Mac.zip.part4"
         ],
-        "sha256": "879f231c35da0477dac8a0ee162912c1fe6a9dde555986f41bf0f124b9b9206f",
-        "size": 72958826,
-        "version": "2.3.20",
+        "sha256": "c42fa9527bb468ae535703a1b69d5236aeb45f849e9174064814057950477032",
+        "size": 72959416,
+        "version": "2.3.21",
         "changelog": [
+          {
+            "version": "2.3.21",
+            "date": "2027-01-01",
+            "items": [
+              "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+            ]
+          },
           {
             "version": "2.3.20",
             "date": "2027-01-01",
@@ -6531,18 +6559,18 @@
     },
     "launcherui": {
       "name": "TIRIUM Launcher pages",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "notes": "The launcher's own pages, handbook and backgrounds.",
       "changelog": [],
       "windows": {
         "path": "dist/windows/launcher-ui.zip",
-        "sha256": "7397dbdf1d298cedba69eb16bd8f5399879b1e31e241bcf5f42e01cb16f30f1a",
-        "size": 5331328
+        "sha256": "69a305bd8031a122b26226c01fc852075dc8383df3cb33031a85c98d1dfb95ee",
+        "size": 5331383
       },
       "mac": {
         "path": "dist/mac/launcher-ui.zip",
-        "sha256": "7397dbdf1d298cedba69eb16bd8f5399879b1e31e241bcf5f42e01cb16f30f1a",
-        "size": 5331328
+        "sha256": "69a305bd8031a122b26226c01fc852075dc8383df3cb33031a85c98d1dfb95ee",
+        "size": 5331383
       }
     }
   }

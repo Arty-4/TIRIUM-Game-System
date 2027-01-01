@@ -38,7 +38,9 @@ function bar(){const u=S.sel,el=$('#bar');document.body.classList.toggle('barmin
 function bodyList(u){const r=u.rep,Z=r.zones.filter(z=>z.inj.length||z.f<1).sort((a,b)=>a.f-b.f);return(r.sys.map(s=>`<div class="r-thru">${s[0]}: ${esc(s[1])}</div>`).join('')+(r.pain.length?`<div class="r-slow">${esc(r.pain.join(', '))}</div>`:'')+Z.map(z=>`<div><b>${z.n}</b> ${z.cur}/${z.max}${z.inj.length?' '+esc(z.inj.join(', ')):''}</div>`).join(''))||'<div>No injuries.</div>'}
 /* the injuries you can see on somebody, as the sheet's own icons */
 const injRow=(u,names)=>{const K=ICO.conds(u),E=u.hp>0?ICO.effs(u):[];return K.length||E.length?`<div class="inj">${E.map(k=>`<span class="eff" title="${ICO.EFF[k]}"><img src="${ICO.src(k)}" alt="">${names?ICO.ENAME[k]:''}</span>`).join('')}${K.map(k=>`<span title="${ICO.NAME[k]}"><img src="${ICO.inj[k]}" alt="">${names?ICO.NAME[k]:''}</span>`).join('')}</div>`:''};
-const near1=u=>U.filter(m=>m.side===u.side&&!m.gone&&!m.beast&&Math.max(Math.abs(m.x-u.x),Math.abs(m.y-u.y))<=1);
+/* close enough to lay hands on somebody: no wall and no pane between them. Everything that treats, wakes or grabs a person asks this */
+const HANDS=(u,t)=>lv(u.y)===lv(t.y)&&Math.max(Math.abs(u.x-t.x),Math.abs(u.y-t.y))<=1&&!BOARD.ray(B,u.x+.5,u.y+.5,t.x+.5,t.y+.5,1).some(h=>h.wall&&h.o.tall);
+const near1=u=>U.filter(m=>m.side===u.side&&!m.gone&&!m.beast&&Math.max(Math.abs(m.x-u.x),Math.abs(m.y-u.y))<=1&&(m===u||HANDS(u,m)));
 function medTray(u){const L=near1(u).filter(m=>m.rep.hurt);return`<div class="med"><div class="inj">${bodyList(u)}</div><div class="grp">${L.map(m=>{const n=LINK.next(u,m);return`<button data-act="aid:${m.id}" ${!canMed(u)||!n?'disabled':''}>${m===u?'Treat yourself':'Treat '+esc(m.name)}<small>${m.dead?'Dead':n?esc(n.n)+(u.mf?', free':', 1 action'):'Nothing left that helps'}</small></button>`}).join('')||'<span>Nobody next to you needs treatment.</span>'}</div></div>`}
 /* ---- setting up a fight ---- */
 /* a place of your own: which buildings, how many, how much land, and what kind of land */

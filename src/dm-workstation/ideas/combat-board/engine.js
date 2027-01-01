@@ -2028,9 +2028,10 @@ function throwNade(m, name, dist, room) {
         if (d.type === 'conc' && room) { const ex = rollDiceExpr('1d6'); total += ex.total; extra = ' + closed room 1d6(' + ex.total + ')'; }
         const half = Math.max(1, Math.floor(total / 2));
         res.lines.push('Damage ' + total + ' (' + dr.text + extra + ').');
+        const nearBy = /^(frag|conc|at)$/.test(d.type); if (nearBy) res.lines.push('Double damage ' + total * 2 + ' within 1 space of where it lands, to the chest and one more body part.');
         res.lines.push('Full damage ' + total + ' within ' + d.full + ' space' + (d.full === 1 ? '' : 's') + ' of where it lands' + (d.out > d.full ? '; half (' + half + ') out to ' + d.out + ' spaces.' : '.'));
         res.lines.push('Solid cover halves or stops it.' + (d.ap ? ' Armor pierce ' + d.ap + '.' : ''));
-        res.enter.push(total + type + apTxt); if (d.out > d.full) res.enter.push(half + type + apTxt);
+        if (nearBy) res.enter.push(total * 2 + type + apTxt); res.enter.push(total + type + apTxt); if (d.out > d.full) res.enter.push(half + type + apTxt);
     } else res.lines.push('Radius ' + d.full + ' space' + (d.full === 1 ? '' : 's') + (d.out > d.full ? ', outer ' + d.out + '.' : '.'));
     if (d.fx) res.lines.push(d.fx);
     const dm = /(\d+d\d+(?:\s*\+\s*\d+)?)\s*turns/i.exec(d.fx || ''); if (dm) { const lr = rollDiceExpr(dm[1]); res.lines.push('Rolled duration: ' + lr.total + ' turn' + (lr.total === 1 ? '' : 's') + '.'); }

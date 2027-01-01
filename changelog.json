@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.21",
+      "date": "2027-01-01",
+      "items": [
+        "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+      ]
+    },
+    {
       "version": "1.43.20",
       "date": "2027-01-01",
       "items": [
@@ -2593,6 +2600,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.21",
+      "date": "2027-01-01",
+      "items": [
+        "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+      ]
+    },
+    {
       "version": "2.3.20",
       "date": "2027-01-01",
       "items": [
@@ -4038,6 +4052,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.21",
+      "date": "2027-01-01",
+      "items": [
+        "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+      ]
+    },
+    {
       "version": "1.43.20",
       "date": "2027-01-01",
       "items": [
@@ -5194,6 +5215,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.21",
+      "date": "2027-01-01",
+      "items": [
+        "A grenade at your feet will now most likely kill you. Nobody can be treated or revived through walls anymore."
+      ]
+    },
     {
       "version": "2.3.20",
       "date": "2027-01-01",
