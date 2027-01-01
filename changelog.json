@@ -1,6 +1,13 @@
 {
   "sheet": [
     {
+      "version": "1.43.18",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies go quiet after a few rounds."
+      ]
+    },
+    {
       "version": "1.43.17",
       "date": "2027-01-01",
       "items": [
@@ -2572,6 +2579,13 @@
   ],
   "dm": [
     {
+      "version": "2.3.18",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies pass out after a few rounds and go quiet. You can set how many under Difficulty."
+      ]
+    },
+    {
       "version": "2.3.17",
       "date": "2027-01-01",
       "items": [
@@ -3996,6 +4010,13 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.18",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies go quiet after a few rounds."
+      ]
+    },
+    {
       "version": "1.43.17",
       "date": "2027-01-01",
       "items": [
@@ -5131,6 +5152,13 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.18",
+      "date": "2027-01-01",
+      "items": [
+        "Downed enemies pass out after a few rounds and go quiet. You can set how many under Difficulty."
+      ]
+    },
     {
       "version": "2.3.17",
       "date": "2027-01-01",
