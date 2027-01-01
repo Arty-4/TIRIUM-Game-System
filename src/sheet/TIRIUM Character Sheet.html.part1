@@ -4786,8 +4786,8 @@ var SCN = [
                     'Numb (Moderate Analgesic)': ['PAINKILLER EFFECT: MEDIUM', 'From painkillers. Each time a new injury would make your pain worse, there is a 50% chance you shrug it off.'],
                     'Dull (Mild Analgesic)': ['PAINKILLER EFFECT: MILD', 'From painkillers. Each time a new injury would make your pain worse, there is a 30% chance you shrug it off.'],
                     'Medically Incapacitated': ['CRITICAL CONDITION', 'You cannot keep fighting. This is caused by a life-threatening condition: Critical Airway, Respiratory Failure, Circulatory Collapse or Critical Hypothermia. Treat that condition from the Vitals tab to recover.'],
-                    'Unresponsive': ['HEAD AT 0 HP', 'Your head reached 0 HP and you are down. Your Vitality damage jumps to 100% of your max. Treat it on the Vitals tab: Emergency Trauma Stabilization first, then Field Surgical Reconstruction.'],
-                    'Disabled Body Part': ['BODY PART AT 0 HP', 'A body part reached 0 HP and no longer works. A disabled stomach causes Respiratory Distress. A disabled arm or leg causes Blood Loss and Severe Pain. A disabled leg also costs 2 extra Move. Treat it on the Vitals tab: Emergency Trauma Stabilization first, then Field Surgical Reconstruction (restores the part and 25% of its HP).'],
+                    'Unresponsive': ['HEAD AT 0 HP', 'Your head reached 0 HP and you are down. Your Vitality damage jumps to 100% of your max. Treat it on the Vitals tab with a surgical kit: one use brings it back to 10% HP.'],
+                    'Disabled Body Part': ['BODY PART AT 0 HP', 'A body part reached 0 HP and no longer works. A disabled stomach causes Respiratory Distress. A disabled arm or leg causes Blood Loss and Severe Pain. A disabled leg also costs 2 extra Move. Treat it on the Vitals tab with a surgical kit: one use brings it back to 10% of its HP.'],
                     'Critical Airway (Incapacitating)': ['AIRWAY: STAGE 3 OF 3', sysText('Your airway is almost completely blocked.', '3%', '', 'airway', true)],
                     'Obstructed Airway': ['AIRWAY: STAGE 2 OF 3', sysText('Something is partly blocking your airway.', '1%', 'Each tick there is a 50% chance it worsens to Critical Airway.', 'airway')],
                     'Compromised Airway': ['AIRWAY: STAGE 1 OF 3', sysText('Your airway is slightly restricted.', '0.5%', 'Each tick there is a 35% chance it worsens to Obstructed Airway.', 'airway')],
@@ -7151,10 +7151,7 @@ var SCN = [
                 if (low === "crippled" || low === "lasting trauma" || low === "reconstructed") return [];
 
                 if (low === "disabled" || low === "unresponsive") {
-                    if (!isStabilized) {
-                        return [{ label: "🩼 Emergency Trauma Stabilization", action: "stabilize", note: "Keeps the limb from dying. No HP back. Other wounds on it stay." }];
-                    }
-                    return [{ label: "🏥 Field Surgical Reconstruction", action: "reconstruct", note: "Saves the limb and gets it working again at 1 HP. Bleeding, fractures and other wounds on it stay until treated." }];
+                    return [{ label: "🏥 Field Surgical Reconstruction", action: "reconstruct", note: "One use fixes it: it works again at 10% HP. Bleeding, fractures and other wounds it had before stay until treated." }];
                 }
 
                 if (low.includes("sucking") || low.includes("pneumothorax") || low.includes("hemothorax") || low.includes("lung") || low.includes("open chest")) {
@@ -7254,8 +7251,7 @@ var SCN = [
                 } else if (actionType === "reconstruct") {
                     delete limb.stages[targetInjury];
                     limb.inj = (limb.inj || "").split(/\r?\n/).map(x => x.trim()).filter(x => x !== "" && x !== targetInjury && x !== "Crippled" && x !== "Lasting Trauma").join("\n");
-                    addInjLine(rowNum, "Reconstructed");
-                    limb.cur = Math.max(1, Math.min(limb.max, Number(limb.cur) || 0));
+                                        limb.cur = Math.max(1, Math.min(limb.max, Math.max(Number(limb.cur) || 0, Math.round(limb.max * 0.10))));
                     reconcileCasualtyStatesAfterHealing(rowNum, targetInjury);
                     showToast(`${limbNames[rowNum]} saved and working again at ${limb.cur} HP. Its other injuries are still there.`, "🏥 LIMB RECONSTRUCTED");
                 } else if (actionType === "downgrade" || actionType === "scar") {
@@ -7884,8 +7880,8 @@ function tirUrl(name, it) { if (window.GL_PIC && window.GL_PIC[name]) return win
             const isPoolMed = (it) => !!it && it.kind === 'med' && (it.pool || !!MEDHP_BY[it.name]);
             const LIMB_NAMES = { 5: 'Head', 6: 'Thorax', 7: 'Stomach', 8: 'Left arm', 9: 'Right arm', 10: 'Left leg', 11: 'Right leg' };
             const SURG = [
-                ['CMS Surgical Kit', 3, 1, 2, 'Combat surgical kit with 3 uses. Brings a blacked-out limb back: stabilize it, then reconstruct it.'],
-                ['Surv12 Field Surgical Kit', 6, 2, 1, 'Field surgical kit with 6 uses. Brings a blacked-out limb back: stabilize it, then reconstruct it.']
+                ['CMS Surgical Kit', 3, 1, 2, 'Combat surgical kit with 3 uses. One use brings a blacked-out limb back to 10% HP. Bleeds and fractures it had before still need treatment.'],
+                ['Surv12 Field Surgical Kit', 6, 2, 1, 'Field surgical kit with 6 uses. One use brings a blacked-out limb back to 10% HP. Bleeds and fractures it had before still need treatment.']
             ];
             const SURG_BY = {}; SURG.forEach(r => { SURG_BY[r[0]] = { n: r[1], w: r[2], h: r[3], desc: r[4] }; });
             const ITEM_PROCS = [[/Tourniquet/i, /Tourniquet/i], [/Hemostatic/i, /Hemostatic/i], [/^Bandage/i, /Steri-Strips|Pressure Dressing|Trauma Dressing|Sterile Dressing/i], [/Suture Kit/i, /Suture|Staples|Closure/i], [/SAM Splint/i, /Splint/i], [/Chest Seal/i, /Chest Seal/i], [/Decompression/i, /Decompression/i], [/Burn Dressing/i, /Burn Dressing|Water-Jel|Skin Graft|Regen/i], [/Heat Pack|Blizzard|Hypothermia Blanket/i, /Hot Pack|Rewarm|Warm|Skin-to-Skin/i], [/Surgical Kit/i, /Stabilization|Reconstruction/i]];
@@ -33598,4 +33594,8 @@ function ctxFromBtns(root, skipRe) {
 }
 function devMenuEntries(name, extra, extraItem) {
     const d = (extraItem && paperOf(extraItem)) ? PAPER_DEF : devOf(name), out = [];
-    if (d && (d.net || d.paper || d.key === 'meter
+    if (d && (d.net || d.paper || d.key === 'meter' || d.key === 'gps' || d.key === 'map')) out.push({ label: 'Open', fn: () => devOpenWin(d, name, d.paper && extraItem ? { item: extraItem } : undefined) });
+    return out.concat(extra || []);
+}
+function benchCtx(t) {
+    cons

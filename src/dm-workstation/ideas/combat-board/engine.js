@@ -901,9 +901,11 @@ function applyCasualtyEffects(row, injuryText) {
                     }
                 }
             }
+/* a player keeps the wounds the limb already had, as on the sheet. Everybody else: only that it is gone */
+function blackOut(row, w) { const L = state.limbs[row]; if (!state.kp) { L.inj = w; return; } const a = String(L.inj || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean); if (!a.includes(w)) a.push(w); L.inj = a.join("\n"); }
 function handleDisabledBodyPart(row) {
                 if (row < 7 || row > 11) return;
-                state.limbs[row].inj = "Disabled";
+                blackOut(row, "Disabled");
                 applyCasualtyEffects(row, "Disabled");
                 if (row >= 8 && row <= 11) {
                     tryAddPainFromInjury("Disabled");
@@ -921,7 +923,7 @@ function applyInjuryDamage(row, inj) {
                             if (row >= 7 && row <= 11) {
                                 handleDisabledBodyPart(row);
                             } else if (row === 5) {
-                                state.limbs[row].inj = "Unresponsive";
+                                blackOut(row, "Unresponsive");
                             }
                         }
                     }
@@ -987,7 +989,7 @@ function applySystemicCasualtyHealthDrain() {
                     if (row >= 7 && row <= 11) {
                         handleDisabledBodyPart(row);
                     } else if (row === 5) {
-                        state.limbs[5].inj = "Unresponsive";
+                        blackOut(5, "Unresponsive");
                     }
                 }
             }
@@ -1122,7 +1124,7 @@ function syncDamageFromLimbs(totalVitality) {
                 }
 
                 if (headHP <= 0 || thoraxHP <= 0) {
-                    if (headHP <= 0) state.limbs[5].inj = "Unresponsive";
+                    if (headHP <= 0) blackOut(5, "Unresponsive");
                     return totalVitality;
                 }
 
@@ -2152,6 +2154,10 @@ function aidNeeds(sol) { return !sol.infected && (MED_ORDER.some(k => aidPick(so
 
 /* PREVIEW ONLY: a medical kit's treatment, and a bleed that clots by itself. Same results as aidDo */
 function kitDo(sol, c, name, medic) {
+    /* surgery, the sheet's rule: one use and the limb works again at 10%. What it had before (bleeds, fractures) stays */
+    if (c.surg) return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row], gone = /^(disabled|unresponsive|crippled|lasting trauma)$/i; const was = aidLines(L).filter(x => gone.test(x)); if (L.stages) was.forEach(x => delete L.stages[x]); L.inj = aidLines(L).filter(x => !gone.test(x)).join('\n');
+        L.cur = Math.max(1, Math.min(L.max, Math.max(Number(L.cur) || 0, Math.round(L.max * 0.10)))); was.forEach(x => reconcileCasualtyStatesAfterHealing(c.row, x));
+        sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); });
     if (!c.heal && !c.clot) { const k0 = MED_BY.kit, m0 = medsOf(sol), md = sol.med; MED_BY.kit = { k: 'kit', n: name }; m0.kit = 1; sol.med = !!medic; const L = sol.st.limbs[c.row], low = c.inj.toLowerCase(); try { return aidDo(sol, 'kit', { row: c.row, inj: c.inj, act: c.act, kind: 'kit' }); } finally { delete m0.kit; sol.med = md; if (k0) MED_BY.kit = k0; else delete MED_BY.kit; } }
     return withSt(sol.st, () => { requiresPenaltyUpdate = true; const L = sol.st.limbs[c.row];
         if (c.heal) L.cur = Math.min(L.max, L.cur + c.heal);
@@ -2159,5 +2165,13 @@ function kitDo(sol, c, name, medic) {
         sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); });
 }
 
-return{kitDo,CAT,F,S,WEAP,SKILLS,RANGE_BANDS,STANCES,LIMB,MEDS,MED_ORDER,allFactions,facById,facTypes,genSoldier,resolveSkill,newSt,mkGun,weaponDamage,parseMaxRoF,computeRangeDisadvantageSteps,computeGradualRecoilPenalty,armorPenetrationChance,rollDiceExpr,ammoInfoFor,dmApply,tickSoldier,solStatus,soldierHealth,isOut,solEva,solAtk,solFire,reload,aidAuto,aidUse,aidPick,aidNeeds,medsOf,frRef,throwRange,nadeDef,NADE_TYPE,withSt,getMedicalStatus,rowOf}})();
+/* medicine and injectors, by the sheet's rules (ITEM_SYS, STIM_DEFS there) */
+function drugDo(sol, d) { return withSt(sol.st, () => { requiresPenaltyUpdate = true; let line = '';
+    if (d.pain) { const e = rollPainkillerEffect(); sol.st.e13_pain = e; line = 'The pain fades. Now: ' + e + '.'; }
+    else if (d.mental) { sol.st.e14_mental = ''; line = 'The mental distortion is gone.'; }
+    else if (d.sys) { let c = getMedicalStatus(d.sys); for (let i = 0; i < d.n; i++) c = d.sys === 'circulation' ? stepDownCirculation(c) : stepDownHypothermia(c); setMedicalStatus(d.sys, c); line = d.sys.charAt(0).toUpperCase() + d.sys.slice(1) + ': ' + c + '.'; }
+    else if (d.heal) { let left = d.heal; const H = []; [5, 6, 7, 8, 9, 10, 11].map(r => [r, sol.st.limbs[r]]).filter(q => q[1].cur > 0 && q[1].cur < q[1].max).sort((a, b) => (b[1].max - b[1].cur) - (a[1].max - a[1].cur)).forEach(q => { const t = Math.min(left, q[1].max - q[1].cur); if (t > 0) { q[1].cur += t; left -= t; H.push(limbNames[q[0]] + ' +' + t); } }); line = H.length ? H.join(', ') + ' HP.' : 'Nothing to heal.'; }
+    else line = 'Taken. The DM decides what it does.';
+    sol.st.z5_totalDamage = syncDamageFromLimbs(Number(sol.st.totalVitality) || 11); updateTrackersLogicD(); return line; }); }
+return{drugDo,sysOf:(sol,k)=>withSt(sol.st,()=>{const s=getMedicalStatus(k);return s&&s!==HEALTHY_MEDICAL_STATUS?s:''}),blackOut:(st,row)=>withSt(st,()=>{handleDisabledBodyPart(row);}),kitDo,CAT,F,S,WEAP,SKILLS,RANGE_BANDS,STANCES,LIMB,MEDS,MED_ORDER,allFactions,facById,facTypes,genSoldier,resolveSkill,newSt,mkGun,weaponDamage,parseMaxRoF,computeRangeDisadvantageSteps,computeGradualRecoilPenalty,armorPenetrationChance,rollDiceExpr,ammoInfoFor,dmApply,tickSoldier,solStatus,soldierHealth,isOut,solEva,solAtk,solFire,reload,aidAuto,aidUse,aidPick,aidNeeds,medsOf,frRef,throwRange,nadeDef,NADE_TYPE,withSt,getMedicalStatus,rowOf}})();
 if(typeof module!=='undefined')module.exports=TIRIUM;

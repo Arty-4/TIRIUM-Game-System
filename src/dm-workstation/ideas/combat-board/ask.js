@@ -16,13 +16,17 @@ const ASK=(function(){
     if(own&&pl){const k=PL.doorAt(u,p);if(k){const d=B.dr[k];return d.locked||u.act<1?null:{k:'door',t:(d.open?'CLOSE':'OPEN')+' THE DOOR, 1 ACTION'}}if(U.some(x=>x.side==='p'&&x!==u&&x.hp<=0&&!x.gone&&x.x===h[0]&&x.y===h[1]))return null}
     if(!own)return pl||block(h,u)?null:{k:'put',t:'PUT '+u.name.toUpperCase()+' HERE'};
     if(S.mode!=='move')return null;const K=moveKind(u,h);if(!K)return null;const hot=B.fire&&B.fire.length?FXT.hot():null,burn=hot&&routeTo(h).some(q=>hot.has(q[1]*B.w+q[0]));
-    return{k:'move',t:({careful:'MOVE CAREFULLY, '+K.c+' SP',dash:'DASH HERE, 1 ACTION',sprint:'SPRINT HERE, WHOLE TURN'})[K.k]||'MOVE HERE, '+K.c+' SP',warn:burn?'The way leads through fire':''}}
-  function want(h,p,ev){if(A&&A.go)return false;off();if(PL.open()){PL.close();ui()}const q=what(h,p,ev);if(!q)return false;const u=S.sel;
+    return{k:'move',t:({careful:'MOVE CAREFULLY, '+K.c+' SP',dash:'DASH HERE, 1 ACTION',sprint:'SPRINT HERE, WHOLE TURN'})[K.k]||'MOVE HERE, '+K.c+' SP',warn:burn?'The way leads through fire':'',info:coverTxt(h)}}
+  function want(h,p,ev){if(A&&A.go)return false;off();if(PL.open()){/* clicking yourself again closes the wheel */const r=PL.ring&&S.sel&&h[0]===S.sel.x&&h[1]===S.sel.y;PL.close();ui();if(r)return true}const q=what(h,p,ev);if(!q)return false;const u=S.sel;
     if(!el){el=document.createElement('div');el.id='askq';wrap.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.onclick=e=>{const b=e.target.closest('[data-ask]');if(!b)return;e.stopPropagation();b.dataset.ask==='y'?yes():no()}}
     A={h:h.slice(),p,ev,u,kind:q.k,run:S.run,c:cur(),r:S.round,mode:S.mode,nade:S.nade,view:S.view,x:u.x,y:u.y,to:S.cone&&S.cone.to&&S.cone.to.slice()};if(q.k!=='cone')S.hov=h.slice();
-    el.innerHTML=`<button class="tb ${q.c?'am':'th'}" data-ask="y">${cap1(q.t)}</button><button class="tb" data-ask="n" aria-label="Cancel">✕</button>${q.warn?`<small>${q.warn}</small>`:''}`;el.hidden=false;cancelAnimationFrame(raf);place();draw();return true}
+    el.innerHTML=`<button class="tb ${q.c?'am':'th'}" data-ask="y">${cap1(q.t)}</button><button class="tb" data-ask="n" aria-label="Cancel">✕</button>${q.warn?`<small>${q.warn}</small>`:''}${q.info?`<small class="cvr">${q.info}</small>`:''}`;el.hidden=false;cancelAnimationFrame(raf);place();draw();return true}
   function yes(){if(!A)return;const a=A;if(!same()){off();return}off();if(a.to&&S.cone)S.cone.to=a.to;A={go:1};try{go(a.h,a.p,a.ev)}finally{A=null}}
   function no(){off();S.hov=null;$('#tip').hidden=true;draw()}
+  /* Enter presses the button he would press next: the question over the board, a shot he was asked about, his roll, the open item. Holding the key down does not press twice */
+  document.addEventListener('click',e=>{const b=e.detail&&e.target.closest&&e.target.closest('button');if(b)b.blur()});/* a button clicked with the mouse does not keep Enter for itself: END TURN would go off */
+  const nextB=()=>{const ok=s=>[...document.querySelectorAll(s)].find(b=>!b.disabled&&b.offsetWidth);return ok('#ask [data-r=y]')||ok('#fc [data-go]')||ok('#ini [data-ini=mine]')||ok('#rig .prm .wb button:not([data-popx])')};
+  document.addEventListener('keydown',e=>{if(e.key!=='Enter'||A&&!e.repeat||/SELECT|TEXTAREA/.test(e.target.tagName)||e.target.tagName==='INPUT'&&e.target.id!=='fcn'||e.target.tagName==='BUTTON'||!$('#setup').hidden)return;const b=!e.repeat&&nextB();e.preventDefault();e.stopImmediatePropagation();if(b){b.click();return}if(!e.repeat&&S.hov&&e.target.id==='c')go(S.hov,pr(S.hov[0]+.5,S.hov[1]+.5),e)},true);
   document.addEventListener('keydown',e=>{if(!A||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();yes()}else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();no()}},true);
   return{want,off,yes,no,get on(){return!!A},get kind(){return A&&A.kind}}
 })();

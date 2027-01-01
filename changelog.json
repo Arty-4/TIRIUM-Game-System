@@ -1,6 +1,17 @@
 {
   "sheet": [
     {
+      "version": "1.43.11",
+      "date": "2026-12-31",
+      "items": [
+        "Players can close the right click menu and the wheel, confirm with Enter, and move the camera with WASD or the arrow keys.",
+        "Plotting a move shows the cover there, and walls in front of it fade away.",
+        "Surgical kits need one use to bring back a blacked-out limb, at 10% health, with the wounds it had before.",
+        "Every medical item works in combat, on yourself and on others.",
+        "Shooting or using an item no longer stops you from moving. You can choose your rounds when you are asked to fire."
+      ]
+    },
+    {
       "version": "1.43.10",
       "date": "2026-12-31",
       "items": [
@@ -2518,6 +2529,16 @@
   ],
   "dm": [
     {
+      "version": "2.3.11",
+      "date": "2026-12-31",
+      "items": [
+        "Players can close the right click menu and the wheel, confirm with Enter, and move the camera with WASD or the arrow keys.",
+        "Plotting a move shows the cover there, and walls in front of it fade away.",
+        "Enemies stop when they walk into a line of fire, get shot at, and then keep going. The player always gets fire control.",
+        "Every medical item and surgical kit works in combat. Enemy turns are faster."
+      ]
+    },
+    {
       "version": "2.3.10",
       "date": "2026-12-31",
       "items": [
@@ -3889,6 +3910,17 @@
   ],
   "sheet-mac": [
     {
+      "version": "1.43.11",
+      "date": "2026-12-31",
+      "items": [
+        "Players can close the right click menu and the wheel, confirm with Enter, and move the camera with WASD or the arrow keys.",
+        "Plotting a move shows the cover there, and walls in front of it fade away.",
+        "Surgical kits need one use to bring back a blacked-out limb, at 10% health, with the wounds it had before.",
+        "Every medical item works in combat, on yourself and on others.",
+        "Shooting or using an item no longer stops you from moving. You can choose your rounds when you are asked to fire."
+      ]
+    },
+    {
       "version": "1.43.10",
       "date": "2026-12-31",
       "items": [
@@ -4970,6 +5002,16 @@
     }
   ],
   "dm-mac": [
+    {
+      "version": "2.3.11",
+      "date": "2026-12-31",
+      "items": [
+        "Players can close the right click menu and the wheel, confirm with Enter, and move the camera with WASD or the arrow keys.",
+        "Plotting a move shows the cover there, and walls in front of it fade away.",
+        "Enemies stop when they walk into a line of fire, get shot at, and then keep going. The player always gets fire control.",
+        "Every medical item and surgical kit works in combat. Enemy turns are faster."
+      ]
+    },
     {
       "version": "2.3.10",
       "date": "2026-12-31",

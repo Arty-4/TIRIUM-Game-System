@@ -7,7 +7,7 @@ const $=s=>document.querySelector(s),LAY=BOARD.LAY,cv=$('#c'),wrap=$('#wrap');
 const TH={chimera:'#10b981',oberon:'#eab308',onyx:'#ef4444',bastion:'#3b82f6',monarch:'#a855f7',ursus:'#f97316',ivory:'#f3efe4'};
 const S={lay:'office',size:'m',cover:'normal',light:'day',fac:'ru',rank:'veteran',type:'patrol',seed:3,look:'raised',view:'player',lens:-1,sel:null,hov:null,busy:false,round:1,turn:-1,order:[],mode:'move',nade:null,cone:null,aimAt:null,watch:false,pause:false,spd:1,over:'',id:0};
 /* how fast things happen on screen. The normal speed is three quarters of what it used to be, so you can follow it. 2x and 4x are as they were */
-const rate=()=>!S.watch||S.spd===1?.75:S.spd;
+/* the other side plays its turns a bit quicker than the players */const rate=()=>S.watch&&S.spd!==1?S.spd:!S.watch&&S.now&&S.now.side==='e'&&S.aiT===S.now.id?1.15:.75;
 let B,U=[],cam={x:0,y:0,z:40},RCH=new Map();
 const RANK={green:['Green'],regular:['Regular'],veteran:['Veteran'],elite:['Elite'],legendary:['Legendary']},RK=Object.keys(RANK);
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):'',pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),live=s=>U.filter(u=>u.side===s&&u.hp>0&&!u.gone&&!u.quit),byId=i=>U.find(u=>u.id===i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -64,7 +64,7 @@ const GFX=(function(){
   function merge(Q){for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const a=Q[i],b=Q[j];if(a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3]){const u=[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])],ar=r=>(r[2]-r[0])*(r[3]-r[1]);if(ar(u)<=(ar(a)+ar(b))*1.25){Q[i]=u;Q.splice(j,1);i=-1;break}}}return Q}
   /* where the map is, in pieces */
   function reachT(T){const o=[cam.x,cam.y];cam.x=cam.y=0;const up=cam.z*(3+(B.fh?nF()*FZ*.8:0)),b=box([[0,0],[B.w-1,0],[0,BH()-1],[B.w-1,BH()-1]],cam.z*2.5,up);[cam.x,cam.y]=o;return[Math.floor(b[0]/T),Math.floor(b[1]/T),Math.floor(b[2]/T),Math.floor((b[3]+cam.z*2)/T)]}
-  const moving=()=>!!(drag&&drag.m)||camOn||now()-mvT<140;let mvT=0,RGH=0;
+  const moving=()=>!!(drag&&drag.m)||camOn||PANK.size>0||now()-mvT<140;let mvT=0,RGH=0;
   /* the small map under a part of the screen, for as long as the sharp pieces are not there yet */
   function rough(c,X0,Y0,X1,Y1,d){c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';for(const n of[1,2]){const l=lvl(n);if(!l||n===2&&cam.z<=OZ*1.05)continue;const r=cam.z/l.z;/* only the part that is on the screen */let sx=(X0/d+cam.x)/r-l.E[0]*l.T,sy=(Y0/d+cam.y)/r-l.E[1]*l.T,sw=(X1-X0)/d/r,sh=(Y1-Y0)/d/r;const k=l.c.width/((l.E[2]-l.E[0]+1)*l.T),W=l.c.width/k,H=l.c.height/k,ax=Math.max(0,sx),ay=Math.max(0,sy),bx=Math.min(W,sx+sw),by=Math.min(H,sy+sh);if(bx<=ax||by<=ay)continue;if(n===1&&lvl(2)&&cam.z>OZ*1.05)continue;c.drawImage(l.c,ax*k,ay*k,(bx-ax)*k,(by-ay)*k,X0+(ax-sx)*r*d,Y0+(ay-sy)*r*d,(bx-ax)*r*d,(by-ay)*r*d)}}
   const hasO=()=>!!lvl(1);
@@ -95,7 +95,7 @@ const GFX=(function(){
   const over=()=>{const O=[];if(RCH.size){let a=1e9,b=1e9,c=0,d=0;RCH.forEach((v,k)=>{if(!v)return;const x=k%B.w,y=(k-x)/B.w;a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});if(c>=a)O.push([RCH,'r'+(S.sel&&S.sel.id),a,b,c,d])}if(S.way&&S.sel&&S.way.id===S.sel.id&&!S.busy&&(S.view==='player'||BOSS.mine(S.sel))){const p=S.way.path.concat(S.way.pts,[[S.sel.x,S.sel.y]]),X=p.map(q=>q[0]),Y=p.map(q=>q[1]);O.push([0,'w'+p.join()+!!S.hov,Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)])}
     U.forEach(w=>{if(!w.zone||outU(w)||!(w.side==='p'||S.view==='dm'))return;const f=watchField(w);O.push([0,'z'+[w.id,w.x,w.y,w.g&&w.g.n,w.zone.to,w.zone.w,f.sig].join(),...f.box])});return O};
   const ovBox=o=>box([[o[2],o[3]],[o[4],o[3]],[o[2],o[5]],[o[4],o[5]]],cam.z*1.4,cam.z*1.4);
-  function remember(){L={geo:geo(),v:VER,ov:over(),s:sig(),x:cam.x,y:cam.y,z:cam.z,u:new Map(U.map(u=>[u,{k:ukey(u),o:upos(u)}])),h:hkey(),hc:hcells(),cut:DECK.cut(),lit:DECK.lit(),top:DECK.top(),all:S.view==='dm'||S.watch};(B.blood||[]).forEach(e=>e._s=e.v||L.all?1:0)}
+  function remember(){L={geo:geo(),v:VER,ov:over(),s:sig(),x:cam.x,y:cam.y,z:cam.z,u:new Map(U.map(u=>[u,{k:ukey(u),o:upos(u)}])),h:hkey(),hc:hcells(),mk:MKD&&S.hov?MKD:null,cut:DECK.cut(),lit:DECK.lit(),top:DECK.top(),all:S.view==='dm'||S.watch};(B.blood||[]).forEach(e=>e._s=e.v||L.all?1:0)}
   const snap=()=>{const d=dpr();cam.x=Math.round(cam.x*d)/d;cam.y=Math.round(cam.y*d)/d};
   function whole(){const t=performance.now();snap();scan();ZB=null;clearTimeout(zt);paintAll(null);remember();const c=performance.now()-t;cost=cost?cost*.6+c*.4:c;full0=now();stat.full++}
   /* only what changed. false: that is not enough, paint it all */
@@ -108,6 +108,7 @@ const GFX=(function(){
     const C=DECK.cut(),ch=[];if(C!==L0.cut&&(C.size||L0.cut.size)){C.forEach(k=>{if(!L0.cut.has(k))ch.push(k)});L0.cut.forEach(k=>{if(!C.has(k))ch.push(k)})}if(ch.length)R.push(box(ch.map(k=>[k%B.w,Math.floor(k/B.w)]),cam.z*2.4,cam.z*3));
     U.forEach(u=>{const k=ukey(u),p=L0.u.get(u),o=upos(u);if(!p){if(o)R.push(person(o));return}if(p.k!==k){if(p.o)R.push(person(p.o));if(o)R.push(person(o))}else if(o)F.push(person(o))});
     const O=over();O.forEach(o=>{if(!L0.ov.some(q=>q[0]===o[0]&&q[1]===o[1]))R.push(ovBox(o));else F.push(ovBox(o))});L0.ov.forEach(o=>{if(!O.some(q=>q[0]===o[0]&&q[1]===o[1]))R.push(ovBox(o))});
+    const mk=MKD&&S.hov?MKD:null;if((mk||'')+''!==(L0.mk||'')+''){if(L0.mk)R.push(person(L0.mk));if(mk)R.push(person(mk))}else if(mk)F.push(person(mk));
     const h=hkey();if(h!==L0.h){if(L0.hc.length)R.push(box(L0.hc,cam.z*1.2,cam.z*1.2));const c=hcells();if(c.length)R.push(box(c,cam.z*1.2,cam.z*1.2))}else if(h){const c=hcells();if(c.length)F.push(box(c,cam.z*1.2,cam.z*1.2))}if(C.size&&!ch.length)F.push(box([...C].map(k=>[k%B.w,Math.floor(k/B.w)]),cam.z*2.4,cam.z*3));
     const SR=[];if(dx>0)SR.push([W-dx/d-1,0,W,H]);if(dx<0)SR.push([0,0,-dx/d+1,H]);if(dy>0)SR.push([0,H-dy/d-1,W,H]);if(dy<0)SR.push([0,0,W,-dy/d+1]);
     /* to whole pixels, inside the screen, and put together where they touch */
